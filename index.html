@@ -456,7 +456,7 @@ function bolts(t){
 }
 function loop(ts){
   const t=ts/1000;
-  animated.forEach(a=>{if(!a.g||!a.g.isConnected)return;const tt=t+(a.off||0);if(a.demo){drawDemo(a.g,a.demo,tt);return;}a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
+  animated.forEach(a=>{if(!a.g||!a.g.isConnected)return;const tt=t+(a.off||0);if(a.demo){drawDemo(a.g,a.demo,tt);return;}if(a.pull){drawPull(a.g,a.type,tt);return;}a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
   const aura=null;
   if(aura){const f=1+Math.sin(t*3.1)*.03+Math.sin(t*7.3)*.015;aura.setAttribute("ry",105*f);aura.setAttribute("rx",80*(2-f));}
   requestAnimationFrame(loop);
@@ -605,6 +605,39 @@ function demoCards(){
       return `<section class="move" id="card_${k}">${demoBox(k,col)}<div><h2 style="color:${col};font-size:17px">${d.n}</h2>
         <div class="mute" style="font-size:13px">${e?`${inA?"Dos A":"Dos B"} · ${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}`:""}</div>
         <span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
+}
+
+/* ---------- tractions en silhouette (onglet Mouvements) ---------- */
+const PULL_W={force:[44,76],hyper:[38,82],leger:[42,78]};
+function pullDraw(type,p,id){
+  const back=type==="hyper",sy=lp(62,31,p),cx=60,[hx1,hx2]=PULL_W[type];
+  const sL=[cx-14,sy],sR=[cx+14,sy],hL=[hx1,24],hR=[hx2,24];
+  const eL=ik(sL,hL,19,19,-1),eR=ik(sR,hR,19,19,1),hip=sy+40,swing=(1-p)*.8;
+  let s=ln([[8,24],[112,24]],5,"#B9B2C2")+ln([[8,24],[112,24]],1.2,"#F1EBDD",.6);
+  [[cx-6,-1],[cx+6,1]].forEach(([x,m])=>{const k=[x+m*1.5,hip+21],a=[x+m*.5+swing,hip+41];
+    s+=ln([[x,hip-2],k,a],12,"#3B2B38")+ln([[x,hip-2],k,a],10,PANT);});
+  s+=`<path d="M${cx-15},${sy-2} L${cx+15},${sy-2} L${cx+9},${hip} L${cx-9},${hip}Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="4" stroke-linejoin="round"/>`;
+  s+=back?ln([[cx,sy+3],[cx,hip-6]],1.4,SKIN2,.8):ln([[cx-7,sy+8],[cx+7,sy+8]],1.2,SKIN2,.7);
+  s+=`<rect x="${cx-11}" y="${hip-6}" width="22" height="7" rx="2" fill="#B3121F"/>`;
+  s+=glow(id,[cx-13,sy+14],p,12)+glow(id,[cx+13,sy+14],p,12);
+  const hy=sy-13;
+  s+=back?`<circle cx="${cx}" cy="${hy}" r="7.6" fill="${HAIR}"/>`
+    :`<circle cx="${cx}" cy="${hy-2.4}" r="7.6" fill="${HAIR}"/><circle cx="${cx}" cy="${hy+.6}" r="6.5" fill="${SKIN}"/>`;
+  s+=`<path d="M${cx-7},${hy-5} l-3,-6 l5,3 l2,-6 l3,6 l3,-6 l2,6 l5,-3 l-3,6z" fill="${HAIR}"/>`;
+  s+=armS(sL,eL,hL)+armS(sR,eR,hR);
+  [hL,hR].forEach(h=>s+=`<circle cx="${h[0]}" cy="${h[1]}" r="4" fill="${SKIN}"/>`);
+  return s;
+}
+const PULL_LAB=["Montée","Maintien","Descente","Bras tendus"];
+function drawPull(el,type,t){
+  const svg=el.querySelector("svg.exs"),id="g_"+el.id;let p=1,lab="";
+  if(t!=null){const r=easeSeg(TEMPO[type],t);p=r[0];lab=PULL_LAB[r[1]];}
+  svg.innerHTML=gdefs(id)+pullDraw(type,p,id);
+  el.querySelector(".rail i").style.height=(p*100)+"%";
+  const ph=el.querySelector(".ph");if(ph.textContent!==lab)ph.textContent=lab;
+}
+function pullBox(id,type){
+  return `<div class="kdemo big" id="${id}" style="--kc:${COLORS[type]}"><svg class="exs" viewBox="0 0 120 150" role="img" aria-label="Démonstration : traction ${LABELS[type]}"></svg><div class="kf frame"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
 }
 function seeDemo(k){TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
@@ -809,7 +842,7 @@ function viewMouvements(){
     leger:["Gainage, jambes serrées","Volume de technique","Au moindre signal au coude : stop"]
   };
   return `<div style="height:14px"></div>`+["force","hyper","leger"].map(t=>{const c=cluster(t);
-    return `<section class="move">${kdemo("mv_"+t,t,true)}
+    return `<section class="move">${pullBox("mv_"+t,t)}
     <div><h2 style="color:${COLORS[t]}">${LABELS[t]}</h2><div class="mute" style="font-size:14px">${c[0]} × ${c[1]} · repos ${REST_S[t]} s</div>
     <ul>${info[t].map(x=>`<li>${x}</li>`).join("")}</ul></div>${tempoBar(t)}</section>`;}).join("")+demoCards();
 }
@@ -847,7 +880,7 @@ function render(){
   animated.length=0;
   const d=S.week.days[SEL];
   const dm=document.getElementById("demoFig");if(dm)animated.push({g:dm,type:d.type});
-  ["force","hyper","leger"].forEach((t,i)=>{const g=document.getElementById("mv_"+t);if(g)animated.push({g,type:t,off:i*.7});});
+  ["force","hyper","leger"].forEach((t,i)=>{const g=document.getElementById("mv_"+t);if(g){drawPull(g,t,reduce?null:0);if(!reduce)animated.push({g,type:t,pull:true,off:i*.7});}});
   if(reduce)animated.forEach(a=>a.g&&(a.g.classList.contains("kdemo")?applyK(a.g,1,a.type,null):applyPose(a.g,.5)));
   Object.keys(DEMO).forEach((k,i)=>{const g=document.getElementById("dm_"+k);if(g){drawDemo(g,k,reduce?null:0);if(!reduce)animated.push({g,demo:k,off:i*.9});}});
   if(S.celebrate.length&&!document.querySelector(".celebrate")){const b=S.celebrate[0];const a=ATTACK[b.ex?"dos":b.type]||ATTACK.dos;
