@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tractions">
+<title>Tractions</title>
+<style>
+  body{margin:0;font-family:-apple-system,sans-serif;background:#111;color:#eee;padding:env(safe-area-inset-top) 16px 40px}
+  h1{font-size:24px;margin:16px 0 4px}
+  .sub{color:#999;font-size:13px;margin-bottom:12px}
+  .card{background:#1c1c1e;border-radius:14px;padding:14px;margin:10px 0}
+  .today{border:2px solid #e63946}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .btn{padding:8px 12px;border-radius:10px;background:#2c2c2e;font-size:14px;border:none;color:#eee}
+  .on{background:#e63946;color:#fff}
+  .dot{width:34px;height:34px;border-radius:50%;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .dot.ok{background:#2a9d8f}
+  .bar{height:10px;background:#2c2c2e;border-radius:5px;overflow:hidden;margin-top:6px}
+  .fill{height:100%;background:#e63946}
+  .warn{background:#5a1e1e;padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
+  .pain{background:#5a1e1e}
+  .big{width:100%;padding:14px;font-size:16px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Tractions</h1>
+<div class="sub">Clusters quotidiens · 1 force + 1 hypertrophie / semaine</div>
+<div id="app"></div>
+<script>
+const PALIERS = {
+  force: [[6,3],[7,3],[8,3],[6,4],[7,4],[8,4]],
+  hyper: [[4,4],[5,4],[4,5],[5,5],[6,5]],
+  leger: [[4,2],[5,2],[6,2],[5,3]]
+};
+const LABELS = {force:"Force", hyper:"Hypertrophie", leger:"Léger", repos:"Repos"};
+const REST = {force:"20-30 s", hyper:"30-45 s", leger:"30 s"};
+const JOURS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const TARGET = 65;
+
+function monday(d=new Date()){const x=new Date(d);const n=(x.getDay()+6)%7;x.setDate(x.getDate()-n);x.setHours(0,0,0,0);return x.toISOString().slice(0,10);}
+function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({type:null,done:[],pain:false}))};}
+function load(){return JSON.parse(localStorage.getItem("tractions")||"null")||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};}
+function save(){localStorage.setItem("tractions",JSON.stringify(S));}
+let S = load();
+
+function cluster(type){if(!PALIERS[type])return null;const p=PALIERS[type];return p[Math.min(S.paliers[type],p.length-1)];}
+function reps(day){const c=cluster(day.type);return c?day.done.filter(Boolean).length*c[1]:0;}
+function total(){return S.week.days.reduce((a,d)=>a+reps(d),0);}
+function count(type){return S.week.days.filter(d=>d.type===type).length;}
+
+function setType(i,t){const d=S.week.days[i];d.type=d.type===t?null:t;d.done=[];save();render();}
+function tap(i,k){const d=S.week.days[i];d.done[k]=!d.done[k];save();render();}
+function pain(i){S.week.days[i].pain=!S.week.days[i].pain;save();render();}
+
+function nextWeek(){
+  const hasPain=S.week.days.some(d=>d.pain);
+  if(!hasPain){
+    for(const t of ["force","hyper","leger"]){
+      const days=S.week.days.filter(d=>d.type===t);
+      const c=cluster(t);
+      if(days.length&&days.every(d=>d.done.filter(Boolean).length===c[0]))S.paliers[t]++;
+    }
+  }
+  S.history.push({start:S.week.start,reps:total(),pain:hasPain});
+  S.week=emptyWeek();save();render();
+}
+
+function render(){
+  const todayIdx=(new Date().getDay()+6)%7;
+  const t=total(),pct=Math.min(100,Math.round(t/TARGET*100));
+  let h="";
+  if(S.week.days.some(d=>d.pain))h+=`<div class="warn">⚠️ Douleur signalée : pas de montée de palier cette semaine.</div>`;
+  const miss=[];if(!count("force"))miss.push("Force");if(!count("hyper"))miss.push("Hypertrophie");
+  if(miss.length)h+=`<div class="warn" style="background:#3a3a1e">Il te reste à placer : ${miss.join(" et ")}</div>`;
+  h+=`<div class="card">Volume de la semaine<div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="sub">${t} / ${TARGET} reps</div>
+  <div class="sub">Paliers : Force ${cluster("force").join("×")} · Hyper ${cluster("hyper").join("×")} · Léger ${cluster("leger").join("×")}</div></div>`;
+  S.week.days.forEach((d,i)=>{
+    const c=cluster(d.type);
+    h+=`<div class="card ${i===todayIdx?"today":""}"><b>${JOURS[i]}</b> ${d.type?"· "+LABELS[d.type]:""}
+    <div class="row">${Object.keys(LABELS).map(k=>`<button class="btn ${d.type===k?"on":""}" onclick="setType(${i},'${k}')">${LABELS[k]}</button>`).join("")}</div>`;
+    if(c){
+      h+=`<div class="sub" style="margin-top:8px">${c[0]} séries × ${c[1]} reps · repos ${REST[d.type]}</div><div class="row">`;
+      for(let k=0;k<c[0];k++)h+=`<div class="dot ${d.done[k]?"ok":""}" onclick="tap(${i},${k})">${k+1}</div>`;
+      h+=`</div><div class="row"><button class="btn ${d.pain?"pain":""}" onclick="pain(${i})">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>`;
+    }
+    h+=`</div>`;
+  });
+  h+=`<button class="btn on big" onclick="if(confirm('Clôturer la semaine ?'))nextWeek()">Semaine suivante →</button>`;
+  document.getElementById("app").innerHTML=h;
+}
+if(S.week.start!==monday())nextWeek();else render();
+</script>
+</body>
+</html>
