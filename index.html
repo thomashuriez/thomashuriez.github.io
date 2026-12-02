@@ -32,9 +32,10 @@ button:focus-visible,.tab:focus-visible{outline:2px solid var(--ember);outline-o
 h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;letter-spacing:.01em}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:min(118vw,520px);overflow:hidden;background:#120406}
-.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
-  animation:breathe 6s ease-in-out infinite;transform-origin:45% 30%}
+.hero{position:relative;height:calc(min(118vw,520px) + env(safe-area-inset-top,0px) + 14px);overflow:hidden;background:#120406}
+.heroimg{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 14px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - 14px);object-fit:cover;object-position:50% 12%;
+  animation:breathe 6s ease-in-out infinite;transform-origin:50% 0%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px);mask-image:linear-gradient(180deg,transparent 0,#000 26px)}
 @keyframes breathe{0%,100%{transform:scale(1);filter:brightness(1) saturate(1)}50%{transform:scale(1.045);filter:brightness(1.12) saturate(1.15)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,11,16,.55) 0%,transparent 22%,transparent 50%,rgba(13,11,16,.75) 80%,var(--ink) 100%)}
