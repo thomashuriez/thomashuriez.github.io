@@ -7,72 +7,185 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tractions">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#14101C">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <title>Tractions</title>
 <style>
-  :root{--bg:#111;--card:#1c1c1e;--card2:#2c2c2e;--red:#e63946;--green:#2a9d8f;--gold:#f4a261;--txt:#eee;--mute:#999}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);
-       padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 90px)}
-  h1{font-size:26px;margin:8px 0 2px}
-  h2{font-size:17px;margin:0 0 8px}
-  .sub{color:var(--mute);font-size:13px}
-  .card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
-  .today{border:2px solid var(--red)}
-  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .btn{padding:8px 12px;border-radius:10px;background:var(--card2);font-size:14px;border:none;color:var(--txt);font-family:inherit}
-  .on{background:var(--red);color:#fff}
-  .dot{width:38px;height:38px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:transform .15s}
-  .dot.ok{background:var(--green);transform:scale(1.05)}
-  .bar{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;margin-top:8px}
-  .fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:6px;transition:width .4s}
-  .warn{background:#5a1e1e;padding:10px 12px;border-radius:12px;margin:8px 0;font-size:14px}
-  .info{background:#3a3a1e}
-  .pain{background:#5a1e1e}
-  .big{width:100%;padding:14px;font-size:16px;margin-top:10px;font-weight:600}
-  .head{display:flex;align-items:center;gap:12px}
-  .head img{width:48px;height:48px;border-radius:12px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .stat{background:var(--card2);border-radius:12px;padding:10px;text-align:center}
-  .stat b{display:block;font-size:22px}
-  .stat span{font-size:11px;color:var(--mute)}
-  .badge{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
-  .badge:last-child{border:none}
-  .medal{width:44px;height:44px;flex:none}
-  .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(28,28,30,.95);backdrop-filter:blur(10px);
-        padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #2a2a2a}
-  .tab{flex:1;text-align:center;font-size:11px;color:var(--mute);padding:4px 0}
-  .tab svg{display:block;margin:0 auto 3px;width:24px;height:24px}
-  .tab.act{color:var(--red)}
-  .celebrate{background:linear-gradient(135deg,#3d2a12,#5a1e1e);border:1px solid var(--gold);text-align:center}
-  .celebrate .medal{width:70px;height:70px;margin:0 auto 6px;display:block}
-  .moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .moves figure{margin:0;background:var(--card2);border-radius:12px;padding:8px;text-align:center}
-  .moves figcaption{font-size:12px;color:var(--mute);margin-top:4px}
-  ul.cues{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
-  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;background:var(--card2);margin-right:4px}
-  .legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+:root{
+  --ink:#14101C; --ink2:#1E1828; --ink3:#2A2236; --line:#3A3048;
+  --crimson:#C8102E; --ember:#E9A23B; --jade:#3FA796; --bone:#EDE6D6; --steel:#8C8699;
+  --force:#C8102E; --hyper:#E9A23B; --leger:#3FA796; --repos:#6E6A80;
+  --display:"Dela Gothic One","Arial Black",system-ui,sans-serif;
+  --body:"Zen Kaku Gothic New",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.45}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 84px);overflow-x:hidden}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+button:focus-visible,.tab:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:8px}
+.wrap{padding:0 18px;max-width:560px;margin:0 auto}
+.mute{color:var(--steel)}
+h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;letter-spacing:.01em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:300px;overflow:hidden;padding-top:env(safe-area-inset-top);
+  background:radial-gradient(120% 90% at 50% 100%,#3a0d18 0%,var(--ink) 62%)}
+.kanji{position:absolute;right:-14px;top:calc(env(safe-area-inset-top) + 4px);font-family:var(--display);font-size:220px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(200,16,46,.35);user-select:none;pointer-events:none}
+.hero svg.scene{position:absolute;left:0;bottom:0;width:62%;height:270px}
+.hero-txt{position:absolute;right:18px;bottom:26px;text-align:right;max-width:52%}
+.hero-txt .title{font-family:var(--display);font-size:34px;line-height:1;letter-spacing:-.01em}
+.rank{margin-top:10px;font-size:14px}
+.rank b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--ember);display:block}
+.embers{position:absolute;inset:0;pointer-events:none}
+.embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 8px 2px rgba(233,162,59,.6);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}100%{transform:translateY(-320px) translateX(var(--dx));opacity:0}}
+
+/* ---------- gauge ---------- */
+.gauge{display:flex;align-items:center;gap:18px;margin:-6px 0 18px;position:relative;z-index:2}
+.gauge svg{width:118px;height:118px;flex:none}
+.gauge .num{font-family:var(--display);font-size:30px;line-height:1}
+.gauge p{margin:4px 0 0;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:20px;border:1px solid var(--line)}
+
+/* ---------- alerts ---------- */
+.note{border-left:3px solid var(--ember);background:var(--ink2);padding:10px 12px;border-radius:0 10px 10px 0;margin:0 0 12px;font-size:14px}
+.note.pain{border-color:var(--crimson)}
+
+/* ---------- day strip ---------- */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 14px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-radius:14px;background:var(--ink2);font-size:12px;position:relative}
+.day.sel{background:var(--ink3);box-shadow:inset 0 0 0 1.5px var(--bone)}
+.day .ring{width:30px;height:30px}
+.day.today::after{content:"";position:absolute;top:5px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--crimson)}
+
+/* ---------- session panel ---------- */
+.panel{background:var(--ink2);border-radius:22px;padding:16px;margin-bottom:14px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.type{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:16px;background:var(--ink3);font-size:12px;font-weight:700;transition:transform .15s,background .2s}
+.type svg{width:26px;height:26px}
+.type.on{color:var(--ink);transform:translateY(-2px)}
+.type:active{transform:scale(.96)}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+.set{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px;
+  background:var(--ink3);box-shadow:inset 0 0 0 2px var(--line);transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.set.ok{transform:scale(1.04)}
+.set svg{width:24px;height:24px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:6px}
+.painbtn{font-size:13px;padding:7px 12px;border-radius:20px;border:1px solid var(--line)}
+.painbtn.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.demo{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.demo svg{width:84px;height:92px;flex:none;background:radial-gradient(circle at 50% 62%,#5a1424,#14101C 75%);border-radius:14px}
+.demo p{margin:0;font-size:14px}
+.empty{text-align:center;padding:18px 6px 6px;font-size:14px}
+
+.cta{display:block;width:100%;padding:15px;border-radius:16px;font-family:var(--display);font-size:17px;background:var(--bone);color:var(--ink);margin:6px 0 10px}
+
+/* ---------- rest timer ---------- */
+.timer{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s;
+  background:var(--ink3);border:1px solid var(--line);border-radius:40px;padding:8px 10px 8px 8px;display:flex;align-items:center;gap:12px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.timer{opacity:0;pointer-events:none}
+.timer.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.timer svg{width:48px;height:48px}
+.timer .t{font-family:var(--display);font-size:20px;min-width:44px}
+.timer button{font-size:13px;padding:6px 12px;border-radius:20px;background:var(--ink2)}
+
+/* ---------- progress ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--ink2);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:24px}
+.stat span{font-size:12px}
+.bars rect.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.legend{display:flex;gap:14px;font-size:12px;margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ladder{display:flex;gap:4px;margin:6px 0 12px}
+.ladder div{flex:1;text-align:center;padding:7px 0;border-radius:10px;font-size:12px;font-weight:700;background:var(--ink3);color:var(--steel)}
+.badge{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.badge:last-child{border:none}
+.badge svg{width:46px;height:46px;flex:none}
+.ranks{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.ranks div{flex:none;padding:6px 10px;border-radius:12px;background:var(--ink3);font-size:12px;color:var(--steel)}
+.ranks div.got{color:var(--ink);background:var(--ember)}
+
+/* ---------- moves ---------- */
+.move{background:var(--ink2);border-radius:22px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.move svg.fig{width:120px;height:130px;background:radial-gradient(circle at 50% 62%,#5a1424,#14101C 75%);border-radius:16px}
+.move ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.tempo{grid-column:1/-1}
+
+/* ---------- celebrate ---------- */
+.celebrate{position:fixed;inset:0;z-index:50;background:rgba(10,6,14,.86);display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .3s}
+.celebrate .box{text-align:center;max-width:320px}
+.celebrate svg{width:110px;height:110px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.celebrate h2{font-size:28px;margin:12px 0 6px}
+.celebrate canvas{position:fixed;inset:0;pointer-events:none}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg)}}
+
+/* ---------- tabs ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(20,16,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:8px 8px calc(env(safe-area-inset-bottom) + 6px);border-top:1px solid var(--line);z-index:30}
+.tab{flex:1;text-align:center;font-size:11px;color:var(--steel);padding:4px 0}
+.tab svg{display:block;margin:0 auto 3px;width:24px;height:24px}
+.tab.act{color:var(--bone)}
+.tab.act svg{color:var(--crimson)}
+.view{animation:fade .25s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="head"><img src="apple-touch-icon.png" alt=""><div><h1>Tractions</h1><div class="sub">1 force + 1 hypertrophie / semaine · clusters quotidiens</div></div></div>
-<div id="app"></div>
+<header class="hero" id="hero">
+  <div class="kanji" aria-hidden="true">力</div>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+  <svg class="scene" viewBox="0 0 200 230" aria-hidden="true">
+    <defs>
+      <radialGradient id="aura" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#E9A23B" stop-opacity=".55"/><stop offset=".45" stop-color="#C8102E" stop-opacity=".45"/><stop offset="1" stop-color="#C8102E" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse id="heroAura" cx="100" cy="120" rx="80" ry="105" fill="url(#aura)"/>
+    <g id="heroFig"></g>
+  </svg>
+  <div class="hero-txt">
+    <div class="title">Tractions</div>
+    <div class="rank" id="rank"></div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="timer" id="timer" role="status" aria-live="polite"></div>
+<div id="overlay"></div>
 <nav class="tabs" id="tabs"></nav>
+
 <script>
+/* =========================================================
+   Données (compatibles avec les versions précédentes)
+   ========================================================= */
 const PALIERS = {
   force: [[6,3],[7,3],[8,3],[6,4],[7,4],[8,4]],
   hyper: [[4,4],[5,4],[4,5],[5,5],[6,5]],
   leger: [[4,2],[5,2],[6,2],[5,3]]
 };
 const LABELS = {force:"Force", hyper:"Hypertrophie", leger:"Léger", repos:"Repos"};
-const COLORS = {force:"#e63946", hyper:"#f4a261", leger:"#2a9d8f"};
-const REST = {force:"20-30 s", hyper:"30-45 s", leger:"30 s"};
+const SHORT  = {force:"Force", hyper:"Hyper", leger:"Léger", repos:"Repos"};
+const COLORS = {force:"#C8102E", hyper:"#E9A23B", leger:"#3FA796", repos:"#6E6A80"};
+const REST_S = {force:25, hyper:40, leger:30};
 const JOURS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 const TARGET = 65;
-let TAB = "semaine";
+const RANKS = [[0,"Recrue"],[150,"Combattant"],[400,"Guerrier"],[800,"Vétéran"],[1500,"Capitaine"],[2500,"Légende"]];
+/* tempos : [durée s, position de départ, position d'arrivée] 0 = bras tendus, 1 = menton au-dessus */
+const TEMPO = {
+  force:[[0.8,0,1],[0.3,1,1],[2,1,0],[0.6,0,0]],
+  hyper:[[1,0,1],[1,1,1],[3,1,0],[0.5,0,0]],
+  leger:[[1.2,0,1],[0.5,1,1],[2,1,0],[0.8,0,0]]
+};
+
+let TAB="semaine", SEL=(new Date().getDay()+6)%7, timerEnd=0, timerTotal=0, timerId=null;
 
 function monday(d=new Date()){const x=new Date(d);const n=(x.getDay()+6)%7;x.setDate(x.getDate()-n);x.setHours(0,0,0,0);
   return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
@@ -80,196 +193,300 @@ function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({typ
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];
-  return s;
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];return s;
 }
 function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
-let S = load();
+let S=load();
 
-function cluster(type,lvl){if(!PALIERS[type])return null;const p=PALIERS[type];return p[Math.min(lvl??S.paliers[type],p.length-1)];}
-function reps(day){const c=cluster(day.type);return c?day.done.filter(Boolean).length*c[1]:0;}
-function total(){return S.week.days.reduce((a,d)=>a+reps(d),0);}
-function repsByType(){const o={force:0,hyper:0,leger:0};S.week.days.forEach(d=>{if(o[d.type]!==undefined)o[d.type]+=reps(d);});return o;}
-function count(type){return S.week.days.filter(d=>d.type===type).length;}
-function fmtDate(iso){const [y,m,d]=iso.split("-");return d+"/"+m;}
+const cluster=(t,l)=>PALIERS[t]?PALIERS[t][Math.min(l??S.paliers[t],PALIERS[t].length-1)]:null;
+const doneCount=d=>d.done.filter(Boolean).length;
+const reps=d=>{const c=cluster(d.type);return c?doneCount(d)*c[1]:0;};
+const total=()=>S.week.days.reduce((a,d)=>a+reps(d),0);
+const byType=()=>{const o={force:0,hyper:0,leger:0};S.week.days.forEach(d=>{if(d.type in o)o[d.type]+=reps(d);});return o;};
+const count=t=>S.week.days.filter(d=>d.type===t).length;
+const lifetime=()=>S.history.reduce((a,h)=>a+h.reps,0)+total();
+const fmt=iso=>{const [,m,d]=iso.split("-");return d+"/"+m;};
+function rankOf(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r[0])i=k;});return i;}
 
-function setType(i,t){const d=S.week.days[i];d.type=d.type===t?null:t;d.done=[];save();render();}
-function tap(i,k){const d=S.week.days[i];d.done[k]=!d.done[k];save();render();if(navigator.vibrate)navigator.vibrate(10);}
-function pain(i){S.week.days[i].pain=!S.week.days[i].pain;save();render();}
-function go(t){TAB=t;render();window.scrollTo(0,0);}
-function dismiss(){S.celebrate=[];save();render();}
+/* =========================================================
+   Actions
+   ========================================================= */
+function selDay(i){SEL=i;render();}
+function setType(t){const d=S.week.days[SEL];d.type=d.type===t?null:t;d.done=[];save();stopTimer();render();}
+function tapSet(k){
+  const d=S.week.days[SEL];d.done[k]=!d.done[k];save();
+  if(navigator.vibrate)navigator.vibrate(12);
+  const c=cluster(d.type);
+  if(d.done[k]){
+    if(doneCount(d)===c[0]){stopTimer();render();burst("Séance validée",`${c[0]*c[1]} reps au compteur`,d.type);return;}
+    startTimer(REST_S[d.type]);
+  }
+  render();
+}
+function togglePain(){const d=S.week.days[SEL];d.pain=!d.pain;save();render();}
+function go(t){TAB=t;render();window.scrollTo({top:0});}
 
 function nextWeek(){
-  const hasPain=S.week.days.some(d=>d.pain);
-  if(!hasPain){
+  const pain=S.week.days.some(d=>d.pain);
+  if(!pain){
     for(const t of ["force","hyper","leger"]){
-      const days=S.week.days.filter(d=>d.type===t);
-      const c=cluster(t);
-      const max=PALIERS[t].length-1;
-      if(days.length&&days.every(d=>d.done.filter(Boolean).length===c[0])&&S.paliers[t]<max){
-        const from=c.join("×");S.paliers[t]++;const to=cluster(t).join("×");
-        const b={date:monday(),type:t,from,to};S.badges.push(b);S.celebrate.push(b);
+      const days=S.week.days.filter(d=>d.type===t),c=cluster(t);
+      if(days.length&&days.every(d=>doneCount(d)===c[0])&&S.paliers[t]<PALIERS[t].length-1){
+        const from=c.join("×");S.paliers[t]++;const b={date:monday(),type:t,from,to:cluster(t).join("×")};
+        S.badges.push(b);S.celebrate.push(b);
       }
     }
   }
-  S.history.push({start:S.week.start,reps:total(),by:repsByType(),pain:hasPain});
+  S.history.push({start:S.week.start,reps:total(),by:byType(),pain});
   S.week=emptyWeek();save();render();
 }
 
-/* ---------- visuels ---------- */
-function medal(type,size){
-  const c=COLORS[type]||"#f4a261";
-  return `<svg class="medal" viewBox="0 0 44 44" ${size?`style="width:${size}px;height:${size}px"`:""}>
-    <path d="M14 2h6l4 12h-6z" fill="${c}" opacity=".7"/><path d="M30 2h-6l-4 12h6z" fill="${c}"/>
-    <circle cx="22" cy="27" r="14" fill="${c}"/><circle cx="22" cy="27" r="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
-    <path d="M22 20l2.2 4.5 4.9.7-3.5 3.4.8 4.9-4.4-2.3-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#fff"/></svg>`;
+/* =========================================================
+   Minuteur de repos
+   ========================================================= */
+function startTimer(sec){timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
+function stopTimer(){clearInterval(timerId);timerId=null;document.getElementById("timer").classList.remove("show");}
+function tickTimer(){
+  const el=document.getElementById("timer");const left=Math.max(0,(timerEnd-Date.now())/1000);
+  const p=left/timerTotal,C=2*Math.PI*20;
+  el.innerHTML=`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#2A2236" stroke-width="5"/>
+    <circle cx="24" cy="24" r="20" fill="none" stroke="${left<4?"#3FA796":"#E9A23B"}" stroke-width="5" stroke-linecap="round"
+    stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 24 24)"/></svg>
+    <div><div class="t">${Math.ceil(left)}s</div><div class="mute" style="font-size:12px">${left>0?"Repos":"C'est reparti"}</div></div>
+    <button onclick="stopTimer()">Passer</button>`;
+  el.classList.add("show");
+  if(left<=0){clearInterval(timerId);if(navigator.vibrate)navigator.vibrate([80,60,80]);setTimeout(stopTimer,2500);}
 }
 
+/* =========================================================
+   Personnage animé (cinématique bras + tempo)
+   ========================================================= */
+function pose(p){ /* p : 0 bras tendus → 1 menton au-dessus */
+  const barY=30,hand=[[70,barY],[130,barY]];
+  const sy=96-48*p,cx=100,sw=19;
+  const sh=[[cx-sw,sy],[cx+sw,sy]];
+  const L=35;
+  const elb=hand.map((h,i)=>{const s=sh[i];const mx=(h[0]+s[0])/2,my=(h[1]+s[1])/2;const dx=s[0]-h[0],dy=s[1]-h[1];
+    const dist=Math.hypot(dx,dy),half=Math.min(dist/2,L-0.01),k=Math.sqrt(L*L-half*half);
+    let nx=-dy/dist,ny=dx/dist;const out=i===0?-1:1;if(nx*out<0){nx=-nx;ny=-ny;}return [mx+nx*k,my+ny*k];});
+  const hip=sy+56,leg=p*4;
+  return {barY,hand,sh,elb,sy,cx,hip,leg};
+}
+function figMarkup(id,colorful){
+  return `<rect x="16" y="25" width="168" height="10" rx="5" fill="#EDE6D6"/>
+  <g id="${id}" fill="none" stroke="#0E0A14" stroke-linecap="round" stroke-linejoin="round">
+    <polyline data-a="0" stroke-width="12"/><polyline data-a="1" stroke-width="12"/>
+    <path data-torso fill="#0E0A14" stroke="none"/>
+    <rect data-sash height="7" rx="2" fill="${colorful||"#C8102E"}" stroke="none"/>
+    <circle data-head r="13" fill="#0E0A14" stroke="none"/>
+    <polyline data-l="0" stroke-width="11"/><polyline data-l="1" stroke-width="11"/>
+  </g>`;
+}
+function applyPose(g,p){
+  const P=pose(p);
+  g.querySelectorAll("[data-a]").forEach(el=>{const i=+el.dataset.a;el.setAttribute("points",`${P.hand[i]} ${P.elb[i]} ${P.sh[i]}`);});
+  g.querySelector("[data-torso]").setAttribute("d",`M${P.cx-26},${P.sy-4} L${P.cx+26},${P.sy-4} L${P.cx+12},${P.hip} L${P.cx-12},${P.hip}Z`);
+  const sash=g.querySelector("[data-sash]");sash.setAttribute("x",P.cx-13);sash.setAttribute("y",P.hip-9);sash.setAttribute("width",26);
+  const h=g.querySelector("[data-head]");h.setAttribute("cx",P.cx);h.setAttribute("cy",P.sy-20);
+  g.querySelectorAll("[data-l]").forEach(el=>{const s=+el.dataset.l?1:-1;
+    el.setAttribute("points",`${P.cx+s*6},${P.hip-2} ${P.cx+s*(7+P.leg)},${P.hip+34} ${P.cx+s*(12+P.leg)},${P.hip+56}`);});
+}
+function tempoAt(type,t){
+  const segs=TEMPO[type],tot=segs.reduce((a,s)=>a+s[0],0);let x=t%tot;
+  for(const [d,a,b] of segs){if(x<=d){const k=d?x/d:1;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return a+(b-a)*e;}x-=d;}
+  return 0;
+}
+const animated=[]; // {g,type}
+function loop(ts){
+  const t=ts/1000;
+  animated.forEach(a=>{if(a.g.isConnected)applyPose(a.g,tempoAt(a.type,t+(a.off||0)));});
+  const aura=document.getElementById("heroAura");
+  if(aura){const f=1+Math.sin(t*3.1)*.03+Math.sin(t*7.3)*.015;aura.setAttribute("ry",105*f);aura.setAttribute("rx",80*(2-f));}
+  requestAnimationFrame(loop);
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =========================================================
+   Visuels
+   ========================================================= */
+const ICON={
+  force:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>`,
+  hyper:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z"/></svg>`,
+  leger:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 4C10 4 5 10 4 20M20 4c0 9-6 13-12 12M9 15l5-5"/></svg>`,
+  repos:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A8 8 0 019 4a8 8 0 1011 11z"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`
+};
+function medal(type){
+  const c=COLORS[type]||"#E9A23B";
+  return `<svg viewBox="0 0 44 44"><path d="M13 1h7l4 13h-7z" fill="${c}" opacity=".6"/><path d="M31 1h-7l-4 13h7z" fill="${c}"/>
+  <circle cx="22" cy="28" r="14" fill="${c}"/><circle cx="22" cy="28" r="10.5" fill="none" stroke="#14101C" stroke-opacity=".35" stroke-width="1.5"/>
+  <text x="22" y="34" text-anchor="middle" font-family="Dela Gothic One,Arial Black" font-size="15" fill="#14101C">力</text></svg>`;
+}
+function dayRing(d){
+  const c=cluster(d.type),C=2*Math.PI*12;
+  const p=c?doneCount(d)/c[0]:0,col=COLORS[d.type]||"#3A3048";
+  const inner=d.type==="repos"?`<g transform="translate(9 9) scale(.5)" style="color:#6E6A80">${ICON.repos.replace('<svg viewBox="0 0 24 24"','<svg width="24" height="24" viewBox="0 0 24 24"')}</g>`
+    :p===1?`<path d="M10 15.5l3.5 3.5 6.5-7" stroke="${col}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:"";
+  return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#2A2236" stroke-width="3.5"/>
+    ${c?`<circle cx="15" cy="15" r="12" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 15 15)"/>`:""}${inner}</svg>`;
+}
+function gauge(){
+  const t=total(),p=Math.min(1,t/TARGET),C=2*Math.PI*48;
+  const b=byType();let acc=0,segs="";
+  ["force","hyper","leger"].forEach(k=>{const v=Math.min(b[k],TARGET-acc);if(v<=0)return;
+    segs+=`<circle cx="59" cy="59" r="48" fill="none" stroke="${COLORS[k]}" stroke-width="11" stroke-dasharray="${C*v/TARGET} ${C}" stroke-dashoffset="${-C*acc/TARGET}" transform="rotate(-90 59 59)"/>`;acc+=v;});
+  return `<svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="48" fill="none" stroke="#2A2236" stroke-width="11"/>${segs}
+    <text x="59" y="58" text-anchor="middle" font-family="Dela Gothic One,Arial Black" font-size="26" fill="#EDE6D6">${t}</text>
+    <text x="59" y="77" text-anchor="middle" font-size="12" fill="#8C8699">sur ${TARGET}</text></svg>`;
+}
 function chart(){
-  const weeks=S.history.slice(-12).map(h=>({label:fmtDate(h.start),reps:h.reps,by:h.by,pain:h.pain}));
-  weeks.push({label:"Cette sem.",reps:total(),by:repsByType(),current:true});
-  const W=340,H=200,pl=30,pr=10,pt=14,pb=28;
-  const maxV=Math.max(TARGET+10,...weeks.map(w=>w.reps))*1.05;
-  const n=weeks.length,bw=(W-pl-pr)/n;
-  const y=v=>pt+(H-pt-pb)*(1-v/maxV);
-  let g="";
-  [0,20,40,60,80,100,120].filter(v=>v<maxV).forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2a"/><text x="${pl-5}" y="${y(v)+4}" fill="#777" font-size="10" text-anchor="end">${v}</text>`;});
-  let bars="",pts=[];
+  const weeks=S.history.slice(-10).map(h=>({l:fmt(h.start),r:h.reps,by:h.by,pain:h.pain}));
+  weeks.push({l:"Cette sem.",r:total(),by:byType(),cur:true});
+  const W=340,H=210,pl=28,pr=8,pt=18,pb=26,mx=Math.max(TARGET+10,...weeks.map(w=>w.r))*1.06,n=weeks.length,bw=(W-pl-pr)/n;
+  const y=v=>pt+(H-pt-pb)*(1-v/mx);let g="",bars="",pts=[];
+  [0,20,40,60,80,100,120].filter(v=>v<mx).forEach(v=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2A2236"/><text x="${pl-6}" y="${y(v)+4}" fill="#8C8699" font-size="10" text-anchor="end">${v}</text>`);
   weeks.forEach((w,i)=>{
-    const x=pl+i*bw+bw*0.18,bwid=bw*0.64;let acc=0;
-    if(w.by){["force","hyper","leger"].forEach(t=>{const v=w.by[t]||0;if(!v)return;
-      bars+=`<rect x="${x}" y="${y(acc+v)}" width="${bwid}" height="${y(acc)-y(acc+v)}" fill="${COLORS[t]}" opacity="${w.current?0.55:0.9}" rx="2"/>`;acc+=v;});}
-    else if(w.reps){bars+=`<rect x="${x}" y="${y(w.reps)}" width="${bwid}" height="${y(0)-y(w.reps)}" fill="#888" rx="2"/>`;}
-    pts.push([x+bwid/2,y(w.reps)]);
-    if(n<=8||i%2===n%2||w.current)bars+=`<text x="${x+bwid/2}" y="${H-10}" fill="${w.current?"#eee":"#777"}" font-size="9" text-anchor="middle">${w.current?"Actuelle":w.label}</text>`;
-    if(w.pain)bars+=`<text x="${x+bwid/2}" y="${y(w.reps)-4}" font-size="10" text-anchor="middle">⚠️</text>`;
+    const x=pl+i*bw+bw*.2,bwid=bw*.6;let acc=0;
+    if(w.by)["force","hyper","leger"].forEach(t=>{const v=w.by[t]||0;if(!v)return;
+      bars+=`<rect class="grow" style="animation-delay:${i*60}ms" x="${x}" y="${y(acc+v)}" width="${bwid}" height="${y(acc)-y(acc+v)}" fill="${COLORS[t]}" opacity="${w.cur?.5:1}" rx="3"/>`;acc+=v;});
+    else if(w.r)bars+=`<rect class="grow" x="${x}" y="${y(w.r)}" width="${bwid}" height="${y(0)-y(w.r)}" fill="#6E6A80" rx="3"/>`;
+    pts.push([x+bwid/2,y(w.r)]);
+    if(n<=7||i%2===(n-1)%2)bars+=`<text x="${x+bwid/2}" y="${H-8}" fill="${w.cur?"#EDE6D6":"#8C8699"}" font-size="9.5" text-anchor="middle">${w.cur?"En cours":w.l}</text>`;
+    if(w.pain)bars+=`<circle cx="${x+bwid/2}" cy="${y(w.r)-9}" r="4" fill="#C8102E"/>`;
   });
   const past=pts.slice(0,-1),cur=pts[pts.length-1];
-  let line=past.length>1?`<polyline points="${past.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`:"";
-  if(past.length)line+=`<line x1="${past[past.length-1][0]}" y1="${past[past.length-1][1]}" x2="${cur[0]}" y2="${cur[1]}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3" opacity=".6"/>`;
-  line+=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${i===pts.length-1?"#111":"#fff"}" stroke="#fff" stroke-width="1.5"/>`).join("");
-  const tgt=`<line x1="${pl}" x2="${W-pr}" y1="${y(TARGET)}" y2="${y(TARGET)}" stroke="#f4a261" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-pr}" y="${y(TARGET)-5}" fill="#f4a261" font-size="10" text-anchor="end">Objectif ${TARGET}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${bars}${tgt}${line}</svg>`;
+  let line=past.length>1?`<polyline points="${past.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#EDE6D6" stroke-width="2" stroke-linejoin="round"/>`:"";
+  if(past.length)line+=`<line x1="${past.at(-1)[0]}" y1="${past.at(-1)[1]}" x2="${cur[0]}" y2="${cur[1]}" stroke="#EDE6D6" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/>`;
+  line+=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${i===pts.length-1?"#14101C":"#EDE6D6"}" stroke="#EDE6D6" stroke-width="1.5"/>`).join("");
+  return `<svg class="bars" viewBox="0 0 ${W} ${H}" width="100%">${g}${bars}
+    <line x1="${pl}" x2="${W-pr}" y1="${y(TARGET)}" y2="${y(TARGET)}" stroke="#E9A23B" stroke-dasharray="6 4" stroke-width="1.5"/>
+    <text x="${W-pr}" y="${y(TARGET)-6}" fill="#E9A23B" font-size="10.5" text-anchor="end">Objectif ${TARGET}</text>${line}</svg>`;
+}
+function ladder(t){
+  const p=PALIERS[t],cur=Math.min(S.paliers[t],p.length-1),c=COLORS[t];
+  return `<div class="ladder">${p.map((x,i)=>`<div style="${i===cur?`background:${c};color:#14101C`:i<cur?`background:${c}33;color:#EDE6D6`:""}">${x[0]}×${x[1]}</div>`).join("")}</div>`;
+}
+function tempoBar(type){
+  const segs=TEMPO[type].slice(0,3),tot=segs.reduce((a,s)=>a+s[0],0),W=300;let x=0,s="";
+  const lab=["Montée","Maintien","Descente"],col=["#C8102E","#3FA796","#E9A23B"];
+  segs.forEach(([d],i)=>{const w=W*d/tot;s+=`<rect x="${x}" width="${w-3}" height="26" rx="8" fill="${col[i]}"/><text x="${x+(w-3)/2}" y="17" font-size="${w<60?9.5:11}" font-weight="700" fill="#14101C" text-anchor="middle">${w<60?d+"s":lab[i]+" "+d+"s"}</text>`;x+=w;});
+  return `<svg class="tempo" viewBox="0 0 ${W} 26" width="100%">${s}</svg>`;
 }
 
-function palierLadder(type){
-  const p=PALIERS[type],cur=Math.min(S.paliers[type],p.length-1);
-  return `<div style="display:flex;gap:4px;margin-top:6px">${p.map((c,i)=>`<div style="flex:1;text-align:center;padding:6px 0;border-radius:8px;font-size:12px;font-weight:600;
-    background:${i<cur?COLORS[type]+"55":i===cur?COLORS[type]:"#2c2c2e"};color:${i===cur?"#fff":i<cur?"#ddd":"#777"}">${c[0]}×${c[1]}</div>`).join("")}</div>`;
+/* =========================================================
+   Célébration (étincelles)
+   ========================================================= */
+function burst(title,sub,type){
+  const o=document.getElementById("overlay");
+  o.innerHTML=`<div class="celebrate" onclick="closeBurst()"><canvas id="cv"></canvas><div class="box">${medal(type)}<h2>${title}</h2><div class="mute">${sub}</div>
+    <button class="cta" style="margin-top:18px" onclick="closeBurst()">Continuer</button></div></div>`;
+  if(navigator.vibrate)navigator.vibrate([30,40,30,40,90]);
+  if(reduce)return;
+  const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),dpr=devicePixelRatio||1;
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.scale(dpr,dpr);
+  const cols=["#C8102E","#E9A23B","#EDE6D6","#3FA796"],P=[];
+  for(let i=0;i<110;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;P.push({x:innerWidth/2,y:innerHeight*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:2+Math.random()*3,c:cols[i%4],life:1});}
+  (function f(){if(!cv.isConnected)return;ctx.clearRect(0,0,innerWidth,innerHeight);let alive=0;
+    P.forEach(p=>{if(p.life<=0)return;alive++;p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.985;p.life-=.012;
+      ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+    if(alive)requestAnimationFrame(f);})();
 }
+function closeBurst(){document.getElementById("overlay").innerHTML="";if(S.celebrate.length){S.celebrate=[];save();}}
 
-/* silhouette traction : y = hauteur du corps (0 = bras tendus, 1 = menton au-dessus) */
-function figure(top,grip){
-  const barY=18,hx1=grip==="large"?28:40,hx2=grip==="large"?92:80;
-  const off=top?0:40;
-  const headY=top?12+off:30+off;
-  const shY=top?34:58+off*0.2, elY=top?32:44;
-  const sh1=48,sh2=72,el1=top?30:hx1+2,el2=top?90:hx2-2;
-  const arm=(hx,ex,sx)=>`<polyline points="${hx},${barY} ${ex},${top?elY:barY+20} ${sx},${shY}" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const torsoTop=shY-2,torsoBot=shY+42;
-  return `<svg viewBox="0 0 120 ${top?120:150}" width="100%" style="max-height:150px">
-    <rect x="6" y="${barY-4}" width="108" height="7" rx="3.5" fill="#ddd"/>
-    ${arm(hx1,el1,sh1)}${arm(hx2,el2,sh2)}
-    <polygon points="44,${torsoTop} 76,${torsoTop} 68,${torsoBot} 52,${torsoBot}" fill="#e63946"/>
-    <circle cx="60" cy="${top?barY-10:shY-14}" r="10" fill="#e63946" stroke="#2c2c2e" stroke-width="2"/>
-    <polyline points="55,${torsoBot-2} 53,${torsoBot+28} 58,${torsoBot+38}" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="65,${torsoBot-2} 67,${torsoBot+28} 72,${torsoBot+38}" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    ${top?`<path d="M100 ${barY+40} v-22 m-6 6 l6 -6 6 6" stroke="#2a9d8f" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M100 ${barY+30} v22 m-6 -6 l6 6 6 -6" stroke="#f4a261" stroke-width="3" fill="none" stroke-linecap="round"/>`}
-  </svg>`;
-}
-
-function tempo(ecc,hold,con){
-  const tot=ecc+hold+con,W=300;let x=0,s="";
-  [[ecc,"#f4a261",`Descente ${ecc}s`],[hold,"#2a9d8f",`Maintien ${hold}s`],[con,"#e63946",`Montée ${con}s`]].forEach(([v,c,l])=>{
-    if(!v)return;const w=W*v/tot;s+=`<rect x="${x}" y="0" width="${w-2}" height="26" rx="6" fill="${c}"/><text x="${x+w/2}" y="17" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">${l}</text>`;x+=w;});
-  return `<svg viewBox="0 0 ${W} 26" width="100%" style="margin-top:8px">${s}</svg>`;
-}
-
-/* ---------- écrans ---------- */
+/* =========================================================
+   Écrans
+   ========================================================= */
 function viewSemaine(){
-  const todayIdx=(new Date().getDay()+6)%7;
-  const t=total(),pct=Math.min(100,Math.round(t/TARGET*100));
-  let h="";
-  if(S.celebrate.length){
-    h+=`<div class="card celebrate">${medal(S.celebrate[0].type,70)}<h2>Palier franchi ! 🎉</h2>
-    ${S.celebrate.map(b=>`<div>${LABELS[b.type]} : ${b.from} → <b>${b.to}</b></div>`).join("")}
-    <button class="btn on" style="margin-top:10px" onclick="dismiss()">Let's go 💪</button></div>`;
+  const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
+  let h=`<section class="gauge">${gauge()}<div>
+    <div class="num">${Math.max(0,TARGET-total())||"✓"}</div>
+    <p class="mute">${total()>=TARGET?"Objectif de la semaine atteint":"reps restantes pour l'objectif"}</p>
+    <div class="chips">${["force","hyper","leger"].map(k=>`<span class="chip" style="border-color:${COLORS[k]}66">${SHORT[k]} ${cluster(k).join("×")}</span>`).join("")}</div></div></section>`;
+  if(S.week.days.some(x=>x.pain))h+=`<div class="note pain">Douleur signalée cette semaine : les paliers ne montent pas lundi.</div>`;
+  const miss=["force","hyper"].filter(k=>!count(k)).map(k=>LABELS[k]);
+  if(miss.length)h+=`<div class="note">À placer cette semaine : ${miss.join(" et ")}.</div>`;
+  h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span></button>`).join("")}</div>`;
+  h+=`<section class="panel"><h2>${JOURS[SEL]==="Lun"?"Lundi":{Mar:"Mardi",Mer:"Mercredi",Jeu:"Jeudi",Ven:"Vendredi",Sam:"Samedi",Dim:"Dimanche"}[JOURS[SEL]]}${SEL===todayIdx?" · aujourd'hui":""}</h2>
+    <div class="types">${Object.keys(LABELS).map(k=>`<button class="type ${d.type===k?"on":""}" style="${d.type===k?`background:${COLORS[k]};${k==="force"?"color:#EDE6D6":""}`:`color:${COLORS[k]}`}" onclick="setType('${k}')">${ICON[k]}<span style="${d.type===k?"":"color:#EDE6D6"}">${SHORT[k]}</span></button>`).join("")}</div>`;
+  if(c){
+    h+=`<div class="sets">${Array.from({length:c[0]},(_,k)=>`<button class="set ${d.done[k]?"ok":""}" style="${d.done[k]?`background:${COLORS[d.type]};box-shadow:0 0 18px ${COLORS[d.type]}66;color:${d.type==="force"?"#EDE6D6":"#14101C"}`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?ICON.check:k+1}</button>`).join("")}</div>
+      <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s</span>
+      <button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>
+      <div class="demo"><svg viewBox="0 0 200 220">${figMarkup("demoFig",COLORS[d.type])}</svg>
+      <p>${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}<br><span class="mute">Le guerrier suit ton tempo.</span></p></div>`;
+  } else if(d.type==="repos"){
+    h+=`<p class="empty mute">Jour de repos. Les dorsaux grandissent aussi pendant ce temps-là.</p>`;
+  } else {
+    h+=`<p class="empty mute">Choisis ta séance du jour pour afficher tes séries.</p>`;
   }
-  if(S.week.days.some(d=>d.pain))h+=`<div class="warn">⚠️ Douleur signalée : pas de montée de palier cette semaine.</div>`;
-  const miss=[];if(!count("force"))miss.push("Force");if(!count("hyper"))miss.push("Hypertrophie");
-  if(miss.length)h+=`<div class="warn info">Il te reste à placer : ${miss.join(" et ")}</div>`;
-  h+=`<div class="card"><h2>Volume de la semaine</h2><div class="bar"><div class="fill" style="width:${pct}%"></div></div>
-  <div class="sub" style="margin-top:6px">${t} / ${TARGET} reps${t>=TARGET?" · objectif atteint ✅":""}</div>
-  <div class="row"><span class="pill">Force ${cluster("force").join("×")}</span><span class="pill">Hyper ${cluster("hyper").join("×")}</span><span class="pill">Léger ${cluster("leger").join("×")}</span></div></div>`;
-  S.week.days.forEach((d,i)=>{
-    const c=cluster(d.type);
-    h+=`<div class="card ${i===todayIdx?"today":""}"><b>${JOURS[i]}</b>${i===todayIdx?' <span class="sub">· aujourd\'hui</span>':""} ${d.type?`<span style="color:${COLORS[d.type]||"#999"}">· ${LABELS[d.type]}</span>`:""}
-    <div class="row">${Object.keys(LABELS).map(k=>`<button class="btn ${d.type===k?"on":""}" onclick="setType(${i},'${k}')">${LABELS[k]}</button>`).join("")}</div>`;
-    if(c){
-      h+=`<div class="sub" style="margin-top:8px">${c[0]} séries × ${c[1]} reps · repos ${REST[d.type]}</div><div class="row">`;
-      for(let k=0;k<c[0];k++)h+=`<div class="dot ${d.done[k]?"ok":""}" onclick="tap(${i},${k})">${d.done[k]?"✓":k+1}</div>`;
-      h+=`</div><div class="row"><button class="btn ${d.pain?"pain":""}" onclick="pain(${i})">${d.pain?"⚠️ Douleur signalée":"Douleur ?"}</button></div>`;
-    }
-    h+=`</div>`;
-  });
-  h+=`<button class="btn on big" onclick="if(confirm('Clôturer la semaine ?'))nextWeek()">Semaine suivante →</button>`;
+  h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
   return h;
 }
 
 function viewProgres(){
-  const all=[...S.history.map(x=>x.reps),total()];
-  const best=Math.max(...all),sum=all.reduce((a,b)=>a+b,0);
-  const hit=S.history.filter(x=>x.reps>=TARGET).length;
-  let h=`<div class="stats" style="margin-top:12px">
-    <div class="stat"><b>${sum}</b><span>reps au total</span></div>
-    <div class="stat"><b>${best}</b><span>meilleure semaine</span></div>
-    <div class="stat"><b>${hit}</b><span>sem. à ${TARGET}+</span></div></div>`;
-  h+=`<div class="card"><h2>Reps par semaine</h2>${chart()}
-    <div class="legend"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#f4a261;height:2px"></i>Objectif</span></div>
-    ${S.history.length?"":`<div class="sub" style="margin-top:8px">La courbe se remplira au fil des semaines, chaque fois que tu cliqueras « Semaine suivante ».</div>`}</div>`;
-  h+=`<div class="card"><h2>Tes paliers</h2>
-    <div class="sub">Force</div>${palierLadder("force")}
-    <div class="sub" style="margin-top:10px">Hypertrophie</div>${palierLadder("hyper")}
-    <div class="sub" style="margin-top:10px">Léger</div>${palierLadder("leger")}</div>`;
-  h+=`<div class="card"><h2>Badges</h2>${S.badges.length?S.badges.slice().reverse().map(b=>`<div class="badge">${medal(b.type)}<div><b>${LABELS[b.type]} : ${b.to}</b><div class="sub">Semaine du ${fmtDate(b.date)} · avant ${b.from}</div></div></div>`).join(""):
-    `<div class="badge">${medal("hyper")}<div class="sub">Ton premier badge arrive quand tu valides toutes tes séries d'un type sur une semaine, sans douleur.</div></div>`}</div>`;
+  const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
+  const next=RANKS[ri+1];
+  let h=`<div class="stats"><div class="stat"><b>${life}</b><span class="mute">reps au total</span></div>
+    <div class="stat"><b>${Math.max(...all)}</b><span class="mute">meilleure semaine</span></div>
+    <div class="stat"><b>${S.history.filter(x=>x.reps>=TARGET).length}</b><span class="mute">semaines à ${TARGET}+</span></div></div>`;
+  h+=`<section class="panel"><h2>Ton rang : ${RANKS[ri][1]}</h2>
+    <p class="mute" style="margin:0 0 8px;font-size:14px">${next?`Encore ${next[0]-life} reps pour devenir ${next[1]}.`:"Rang maximum atteint."}</p>
+    <div class="ranks">${RANKS.map((r,i)=>`<div class="${i<=ri?"got":""}">${r[1]}</div>`).join("")}</div></section>`;
+  h+=`<section class="panel"><h2>Reps par semaine</h2>${chart()}
+    <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#C8102E;border-radius:50%"></i>Douleur</span></div>
+    ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
+  h+=`<section class="panel"><h2>Paliers</h2>
+    <div class="mute" style="font-size:13px;margin-top:8px">Force</div>${ladder("force")}
+    <div class="mute" style="font-size:13px">Hypertrophie</div>${ladder("hyper")}
+    <div class="mute" style="font-size:13px">Léger</div>${ladder("leger")}</section>`;
+  h+=`<section class="panel"><h2>Badges</h2>${S.badges.length?S.badges.slice().reverse().map(b=>`<div class="badge">${medal(b.type)}<div><b>${LABELS[b.type]} ${b.to}</b><div class="mute" style="font-size:13px">Semaine du ${fmt(b.date)}, avant ${b.from}</div></div></div>`).join("")
+    :`<div class="badge" style="opacity:.55">${medal("repos")}<div class="mute" style="font-size:14px">Valide toutes tes séries d'un type sur une semaine, sans douleur, pour gagner ton premier badge.</div></div>`}</section>`;
   return h;
 }
 
 function viewMouvements(){
-  const f=cluster("force"),hy=cluster("hyper"),l=cluster("leger");
-  return `
-  <div class="card"><h2 style="color:${COLORS.force}">Force · ${f[0]}×${f[1]}</h2>
-    <div class="moves"><figure>${figure(false)}<figcaption>Départ : bras tendus, épaules engagées</figcaption></figure>
-    <figure>${figure(true)}<figcaption>Arrivée : menton au-dessus de la barre</figcaption></figure></div>
-    ${tempo(2,0,1)}
-    <ul class="cues"><li>Prise supination, largeur épaules</li><li>Montée explosive, descente contrôlée</li><li>Repos ${REST.force} entre les mini-séries</li><li>Arrête la série si la technique se dégrade</li></ul></div>
-  <div class="card"><h2 style="color:${COLORS.hyper}">Hypertrophie · ${hy[0]}×${hy[1]}</h2>
-    <div class="moves"><figure>${figure(false,"large")}<figcaption>Départ : omoplates tirées vers le bas</figcaption></figure>
-    <figure>${figure(true,"large")}<figcaption>Arrivée : poitrine vers la barre</figcaption></figure></div>
-    ${tempo(3,1,1)}
-    <ul class="cues"><li>3 s de descente, 1 s de maintien en haut</li><li>Pense « coudes dans les poches » pour cibler les dorsaux</li><li>Repos ${REST.hyper}</li></ul></div>
-  <div class="card"><h2 style="color:${COLORS.leger}">Léger · ${l[0]}×${l[1]}</h2>
-    <div class="moves"><figure>${figure(false)}<figcaption>Gainage, jambes serrées</figcaption></figure>
-    <figure>${figure(true)}<figcaption>Reps propres, sans forcer</figcaption></figure></div>
-    ${tempo(2,1,1)}
-    <ul class="cues"><li>Volume de technique, loin de l'échec</li><li>Au moindre signal au coude : stop et bouton « Douleur ? »</li></ul></div>`;
+  const info={
+    force:["Prise supination, largeur d'épaules","Montée explosive","Arrête la série si la technique lâche"],
+    hyper:["Pense « coudes dans les poches »","Poitrine vers la barre en haut","Omoplates basses au départ"],
+    leger:["Gainage, jambes serrées","Volume de technique","Au moindre signal au coude : stop"]
+  };
+  return `<div style="height:14px"></div>`+["force","hyper","leger"].map(t=>{const c=cluster(t);
+    return `<section class="move"><svg class="fig" viewBox="0 0 200 220">${figMarkup("mv_"+t,COLORS[t])}</svg>
+    <div><h2 style="color:${COLORS[t]}">${LABELS[t]}</h2><div class="mute" style="font-size:14px">${c[0]} × ${c[1]} · repos ${REST_S[t]} s</div>
+    <ul>${info[t].map(x=>`<li>${x}</li>`).join("")}</ul></div>${tempoBar(t)}</section>`;}).join("");
 }
 
-const ICONS={
-  semaine:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
-  progres:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg>`,
-  mouvements:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h20"/><path d="M7 4l2 6M17 4l-2 6"/><circle cx="12" cy="8" r="2.2"/><path d="M9 11h6l-1 6h-4z"/><path d="M11 17l-1 5M13 17l1 5"/></svg>`
+/* =========================================================
+   Rendu
+   ========================================================= */
+const TABICON={
+  semaine:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+  progres:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+  mouvements:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h20M7 4l2 6M17 4l-2 6"/><circle cx="12" cy="8" r="2.2"/><path d="M9 11h6l-1 6h-4zM11 17l-1 5M13 17l1 5"/></svg>`
 };
 function render(){
-  const views={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements};
-  document.getElementById("app").innerHTML=views[TAB]();
+  const life=lifetime(),ri=rankOf(life);
+  document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">${life} reps depuis le début</span>`;
+  const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements};
+  document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"]]
-    .map(([k,l])=>`<div class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${ICONS[k]}${l}</div>`).join("");
+    .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
+  animated.length=0;
+  animated.push({g:document.getElementById("heroFig"),type:"force"});
+  const d=S.week.days[SEL];
+  const dm=document.getElementById("demoFig");if(dm)animated.push({g:dm,type:d.type});
+  ["force","hyper","leger"].forEach((t,i)=>{const g=document.getElementById("mv_"+t);if(g)animated.push({g,type:t,off:i*.7});});
+  if(reduce)animated.forEach(a=>applyPose(a.g,a.type==="force"?1:0.5));
+  if(S.celebrate.length&&!document.querySelector(".celebrate")){const b=S.celebrate[0];burst("Palier franchi",`${LABELS[b.type]} : ${b.from} → ${b.to}`,b.type);}
 }
-// ancienne version : date du lundi en UTC (peut tomber la veille) → on recale sans perdre la semaine
+
+/* héros + étincelles */
+document.getElementById("heroFig").outerHTML=`<g>${figMarkup("heroFig")}</g>`;
+(function(){const e=document.getElementById("embers");let s="";for(let i=0;i<16;i++)s+=`<i style="left:${5+Math.random()*90}%;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`;e.innerHTML=s;})();
+
 if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<3*864e5){S.week.start=monday();save();}
 if(S.week.start!==monday())nextWeek();else render();
+if(!reduce)requestAnimationFrame(loop);
 </script>
 </body>
 </html>
