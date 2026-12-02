@@ -199,6 +199,11 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .kdemo .rail{position:absolute;right:6px;top:10px;bottom:10px;width:5px;border-radius:3px;background:rgba(255,255,255,.12)}
 .kdemo .rail i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;background:var(--kc,#E0263A);box-shadow:0 0 8px var(--kc,#E0263A)}
 .kdemo .ph{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;background:rgba(13,11,16,.75)}
+.kdemo .ph:empty{display:none}
+.kdemo svg.exs{position:absolute;inset:0;width:100%;height:100%}
+.kdemo .kf.frame{background:none}
+.seebtn{font-size:11px;font-weight:700;padding:4px 9px;border-radius:10px;background:var(--ink2);color:#FF6B5A;margin-top:7px;display:inline-block}
+.musc{display:inline-block;font-size:11.5px;line-height:1.3;padding:4px 9px;border-radius:12px;background:rgba(224,38,58,.14);color:#FFB3A8;margin-top:7px}
 
 /* ---------- tabs ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(20,16,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -261,14 +266,18 @@ const EXOS={
   force:[
     {id:"tvn",n:"Tirage vertical prise neutre",s:4,r:[6,8],w:55,inc:2.5,note:"Barre V, tire vers le haut de la poitrine."},
     {id:"tvl",n:"Tirage vertical prise large",s:3,r:[6,8],w:45,inc:2.5,note:"Coudes vers les hanches, étirement complet en haut."},
-    {id:"rb",n:"Rowing banc",s:3,r:[8,10],w:17.5,inc:2.5,note:"Buste appuyé, dos neutre, omoplates serrées en fin de mouvement."},
-    {id:"ru",n:"Rowing unilatéral",s:3,r:[8,10],w:15,inc:2,unit:"kg / bras",note:"Coude le long du corps, tire vers la hanche."}
+    {id:"rb",n:"Rowing banc",s:3,r:[8,10],w:17.5,inc:2.5,demo:"rowing",note:"Buste appuyé, dos neutre, omoplates serrées en fin de mouvement."},
+    {id:"ru",n:"Rowing unilatéral",s:3,r:[8,10],w:15,inc:2,unit:"kg / bras",note:"Coude le long du corps, tire vers la hanche."},
+    {id:"po",n:"Pull-over poulie haute, bras tendus",s:3,r:[12,15],w:15,inc:2.5,adj:true,demo:"pullover",note:"Bras presque tendus, coudes vers les hanches. 3 s pour remonter."},
+    {id:"fp",n:"Face pull à l'élastique",s:3,r:[12,15],w:10,inc:1,adj:true,unit:"kg (élastique)",demo:"facepull",note:"Tire vers le front, coudes hauts et ouverts, épaules basses."}
   ],
   hyper:[
     {id:"tpe",n:"Tractions pronation à l'élastique",s:3,r:[8,12],w:15,inc:2.5,assist:true,note:"3 s de descente. La progression, c'est moins d'aide."},
     {id:"tvnh",n:"Tirage vertical prise neutre",s:3,r:[10,12],w:45,inc:2.5,note:"3 s de descente, 1 s étiré en haut."},
     {id:"th",n:"Tirage horizontal",s:3,r:[12,15],w:30,inc:2.5,adj:true,note:"Serre les omoplates sans hausser les épaules."},
-    {id:"ruh",n:"Rowing unilatéral lent",s:3,r:[10,12],w:15,inc:2,unit:"kg / bras",note:"3 s de descente, 1 s de maintien contracté."}
+    {id:"ruh",n:"Rowing unilatéral lent",s:3,r:[10,12],w:15,inc:2,unit:"kg / bras",note:"3 s de descente, 1 s de maintien contracté."},
+    {id:"oi",n:"Oiseau couché sur banc incliné",s:3,r:[10,12],w:4,inc:1,adj:true,unit:"kg / main",demo:"oiseau",note:"Petits haltères, bras légèrement fléchis. Ouvre sur les côtés sans hausser les épaules."},
+    {id:"fw",n:"Farmer walk",s:3,r:[30,40],rs:5,ru:"m",w:22.5,inc:2.5,adj:true,unit:"kg / main",demo:"farmer",note:"Grand, épaules basses, gainage serré. Petits pas réguliers. Touche une série pour baisser de 5 m."}
   ]
 };
 const ALLEX=[...EXOS.force,...EXOS.hyper];
@@ -318,7 +327,7 @@ const fmtW=v=>(Math.round(v*10)/10).toString().replace(".",",");
 function cycleSet(id,k){
   const d=S.week.days[SEL];d.ex=d.ex||{};const e=ALLEX.find(x=>x.id===id);const a=d.ex[id]=d.ex[id]||[];
   const v=a[k];
-  if(v==null)a[k]=e.r[1];else if(v>e.r[0])a[k]=v-1;else if(v===e.r[0])a[k]=0;else a[k]=null;
+  if(v==null)a[k]=e.r[1];else if(v>e.r[0])a[k]=Math.max(e.r[0],v-(e.rs||1));else if(v===e.r[0])a[k]=0;else a[k]=null;
   save();if(navigator.vibrate)navigator.vibrate(8);
   if(a[k]===e.r[1]&&k<e.s-1)startTimer(d.type==="force"?120:75);
   render();
@@ -447,12 +456,157 @@ function bolts(t){
 }
 function loop(ts){
   const t=ts/1000;
-  animated.forEach(a=>{if(!a.g||!a.g.isConnected)return;const tt=t+(a.off||0);a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
+  animated.forEach(a=>{if(!a.g||!a.g.isConnected)return;const tt=t+(a.off||0);if(a.demo){drawDemo(a.g,a.demo,tt);return;}a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
   const aura=null;
   if(aura){const f=1+Math.sin(t*3.1)*.03+Math.sin(t*7.3)*.015;aura.setAttribute("ry",105*f);aura.setAttribute("rx",80*(2-f));}
   requestAnimationFrame(loop);
 }
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =========================================================
+   Démos animées des exercices complémentaires
+   (dessinées en SVG, au rythme du tempo de chaque exercice)
+   ========================================================= */
+const SKIN="#C98F6E",SKIN2="#7A4C3B",PANT="#17121C",HAIR="#0A0809",EQ="#8E8796",PAD="#2E2734";
+const lp=(a,b,k)=>a+(b-a)*k, lpP=(a,b,k)=>[lp(a[0],b[0],k),lp(a[1],b[1],k)];
+const pt=a=>a[0].toFixed(1)+","+a[1].toFixed(1);
+const ln=(pts,w,c,o)=>`<polyline points="${pts.map(pt).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o!=null?` opacity="${o}"`:""}/>`;
+function ik(s,h,l1,l2,side){
+  const dx=h[0]-s[0],dy=h[1]-s[1],D=Math.hypot(dx,dy)||1,d=Math.min(D,l1+l2-.01);
+  const a=(l1*l1-l2*l2+d*d)/(2*d),hh=Math.sqrt(Math.max(0,l1*l1-a*a)),ux=dx/D,uy=dy/D;
+  return [s[0]+ux*a-uy*hh*side,s[1]+uy*a+ux*hh*side];
+}
+function gdefs(id){return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FF3B4E" stop-opacity=".95"/><stop offset=".45" stop-color="#E0263A" stop-opacity=".5"/><stop offset="1" stop-color="#E0263A" stop-opacity="0"/></radialGradient></defs>`;}
+const glow=(id,c,k,r)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r||13}" fill="url(#${id})" opacity="${(.12+.88*k).toFixed(2)}"/>`;
+const floor=`<line x1="4" x2="116" y1="143" y2="143" stroke="#38323F" stroke-width="2"/>`;
+function legS(h,k,a,dir,far){
+  const foot=`<ellipse cx="${(a[0]+dir*3).toFixed(1)}" cy="${(a[1]+.5).toFixed(1)}" rx="6" ry="2.6" fill="${far?"#08060A":"#0A080C"}"/>`;
+  return far?ln([h,k,a],9.5,"#0F0C13")+foot:ln([h,k,a],12.5,"#3B2B38")+ln([h,k,a],10.5,PANT)+foot;
+}
+function armS(s,e,h,far){
+  const wb=lpP(e,h,.72);
+  return ln([s,e,h],far?6.5:7.5,far?SKIN2:SKIN)+`<circle cx="${wb[0].toFixed(1)}" cy="${wb[1].toFixed(1)}" r="${far?3:3.5}" fill="#1A0F14"/>`;
+}
+function torsoS(hip,sh){
+  const a=lpP(hip,sh,-.04),b=lpP(hip,sh,.1);
+  return ln([hip,sh],15,SKIN)+`<polyline points="${pt(a)} ${pt(b)}" fill="none" stroke="#B3121F" stroke-width="16" stroke-linecap="butt"/>`;
+}
+function headS(c,dir){
+  const x=c[0],y=c[1];
+  return `<path d="M${x-dir*6},${y-1} l${-dir*5},-3 l${dir*3},-2 l${-dir*3},-4 l${dir*6},1 l1,-4 l${dir*4},4z" fill="${HAIR}"/>`+
+    `<circle cx="${(x-dir*1.2).toFixed(1)}" cy="${(y-1.6).toFixed(1)}" r="7.6" fill="${HAIR}"/><circle cx="${(x+dir*.9).toFixed(1)}" cy="${(y+.8).toFixed(1)}" r="6.4" fill="${SKIN}"/>`;
+}
+const dbSide=(c,far)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="5.6" fill="${far?"#1C1720":PAD}" stroke="${far?"#4A4452":EQ}" stroke-width="1.5"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="1.6" fill="${EQ}"/>`;
+
+const DEMO={
+  rowing:{n:"Rowing buste appuyé",muscle:"Milieu du dos : rhomboïdes, trapèzes moyens",
+    cues:["Ventre collé au banc incliné","Tire les coudes vers les hanches","Serre les omoplates 1 s en haut"],
+    tempo:[[1,0,1],[1,1,1],[3,1,0],[.6,0,0]],lab:["Tirage","Contraction","Retour lent","Bras tendus"],
+    draw(p,t,id){
+      const sh=[40,70],hip=[74,92],hd=[31,60],sh2=[44,67];
+      const h1=lpP([40,113],[55,88],p),h2=lpP([44,111],[59,86],p);
+      const e1=ik(sh,h1,20,21,-1),e2=ik(sh2,h2,20,21,-1);
+      let s=floor+ln([[56,96],[56,142]],3,EQ)+ln([[40,142],[84,142]],3,EQ);
+      s+=legS(hip,[92,113],[101,140],1,true)+armS(sh2,e2,h2,true)+dbSide(h2,true);
+      s+=ln([[34,80],[77,107]],8,PAD)+ln([[34,80],[77,107]],1.4,"#5A5262",.9);
+      s+=legS(hip,[88,113],[96,140],1)+torsoS(hip,sh)+headS(hd,-1)+glow(id,[54,72],p,12);
+      s+=armS(sh,e1,h1)+dbSide(h1);
+      return s;
+    }},
+  pullover:{n:"Pull-over poulie haute",muscle:"Grand dorsal et grand rond, sans les biceps",
+    cues:["Buste penché à 30°, dos droit","Bras presque tendus, coudes bloqués","Pousse les coudes vers les hanches"],
+    tempo:[[1,0,1],[1,1,1],[3,1,0],[.6,0,0]],lab:["Tirage","Contraction","Retour lent","Étirement"],
+    draw(p,t,id){
+      const sh=[62,64],hip=[47,98],hd=[69,53],sh2=[59,63];
+      const a=lp(-52,100,p)*Math.PI/180,R=38;
+      const h1=[sh[0]+R*Math.cos(a),sh[1]+R*Math.sin(a)],h2=[sh2[0]+R*Math.cos(a),sh2[1]+R*Math.sin(a)];
+      const e1=ik(sh,h1,19.5,19.5,1),e2=ik(sh2,h2,19.5,19.5,1);
+      let s=floor+ln([[110,10],[110,142]],3,EQ)+`<rect x="102" y="110" width="12" height="32" rx="2" fill="${PAD}" stroke="${EQ}" stroke-width="1.2"/>`+`<circle cx="106" cy="14" r="4.5" fill="none" stroke="${EQ}" stroke-width="2"/>`;
+      s+=ln([[102,14],[106,110]],1,"#6E6878");
+      s+=legS(hip,[57,120],[58,141],1,true)+armS(sh2,e2,h2,true);
+      s+=legS(hip,[53,120],[49,141],1)+torsoS(hip,sh)+headS(hd,1)+glow(id,[56,77],p,13);
+      s+=ln([[102,15],h1],1.3,"#B9B2C2")+armS(sh,e1,h1)+ln([[h1[0]-4,h1[1]+2],[h1[0]+4,h1[1]-2]],3,"#B9B2C2");
+      return s;
+    }},
+  facepull:{n:"Face pull à l'élastique",muscle:"Arrière d'épaule et rotateurs externes",
+    cues:["Élastique accroché à hauteur du visage","Tire vers le front, coudes hauts et ouverts","Épaules basses, loin des oreilles"],
+    tempo:[[1,0,1],[1,1,1],[2,1,0],[.6,0,0]],lab:["Tirage","Contraction","Retour lent","Bras tendus"],
+    draw(p,t,id){
+      const sh=[43,61],hip=[40,97],hd=[45,47],sh2=[46,59],A=[106,52];
+      const h1=lpP([80,54],[49,42],p),h2=[h1[0]+3,h1[1]-1.5];
+      const e1=ik(sh,h1,19,19,-1),e2=ik(sh2,h2,19,19,-1);
+      let s=floor+ln([[106,16],[106,142]],4,EQ)+`<circle cx="106" cy="52" r="2.6" fill="#B9B2C2"/>`;
+      s+=legS(hip,[47,119],[48,141],1,true)+ln([A,h2],2,"#3FA796",.65)+armS(sh2,e2,h2,true);
+      s+=legS(hip,[42,119],[40,141],1)+torsoS(hip,sh)+headS(hd,1)+glow(id,[38,60],p,12);
+      s+=ln([A,h1],2.2,"#3FA796")+armS(sh,e1,h1);
+      return s;
+    }},
+  oiseau:{n:"Oiseau couché sur banc incliné",muscle:"Arrière d'épaule et trapèzes inférieurs",
+    cues:["Poitrine sur le banc, vue de face ici","Bras légèrement fléchis, ouvre sur les côtés","Pas de haussement d'épaules"],
+    tempo:[[1.2,0,1],[.8,1,1],[2.5,1,0],[.6,0,0]],lab:["Ouverture","Contraction","Retour lent","Bras en bas"],
+    draw(p,t,id){
+      let s=floor+`<rect x="43" y="50" width="34" height="74" rx="5" fill="${PAD}" stroke="#5A5262" stroke-width="1.2"/>`+ln([[49,124],[44,142]],3,EQ)+ln([[71,124],[76,142]],3,EQ);
+      s+=ln([[53,104],[51,123],[49,141]],12.5,"#3B2B38")+ln([[53,104],[51,123],[49,141]],10.5,PANT)+ln([[67,104],[69,123],[71,141]],12.5,"#3B2B38")+ln([[67,104],[69,123],[71,141]],10.5,PANT);
+      s+=`<path d="M41,67 L79,67 L70,106 L50,106Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="99" width="24" height="7" rx="2" fill="#B3121F"/>`;
+      s+=`<circle cx="60" cy="54.5" r="7.6" fill="${HAIR}"/><circle cx="60" cy="58" r="6.5" fill="${SKIN}"/>`;
+      s+=glow(id,[43,68],p,12)+glow(id,[77,68],p,12);
+      const a=lp(90,170,p);
+      [[42,68,1],[78,68,-1]].forEach(([x,y,m])=>{
+        const A1=(m>0?a:180-a)*Math.PI/180,A2=(m>0?a-12:192-a)*Math.PI/180;
+        const e=[x+19*Math.cos(A1),y+19*Math.sin(A1)],h=[e[0]+18*Math.cos(A2),e[1]+18*Math.sin(A2)];
+        s+=armS([x,y],e,h)+dbSide(h);
+      });
+      return s;
+    }},
+  farmer:{n:"Farmer walk",muscle:"Préhension, avant-bras et gainage du tronc",
+    cues:["Haltères lourds, prise ferme","Grand, épaules basses, abdos serrés","Petits pas réguliers, sans te pencher"],
+    tempo:null,
+    draw(p,t,id){
+      const ph=2*Math.PI*t/1.2,bob=1.4*Math.abs(Math.sin(ph));
+      const hip=[56,95+bob],sh=[57,59+bob],hd=[59,45+bob];
+      const leg=o=>{const a=.42*Math.sin(ph+o),b=.75*Math.max(0,Math.cos(ph+o));
+        const k=[hip[0]+22*Math.sin(a),hip[1]+22*Math.cos(a)];return [k,[k[0]+23*Math.sin(a-b),Math.min(141,k[1]+23*Math.cos(a-b))]];};
+      const arm=(s0,o)=>{const w=.06*Math.sin(ph+o);const e=[s0[0]+20*Math.sin(w),s0[1]+20*Math.cos(w)];return [e,[e[0]+19*Math.sin(w),e[1]+19*Math.cos(w)]];};
+      const db=(h,far)=>{const c=far?"#1C1720":PAD,st=far?"#4A4452":EQ;
+        return ln([[h[0]-9,h[1]+2],[h[0]+9,h[1]+2]],3,st)+[-9,9].map(dx=>`<rect x="${(h[0]+dx-3).toFixed(1)}" y="${(h[1]-5).toFixed(1)}" width="6" height="14" rx="2" fill="${c}" stroke="${st}" stroke-width="1.2"/>`).join("");};
+      const [k2,a2]=leg(Math.PI),[k1,a1]=leg(0),sh2=[54,58+bob],[e2,h2]=arm(sh2,0),[e1,h1]=arm(sh,Math.PI);
+      let s=`<line x1="0" x2="120" y1="143" y2="143" stroke="#38323F" stroke-width="2" stroke-dasharray="7 7" stroke-dashoffset="${((t*42)%14).toFixed(1)}"/>`;
+      s+=legS(hip,k2,a2,1,true)+armS(sh2,e2,h2,true)+db(h2,true);
+      s+=legS(hip,k1,a1,1)+torsoS(hip,sh)+headS(hd,1)+glow(id,[56,82],.55+.3*Math.sin(ph*2),14);
+      s+=armS(sh,e1,h1)+glow(id,lpP(e1,h1,.6),.7,9)+db(h1);
+      return s;
+    }}
+};
+function easeSeg(segs,t){
+  const tot=segs.reduce((a,s)=>a+s[0],0);let x=t%tot;
+  for(const [d,a,b] of segs){if(x<=d){const k=d?x/d:1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [a+(b-a)*e,b>a?0:b<a?2:a===1?1:3];}x-=d;}
+  return [0,3];
+}
+function drawDemo(el,k,t){
+  const d=DEMO[k],svg=el.querySelector("svg.exs"),id="g_"+el.id;let p=1,lab="",rail=1;
+  if(d.tempo){if(t!=null){const r=easeSeg(d.tempo,t);p=r[0];lab=d.lab[r[1]];}rail=p;}
+  else{const tt=t==null?0:t,dist=(tt%10)/10*40;rail=dist/40;if(t!=null)lab=Math.round(dist)+" m";}
+  svg.innerHTML=gdefs(id)+d.draw(p,t==null?.3:t,id);
+  el.querySelector(".rail i").style.height=(rail*100)+"%";
+  const ph=el.querySelector(".ph");if(ph.textContent!==lab)ph.textContent=lab;
+}
+function demoBox(k,col){
+  return `<div class="kdemo big" id="dm_${k}" style="--kc:${col}"><svg class="exs" viewBox="0 0 120 150" role="img" aria-label="Démonstration : ${DEMO[k].n}"></svg><div class="kf frame"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
+}
+function tempoBar2(segs,lab){
+  const sg=segs.slice(0,3),tot=sg.reduce((a,s)=>a+s[0],0),W=300;let x=0,s="";
+  const col=["#E0263A","#3FA796","#FF8A3D"];
+  sg.forEach(([d],i)=>{const w=W*d/tot;s+=`<rect x="${x}" width="${w-3}" height="26" rx="8" fill="${col[i]}"/><text x="${x+(w-3)/2}" y="17" font-size="${w<70?9.5:11}" font-weight="700" fill="#0D0B10" text-anchor="middle">${w<70?String(d).replace(".",",")+" s":lab[i]+" "+String(d).replace(".",",")+" s"}</text>`;x+=w;});
+  return `<svg class="tempo" viewBox="0 0 ${W} 26" width="100%">${s}</svg>`;
+}
+function demoCards(){
+  return `<div class="exhead"><h2>Exercices complémentaires</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Toujours après les tractions. La zone rouge montre le muscle qui travaille.</p>`+
+    Object.keys(DEMO).map(k=>{const d=DEMO[k],e=ALLEX.find(x=>x.demo===k),inA=e&&EXOS.force.includes(e),col=inA?COLORS.force:COLORS.hyper;
+      return `<section class="move" id="card_${k}">${demoBox(k,col)}<div><h2 style="color:${col};font-size:17px">${d.n}</h2>
+        <div class="mute" style="font-size:13px">${e?`${inA?"Dos A":"Dos B"} · ${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}`:""}</div>
+        <span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
+}
+function seeDemo(k){TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
 /* =========================================================
    Visuels
@@ -555,7 +709,7 @@ function exSection(d){
   list.forEach(e=>{
     const a=(d.ex||{})[e.id]||[];const ready=exReady(e,a);
     const nw=e.assist?Math.max(0,S.w[e.id]-e.inc):S.w[e.id]+e.inc;
-    h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} reps</div></div>
+    h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}</div>${e.demo?`<button class="seebtn" onclick="seeDemo('${e.demo}')">▶ Voir le mouvement</button>`:""}</div>
       <div class="stepper"><button onclick="stepW('${e.id}',-1)" aria-label="Moins lourd">−</button>
       <div class="w">${fmtW(S.w[e.id])}<small>${e.assist?"kg d'aide":e.unit||"kg"}</small></div>
       <button onclick="stepW('${e.id}',1)" aria-label="Plus lourd">+</button></div></div>
@@ -657,7 +811,7 @@ function viewMouvements(){
   return `<div style="height:14px"></div>`+["force","hyper","leger"].map(t=>{const c=cluster(t);
     return `<section class="move">${kdemo("mv_"+t,t,true)}
     <div><h2 style="color:${COLORS[t]}">${LABELS[t]}</h2><div class="mute" style="font-size:14px">${c[0]} × ${c[1]} · repos ${REST_S[t]} s</div>
-    <ul>${info[t].map(x=>`<li>${x}</li>`).join("")}</ul></div>${tempoBar(t)}</section>`;}).join("");
+    <ul>${info[t].map(x=>`<li>${x}</li>`).join("")}</ul></div>${tempoBar(t)}</section>`;}).join("")+demoCards();
 }
 
 /* =========================================================
@@ -695,6 +849,7 @@ function render(){
   const dm=document.getElementById("demoFig");if(dm)animated.push({g:dm,type:d.type});
   ["force","hyper","leger"].forEach((t,i)=>{const g=document.getElementById("mv_"+t);if(g)animated.push({g,type:t,off:i*.7});});
   if(reduce)animated.forEach(a=>a.g&&(a.g.classList.contains("kdemo")?applyK(a.g,1,a.type,null):applyPose(a.g,.5)));
+  Object.keys(DEMO).forEach((k,i)=>{const g=document.getElementById("dm_"+k);if(g){drawDemo(g,k,reduce?null:0);if(!reduce)animated.push({g,demo:k,off:i*.9});}});
   if(S.celebrate.length&&!document.querySelector(".celebrate")){const b=S.celebrate[0];const a=ATTACK[b.ex?"dos":b.type]||ATTACK.dos;
     burst(a[1],`${b.ex?"Charge en hausse":"Palier franchi"} · ${b.ex||LABELS[b.type]} : ${b.from} → ${b.to}`,b.type,IMG[a[0]]);}
   else if(S.rank==null){S.rank=ri;save();}
