@@ -232,6 +232,22 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .learn th{color:#FF6B5A;font-weight:700}
 .learn .src li{font-size:12px}
 .learn a{color:#FFB3A8}
+.phbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;background:var(--ink3);font-size:13px;font-weight:700;cursor:pointer}
+.phbtn svg{width:24px;height:24px;color:#FF6B5A}
+.phbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.phtabs{display:flex;gap:6px;margin:14px 0 8px}
+.phtabs button{flex:1;padding:7px;border-radius:10px;background:var(--ink3);font-size:13px;font-weight:700;color:var(--steel)}
+.phtabs button.on{background:var(--ember);color:var(--ink)}
+.phcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phcmp figure,.phstrip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4}
+.phcmp img,.phstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.phcmp figcaption,.phstrip figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:11px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.phstrip{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.phstrip figure{flex:none;width:78px}
+.phtips{margin-top:12px}.phtips summary{color:#FFB3A8;font-weight:700;font-size:13px;cursor:pointer}.phtips li{font-size:13px;color:var(--steel);margin:3px 0}
+.phov{position:fixed;inset:0;z-index:50;background:rgba(13,11,16,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.phov img{max-width:100%;max-height:70vh;border-radius:16px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -331,7 +347,7 @@ function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({typ
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
 function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
@@ -838,6 +854,16 @@ const LEARN=[
 <p>Ensuite, pendant les 24 à 48 h qui suivent, il fabrique de nouvelles protéines musculaires (actine et myosine, les « moteurs » de la contraction). C'est la <b>synthèse protéique</b>. Le muscle se construit donc <b>pendant la récupération</b>, pas pendant la séance.</p>
 <div class="key">La règle d'or : la <b>surcharge progressive</b>. Si la contrainte reste la même, le corps n'a plus de raison de changer. Il faut un peu plus de reps, un peu plus de charge, ou un tempo plus exigeant au fil des semaines. C'est exactement ce que font tes paliers et ta double progression.</div>
 <p>Les courbatures ne sont pas un bon indicateur : on peut progresser sans en avoir. Ce qui compte, c'est la tension et la progression.</p>`],
+["Les 3 leviers, par ordre d'importance",`
+<p>Pour prendre du muscle, trois leviers sont incontournables. Ils ne s'additionnent pas, ils se <b>multiplient</b> : si l'un est à zéro, le résultat reste faible, même si les deux autres sont parfaits.</p>
+<p><b>1. La musculation : le signal.</b> C'est le déclencheur. Sans tension répétée et sans surcharge progressive, ton corps n'a aucune raison de construire du muscle, même avec une assiette et des nuits parfaites. Il faut des séances régulières, proches de l'échec, avec une difficulté qui augmente.</p>
+<p><b>2. La nutrition : les matériaux et l'énergie.</b> Le signal ne sert à rien si le chantier manque de briques.</p>
+<ul><li><b>Protéines</b> : 1,6 à 2,2 g par kg et par jour, réparties sur 3 à 4 repas. C'est la priorité dans l'assiette.</li>
+<li><b>Énergie</b> : un léger surplus construit le plus vite. En sèche, on peut garder son muscle et même en gagner un peu, à condition de bien s'entraîner et de manger assez de protéines.</li>
+<li><b>Glucides</b> : ils remplissent le glycogène et donnent l'énergie pour des séances de qualité.</li></ul>
+<p><b>3. Le sommeil : le chantier de nuit.</b> Une grande partie de la récupération se fait pendant que tu dors. Vise 7 à 9 h.</p>
+<div class="key">En sèche, le sommeil pèse lourd. Dans une étude de 2010, des personnes au régime ont dormi 5 h 30 au lieu de 8 h 30 pendant deux semaines. Pour la même perte de poids, elles ont perdu 55 % de gras en moins et 60 % de masse maigre en plus.</div>
+<p><b>Pourquoi cet ordre ?</b> On peut progresser en dormant moyennement et en mangeant imparfaitement, mais jamais sans le signal de l'entraînement. Une fois l'entraînement en place, ce sont la nutrition et le sommeil qui font la différence entre des progrès lents et des progrès rapides.</p>`],
 ["L'hypertrophie : grossir le muscle",`
 <p>L'hypertrophie, c'est l'augmentation du <b>diamètre des fibres</b> : chaque fibre contient plus de myofibrilles, donc plus de « moteurs ». On ne crée pratiquement pas de nouvelles fibres, on grossit celles qu'on a.</p>
 <p>Ce qui la déclenche :</p>
@@ -909,6 +935,7 @@ const LEARN=[
 <li><b>La Phase 2</b> : quand la traction classique devient facile, on augmente la difficulté dans cet ordre, du plus doux au plus exigeant pour les coudes : tension, variantes et front lever, puis lest.</li></ul>`]
 ];
 const LEARN_SRC=[
+["Sommeil insuffisant et perte de gras en régime (Ann Intern Med, 2010)","https://pubmed.ncbi.nlm.nih.gov/20921542/"],
 ["Muscle memory in humans : myonuclear permanence (J Physiol, 2024)","https://pubmed.ncbi.nlm.nih.gov/39159314/"],
 ["Pause vs entraînement continu : force et volume (2024)","https://pubmed.ncbi.nlm.nih.gov/39364857/"],
 ["Glycogène stocké avec au moins 3 g d'eau par gramme (2015)","https://pubmed.ncbi.nlm.nih.gov/25911631/"],
@@ -921,6 +948,79 @@ function viewComprendre(){
     ${LEARN.map(([t,b],i)=>`<details${i===0?" open":""}><summary>${t}</summary>${b}</details>`).join("")}
     <p class="mute" style="font-size:12px;margin:16px 0 4px">Sources</p>
     <ul class="src">${LEARN_SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>`;
+}
+
+/* =========================================================
+   Photos de progression (stockées uniquement sur le téléphone)
+   ========================================================= */
+const PHOTO_EVERY=28, POSES=[["face","Face"],["dos","Dos"],["profil","Profil"]];
+let _pdb=null;const PCACHE={};let CMP_POSE="dos";
+function pdb(){return _pdb||(_pdb=new Promise((res,rej)=>{const r=indexedDB.open("tractions-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));}
+function pTx(mode,fn){return pdb().then(d=>new Promise((res,rej)=>{const t=d.transaction("p",mode),st=t.objectStore("p"),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);}));}
+const pPut=(k,v)=>pTx("readwrite",st=>st.put(v,k)), pGet=k=>pTx("readonly",st=>st.get(k)), pDel=k=>pTx("readwrite",st=>st.delete(k));
+const todayISO=()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+function lastPhotoDate(){return S.photos.length?S.photos.map(p=>p.date).sort().at(-1):null;}
+function photoDaysLeft(){const l=lastPhotoDate();return l?PHOTO_EVERY-daysBetween(l,todayISO()):0;}
+function photoDue(){return photoDaysLeft()<=0;}
+function shrink(file){
+  return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+      c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.78));};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("image"));};im.src=url;});
+}
+async function addPhoto(pose,input){
+  const f=input.files&&input.files[0];input.value="";if(!f)return;
+  try{const data=await shrink(f),k="ph_"+Date.now();await pPut(k,data);PCACHE[k]=data;
+    S.photos.push({k,date:todayISO(),pose});CMP_POSE=pose;save();render();
+    if(navigator.vibrate)navigator.vibrate(20);
+  }catch(e){alert("Impossible d'enregistrer cette photo. Réessaie avec une autre image.");}
+}
+function hydratePhotos(){
+  document.querySelectorAll("img[data-pk]").forEach(async el=>{const k=el.dataset.pk;
+    if(!PCACHE[k]){try{PCACHE[k]=await pGet(k);}catch(e){}}
+    if(PCACHE[k])el.src=PCACHE[k];});
+}
+function openPhoto(k){
+  const p=S.photos.find(x=>x.k===k);if(!p)return;
+  const o=document.getElementById("overlay");
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><img data-pk="${k}" alt="">
+    <div class="mute" style="margin:10px 0">${POSES.find(x=>x[0]===p.pose)[1]} · ${fmtLong(p.date)}</div>
+    <div style="display:flex;gap:10px"><button class="painbtn" onclick="delPhoto('${k}')">Supprimer</button><button class="painbtn on" style="background:#38323F;border-color:#38323F" onclick="closePhoto()">Fermer</button></div></div>`;
+  hydratePhotos();
+}
+function closePhoto(){document.getElementById("overlay").innerHTML="";}
+async function delPhoto(k){if(!confirm("Supprimer cette photo ?"))return;S.photos=S.photos.filter(p=>p.k!==k);save();try{await pDel(k);}catch(e){}delete PCACHE[k];closePhoto();render();}
+function setCmp(p){CMP_POSE=p;render();}
+const fmtLong=iso=>{const [y,m,d]=iso.split("-");return `${+d} ${["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][+m-1]} ${y}`;};
+function photoPanel(){
+  const left=photoDaysLeft(),has=S.photos.length>0;
+  const status=!has?`<b style="color:#FF6B5A">Prends ta première photo aujourd'hui</b> : c'est ton point de départ.`
+    :left<=0?`<b style="color:#FF6B5A">C'est le moment de ta photo du mois.</b>`
+    :`Prochaine photo dans <b>${left} jour${left>1?"s":""}</b>.`;
+  let h=`<section class="panel" id="photos"><h2>Photos de progression</h2>
+    <p class="mute" style="margin:2px 0 10px;font-size:13px">Une série toutes les 4 semaines : en dessous, les changements sont trop petits pour se voir. Tes photos restent sur ce téléphone et ne sont envoyées nulle part.</p>
+    <div class="note" style="margin-bottom:12px">${status}</div>
+    <div class="phbtns">${POSES.map(([p,l])=>`<label class="phbtn"><input type="file" accept="image/*" onchange="addPhoto('${p}',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${l}</label>`).join("")}</div>`;
+  if(has){
+    const ofPose=S.photos.filter(p=>p.pose===CMP_POSE).sort((a,b)=>a.date<b.date?-1:1);
+    h+=`<div class="phtabs">${POSES.map(([p,l])=>`<button class="${p===CMP_POSE?"on":""}" onclick="setCmp('${p}')">${l}</button>`).join("")}</div>`;
+    if(ofPose.length>=2){
+      const a=ofPose[0],b=ofPose.at(-1),wk=Math.max(0,Math.round(daysBetween(a.date,b.date)/7));
+      const hist=S.history.filter(x=>x.start>=a.date&&x.start<=b.date),reps=hist.reduce((s,x)=>s+x.reps,0),hit=hist.filter(x=>x.reps>=TARGET).length;
+      h+=`<div class="phcmp"><figure onclick="openPhoto('${a.k}')"><img data-pk="${a.k}" alt=""><figcaption>Avant · ${fmtLong(a.date)}</figcaption></figure>
+        <figure onclick="openPhoto('${b.k}')"><img data-pk="${b.k}" alt=""><figcaption>Maintenant · ${fmtLong(b.date)}</figcaption></figure></div>
+        <div class="stats" style="margin:10px 0 4px"><div class="stat"><b>${wk}</b><span class="mute">semaines</span></div><div class="stat"><b>${reps}</b><span class="mute">tractions</span></div><div class="stat"><b>${hit}</b><span class="mute">sem. à ${TARGET}+</span></div></div>`;
+    } else h+=`<p class="mute" style="font-size:13px;margin:10px 0 4px">${ofPose.length?"Encore une photo de cette pose dans 4 semaines, et la comparaison avant / maintenant apparaîtra ici.":"Pas encore de photo de cette pose."}</p>`;
+    const all=S.photos.slice().sort((a,b)=>a.date<b.date?1:-1);
+    h+=`<div class="phstrip">${all.map(p=>`<figure onclick="openPhoto('${p.k}')"><img data-pk="${p.k}" alt=""><figcaption>${fmt(p.date)} · ${POSES.find(x=>x[0]===p.pose)[1]}</figcaption></figure>`).join("")}</div>`;
+  }
+  h+=`<details class="phtips"><summary>Pour des photos comparables</summary><ul>
+    <li>Même endroit, même lumière, même distance.</li><li>Le matin, à jeun, avant l'entraînement : sans « pump ».</li>
+    <li>Mêmes 3 poses : face, dos et profil, bras le long du corps puis contractés si tu veux.</li><li>Téléphone à hauteur de poitrine, minuteur ou miroir.</li>
+    <li>Garde aussi une copie dans ton app Photos : si tu effaces les données de Safari, celles de l'app partent avec.</li></ul></details></section>`;
+  return h;
 }
 function seeDemo(k){TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
@@ -1063,6 +1163,7 @@ function viewSemaine(){
     <p class="mute">${total()>=TARGET?"Objectif de la semaine atteint":"reps restantes pour l'objectif"}</p>
     <div class="chips">${["force","hyper","leger"].map(k=>`<span class="chip" style="border-color:${COLORS[k]}66">${SHORT[k]} ${cluster(k).join("×")}</span>`).join("")}</div></div></section>`;
   h+=coach();
+  if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:#FF6B5A">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span></button>`).join("")}</div>`;
   h+=`<section class="panel"><h2>${JOURS[SEL]==="Lun"?"Lundi":{Mar:"Mardi",Mer:"Mercredi",Jeu:"Jeudi",Ven:"Vendredi",Sam:"Samedi",Dim:"Dimanche"}[JOURS[SEL]]}${SEL===todayIdx?" · aujourd'hui":""}</h2>
     <div class="types">${Object.keys(LABELS).map(k=>`<button class="type ${d.type===k?"on":""}" style="${d.type===k?`background:${COLORS[k]};`:`color:${COLORS[k]}`}" onclick="setType('${k}')">${ICON[k]}<span style="${d.type===k?"":"color:#F1EBDD"}">${SHORT[k]}</span></button>`).join("")}</div>`;
@@ -1103,6 +1204,7 @@ function viewProgres(){
   let h=`<div class="stats"><div class="stat"><b>${life}</b><span class="mute">reps au total</span></div>
     <div class="stat"><b>${Math.max(...all)}</b><span class="mute">meilleure semaine</span></div>
     <div class="stat"><b>${S.history.filter(x=>x.reps>=TARGET).length}</b><span class="mute">semaines à ${TARGET}+</span></div></div>`;
+  h+=photoPanel();
   h+=`<section class="panel"><h2>Aura : ${RANKS[ri][1]}</h2>
     <p class="mute" style="margin:0;font-size:14px">${next?`Encore ${next[0]-life} reps pour atteindre le stade ${ri+2} : ${next[1]}.`:"Fusion totale atteinte. Le loup ne fait plus qu'un avec toi."}</p>
     <div class="stages">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
@@ -1161,7 +1263,7 @@ function render(){
   document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">Stade ${ri+1}/5 · ${life} reps</span>`;
   setHero();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre};
-  document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;
+  document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;hydratePhotos();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
