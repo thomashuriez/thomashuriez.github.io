@@ -513,6 +513,10 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .musapps{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 6px}
 .musapps button{flex:1 1 30%;padding:9px 6px;border-radius:11px;font-size:12.5px;background:var(--ink3);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);color:#fff}
 .musapps button.on{background:color-mix(in srgb,var(--c) 28%,var(--ink3))}
+.resetzone{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.resetzone p{font-size:12px;margin:6px 2px 14px;line-height:1.4}
+.resetq{width:100%;padding:12px;border-radius:12px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45);color:#F2C14E;font-weight:700}
+.resetall{width:100%;padding:11px;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1px rgba(224,38,58,.6);color:#FF6B5A;font-weight:700}
 </style>
 </head>
 <body>
@@ -2633,7 +2637,20 @@ function profilePanel(){
     <div class="tgl">${SEXES.map(([k,l])=>`<button class="${P.sexe===k?"on":""}" onclick="setProfile('sexe','${k}')">${l}</button>`).join("")}</div>
     <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w">${P.age||"–"}<small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
     <div class="obch" style="margin-top:12px">${Object.entries(GOALS).map(([k,G])=>`<button class="${P.goal===k?"on":""}" onclick="setProfile('goal','${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
-    <div class="row2"><span>Affichage simplifié<br><small class="mute">Masque les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div></section>`;
+    <div class="row2"><span>Affichage simplifié<br><small class="mute">Masque les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
+    <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
+      <p class="mute">Sexe, âge, objectif, nom du héros, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
+      <button class="resetall" onclick="resetAll()">Tout remettre à zéro</button>
+      <p class="mute">Efface tout sur ce téléphone (séances, charges, niveaux, photos, profil) et relance l'app comme au premier jour.</p></div></section>`;
+}
+async function resetAll(){
+  if(!confirm("Tout remettre à zéro ?\n\nSéances, charges, niveaux, badges, photos et profil seront effacés de ce téléphone. C'est définitif."))return;
+  if(!confirm("Dernière confirmation : tout effacer et recommencer à zéro ?"))return;
+  stopTimer();musicStop(true);window.save=()=>{};
+  try{localStorage.removeItem("tractions");}catch(e){}
+  try{if(_pdb)(await _pdb).close();}catch(e){}
+  await new Promise(r=>{try{const q=indexedDB.deleteDatabase("tractions-photos");q.onsuccess=q.onerror=q.onblocked=()=>r();setTimeout(r,2500);}catch(e){r();}});
+  location.replace(location.pathname+"?v=reset"+Date.now());
 }
 function recFiche(title){const G=goal();return !!G&&G.fiches.some(f=>title.startsWith(f));}
 
@@ -2966,7 +2983,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-37";
+const APP_VERSION="2026-12-03-38";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
