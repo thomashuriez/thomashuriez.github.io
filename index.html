@@ -446,7 +446,7 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .boss.legend{border-color:rgba(242,193,78,.7);box-shadow:0 0 18px rgba(242,193,78,.25),inset 0 0 20px rgba(242,193,78,.08)}
 .boss.legend .hp i{background:linear-gradient(90deg,#7A5410,#F2C14E,#FFF1C2);box-shadow:0 0 10px #F2C14E}
 .boss.legend .bsvg{filter:drop-shadow(0 0 8px rgba(242,193,78,.6))}
-#ob .ob{position:fixed;inset:0;z-index:96;background:radial-gradient(90% 50% at 50% 0%,rgba(224,38,58,.25),transparent 60%),#0D0B10;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 16px);animation:mIn .3s}
+#ob .ob{position:fixed;inset:0;z-index:96;background:radial-gradient(90% 50% at 50% 0%,rgba(224,38,58,.25),transparent 60%),#0D0B10;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 16px)}
 .obdots{display:flex;gap:5px}.obdots i{flex:1;height:4px;border-radius:3px;background:#2A2430}.obdots i.on{background:#F2C14E}
 .obb{flex:1;overflow:auto;padding:18px 0}.obb h1{font-family:var(--display);font-weight:400;font-size:30px;margin:8px 0 10px}.obb p{font-size:16px;line-height:1.5;color:#E6DFD2}
 .obimg{width:100%;max-height:42vh;object-fit:cover;border-radius:20px;box-shadow:0 0 30px rgba(224,38,58,.35)}
@@ -479,6 +479,15 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{text-align:left;padding:12px;border-radius:14px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
 .modes button b{display:block;font-size:15px}.modes button span{font-size:12px;color:var(--steel)}.modes button.on{box-shadow:inset 0 0 0 2px #F2C14E;background:linear-gradient(135deg,rgba(242,193,78,.14),var(--ink3))}
+
+.ttsb{display:inline-flex;align-items:center;gap:4px;margin:2px 0 8px;padding:6px 11px;border-radius:12px;font-size:12.5px;font-weight:700;color:#A9C1F5;background:rgba(91,141,239,.14);box-shadow:inset 0 0 0 1px rgba(91,141,239,.35)}
+.ttsb.on{color:#0D0B10;background:#F2C14E;box-shadow:0 0 12px rgba(242,193,78,.5)}
+.move .ttsb{margin:6px 0 0}
+.learn summary span{flex:1}
+.recb{flex:none!important;font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#0D0B10;background:linear-gradient(135deg,#FFF1C2,#F2C14E);padding:3px 7px;border-radius:8px;margin-right:4px}
+.goalc{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(13,11,16,.55);border:1px solid rgba(242,193,78,.35)}
+.goalc b{display:block;font-size:14.5px;color:#F2C14E;margin-bottom:3px}.goalc span{display:block;font-size:12.5px;color:#E6DFD2;line-height:1.4;margin-top:3px}
+.rt .vbtn{width:36px;height:36px;border-radius:50%;background:var(--ink3);font-size:16px}
 </style>
 </head>
 <body>
@@ -796,7 +805,7 @@ function mvGroup(g){
       return `<section class="move gmove${lock?" lock":""}" id="card_${e.demo||e.id}">${e.demo&&DEMO[e.demo]?demoBox(e.demo,X.col,e.id):`<div class="bmapw">${bodyMap(e.mus,X.col)}</div>`}<div>
         <h2 style="font-size:16px;color:${lock?"#8E8796":X.col}">${e.n}</h2>
         <div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"} · ${lock?`🔒 Phase ${e.ph}`:`dès la Phase ${e.ph}`}</div>
-        <span class="musc" style="background:${X.col}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>
+        ${(TTSRC["E"+e.id]=()=>e.n+". "+e.cues.join(". ")+". "+(e.note||""),ttsBtn("E"+e.id))}<span class="musc" style="background:${X.col}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>
         <ul>${e.cues.map(c=>`<li>${c}</li>`).join("")}</ul></div>${exTempo(e)}</section>`;}).join("");
 }
 
@@ -902,7 +911,7 @@ function toggleMcg(i){const d=S.week.days[SEL];d.mcg=d.mcg||[];d.mcg[i]=!d.mcg[i
 function exReady(e,a){return a&&a.length>=e.s&&a.slice(0,e.s).every(x=>x>=e.r[1]);}
 
 function togglePain(){const d=S.week.days[SEL];d.pain=!d.pain;save();render();}
-function go(t){TAB=t;render();window.scrollTo({top:0});}
+function go(t){stopTTS();TAB=t;render();window.scrollTo({top:0});}
 
 function nextWeek(){
   const pain=S.week.days.some(d=>d.pain);
@@ -1261,7 +1270,7 @@ function demoCards(){
     Object.keys(DEMO).filter(k=>!DEMO[k].grp).map(k=>{const d=DEMO[k],p2h=(k==="onearm"?`<div class="exhead"><h2>Phase 3</h2><span class="mute" style="font-size:13px">${S.p3.on?"débloquée":"à débloquer"}</span></div><p class="mute" style="margin:0 0 12px;font-size:13px">La maîtrise. La traction à un bras est en option : tu l'actives dans l'onglet Progrès.</p>`:"")+(k==="archer"?`<div class="exhead"><h2>Phase 2</h2><span class="mute" style="font-size:13px">${S.p2.on?"débloquée":"à débloquer"}</span></div><p class="mute" style="margin:0 0 12px;font-size:13px">Les exercices de la suite du programme. Tu les retrouveras dans tes séances une fois la Phase 2 ouverte.</p>`:""),e=ALLEX.find(x=>x.demo===k),inA=e&&EXOS.force.includes(e),col=inA?COLORS.force:COLORS.hyper;
       return p2h+`<section class="move" id="card_${k}">${demoBox(k,col)}<div><h2 style="color:${col};font-size:17px">${d.n}</h2>
         <div class="mute" style="font-size:13px">${ALLEX.filter(x=>x.demo===k).map(x=>`${x.p3?"Phase 3":x.p2?"Phase 2":EXOS.force.includes(x)?"Dos A":"Dos B"} · ${x.s} × ${x.r[0]}-${x.r[1]} ${x.ru||"reps"}`).join("<br>")}</div>
-        ${DEMO_VIEW[k]?`<div style="display:flex;gap:6px;margin-top:8px">${[["q","Vue 3/4"],["p","Profil"]].map(([v,l])=>`<button class="seebtn" style="margin:0;${DEMO_VIEW[k]===v?"background:#E0263A;color:#0D0B10":""}" onclick="setView('${k}','${v}')">${l}</button>`).join("")}</div>`:""}<span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
+        ${DEMO_VIEW[k]?`<div style="display:flex;gap:6px;margin-top:8px">${[["q","Vue 3/4"],["p","Profil"]].map(([v,l])=>`<button class="seebtn" style="margin:0;${DEMO_VIEW[k]===v?"background:#E0263A;color:#0D0B10":""}" onclick="setView('${k}','${v}')">${l}</button>`).join("")}</div>`:""}${(TTSRC["D"+k]=()=>d.n+". "+d.cues.join(". ")+".",ttsBtn("D"+k))}<span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
 }
 
 /* ---------- tractions en silhouette (onglet Mouvements) ---------- */
@@ -1580,7 +1589,10 @@ const LEARN_SRC=[
 function viewComprendre(){
   return `<div class="learn"><div style="height:14px"></div><h2 style="font-size:22px">Comprendre la musculation</h2>
     <p class="mute" style="margin:2px 0 14px;font-size:14px">Comment ton corps se construit, et comment l'utiliser pour atteindre tes objectifs. Touche un thème pour l'ouvrir.</p>
-    ${LEARN.map(([t,b],i)=>`<details${i===0?" open":""}><summary>${t}</summary>${b}</details>`).join("")}
+    ${(()=>{LEARN.forEach(([t,b],i)=>{TTSRC["L"+i]=()=>t+". "+toText(b);});
+      const all=LEARN.map((x,i)=>[x,i]),rec=all.filter(([x])=>recFiche(x[0])),oth=all.filter(([x])=>!recFiche(x[0]));
+      const card=([x,i],open)=>`<details${open?" open":""}><summary>${recFiche(x[0])?'<span class="recb">Pour toi</span>':""}<span>${x[0]}</span></summary>${ttsBtn("L"+i)}${x[1]}</details>`;
+      return (rec.length?`<div class="sys-sub">RECOMMANDÉ POUR TON OBJECTIF</div>${rec.map((r,k)=>card(r,k===0)).join("")}<div class="sys-sub" style="margin-top:18px">TOUTES LES FICHES</div>`:"")+oth.map((r,k)=>card(r,!rec.length&&k===0)).join("");})()}
     <p class="mute" style="font-size:12px;margin:16px 0 4px">Sources</p>
     <button class="cta" style="margin-top:16px" onclick="PG='programme';go('progres');setTimeout(()=>{const a=document.getElementById('avis');if(a)a.scrollIntoView({behavior:'smooth'});},80)">Donner mon avis sur l'app</button>
     <ul class="src">${LEARN_SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>`;
@@ -1968,7 +1980,7 @@ function homeCard(){
     <div class="sys-xp"><i class="spark" style="width:${Math.round((xp-a)/(b-a)*100)}%"></i></div>
     <div class="sys-meta"><span>${xp-a} / ${b-a} XP</span><span>${st?`🔥 ${st} semaine${st>1?"s":""} active${st>1?"s":""} d'affilée`:"Ta première séance t'attend"}</span></div>
     <div class="sys-grid">${radar()}<div class="sys-lv">${Object.keys(GROUPS).map(g=>{const x=gXP(g),l=lvl(x),[ga,gb]=lvlRange(l);return `<div><span style="color:${GROUPS[g].col}">${GROUPS[g].nom}</span><b>Niv. ${l}</b><i class="mini"><i style="width:${Math.round((x-ga)/(gb-ga)*100)}%;background:${GROUPS[g].col}"></i></i></div>`;}).join("")}</div></div>
-    ${quests()}${bossBlock()}${heatBlock()}</section>`;
+    ${goalLine()}${quests()}${bossBlock()}${heatBlock()}</section>`;
 }
 /* ---------- volume de la semaine sur la silhouette (touchable) ---------- */
 const MUS_G={pecs:"pecs",delts:"epaules",deltsR:"epaules",traps:"epaules",lats:"dos",biceps:"bras",triceps:"bras",forearms:"avb",quads:"jambes",glutes:"jambes",ischios:"jambes",calves:"jambes",abs:null};
@@ -2016,7 +2028,7 @@ function renderFocus(){
     body=`<div class="fsub">Fin de séance</div><h1>McGill Big 3</h1><p class="mute">Gainage pour protéger le bas du dos, sans le charger.</p>
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
-    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1>
+    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1>${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}
       <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}</div>${subNote(e)}${lastTxt(e)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
@@ -2313,25 +2325,34 @@ const isLegend=()=>(((weekIdx()%9)+9)%9)===8;
 let OB=null;
 const PLANS={3:["force","repos","pecsA","repos","jambes","repos","repos"],4:["force","pecsA","repos","jambes","hyper","repos","repos"],6:["force","pecsA","jambes","hyper","pecsB","epbras","repos"]};
 function obMode(m){S.mode=m;if(m==="elastiques"){S.equip.elastiques=true;["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}obRender();}
-function obOpen(){OB={i:0,niv:2,plan:6};obRender();}
-function obClose(){S.onboarded=true;save();OB=null;const o=document.getElementById("ob");if(o)o.remove();render();}
+function obOpen(){const P=S.profile||{};OB={i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goal:P.goal||null};obRender();}
+function obClose(){S.onboarded=true;save();OB=null;stopTTS();const o=document.getElementById("ob");if(o)o.remove();render();}
 function obNext(){
-  if(OB.i===1){const n=document.getElementById("obn").value.trim();S.hero.name=n||"Kael";}
-  if(OB.i===3){const k=[.6,1,1.2][OB.niv-1];if(k!==1)ALLEX.forEach(e=>{if(!S.wset[e.id]&&!e.bw&&!e.lv&&!e.assist&&e.w>0)S.w[e.id]=roundW(e,e.w*k);});}
-  if(OB.i===4){S.plan=PLANS[OB.plan].slice();}
-  OB.i++;save();if(OB.i>5)obClose();else obRender();
+  if(OB.i===1){S.profile=Object.assign(S.profile||{},{sexe:OB.sexe,age:OB.age});}
+  if(OB.i===2){if(!OB.goal){alert("Choisis ton objectif pour continuer.");return;}S.profile.goal=OB.goal;const G=GOALS[OB.goal];S.simple=!!G.simple;OB.plan=G.plan;}
+  if(OB.i===3){const n=document.getElementById("obn").value.trim();S.hero.name=n||"Kael";}
+  if(OB.i===5){const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
+  if(OB.i===6){S.plan=PLANS[OB.plan].slice();}
+  OB.i++;save();if(OB.i>7)obClose();else obRender();
 }
 function obRender(){
-  let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";document.body.appendChild(o);}
+  let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";o.style.animation="mIn .3s";document.body.appendChild(o);}
+  const G=GOALS[OB.goal];
   const steps=[
-    `<img class="obimg" src="${IMG.hero}" alt=""><h1>Bienvenue dans Éveil</h1><p>Ton entraînement à la maison devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi.</p>`,
+    `<img class="obimg" src="${IMG.hero}" alt=""><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Quelques questions pour adapter l'app à toi.</p>`,
+    `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
+      <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()">−</button><div class="w">${OB.age}<small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()">+</button></div></div>`,
+    `<h1>Ton objectif</h1><p>Ce que tu veux obtenir. L'app mettra en avant ce qui compte pour toi, pour ne pas te perdre.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goal===k?"on":""}" onclick="OB.goal='${k}';obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
-    `<h1>Ton niveau</h1><p>Pour régler les charges de départ. Tu les ajusteras ensuite séance par séance.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s}</span></button>`).join("")}</div>`,
-    `<h1>Ta semaine</h1><p>Combien de séances par semaine ?</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}</b><span>${s}</span></button>`).join("")}</div>`,
-    `<h1>C'est parti</h1><p>Chaque jour, l'app te propose ta séance : touche « Lancer » et laisse-toi guider. Pense à noter ta nuit et tes protéines, et à faire une sauvegarde chaque mois.</p><p class="mute">Tout se règle ensuite dans Progrès > Programme.</p>`];
+    `<h1>Ton niveau</h1><p>Pour régler les charges de départ. Tu les ajusteras ensuite séance par séance.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
+    `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${G?` Pour « ${G.n} », on te conseille ${G.plan}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
+    `<h1>Ton parcours</h1>${G?`<div class="goalc" style="margin-bottom:12px"><b>${G.ico} ${G.n}</b><span>${G.tip}</span></div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
+      <p>Chaque jour, touche « Lancer » sur ta séance et laisse-toi guider.</p>
+      <p>Dans <b>Comprendre</b>, les fiches utiles pour ton objectif sont en tête. Toutes les fiches, les consignes et les routines peuvent être <b>lues à voix haute</b> : touche 🔊 Écouter.</p>
+      <p class="mute">Tout se règle ensuite dans Progrès > Programme.</p>`];
   o.innerHTML=`<div class="ob"><div class="obdots">${steps.map((_,i)=>`<i class="${i<=OB.i?"on":""}"></i>`).join("")}</div><div class="obb">${steps[OB.i]}</div>
-    <div class="obf">${OB.i>0?`<button class="painbtn" onclick="OB.i--;obRender()">Retour</button>`:`<button class="painbtn" onclick="obClose()">Passer</button>`}<button class="cta" style="margin:0" onclick="obNext()">${OB.i===5?"Commencer ▶":"Suivant"}</button></div></div>`;
+    <div class="obf">${OB.i>0?`<button class="painbtn" onclick="OB.i--;obRender()">Retour</button>`:`<button class="painbtn" onclick="obClose()">Passer</button>`}<button class="cta" style="margin:0" onclick="obNext()">${OB.i===7?"Commencer ▶":"Suivant"}</button></div></div>`;
 }
 function maybeOnboard(){if(S.onboarded)return;
   const used=S.history.length||S.photos.length||S.body.length||Object.keys(S.wset||{}).length||S.week.days.some(d=>d.type)||S.lastLvl!=null||S.hero.name!=="Kael";
@@ -2444,9 +2465,10 @@ function routinesPanel(){
 }
 /* ---------- lecteur guidé ---------- */
 let RT=null;
-function routStart(k){RT={k,i:0,el:0,last:performance.now(),pause:false,phase:""};audioUnlock();routTick();clearInterval(RT.iv);RT.iv=setInterval(routTick,100);}
-function routClose(){if(RT)clearInterval(RT.iv);RT=null;const o=document.getElementById("rt");if(o)o.remove();render();}
-function routStep(n){if(!RT)return;const R=ROUT[RT.k];if(n>=R.steps.length){routFinish();return;}RT.i=Math.max(0,n);RT.el=0;RT.phase="";soundTick();routDraw();}
+function routSay(){if(!RT||S.voice===false)return;stopTTS();const st=ROUT[RT.k].steps[RT.i];say(st[0]+". "+st[1]);}
+function routStart(k){RT={k,i:0,el:0,last:performance.now(),pause:false,phase:""};audioUnlock();setTimeout(routSay,50);routTick();clearInterval(RT.iv);RT.iv=setInterval(routTick,100);}
+function routClose(){stopTTS();if(RT)clearInterval(RT.iv);RT=null;const o=document.getElementById("rt");if(o)o.remove();render();}
+function routStep(n){if(!RT)return;const R=ROUT[RT.k];if(n>=R.steps.length){routFinish();return;}RT.i=Math.max(0,n);RT.el=0;RT.phase="";soundTick();routSay();routDraw();}
 function routPause(){RT.pause=!RT.pause;RT.last=performance.now();routDraw();}
 function routFinish(){
   const k=RT.k;clearInterval(RT.iv);S.rout=S.rout||{};const d=todayISO();(S.rout[d]=S.rout[d]||{})[k]=1;save();soundSet();
@@ -2465,7 +2487,7 @@ function routPhase(st,el){
 function routTick(){
   if(!RT)return;const now=performance.now();if(!RT.pause)RT.el+=(now-RT.last)/1000;RT.last=now;
   const R=ROUT[RT.k],st=R.steps[RT.i];if(RT.el>=stepDur(st)){routStep(RT.i+1);return;}
-  const ph=routPhase(st,RT.el);if(ph.lab!==RT.phase){if(RT.phase&&st[2]!=="t")soundTick();RT.phase=ph.lab;if(navigator.vibrate&&st[2]!=="t")navigator.vibrate(15);}
+  const ph=routPhase(st,RT.el);if(ph.lab!==RT.phase){if(RT.phase&&st[2]!=="t"){soundTick();if(S.voice!==false&&ttsOK()&&!speechSynthesis.speaking)say(ph.lab);}RT.phase=ph.lab;if(navigator.vibrate&&st[2]!=="t")navigator.vibrate(15);}
   routDraw(ph);
 }
 function routDraw(ph){
@@ -2473,7 +2495,7 @@ function routDraw(ph){
   let o=document.getElementById("rt");if(!o){o=document.createElement("div");o.id="rt";o.style.animation="mIn .25s";document.body.appendChild(o);}
   const tot=stepDur(st),C=2*Math.PI*88,left=Math.max(0,Math.ceil(tot-RT.el));
   const scale=st[2]==="t"?1:.62+.38*ph.p;
-  const html=`<div class="rt" style="--rc:${R.col}"><div class="ftop"><button onclick="routClose()" aria-label="Fermer">✕</button><div class="fdots">${R.steps.map((_,i)=>`<i class="${i<RT.i?"ok":""} ${i===RT.i?"cur":""}"></i>`).join("")}</div><span>${RT.i+1}/${R.steps.length}</span></div>
+  const html=`<div class="rt" style="--rc:${R.col}"><div class="ftop"><button onclick="routClose()" aria-label="Fermer">✕</button><div class="fdots">${R.steps.map((_,i)=>`<i class="${i<RT.i?"ok":""} ${i===RT.i?"cur":""}"></i>`).join("")}</div><button class="vbtn" onclick="S.voice=S.voice===false;save();if(S.voice===false)stopTTS();else routSay();routDraw()" aria-label="Guidage vocal">${S.voice===false?"🔇":"🗣️"}</button><span>${RT.i+1}/${R.steps.length}</span></div>
     <div class="rtb"><div class="fsub" style="color:${R.col}">${R.ico} ${R.n}</div><h1>${st[0]}</h1><p class="rtcue">${st[1]}</p>
       <div class="rtc"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#241E2B" stroke-width="8"/><circle cx="100" cy="100" r="88" fill="none" stroke="${R.col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(RT.el/tot)}" transform="rotate(-90 100 100)"/></svg>
         <div class="rtorb" style="transform:scale(${scale.toFixed(3)});background:radial-gradient(circle,${R.col}cc,${R.col}22 70%,transparent)"></div>
@@ -2486,7 +2508,7 @@ function routDraw(ph){
 function mvProfond(){
   return `<div class="exhead"><h2 style="color:#4FD1C5">Le corps profond</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Ce qu'on ne travaille presque jamais, et qui tient tout le reste. Chaque routine se lance depuis l'onglet Semaine, ou ici.</p>`+
     RKEYS.map(k=>{const R=ROUT[k];return `<section class="panel"><div class="exhead" style="margin:0"><h2 style="color:${R.col};font-size:17px">${R.ico} ${R.n}</h2><span class="mute" style="font-size:12px">${Math.round(routDur(k)/60)} min</span></div>
-      <p style="font-size:13.5px;margin:6px 0">${R.but}</p><ol class="rsteps">${R.steps.map(st=>`<li><b>${st[0]}</b><span>${st[2]==="t"?st[3][0]+" s":st[2]==="r"?`${st[3][2]} × (${st[3][0]} s / ${st[3][1]} s)`:`${st[3][3]} respirations`}</span></li>`).join("")}</ol>
+      <p style="font-size:13.5px;margin:6px 0">${R.but}</p>${(TTSRC["R"+k]=()=>R.n+". "+R.but+" "+R.steps.map(st=>st[0]+". "+st[1]).join(" "),ttsBtn("R"+k))}<ol class="rsteps">${R.steps.map(st=>`<li><b>${st[0]}</b><span>${st[2]==="t"?st[3][0]+" s":st[2]==="r"?`${st[3][2]} × (${st[3][0]} s / ${st[3][1]} s)`:`${st[3][3]} respirations`}</span></li>`).join("")}</ol>
       ${R.note?`<p class="mute" style="font-size:12px;margin:4px 0 8px">${R.note}</p>`:""}<button class="cta" style="margin:6px 0 0;background:linear-gradient(135deg,${R.col}cc,${R.col}66);color:#0D0B10" onclick="routStart('${k}')">▶ Lancer la routine</button></section>`;}).join("");
 }
 
@@ -2504,6 +2526,64 @@ function setMode(m){S.mode=m;if(m==="elastiques")S.equip.elastiques=true;save();
 function modeBtns(cb){return `<div class="modes">${[["poids","🏋️ Poids","Barre, haltères, poulie"],["elastiques","🎗️ Élastiques","Uniquement des bandes"]].map(([k,t,d])=>`<button class="${(S.mode||"poids")===k?"on":""}" onclick="${cb||"setMode"}('${k}')"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;}
 function modePanel(){return `<section class="panel"><h2>Mode d'entraînement</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">En mode Élastiques, tous les groupes passent à un programme complet aux bandes, avec ses propres phases. Tes tractions restent si tu as une barre.</p>${modeBtns()}
   ${bandMode()?`<button class="painbtn" style="width:100%;padding:11px;margin-top:10px" onclick="PG='bilan';go('comprendre');setTimeout(()=>{const d=[...document.querySelectorAll('.learn summary')].find(x=>x.textContent.includes('élastiques'));if(d){d.parentNode.open=true;d.scrollIntoView({behavior:'smooth'});}},120)">Quelles bandes acheter ?</button>`:""}</section>`;}
+
+
+/* =========================================================
+   ÉVEIL · profil (sexe, âge, objectif) et lecture à voix haute
+   ========================================================= */
+const GOALS={
+  force:{n:"Devenir plus fort",ico:"⚡",d:"Soulever plus lourd, gagner en force et en performance",plan:4,
+    fiches:["La force : le muscle","La force nerveuse","Les fibres","Les 3 leviers"],tip:"Priorité aux gros exercices, séries courtes et lourdes, repos complets. Note tes records en fin de cycle."},
+  muscle:{n:"Prendre du muscle",ico:"💪",d:"Un physique plus musclé et plus dessiné",plan:6,
+    fiches:["L'hypertrophie","Les 3 leviers","Comment un muscle se construit","Le glycogène"],tip:"Séries proches de l'échec, 10 à 20 séries par muscle et par semaine, et assez de protéines chaque jour."},
+  seche:{n:"Perdre du gras",ico:"🔥",d:"Affiner la silhouette en gardant son muscle",plan:4,
+    fiches:["Atteindre tes objectifs","Les 3 leviers","Le glycogène","Pourquoi ça chute"],tip:"Garde des charges lourdes pour conserver le muscle, vise les protéines du jour, et suis ta mesure chaque semaine."},
+  tonus:{n:"Me tonifier en douceur",ico:"🌿",d:"Renforcement progressif, sans charges lourdes",plan:3,simple:true,
+    fiches:["S'entraîner avec des élastiques","Comment un muscle se construit","Les muscles profonds","S'étirer"],tip:"Régularité avant tout : 3 séances par semaine, des élastiques ou des charges légères, et une routine Corps profond."},
+  sante:{n:"Santé et bien-être",ico:"🧘",d:"Mobilité, posture, dos solide, respiration",plan:3,simple:true,
+    fiches:["Les muscles profonds","Respiration, périnée et vacuum","S'étirer","Les 3 leviers"],tip:"Une routine Corps profond chaque jour, la mobilité du matin, et 2 à 3 séances de renforcement par semaine."}
+};
+const SEXES=[["h","Homme"],["f","Femme"],["n","Je préfère ne pas dire"]];
+const goal=()=>GOALS[(S.profile||{}).goal]||null;
+const isSimple=()=>!!S.simple;
+function ageNote(){const a=+(S.profile||{}).age;if(!a)return "";
+  if(a<18)return "Moins de 18 ans : pas de charges maximales, priorité à la technique, et demande l'avis d'un adulte ou d'un médecin.";
+  if(a>=55)return "Après 55 ans : échauffe-toi 10 minutes, priorité à la technique et à la régularité, et fais un bilan médical si tu reprends le sport.";
+  return "";}
+function goalLine(){const G=goal();if(!G)return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><button class="goalc" onclick="PG='programme';go('progres')"><b>🎯 Choisis ton objectif</b><span>L'app mettra en avant ce qui compte pour toi.</span></button>`;const an=ageNote();
+  return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><div class="goalc"><b>${G.ico} ${G.n}</b><span>${G.tip}</span>${an?`<span style="color:#FFB070">${an}</span>`:""}</div>`;}
+function setProfile(k,v){S.profile=S.profile||{};S.profile[k]=v;if(k==="goal"&&GOALS[v])S.simple=!!GOALS[v].simple;save();render();}
+function profilePanel(){
+  const P=S.profile||{};
+  return `<section class="panel"><h2>Mon profil</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Ton objectif adapte ce que l'app te met en avant : fiches recommandées, conseils, semaine type.</p>
+    <div class="tgl">${SEXES.map(([k,l])=>`<button class="${P.sexe===k?"on":""}" onclick="setProfile('sexe','${k}')">${l}</button>`).join("")}</div>
+    <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w">${P.age||"–"}<small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
+    <div class="obch" style="margin-top:12px">${Object.entries(GOALS).map(([k,G])=>`<button class="${P.goal===k?"on":""}" onclick="setProfile('goal','${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
+    <div class="row2"><span>Affichage simplifié<br><small class="mute">Masque les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div></section>`;
+}
+function recFiche(title){const G=goal();return !!G&&G.fiches.some(f=>title.startsWith(f));}
+
+/* ---------- lecture à voix haute ---------- */
+const TTS={cur:null};const TTSRC={};
+const ttsOK=()=>"speechSynthesis" in window;
+function voiceFR(){if(!ttsOK())return null;const v=speechSynthesis.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith("fr"));
+  return v.find(x=>/(enhanced|premium|améliorée)/i.test(x.name))||v.find(x=>/Amélie|Thomas|Audrey|Aurélie|Google/i.test(x.name))||v[0]||null;}
+if(ttsOK()&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=()=>{};
+function say(text,onend){if(!ttsOK()||!text)return;const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";const v=voiceFR();if(v)u.voice=v;u.rate=S.ttsRate||1;if(onend){u.onend=onend;u.onerror=onend;}speechSynthesis.speak(u);}
+function toText(html){const d=document.createElement("div");d.innerHTML=String(html).replace(/<\/(p|li|tr|div|h\d|b)>/gi,m=>m.toLowerCase()==="</b>"?m:". ").replace(/<t[dh][^>]*>/gi," ");
+  return d.textContent.replace(/\s+/g," ").replace(/\s\./g,".").replace(/\.{2,}/g,".").replace(/:\s*\./g,":").trim();}
+function ttsBtn(id,label){if(!ttsOK())return "";const on=TTS.cur===id;
+  return `<button class="ttsb${on?" on":""}" data-tts="${id}" onclick="event.preventDefault();event.stopPropagation();readAloud('${id}')">${on?"⏹ Arrêter":"🔊 "+(label||"Écouter")}</button>`;}
+function markTTS(){document.querySelectorAll("[data-tts]").forEach(b=>{const on=b.dataset.tts===TTS.cur;b.classList.toggle("on",on);b.textContent=on?"⏹ Arrêter":"🔊 Écouter";});}
+function readAloud(id){
+  if(!ttsOK())return;
+  if(TTS.cur===id){speechSynthesis.cancel();TTS.cur=null;markTTS();return;}
+  speechSynthesis.cancel();TTS.cur=id;const txt=TTSRC[id]?TTSRC[id]():"";
+  const parts=(txt.match(/[^.!?:;]+[.!?:;]*/g)||[txt]).map(x=>x.trim()).filter(Boolean);let i=0;
+  const next=()=>{if(TTS.cur!==id)return;if(i>=parts.length){TTS.cur=null;markTTS();return;}say(parts[i++],next);};
+  next();markTTS();
+}
+function stopTTS(){if(ttsOK())speechSynthesis.cancel();TTS.cur=null;}
 
 function seeDemo(k){const gx=ALLEX.find(x=>x.demo===k&&x.g);MVG=gx?gx.g:"dos";TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
@@ -2661,7 +2741,7 @@ function viewSemaine(){
   if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="PG='corps';go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:#FF6B5A">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span>${!x.type&&S.plan[i]&&S.plan[i]!=="repos"?`<i class="pdot" style="background:${COLORS[S.plan[i]]}"></i>`:""}</button>`).join("")}</div>`;
   h+=`<section class="panel"><h2>${JOURS[SEL]==="Lun"?"Lundi":{Mar:"Mardi",Mer:"Mercredi",Jeu:"Jeudi",Ven:"Vendredi",Sam:"Samedi",Dim:"Dimanche"}[JOURS[SEL]]}${SEL===todayIdx?" · aujourd'hui":""}</h2>
-    ${(GSEL==null?(GSEL=grpOfType(d.type)||"dos"):GSEL)&&groupPicker(d)}${d.type&&d.type!=="repos"?`<button class="cta focusbtn" onclick="openFocus()">▶ Mode séance</button>`:""}${GSEL==="dos"?dosGauge():""}`;
+    ${(GSEL==null?(GSEL=grpOfType(d.type)||"dos"):GSEL)&&groupPicker(d)}${d.type&&d.type!=="repos"?`<button class="cta focusbtn" onclick="openFocus()">▶ Mode séance</button>`:""}${GSEL==="dos"&&!isSimple()?dosGauge():""}`;
   if(c){
     h+=`<div class="sets">${Array.from({length:c[0]},(_,k)=>`<button class="set ${d.done[k]?"ok":""}" style="${d.done[k]?`background:${COLORS[d.type]};box-shadow:0 0 18px ${COLORS[d.type]}66;color:${"#0D0B10"}`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?ICON.check:k+1}</button>`).join("")}</div>
       <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s</span>
@@ -2696,7 +2776,7 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="obOpen()">Relancer le guide de démarrage</button>`+fbPanel():"");}
+function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?profilePanel()+modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="obOpen()">Relancer le guide de démarrage</button>`+fbPanel():"");}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -2711,10 +2791,10 @@ function viewProgres0(){
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
     <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
-  if(PG==="programme")h+=p2Panel()+p3Panel();
+  if(PG==="programme"&&!isSimple())h+=p2Panel()+p3Panel();
   if(PG==="bilan")h+=constellation()+groupsPanel();
   if(PG==="charges")h+=weightsPanel();
-  if(PG==="charges")h+=`<section class="panel"><h2>Paliers des tractions</h2>
+  if(PG==="charges"&&!isSimple())h+=`<section class="panel"><h2>Paliers des tractions</h2>
     <div class="mute" style="font-size:13px;margin-top:8px">Force</div>${ladder("force")}
     <div class="mute" style="font-size:13px">Hypertrophie</div>${ladder("hyper")}
     <div class="mute" style="font-size:13px">Léger</div>${ladder("leger")}</section>`;
@@ -2790,7 +2870,7 @@ maybeOnboard();
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-28";
+const APP_VERSION="2026-12-03-30";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
