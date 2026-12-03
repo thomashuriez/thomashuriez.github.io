@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -523,6 +523,11 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .pfedit{margin-top:6px;padding:5px 10px;font-size:12px;border-radius:9px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
 .profgo{display:block;width:100%;padding:13px;margin:4px 0 14px;border-radius:12px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45);color:#F2C14E;font-weight:700}
 .tab{font-size:10.5px}
+html,body{touch-action:manipulation}
+.ageW{display:flex;flex-direction:column;align-items:center}
+.agein{width:64px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:20px;line-height:1.1;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.agein::-webkit-outer-spin-button,.agein::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.agein:focus{outline:2px solid #F2C14E;outline-offset:2px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -2425,7 +2430,7 @@ function obRender(){
   const steps=[
     `<img class="obimg" src="${IMG.hero}" alt=""><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
-      <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()">−</button><div class="w">${OB.age}<small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()">+</button></div></div>`,
+      <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
     `<h1>Ton objectif</h1><p>Ce que tu veux obtenir. L'app mettra en avant ce qui compte pour toi, pour ne pas te perdre.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goal===k?"on":""}" onclick="OB.goal='${k}';obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
@@ -2636,12 +2641,13 @@ function ageNote(){const a=+(S.profile||{}).age;if(!a)return "";
   return "";}
 function goalLine(){const G=goal();if(!G)return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><button class="goalc" onclick="go('profil')"><b>🎯 Choisis ton objectif</b><span>L'app mettra en avant ce qui compte pour toi.</span></button>`;const an=ageNote();
   return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><div class="goalc"><b>${G.ico} ${G.n}</b><span>${G.tip}</span>${an?`<span style="color:#FFB070">${an}</span>`:""}</div>`;}
+const ageOf=(v,d)=>{const n=parseInt(v,10);return isNaN(n)?d:Math.min(95,Math.max(14,n));};
 function setProfile(k,v){S.profile=S.profile||{};S.profile[k]=v;if(k==="goal"&&GOALS[v])S.simple=!!GOALS[v].simple;save();render();}
 function profilePanel(){
   const P=S.profile||{};
   return `<section class="panel"><h2>Mon profil</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Ton objectif adapte ce que l'app te met en avant : fiches recommandées, conseils, semaine type.</p>
     <div class="tgl">${SEXES.map(([k,l])=>`<button class="${P.sexe===k?"on":""}" onclick="setProfile('sexe','${k}')">${l}</button>`).join("")}</div>
-    <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w">${P.age||"–"}<small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
+    <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w ageW"><input class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${P.age||""}" placeholder="–" aria-label="Âge" onfocus="this.select()" onchange="setProfile('age',ageOf(this.value,+(S.profile||{}).age||30))" onkeydown="if(event.key==='Enter')this.blur()"><small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
     <div class="obch" style="margin-top:12px">${Object.entries(GOALS).map(([k,G])=>`<button class="${P.goal===k?"on":""}" onclick="setProfile('goal','${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
     <div class="row2"><span>Affichage simplifié<br><small class="mute">Masque les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
     <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
@@ -2999,7 +3005,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-39";
+const APP_VERSION="2026-12-03-40";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
@@ -3010,6 +3016,7 @@ async function checkUpdate(){
 checkUpdate();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate();});
+document.addEventListener("gesturestart",e=>e.preventDefault());
 </script>
 </body>
 </html>
