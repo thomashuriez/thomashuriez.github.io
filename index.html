@@ -493,6 +493,7 @@ const GL={
 };
 const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
 Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
+Object.values(GX).forEach(e=>{if(!e.g)e.unused=true;});
 const grpOfType=t=>t==null||t==="repos"?null:GT[t]?GT[t].g[0]:"dos";
 function grpList(type){const t=GT[type];if(!t)return [];
   return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=GL[g][ph];return ss[g==="pecs"?type:g]||[];});}
@@ -1603,7 +1604,7 @@ function viewSemaine(){
 
 
 function weightsPanel(){
-  const rows=ALLEX.filter(e=>!e.bw&&(e.g||"dos")===WG&&(!e.g||e.ph<=S.grp[e.g].ph)&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
+  const rows=ALLEX.filter(e=>!e.bw&&!e.unused&&(e.g||"dos")===WG&&(!e.g||e.ph<=S.grp[e.g].ph)&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
     const hist=(S.exHist[e.id]||[]).map(x=>x.w);const pts=[...hist,S.w[e.id]];
     const first=pts[0],cur=S.w[e.id],diff=e.assist?first-cur:cur-first;
     const mn=Math.min(...pts),mx=Math.max(...pts),W=90,H=34;
@@ -1709,7 +1710,7 @@ if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-16";
+const APP_VERSION="2026-12-03-17";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
