@@ -529,6 +529,7 @@ html,body{touch-action:manipulation}
 .agein::-webkit-outer-spin-button,.agein::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .agein:focus{outline:2px solid #F2C14E;outline-offset:2px;border-radius:8px}
 .obf>.cta:only-child{grid-column:1/-1}
+.goalc span+b{margin-top:10px}
 .obmsg{min-height:0;margin:0 0 8px;color:#FFB070;font-size:14px;text-align:center}.obmsg:empty{margin:0}
 .obmsg.shake{animation:obsh .35s}@keyframes obsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
@@ -2417,11 +2418,11 @@ const isLegend=()=>(((weekIdx()%9)+9)%9)===8;
 let OB=null;
 const PLANS={3:["force","repos","pecsA","repos","jambes","repos","repos"],4:["force","pecsA","repos","jambes","hyper","repos","repos"],6:["force","pecsA","jambes","hyper","pecsB","epbras","repos"]};
 function obMode(m){S.mode=m;if(m==="elastiques"){S.equip.elastiques=true;["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}obRender();}
-function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.assign({i:0,niv:2,plan:6,sexe:null,age:30,goal:null},D):{i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goal:P.goal||null};obRender();}
+function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.assign({i:0,niv:2,plan:6,sexe:null,age:30,goals:[]},D):{i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goals:goalKeys(P)};if(!Array.isArray(OB.goals))OB.goals=OB.goal&&GOALS[OB.goal]?[OB.goal]:[];obRender();}
 function obClose(){S.onboarded=true;delete S.obDraft;save();OB=null;stopTTS();const o=document.getElementById("ob");if(o)o.remove();render();}
 function obNext(){
   if(OB.i===1){if(!OB.sexe){obMsg("Choisis une réponse (tu peux choisir « Je préfère ne pas dire »).");return;}S.profile=Object.assign(S.profile||{},{sexe:OB.sexe,age:OB.age});}
-  if(OB.i===2){if(!OB.goal){obMsg("Choisis ton objectif pour continuer.");return;}S.profile.goal=OB.goal;const G=GOALS[OB.goal];S.simple=!!G.simple;OB.plan=G.plan;}
+  if(OB.i===2){if(!OB.goals.length){obMsg("Choisis au moins un objectif pour continuer.");return;}S.profile.goals=OB.goals.slice();S.profile.goal=OB.goals[0];S.simple=goalsSimple(OB.goals);OB.plan=goalsPlan(OB.goals);}
   if(OB.i===3){const n=document.getElementById("obn").value.trim();S.hero.name=n||"Kael";}
   if(OB.i===5){const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
   if(OB.i===6){S.plan=PLANS[OB.plan].slice();}
@@ -2429,19 +2430,19 @@ function obNext(){
 }
 function obMsg(t){const m=document.getElementById("obmsg");if(m){m.textContent=t;m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake");}}
 function obRender(){
-  if(!S.onboarded){S.obDraft={i:OB.i,niv:OB.niv,plan:OB.plan,sexe:OB.sexe,age:OB.age,goal:OB.goal};save();}
+  if(!S.onboarded){S.obDraft={i:OB.i,niv:OB.niv,plan:OB.plan,sexe:OB.sexe,age:OB.age,goals:OB.goals};save();}
   let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";o.style.animation="mIn .3s";document.body.appendChild(o);}
-  const G=GOALS[OB.goal];
+  const GL=OB.goals.map(k=>GOALS[k]),G=GL[0];
   const steps=[
     `<img class="obimg" src="${IMG.hero}" alt=""><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
       <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
-    `<h1>Ton objectif</h1><p>Ce que tu veux obtenir. L'app mettra en avant ce qui compte pour toi, pour ne pas te perdre.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goal===k?"on":""}" onclick="OB.goal='${k}';obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
+    `<h1>Tes objectifs</h1><p>Ce que tu veux obtenir. Plusieurs choix possibles : l'app mettra en avant ce qui compte pour toi.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goals.includes(k)?"on":""}" aria-pressed="${OB.goals.includes(k)}" onclick="OB.goals=OB.goals.includes('${k}')?OB.goals.filter(x=>x!=='${k}'):[...OB.goals,'${k}'];obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
     `<h1>Ton niveau</h1><p>Pour régler les charges de départ. Tu les ajusteras ensuite séance par séance.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
-    `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${G?` Pour « ${G.n} », on te conseille ${G.plan}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
-    `<h1>Ton parcours</h1>${G?`<div class="goalc" style="margin-bottom:12px"><b>${G.ico} ${G.n}</b><span>${G.tip}</span></div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
+    `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${GL.length?` Pour ${GL.length>1?"tes objectifs":"« "+G.n+" »"}, on te conseille ${goalsPlan(OB.goals)}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
+    `<h1>Ton parcours</h1>${GL.length?`<div class="goalc" style="margin-bottom:12px">${GL.map(g=>`<b>${g.ico} ${g.n}</b><span>${g.tip}</span>`).join("")}</div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
       <p>Chaque jour, touche « Lancer » sur ta séance et laisse-toi guider.</p>
       <p>Dans <b>Comprendre</b>, les fiches utiles pour ton objectif sont en tête. Toutes les fiches, les consignes et les routines peuvent être <b>lues à voix haute</b> : touche 🔊 Écouter.</p>
       <p class="mute">Tout se règle ensuite dans l'onglet Profil, en bas à droite.</p>`];
@@ -2638,22 +2639,29 @@ const GOALS={
     fiches:["Les muscles profonds","Respiration, périnée et vacuum","S'étirer","Les 3 leviers"],tip:"Une routine Corps profond chaque jour, la mobilité du matin, et 2 à 3 séances de renforcement par semaine."}
 };
 const SEXES=[["h","Homme"],["f","Femme"],["n","Je préfère ne pas dire"]];
-const goal=()=>GOALS[(S.profile||{}).goal]||null;
+const goalKeys=P=>{P=P||S.profile||{};return (Array.isArray(P.goals)?P.goals:(P.goal?[P.goal]:[])).filter(k=>GOALS[k]);};
+const goalsL=()=>goalKeys().map(k=>GOALS[k]);
+const goal=()=>goalsL()[0]||null;
+const goalsName=ks=>ks.map(k=>GOALS[k].ico+" "+GOALS[k].n).join(" · ");
+const goalsPlan=ks=>Math.max(3,...ks.map(k=>GOALS[k].plan));
+const goalsSimple=ks=>ks.length>0&&ks.every(k=>GOALS[k].simple);
+function setGoals(ks){S.profile=S.profile||{};S.profile.goals=ks;S.profile.goal=ks[0]||null;S.simple=goalsSimple(ks);save();render();}
+function toggleGoal(k){const ks=goalKeys();setGoals(ks.includes(k)?ks.filter(x=>x!==k):[...ks,k]);}
 const isSimple=()=>!!S.simple;
 function ageNote(){const a=+(S.profile||{}).age;if(!a)return "";
   if(a<18)return "Moins de 18 ans : pas de charges maximales, priorité à la technique, et demande l'avis d'un adulte ou d'un médecin.";
   if(a>=55)return "Après 55 ans : échauffe-toi 10 minutes, priorité à la technique et à la régularité, et fais un bilan médical si tu reprends le sport.";
   return "";}
 function goalLine(){const G=goal();if(!G)return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><button class="goalc" onclick="go('profil')"><b>🎯 Choisis ton objectif</b><span>L'app mettra en avant ce qui compte pour toi.</span></button>`;const an=ageNote();
-  return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><div class="goalc"><b>${G.ico} ${G.n}</b><span>${G.tip}</span>${an?`<span style="color:#FFB070">${an}</span>`:""}</div>`;}
+  const L=goalsL();return `<div class="sys-sub" style="margin-top:12px">${L.length>1?"TES OBJECTIFS":"TON OBJECTIF"}</div><div class="goalc">${L.map(g=>`<b>${g.ico} ${g.n}</b><span>${g.tip}</span>`).join("")}${an?`<span style="color:#FFB070">${an}</span>`:""}</div>`;}
 const ageOf=(v,d)=>{const n=parseInt(v,10);return isNaN(n)?d:Math.min(95,Math.max(14,n));};
-function setProfile(k,v){S.profile=S.profile||{};S.profile[k]=v;if(k==="goal"&&GOALS[v])S.simple=!!GOALS[v].simple;save();render();}
+function setProfile(k,v){if(k==="goal")return setGoals(GOALS[v]?[v]:[]);S.profile=S.profile||{};S.profile[k]=v;save();render();}
 function profilePanel(){
   const P=S.profile||{};
   return `<section class="panel"><h2>Mon profil</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Ton objectif adapte ce que l'app te met en avant : fiches recommandées, conseils, semaine type.</p>
     <div class="tgl">${SEXES.map(([k,l])=>`<button class="${P.sexe===k?"on":""}" onclick="setProfile('sexe','${k}')">${l}</button>`).join("")}</div>
     <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w ageW"><input class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${P.age||""}" placeholder="–" aria-label="Âge" onfocus="this.select()" onchange="setProfile('age',ageOf(this.value,+(S.profile||{}).age||30))" onkeydown="if(event.key==='Enter')this.blur()"><small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
-    <div class="obch" style="margin-top:12px">${Object.entries(GOALS).map(([k,G])=>`<button class="${P.goal===k?"on":""}" onclick="setProfile('goal','${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
+    <p class="mute" style="margin:14px 0 0;font-size:13px">Tes objectifs : plusieurs choix possibles.</p><div class="obch" style="margin-top:8px">${Object.entries(GOALS).map(([k,G])=>`<button class="${goalKeys(P).includes(k)?"on":""}" aria-pressed="${goalKeys(P).includes(k)}" onclick="toggleGoal('${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
     <div class="row2"><span>Affichage simplifié<br><small class="mute">Masque les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
     <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
       <p class="mute">Sexe, âge, objectif, nom du héros, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
@@ -2669,7 +2677,7 @@ async function resetAll(){
   await new Promise(r=>{try{const q=indexedDB.deleteDatabase("tractions-photos");q.onsuccess=q.onerror=q.onblocked=()=>r();setTimeout(r,2500);}catch(e){r();}});
   location.replace(location.pathname+"?v=reset"+Date.now());
 }
-function recFiche(title){const G=goal();return !!G&&G.fiches.some(f=>title.startsWith(f));}
+function recFiche(title){return goalsL().some(G=>G.fiches.some(f=>title.startsWith(f)));}
 
 /* ---------- lecture à voix haute ---------- */
 const TTS={cur:null};const TTSRC={};
@@ -2891,7 +2899,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
   const mm={theme:"🎻 Thème d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
   return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt=""></div><div style="flex:1;min-width:0">
       <div class="pfname">${HN()}</div>
-      <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",G?G.ico+" "+G.n:""].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
+      <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
       <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
     +profilePanel()+modePanel()+equipPanel()+dataPanel()
@@ -3010,7 +3018,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-41";
+const APP_VERSION="2026-12-03-42";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
