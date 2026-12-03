@@ -2966,12 +2966,12 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-36";
+const APP_VERSION="2026-12-03-37";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
     const m=t.match(/const APP_VERSION="([^"]+)"/);
-    if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem("maj")!==m[1]){sessionStorage.setItem("maj",m[1]);location.replace(location.pathname);}
+    if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem("maj")!==m[1]){sessionStorage.setItem("maj",m[1]);location.replace(location.pathname+"?v="+encodeURIComponent(m[1]));}
   }catch(e){}
 }
 checkUpdate();
