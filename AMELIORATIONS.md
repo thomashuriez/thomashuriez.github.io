@@ -35,3 +35,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@
 - 2026-12-03 : profil au démarrage (sexe, âge, objectif parmi 5) qui adapte charges de départ, semaine conseillée, conseils, fiches recommandées et affichage simplifié ; carte « Mon profil » ; lecture à voix haute (fiches, consignes des exercices, routines, mode séance) et guidage vocal des routines.
 - 2026-12-03 : contrôle qualité complet ; confirmation avant de changer une séance qui contient déjà des séries ; séance dos sans tractions quand il n'y a pas de barre de traction.
 - 2026-12-03 : accès privé (écran de verrouillage par code à 6 chiffres, retenu par appareil, bouton pour reverrouiller), non référencé par les moteurs de recherche (balise noindex, robots.txt).
+- 2026-12-03 : graphisme — image de bienvenue et récap du mois cadrées sur le haut (tête plus coupée sur petit écran), fond des célébrations rendu opaque (le texte derrière ne transparaît plus).
