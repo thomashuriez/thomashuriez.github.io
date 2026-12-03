@@ -885,7 +885,9 @@ function rankOf(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r[0])i=k;});return i;}
    Actions
    ========================================================= */
 function selDay(i){SEL=i;GSEL=grpOfType(S.week.days[i].type)||GSEL;render();}
-function setType(t){const d=S.week.days[SEL];d.type=d.type===t?null:t;d.done=[];d.ex={};d.mcg=[];save();stopTimer();render();}
+const hasBar=()=>!S.equip||S.equip.traction!==false;
+const dayHasData=d=>doneCount(d)>0||Object.values(d.ex||{}).some(a=>a&&a.some(x=>x!=null))||(d.mcg||[]).some(Boolean);
+function setType(t){const d=S.week.days[SEL];if(d.type&&dayHasData(d)&&!confirm(d.type===t?"Retirer cette séance effacera les séries déjà notées ce jour-là. Continuer ?":"Changer de séance effacera les séries déjà notées ce jour-là. Continuer ?"))return;d.type=d.type===t?null:t;d.done=[];d.ex={};d.mcg=[];save();stopTimer();render();}
 function tapSet(k){
   const d=S.week.days[SEL];d.done[k]=!d.done[k];save();
   if(navigator.vibrate)navigator.vibrate(12);
@@ -1817,7 +1819,7 @@ const typeGroups=t=>GT[t]?GT[t].g:(["force","hyper","leger"].includes(t)?["dos"]
 const dateOfDay=i=>{const x=new Date(S.week.start+"T12:00:00");x.setDate(x.getDate()+i);return x.toISOString().slice(0,10);};
 const fmtD=iso=>{const [,m,d]=iso.split("-");return `${+d}/${m}`;};
 const todayI=()=>(new Date().getDay()+6)%7;
-function sessionComplete(d){const c=cluster(d.type);if(c)return doneCount(d)>=c[0];if(GT[d.type])return sessDone(d)===1;return false;}
+function sessionComplete(d){const c=cluster(d.type);if(c&&hasBar())return doneCount(d)>=c[0];if(c){const l=dosEx(d.type)||[];return l.length>0&&l.every(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).every(x=>x!=null);});}if(GT[d.type])return sessDone(d)===1;return false;}
 function maxSets(d){let n=0;const ex=d.ex||{};ALLEX.forEach(e=>{const a=ex[e.id];if(a)n+=a.filter(x=>x!=null&&x>=e.r[1]).length;});return n;}
 /* ---------- XP ---------- */
 function dayXP(d){
@@ -2009,7 +2011,7 @@ function flameCal(){
 /* ---------- onglets de Progrès ---------- */
 function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
 /* ---------- mode séance plein écran ---------- */
-function focusItems(d){const it=[];if(cluster(d.type))it.push({k:"cluster"});
+function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"cluster"});
   const l=[...(dosEx(d.type)||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
@@ -2084,7 +2086,7 @@ const BOSSES=["Le Golem de Fer","L'Ombre sans Visage","Le Titan de Rouille","La 
 let BOSS_LAST=null;
 function weekIdx(){return Math.floor(new Date(S.week.start+"T12:00:00").getTime()/(7*864e5));}
 function bossName(){if(isLegend())return "Le Seigneur de l'Abîme";return BOSSES[((weekIdx()%BOSSES.length)+BOSSES.length)%BOSSES.length];}
-function plannedSets(t){if(!t||t==="repos")return 0;const c=cluster(t);let n=c?c[0]:0;
+function plannedSets(t){if(!t||t==="repos")return 0;const c=cluster(t);let n=c&&hasBar()?c[0]:0;
   [...(dosEx(t)||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)].forEach(e=>n+=e.s);return n;}
 function bossHP(){let tot=0;S.week.days.forEach((d,i)=>{tot+=plannedSets(d.type||S.plan[i]);});return Math.max(30,Math.round(tot*(isLegend()?1.4:1)));}
 function bossDone(){const w=weekSets();return Object.values(w).reduce((a,b)=>a+b,0);}
@@ -2742,7 +2744,9 @@ function viewSemaine(){
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span>${!x.type&&S.plan[i]&&S.plan[i]!=="repos"?`<i class="pdot" style="background:${COLORS[S.plan[i]]}"></i>`:""}</button>`).join("")}</div>`;
   h+=`<section class="panel"><h2>${JOURS[SEL]==="Lun"?"Lundi":{Mar:"Mardi",Mer:"Mercredi",Jeu:"Jeudi",Ven:"Vendredi",Sam:"Samedi",Dim:"Dimanche"}[JOURS[SEL]]}${SEL===todayIdx?" · aujourd'hui":""}</h2>
     ${(GSEL==null?(GSEL=grpOfType(d.type)||"dos"):GSEL)&&groupPicker(d)}${d.type&&d.type!=="repos"?`<button class="cta focusbtn" onclick="openFocus()">▶ Mode séance</button>`:""}${GSEL==="dos"&&!isSimple()?dosGauge():""}`;
-  if(c){
+  if(c&&!hasBar()){
+    h+=`<div class="note" style="margin-top:12px">Pas de barre de traction : ta séance dos se fait avec les exercices ci-dessous.</div>`+exSection(d);
+  } else if(c){
     h+=`<div class="sets">${Array.from({length:c[0]},(_,k)=>`<button class="set ${d.done[k]?"ok":""}" style="${d.done[k]?`background:${COLORS[d.type]};box-shadow:0 0 18px ${COLORS[d.type]}66;color:${"#0D0B10"}`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?ICON.check:k+1}</button>`).join("")}</div>
       <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s</span>
       <button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>
@@ -2870,7 +2874,7 @@ maybeOnboard();
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-30";
+const APP_VERSION="2026-12-03-31";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
@@ -2879,7 +2883,7 @@ async function checkUpdate(){
   }catch(e){}
 }
 checkUpdate();
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate();});
 </script>
 </body>
