@@ -440,8 +440,36 @@ function nextWeek(){
 /* =========================================================
    Minuteur de repos
    ========================================================= */
-function startTimer(sec){timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
+function startTimer(sec){lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
 function stopTimer(){clearInterval(timerId);timerId=null;document.getElementById("timer").classList.remove("show");}
+
+/* ---------- son de fin de repos (synthétisé, aucun fichier) ---------- */
+let AC=null,MASTER=null,lastSec=null;
+function audioUnlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+  try{
+    if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
+      const comp=AC.createDynamicsCompressor();MASTER=AC.createGain();MASTER.gain.value=.9;MASTER.connect(comp);comp.connect(AC.destination);}
+    if(AC.state==="suspended")AC.resume();
+    const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0);
+  }catch(e){}
+}
+["touchend","click"].forEach(ev=>document.addEventListener(ev,audioUnlock,{passive:true}));
+const soundOn=()=>S.sound!==false;
+function tone(f,t0,dur,vol,type,det){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;if(det)o.detune.value=det;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(MASTER);o.start(t0);o.stop(t0+dur+.05);
+}
+function soundTick(){if(!soundOn()||!AC)return;const t=AC.currentTime;tone(1046.5,t,.09,.10,"sine");tone(2093,t,.05,.025,"sine");}
+function soundGo(){
+  if(!soundOn()||!AC)return;const t=AC.currentTime+.02;
+  /* arpège montant en mi majeur, façon « niveau suivant », puis un accord qui scintille */
+  [[659.25,0],[830.61,.085],[987.77,.17],[1318.51,.255]].forEach(([f,d])=>{tone(f,t+d,.55,.16,"triangle");tone(f,t+d,.5,.05,"sine",7);tone(f*2,t+d,.25,.025,"sine");});
+  [1318.51,1661.22,1975.53,2637.02].forEach((f,i)=>{tone(f,t+.36,1.6,.06-.01*i,"sine");tone(f,t+.36,1.6,.025,"sine",-6);});
+  tone(164.81,t+.34,.9,.12,"sine");
+}
+function toggleSound(ev){if(ev)ev.stopPropagation();S.sound=!soundOn();save();if(soundOn()){audioUnlock();setTimeout(soundGo,60);}tickTimer();}
 function tickTimer(){
   const el=document.getElementById("timer");const left=Math.max(0,(timerEnd-Date.now())/1000);
   const p=left/timerTotal,C=2*Math.PI*20;
@@ -449,9 +477,11 @@ function tickTimer(){
     <circle cx="24" cy="24" r="20" fill="none" stroke="${left<4?"#3FA796":"#E0263A"}" stroke-width="5" stroke-linecap="round"
     stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 24 24)"/></svg>
     <div><div class="t">${Math.ceil(left)}s</div><div class="mute" style="font-size:12px">${left>0?"Repos":"C'est reparti"}</div></div>
-    <button onclick="stopTimer()">Passer</button>`;
+    <button onclick="toggleSound(event)" aria-label="${soundOn()?"Couper le son":"Activer le son"}" style="padding:6px 9px">${soundOn()?"🔊":"🔇"}</button><button onclick="stopTimer()">Passer</button>`;
   el.classList.add("show");
-  if(left<=0){clearInterval(timerId);if(navigator.vibrate)navigator.vibrate([80,60,80]);setTimeout(stopTimer,2500);}
+  const sec=Math.ceil(left);
+  if(timerId&&sec!==lastSec){if(sec>0&&sec<=3&&lastSec!=null)soundTick();lastSec=sec;}
+  if(left<=0&&timerId){clearInterval(timerId);timerId=null;lastSec=null;soundGo();if(navigator.vibrate)navigator.vibrate([80,60,80]);setTimeout(stopTimer,2500);}
 }
 
 /* =========================================================
@@ -1436,7 +1466,7 @@ if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-13";
+const APP_VERSION="2026-12-03-14";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
