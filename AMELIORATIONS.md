@@ -1,10 +1,10 @@
-# Appli Tractions : journal et règles d'amélioration
+# Éveil (ex-appli Tractions) : journal et règles d'amélioration
 
 App web d'une seule page (`index.html`), publiée par GitHub Pages sur https://thomashuriez.github.io.
 Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 
 ## Règles pour toute modification (humaine ou automatique)
-1. **Ne jamais perdre les données des utilisateurs.** Elles sont dans `localStorage["tractions"]` (objet `S`) et les photos dans IndexedDB (`tractions-photos`). Toute nouvelle donnée s'ajoute avec une valeur par défaut dans `load()`. Ne jamais renommer ni supprimer une clé existante.
+1. **Ne jamais perdre les données des utilisateurs.** Elles sont dans `localStorage["tractions"]` (clé conservée malgré le nouveau nom) (objet `S`) et les photos dans IndexedDB (`tractions-photos`). Toute nouvelle donnée s'ajoute avec une valeur par défaut dans `load()`. Ne jamais renommer ni supprimer une clé existante.
 2. **Prudence sur la charge :** ne jamais augmenter la charge, le volume ni la difficulté au-delà de ce que prévoit déjà le programme (plafond du lest, pauses automatiques, garde-fous de douleur). Squat barre, soulevé de terre, dips et développé militaire barre sont présents à la demande de Thomas, pour la performance : garder leurs garde-fous (technique, 2 reps en réserve, progression lente, sécurités du rack) et ne pas augmenter leurs charges ou volumes au-delà du programme. Pas de kipping.
 3. **Petites modifications, testées.** Ouvrir l'app dans Chrome headless (Playwright), cliquer dans les 4 onglets, vérifier qu'il n'y a aucune erreur JavaScript, regarder des captures.
 4. **Incrémenter `APP_VERSION`** (en bas du script) à chaque publication : c'est ce qui déclenche la mise à jour automatique chez les utilisateurs.
@@ -13,7 +13,7 @@ Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 7. Noter chaque changement ci-dessous (date, quoi, pourquoi).
 
 ## Avis des utilisateurs
-Le bouton « Ton avis » (onglet Progrès) ouvre un mail vers huriezthomas@gmail.com avec un objet qui commence par `[Avis Tractions]`.
+Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@gmail.com avec un objet qui commence par `[Avis Éveil]` (anciennement `[Avis Tractions]`).
 
 ## Historique
 - 2026-12-02 : tractions en clusters, Dos A/B, personnage Kael, onglets Semaine / Progrès / Mouvements.
@@ -23,3 +23,4 @@ Le bouton « Ton avis » (onglet Progrès) ouvre un mail vers huriezthomas@gmail
 - 2026-12-03 : Phase 3 « Maîtrise » (front lever complet, traction à un bras en option avec pause auto si douleur, cycles Force / Volume / Allègement, records) ; tempo affiché sur chaque séance et chaque exercice ; espace « Ton avis ».
 - 2026-12-03 : son de fin de repos plus grave ; tous les groupes musculaires (pectoraux, jambes, épaules et trapèzes, bras) avec 3 phases chacun, sélection par groupe dans Semaine, Mouvements et Progrès, silhouettes musculaires ; fiche « Ta semaine type ». Règle : uniquement du matériel de maison (banc de développé couché, banc de tirage vertical/horizontal, haltères, barre et disques, élastiques).
 - 2026-12-03 : orientation performance à la demande de Thomas : dips (assistés, poids du corps, lestés), squat barre, soulevé de terre roumain et classique, développé militaire barre debout, haussements barre, curl barre, développé prise serrée, barre au front. Matériel supposé : rack et barres à dips en plus du reste.
+- 2026-12-03 : l'app devient « Éveil ». Fenêtre de statut (niveaux et XP par groupe, radar, quêtes du jour, volume de la semaine sur silhouette touchable), mode séance plein écran, « dernière fois » sur chaque exercice, historique et 1RM estimé, suivi du corps, semaine type planifiée avec bouton Lancer, calendrier de régularité, sauvegarde et restauration, onglets Bilan / Charges / Corps / Programme, barre compacte au défilement, nouveau style des panneaux.
