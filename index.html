@@ -506,6 +506,40 @@ function headS(c,dir){
 }
 const dbSide=(c,far)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="5.6" fill="${far?"#1C1720":PAD}" stroke="${far?"#4A4452":EQ}" stroke-width="1.5"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="1.6" fill="${EQ}"/>`;
 
+
+/* ---------- oiseau en vue de 3/4 (petite projection 3D) ---------- */
+const DEMO_VIEW={oiseau:"q"};
+function setView(k,v){DEMO_VIEW[k]=v;render();}
+function oiseau34(p,id){
+  const th=-40*Math.PI/180,ph=24*Math.PI/180,K=1.15;
+  const P3=([x,y,z])=>{const X=x*Math.cos(th)+z*Math.sin(th),Z=-x*Math.sin(th)+z*Math.cos(th);return [64+X*K,118-(y*Math.cos(ph)-Z*Math.sin(ph))*K,Z];};
+  const C=[0,58,4],H=[0,32,-26],L=36,A=lp(4,84,p)*Math.PI/180;
+  const sh=m=>[m*13,C[1],C[2]];
+  const arm=m=>{const s0=sh(m),e=[s0[0]+m*18*Math.sin(A),s0[1]-18*Math.cos(A),s0[2]+1.5],h=[s0[0]+m*L*Math.sin(A)*.97,s0[1]-L*Math.cos(A)+3*Math.sin(A),s0[2]+3];return [s0,e,h].map(P3);};
+  const leg=m=>[[m*6,H[1],H[2]],[m*8,16,-36],[m*9,0,-30]].map(P3);
+  const n=[0,-.77,.64];
+  const pad=[[-11,0],[11,0],[11,1],[-11,1]].map(([x,t])=>{const b=t?[0,C[1]+5,C[2]+6]:[0,H[1]-2,H[2]-2];return P3([x,b[1]+n[1]*8,b[2]+n[2]*8]);});
+  const flr=[[-30,0,-50],[30,0,-50],[30,0,30],[-30,0,30]].map(P3);
+  let s=`<path d="M${flr.map(pt).join(" L")}Z" fill="rgba(255,255,255,.035)"/>`;
+  const pm=P3([0,45+n[1]*8,-11+n[2]*8]),pb=P3([0,0,-11]);
+  s+=ln([pm,pb],3,EQ)+ln([P3([-14,0,-11]),P3([14,0,-11])],3,EQ);
+  const db=(h,r,far)=>`<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${r}" fill="${far?"#1C1720":PAD}" stroke="${far?"#4A4452":EQ}" stroke-width="1.5"/>`;
+  const aL=arm(-1),aR=arm(1);
+  s+=legS(...leg(-1),-1,true)+armS(aL[0],aL[1],aL[2],true)+db(aL[2],5,true);
+  s+=`<path d="M${pad.map(pt).join(" L")}Z" fill="${PAD}" stroke="#5A5262" stroke-width="1.2"/>`;
+  s+=legS(...leg(1),-1);
+  const sL=P3(sh(-1)),sR=P3(sh(1)),hL=P3([-7,H[1],H[2]]),hR=P3([7,H[1],H[2]]);
+  s+=`<path d="M${pt(sL)} L${pt(sR)} L${pt(hR)} L${pt(hL)}Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="5" stroke-linejoin="round"/>`;
+  const b1=lpP(hL,sL,.08),b2=lpP(hR,sR,.08);
+  s+=`<path d="M${pt(hL)} L${pt(hR)} L${pt(b2)} L${pt(b1)}Z" fill="#B3121F" stroke="#B3121F" stroke-width="5" stroke-linejoin="round"/>`;
+  s+=ln([P3([0,C[1]-2,C[2]-1]),P3([0,H[1]+4,H[2]+3])],1.3,SKIN2,.7);
+  s+=glow(id,sL,p,11)+glow(id,sR,p,11);
+  const hd=P3([0,C[1]+8,C[2]+10]);
+  s+=`<circle cx="${(hd[0]+1).toFixed(1)}" cy="${(hd[1]-1.5).toFixed(1)}" r="7.4" fill="${HAIR}"/><circle cx="${(hd[0]-1.5).toFixed(1)}" cy="${(hd[1]+1).toFixed(1)}" r="6" fill="${SKIN}"/>`;
+  s+=`<path d="M${hd[0]-3},${hd[1]-6} l1,-6 l3,4 l3,-5 l1,6 l5,-2 l-3,6z" fill="${HAIR}"/>`;
+  s+=armS(aR[0],aR[1],aR[2])+db(aR[2],6);
+  return s;
+}
 const DEMO={
   scapula:{n:"Tractions scapulaires",muscle:"Trapèzes inférieurs : abaissement des omoplates",
     cues:["Suspendu bras tendus, coudes jamais pliés","Abaisse les épaules loin des oreilles, la poitrine s'ouvre","Tiens 2 s, puis relâche doucement"],
@@ -570,9 +604,10 @@ const DEMO={
       return s;
     }},
   oiseau:{n:"Oiseau couché sur banc incliné",muscle:"Arrière d'épaule et trapèzes inférieurs",
-    cues:["Poitrine sur le banc incliné, comme pour le rowing","Bras presque tendus : ils s'ouvrent sur les côtés (vers toi sur l'animation)","Monte jusqu'à l'horizontale, épaules basses"],
+    cues:["Poitrine sur le banc incliné, comme pour le rowing","Bras presque tendus, ouvre sur les côtés","Monte jusqu'à l'horizontale, épaules basses"],
     tempo:[[1.2,0,1],[.8,1,1],[2.5,1,0],[.6,0,0]],lab:["Ouverture","Contraction","Retour lent","Bras en bas"],
     draw(p,t,id){
+      if(DEMO_VIEW.oiseau==="q")return oiseau34(p,id);
       const sh=[40,70],hip=[74,92],hd=[31,60],sh2=[44,67],L=37;
       const A=lp(0,82,p)*Math.PI/180,c=Math.cos(A),sn=Math.sin(A),z=1+.5*sn,z2=1-.35*sn;
       const h1=[sh[0]+13*sn,sh[1]+L*c+5*sn],e1=lpP(sh,h1,.5);e1[0]+=2;
@@ -633,7 +668,7 @@ function demoCards(){
     Object.keys(DEMO).map(k=>{const d=DEMO[k],e=ALLEX.find(x=>x.demo===k),inA=e&&EXOS.force.includes(e),col=inA?COLORS.force:COLORS.hyper;
       return `<section class="move" id="card_${k}">${demoBox(k,col)}<div><h2 style="color:${col};font-size:17px">${d.n}</h2>
         <div class="mute" style="font-size:13px">${ALLEX.filter(x=>x.demo===k).map(x=>`${EXOS.force.includes(x)?"Dos A":"Dos B"} · ${x.s} × ${x.r[0]}-${x.r[1]} ${x.ru||"reps"}`).join("<br>")}</div>
-        <span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
+        ${DEMO_VIEW[k]?`<div style="display:flex;gap:6px;margin-top:8px">${[["q","Vue 3/4"],["p","Profil"]].map(([v,l])=>`<button class="seebtn" style="margin:0;${DEMO_VIEW[k]===v?"background:#E0263A;color:#0D0B10":""}" onclick="setView('${k}','${v}')">${l}</button>`).join("")}</div>`:""}<span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
 }
 
 /* ---------- tractions en silhouette (onglet Mouvements) ---------- */
