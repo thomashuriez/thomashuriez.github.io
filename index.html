@@ -438,6 +438,7 @@ const GROUPS={
   pecs:{nom:"Pectoraux",col:"#FF8A3D",note:"Dips : descends jusqu'à épaule au niveau du coude, pas plus bas. Épaule ou coude qui tire : version assistée ou haltères, et 2 reps en réserve."},
   jambes:{nom:"Jambes",col:"#3FA796",note:"Squat et soulevé de terre : la technique avant la charge, dos neutre, gainage, toujours 2 reps en réserve, sécurités du rack réglées. Genou ou dos qui tire : baisse la charge, et parles-en à un kiné si ça persiste."},
   epaules:{nom:"Épaules",col:"#5B8DEF",note:"Force (développé militaire), largeur (deltoïde latéral) et santé des épaules (arrière d'épaule, trapèzes)."},
+  avb:{nom:"Avant-bras",col:"#E8B04B",note:"La préhension limite souvent les tractions avant les dorsaux. Les extensions de poignet lentes renforcent aussi les tendons du coude : coude qui tire, charge plus légère."},
   bras:{nom:"Bras",col:"#C46BFF",note:"Barre pour la force, haltères et poulie pour le volume. Coude qui tire : baisse la charge, descente lente, et passe aux prises neutres."}
 };
 const GT={
@@ -446,12 +447,13 @@ const GT={
   jambes:{g:["jambes"],nom:"Jambes",title:"Jambes",rest:90},
   epaules:{g:["epaules"],nom:"Épaules",title:"Épaules & trapèzes",rest:75},
   bras:{g:["bras"],nom:"Bras",title:"Bras · biceps & triceps",rest:60},
+  avb:{g:["avb"],nom:"Grip",title:"Avant-bras & préhension",rest:60},
   epbras:{g:["epaules","bras"],nom:"Épaules + bras",title:"Épaules + bras",rest:75}
 };
-const GSESS={pecs:["pecsA","pecsB"],jambes:["jambes"],epaules:["epaules","epbras"],bras:["bras","epbras"]};
-Object.assign(LABELS,{pecsA:"Pecs force",pecsB:"Pecs volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Épaules + bras"});
-Object.assign(SHORT,{pecsA:"Force",pecsB:"Volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Ép. + bras"});
-Object.assign(COLORS,{pecsA:"#FF8A3D",pecsB:"#FFB070",jambes:"#3FA796",epaules:"#5B8DEF",bras:"#C46BFF",epbras:"#8F7BF5"});
+const GSESS={pecs:["pecsA","pecsB"],jambes:["jambes"],epaules:["epaules","epbras"],bras:["bras","epbras"],avb:["avb"]};
+Object.assign(LABELS,{avb:"Avant-bras",pecsA:"Pecs force",pecsB:"Pecs volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Épaules + bras"});
+Object.assign(SHORT,{avb:"Grip",pecsA:"Force",pecsB:"Volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Ép. + bras"});
+Object.assign(COLORS,{avb:"#E8B04B",pecsA:"#FF8A3D",pecsB:"#FFB070",jambes:"#3FA796",epaules:"#5B8DEF",bras:"#C46BFF",epbras:"#8F7BF5"});
 const T313=[[1,0,1],[1,1,1],[3,1,0]];
 const GX={
   /* pectoraux */
@@ -511,6 +513,25 @@ const GX={
     cues:["Élastique tenu devant toi, bras tendus","Écarte jusqu'à toucher la poitrine","Retour lent"],note:"Arrière d'épaule et milieu du dos."},
   shr:{id:"g_shr",n:"Haussements d'épaules haltères",s:3,r:[12,15],w:24,inc:2,unit:"kg / main",mus:["traps"],
     cues:["Bras tendus le long du corps","Monte les épaules vers les oreilles","Tiens 1 s, redescends lentement"],note:"Trapèzes hauts : ils stabilisent les épaules sous les charges lourdes."},
+  /* avant-bras & préhension */
+  hang:{id:"g_hang",n:"Suspension à la barre",s:3,r:[30,60],rs:5,ru:"s",w:0,inc:0,bw:true,mus:["forearms","lats"],
+    cues:["Prise pleine, pouces autour de la barre","Épaules légèrement engagées, pas avachi","Tiens jusqu'au temps cible, sans lâcher"],note:"La base de la préhension pour les tractions. Touche une série pour baisser de 5 s."},
+  wcf:{id:"g_wcf",n:"Curl poignets haltères",s:3,r:[12,15],w:8,inc:1,unit:"kg / main",mus:["forearms"],
+    cues:["Avant-bras posés sur le banc, paumes vers le haut","Laisse rouler l'haltère jusqu'au bout des doigts","Remonte en fléchissant le poignet"],note:"Les fléchisseurs : la force qui ferme la main."},
+  wce:{id:"g_wce",n:"Extension poignets haltères, lente",s:3,r:[12,15],w:4,inc:1,unit:"kg / main",mus:["forearms"],tempo:[[1,0,1],[1,1,1],[4,1,0]],tlab:["Montée","Haut","Descente 4 s"],
+    cues:["Avant-bras sur le banc, paumes vers le bas","Monte le dos de la main vers toi","Descends en 4 s : c'est la partie qui renforce le tendon"],note:"Équilibre les fléchisseurs et protège l'extérieur du coude. Charge légère."},
+  wrot:{id:"g_wrot",n:"Rotations de poignet à l'haltère",s:3,r:[10,12],ru:"reps / côté",w:5,inc:1,unit:"kg",mus:["forearms"],
+    cues:["Haltère tenu par une extrémité, comme un marteau","Tourne lentement paume en haut, puis paume en bas","Coude collé au corps, à 90°"],note:"Pronation et supination : stabilité du coude et du poignet."},
+  thang:{id:"g_thang",n:"Suspension serviette",s:3,r:[20,40],rs:5,ru:"s",w:0,inc:0,bw:true,mus:["forearms","lats"],
+    cues:["Deux serviettes enroulées sur la barre","Agrippe-les à pleine main","Tiens en restant gainé"],note:"Une prise épaisse et instable : la préhension travaille deux fois plus."},
+  crev:{id:"g_crev",n:"Curl inversé barre",s:3,r:[10,12],w:15,inc:2.5,mus:["forearms","biceps"],
+    cues:["Prise paumes vers le bas, largeur d'épaules","Coudes fixes, poignets alignés","Descente lente en 3 s"],note:"Le muscle du dessus de l'avant-bras, très sollicité en traction."},
+  fhold:{id:"g_fhold",n:"Tenue lourde (farmer hold)",s:3,r:[30,45],rs:5,ru:"s",w:26,inc:2,unit:"kg / main",mus:["forearms","traps"],
+    cues:["Haltères lourds le long du corps","Debout, grand, épaules basses","Serre fort jusqu'au bout du temps"],note:"La force de serrage pure. Monte la charge quand toutes les séries tiennent 45 s."},
+  hang1:{id:"g_hang1",n:"Suspension à un bras, alternée",s:3,r:[10,20],rs:2,ru:"s / bras",w:0,inc:0,bw:true,mus:["forearms","lats"],
+    cues:["Une main sur la barre, l'autre prête à reprendre","Épaule engagée, le corps ne tourne pas","Alterne les bras à chaque série"],note:"Prépare la traction à un bras et le front lever."},
+  pinch:{id:"g_pinch",n:"Pince disques",s:3,r:[20,30],rs:5,ru:"s",w:10,inc:2.5,unit:"kg (2 disques)",mus:["forearms"],
+    cues:["Deux disques face lisse vers l'extérieur","Pince-les entre le pouce et les doigts","Tiens debout, bras tendu"],note:"La force du pouce, souvent oubliée."},
   /* performance : mouvements polyarticulaires lourds */
   dipa:{id:"g_dipa",n:"Dips assistés à l'élastique",s:3,r:[6,10],w:20,inc:2.5,assist:true,mus:["pecs","triceps","delts"],
     cues:["Élastique tendu entre les barres, genoux dessus","Buste légèrement penché vers l'avant pour les pecs","Descends jusqu'à épaule au niveau du coude, pas plus bas"],note:"Le point de départ des dips. La progression, c'est moins d'aide."},
@@ -558,12 +579,14 @@ const GL={
         3:{pecsA:[GX.dcbp,GX.dcb,GX.dipl],pecsB:[GX.dih,GX.dch,GX.eel,GX.dips]}},
   jambes:{1:{jambes:[GX.sq,GX.fen,GX.ht,GX.mol]},2:{jambes:[GX.sq,GX.rdl,GX.bss,GX.mol]},3:{jambes:[GX.sq,GX.dl,GX.bss,GX.ht,GX.mol]}},
   epaules:{1:{epaules:[GX.dmh,GX.el,GX.yr,GX.oie,GX.shr]},2:{epaules:[GX.ohp,GX.el,GX.ell,GX.yr,GX.shr]},3:{epaules:[GX.ohp,GX.arn,GX.el,GX.oie,GX.shb]}},
+  avb:{1:{avb:[GX.hang,GX.wcf,GX.wce,GX.wrot]},2:{avb:[GX.thang,GX.crev,GX.wce,GX.fhold]},3:{avb:[GX.hang1,GX.pinch,GX.crev,GX.wce,GX.fhold]}},
   bras:{1:{bras:[GX.cm,GX.ci,GX.tpc,GX.etn]},2:{bras:[GX.cb,GX.cm,GX.cgb,GX.tpc]},3:{bras:[GX.cb,GX.ca,GX.cgb,GX.skb,GX.ps]}}
 };
 const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
 Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
 Object.values(GX).forEach(e=>{if(!e.g)e.unused=true;});
 const grpOfType=t=>t==null||t==="repos"?null:GT[t]?GT[t].g[0]:"dos";
+function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=GL.avb[(S.grp.avb||{ph:1}).ph].avb;return type==="force"?l.slice(0,2):l.slice(2,4);}
 function grpList(type){const t=GT[type];if(!t)return [];
   return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=GL[g][ph];return ss[g==="pecs"?type:g]||[];});}
 function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · hypertrophie";
@@ -586,7 +609,8 @@ function sessDone(d){const l=grpList(d.type);if(!l.length)return 0;return l.filt
 function grpWeek(pain){
   Object.keys(GL).forEach(g=>{
     const G=S.grp[g];
-    S.week.days.forEach(d=>{if(GT[d.type]&&GT[d.type].g.includes(g)&&sessDone(d)===1&&!pain)G.ses++;});
+    S.week.days.forEach(d=>{if(GT[d.type]&&GT[d.type].g.includes(g)&&sessDone(d)===1&&!pain)G.ses++;
+      if(g==="avb"&&!pain){const f=avbFinisher(d.type);if(f.length&&f.every(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}))G.ses++;}});
     if(G.ph<3&&G.ses>=8&&G.ups>=3){G.ph++;G.ses=0;G.ups=0;
       S.celebrate.push({date:monday(),type:"force",from:"Phase "+(G.ph-1),to:"Phase "+G.ph,ex:GROUPS[g].nom,msg:`${GROUPS[g].nom} : Phase ${G.ph} « ${GPH_NOM[G.ph]} » débloquée. De nouveaux exercices t'attendent.`});}
   });
@@ -643,7 +667,7 @@ function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({typ
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras","avb"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
 function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
@@ -1179,6 +1203,30 @@ DEMO.frontlever={n:"Front lever",muscle:"Grand dorsal, abdos et gainage complet"
    Onglet Comprendre : comment le corps se muscle
    ========================================================= */
 const LEARN=[
+["Le matériel pour bien te lancer",`
+<p>Tout le programme se fait à la maison. Voici ce qu'il faut, du plus indispensable au plus confortable.</p>
+<p><b>1. L'essentiel pour commencer</b></p>
+<ul><li><b>Une barre de traction solide</b>, murale de préférence. C'est le cœur du programme dos.</li>
+<li><b>Un banc réglable</b> (plat et incliné). Il sert au développé couché et incliné, au rowing appuyé, au split squat bulgare, au hip thrust et au step-up.</li>
+<li><b>Des haltères réglables.</b> Jusqu'à 25-30 kg par main pour démarrer, 40 kg et plus à terme pour les pecs et les jambes.</li>
+<li><b>Une barre et des disques.</b> Une barre de 20 kg et au moins 100 kg de disques au total pour progresser au développé couché, au squat et au soulevé de terre. Avec des colliers de serrage.</li>
+<li><b>Un lot d'élastiques</b> de plusieurs résistances (environ 5 à 40 kg). Ils servent à l'aide en tractions et en dips, au face pull, au pull-apart et au leg curl.</li></ul>
+<p><b>2. Pour la performance</b></p>
+<ul><li><b>Un rack ou des supports à squat avec sécurités.</b> Indispensable pour le squat et le développé couché lourds quand tu t'entraînes seul.</li>
+<li><b>Des barres à dips</b>, ou une station de dips.</li>
+<li><b>Un banc de tirage à poulie</b> (vertical et horizontal), pour le pull-over, les tirages, le curl et l'extension triceps à la poulie.</li>
+<li><b>Une ceinture de lest</b>, pour les tractions et dips lestés des Phases 2 et 3.</li></ul>
+<p><b>3. Le petit plus</b></p>
+<ul><li><b>De la magnésie</b> : la prise ne glisse plus, surtout en suspension.</li>
+<li><b>Un tapis de sol</b> pour le McGill, les ponts et le leg curl.</li>
+<li><b>Deux serviettes</b> pour la suspension serviette.</li>
+<li><b>Des chaussures plates</b> pour le squat et le soulevé de terre : la stabilité passe par les pieds.</li></ul>
+<table><tr><th>Il te manque…</th><th>Remplace par…</th></tr>
+<tr><td>Le rack</td><td>Goblet squat lourd et split squat bulgare ; développé couché aux haltères</td></tr>
+<tr><td>La poulie</td><td>Les élastiques : mêmes mouvements, tension différente</td></tr>
+<tr><td>Les barres à dips</td><td>Pompes en déficit, lestées avec un sac à dos</td></tr>
+<tr><td>La ceinture de lest</td><td>Un haltère tenu entre les pieds</td></tr></table>
+<div class="key">La sécurité d'abord : sécurités du rack réglées juste sous ta position basse, colliers sur la barre, et un sol protégé sous les poids.</div>`],
 ["Comment un muscle se construit",`
 <p>Un muscle grossit parce qu'il <b>s'adapte à une contrainte</b>. Quand tu tires fort sur la barre, les fibres subissent une forte <b>tension mécanique</b>. Le corps lit cette tension comme un signal : « ce n'était pas assez, renforce-toi ».</p>
 <p>Ensuite, pendant les 24 à 48 h qui suivent, il fabrique de nouvelles protéines musculaires (actine et myosine, les « moteurs » de la contraction). C'est la <b>synthèse protéique</b>. Le muscle se construit donc <b>pendant la récupération</b>, pas pendant la séance.</p>
@@ -1207,6 +1255,7 @@ const LEARN=[
 <ul><li>Les <b>bras</b> travaillent aussi pendant le dos (biceps) et les pecs (triceps), d'où une seule séance dédiée.</li>
 <li>Les <b>jambes</b> travaillent aussi en courant : une séance de musculation suffit pour les renforcer sans t'alourdir.</li>
 <li>Les tractions <b>Léger</b> peuvent se glisser un jour de pecs ou de jambes, en début de séance.</li>
+<li>Chaque séance de <b>dos</b> se termine par un finisher préhension (2 exercices d'avant-bras). Une séance « Grip » complète existe aussi si tu veux en faire plus.</li>
 <li>Le <b>McGill Big 3</b> termine chaque séance.</li></ul>
 <div class="key">Chaque groupe a ses 3 phases : Fondations, Progression, Maîtrise. La suivante s'ouvre après 8 séances complètes et 3 hausses de charge, sans douleur. Tu choisis le groupe dans l'onglet Semaine, puis la séance.</div>`],
 ["L'hypertrophie : grossir le muscle",`
@@ -1609,7 +1658,7 @@ function bodyPanel(){
     ${f&&B.length>1?`<p class="mute" style="font-size:12px;margin:0">Écarts depuis ta première mesure, le ${fmtLong(f.date)}.</p>`:""}</section>`;
 }
 /* ---------- planning de la semaine ---------- */
-const PLAN_OPTS=[["","—"],["force","Dos · Force"],["hyper","Dos · Hyper"],["leger","Dos · Léger"],["pecsA","Pecs · Force"],["pecsB","Pecs · Volume"],["jambes","Jambes"],["epaules","Épaules"],["bras","Bras"],["epbras","Épaules + bras"],["repos","Repos"]];
+const PLAN_OPTS=[["","—"],["force","Dos · Force"],["hyper","Dos · Hyper"],["leger","Dos · Léger"],["pecsA","Pecs · Force"],["pecsB","Pecs · Volume"],["jambes","Jambes"],["epaules","Épaules"],["bras","Bras"],["epbras","Épaules + bras"],["avb","Avant-bras"],["repos","Repos"]];
 const planName=t=>(PLAN_OPTS.find(o=>o[0]===t)||["",""])[1];
 function setPlan(i,v){S.plan[i]=v||null;save();render();}
 function planPanel(){
@@ -1655,7 +1704,7 @@ function radar(){
   const poly=G.map((g,i)=>P(i,R*Math.max(.06,vals[i]/mx)).join(",")).join(" ");
   return `<svg class="radar" viewBox="0 0 140 136">${ring(1)}${ring(.66)}${ring(.33)}${G.map((_,i)=>`<line x1="${c[0]}" y1="${c[1]}" x2="${P(i,R)[0]}" y2="${P(i,R)[1]}" stroke="#2A2430"/>`).join("")}
     <polygon points="${poly}" fill="rgba(224,38,58,.28)" stroke="#FF5A4E" stroke-width="1.8" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(224,38,58,.7))"/>
-    ${G.map((g,i)=>{const p=P(i,R*Math.max(.06,vals[i]/mx)),t=P(i,R+11);return `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${GROUPS[g].col}"/><text x="${t[0]}" y="${t[1]+3}" font-size="8" font-weight="700" fill="${GROUPS[g].col}" text-anchor="middle">${({dos:"Dos",pecs:"Pecs",jambes:"Jambes",epaules:"Épaules",bras:"Bras"})[g]}</text>`;}).join("")}</svg>`;
+    ${G.map((g,i)=>{const p=P(i,R*Math.max(.06,vals[i]/mx)),t=P(i,R+11);return `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${GROUPS[g].col}"/><text x="${t[0]}" y="${t[1]+3}" font-size="8" font-weight="700" fill="${GROUPS[g].col}" text-anchor="middle">${({dos:"Dos",pecs:"Pecs",jambes:"Jambes",epaules:"Épaules",bras:"Bras",avb:"Grip"})[g]}</text>`;}).join("")}</svg>`;
 }
 function quests(){
   const i=todayI(),d=S.week.days[i],t=d.type||S.plan[i];
@@ -1675,8 +1724,8 @@ function homeCard(){
     ${quests()}${heatBlock()}</section>`;
 }
 /* ---------- volume de la semaine sur la silhouette (touchable) ---------- */
-const MUS_G={pecs:"pecs",delts:"epaules",deltsR:"epaules",traps:"epaules",lats:"dos",biceps:"bras",triceps:"bras",forearms:"bras",quads:"jambes",glutes:"jambes",ischios:"jambes",calves:"jambes",abs:null};
-function weekSets(){const o={dos:0,pecs:0,jambes:0,epaules:0,bras:0};
+const MUS_G={pecs:"pecs",delts:"epaules",deltsR:"epaules",traps:"epaules",lats:"dos",biceps:"bras",triceps:"bras",forearms:"avb",quads:"jambes",glutes:"jambes",ischios:"jambes",calves:"jambes",abs:null};
+function weekSets(){const o={dos:0,pecs:0,jambes:0,epaules:0,bras:0,avb:0};
   S.week.days.forEach(d=>{const c=cluster(d.type);if(c)o.dos+=doneCount(d);const ex=d.ex||{};ALLEX.forEach(e=>{const a=ex[e.id];if(a)o[e.g||"dos"]+=a.filter(x=>x>0).length;});});return o;}
 function pickGroup(g){GSEL=g;if(TAB!=="semaine")go("semaine");else render();setTimeout(()=>{const el=document.querySelector(".panel .gchips");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},60);}
 function heatBlock(){
@@ -1702,7 +1751,7 @@ function flameCal(){
 function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
 /* ---------- mode séance plein écran ---------- */
 function focusItems(d){const it=[];if(cluster(d.type))it.push({k:"cluster"});
-  const l=[...(EXOS[d.type]||(GT[d.type]?grpList(d.type):[])),...p2List(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
+  const l=[...(EXOS[d.type]||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i};document.body.classList.add("focusing");renderFocus();}
@@ -1748,6 +1797,7 @@ const ICON={
   check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`
 };
 Object.assign(ICON,{
+  avb:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6c0 4-3 7-7 7s-6-2-7-5l-2-4a1.5 1.5 0 012.5-1.5L7 13"/></svg>`,
   pecsA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h18M6 6v6M18 6v6M9 9v8M15 9v8"/></svg>`,
   pecsB:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c3 0 5 2 8 2s5-2 8-2v5c0 4-4 7-8 7s-8-3-8-7z"/></svg>`,
   jambes:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l-1 8 3 5-1 5h5M14 3l1 7"/></svg>`,
@@ -1838,13 +1888,14 @@ function closeBurst(){document.getElementById("overlay").innerHTML="";if(S.celeb
    ========================================================= */
 
 function exSection(d){
-  const list0=EXOS[d.type]||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),list=[...list0,...p2l];
+  const list0=EXOS[d.type]||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),fin=avbFinisher(d.type),list=[...list0,...p2l,...fin];
   const col=COLORS[d.type],onInk="#0D0B10";
   const doneEx=list.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length;
   let h=`<div class="exhead"><h2>${sessTitle(d.type)}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
     <p class="mute" style="margin:0;font-size:13px">Touche une série : réussie au haut de la fourchette. Retouche pour baisser d'une rep.</p>`;
   list.forEach((e,ix)=>{
     if(p2l.length&&ix===list0.length)h+=p2Head();
+    if(fin.length&&ix===list0.length+p2l.length)h+=`<div class="exhead"><h2 style="color:${GROUPS.avb.col}">Finisher préhension</h2><span class="mute" style="font-size:13px">Avant-bras · Phase ${S.grp.avb.ph}</span></div><p class="mute" style="margin:0;font-size:13px">Deux exercices courts pour la prise : c'est elle qui lâche souvent en premier sur la barre.</p>`;
     const a=(d.ex||{})[e.id]||[];const ready=exReady(e,a);
     const nw=nextW(e);
     h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}${p3Deload()&&(e.p2||e.p3)?` · <b style="color:#3FA796">allègement : ${Math.ceil(e.s/2)} séries</b>`:""}</div>${e.demo?`<button class="seebtn" onclick="seeDemo('${e.demo}')">▶ Voir le mouvement</button>`:""}</div>
@@ -2014,7 +2065,7 @@ if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-18";
+const APP_VERSION="2026-12-03-19";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
