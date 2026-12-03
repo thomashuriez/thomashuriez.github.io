@@ -14,7 +14,7 @@ Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 8. **Accès privé :** l'app est verrouillée par un code (empreinte `LOCK_H` dans index.html). Ne jamais retirer, contourner ni affaiblir ce verrou, et ne jamais écrire le code en clair dans le dépôt. Pour tester, définir `localStorage["eveil-acces"]` à la valeur de `LOCK_H` avant de charger la page.
 
 ## Avis des utilisateurs
-Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@gmail.com avec un objet qui commence par `[Avis Éveil]` (anciennement `[Avis Tractions]`).
+Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas@gmail.com avec un objet qui commence par `[Avis Éveil]` (anciennement `[Avis Tractions]`).
 
 ## Historique
 - 2026-12-02 : tractions en clusters, Dos A/B, personnage Kael, onglets Semaine / Progrès / Mouvements.

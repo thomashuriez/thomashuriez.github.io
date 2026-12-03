@@ -1863,7 +1863,7 @@ function exTempo(e){
   return `<div class="extempo">${tempoBar2(segs,lab)}</div>`;
 }
 /* ---------- avis des utilisateurs (par mail) ---------- */
-const FB_MAIL="huriezthomas@gmail.com";let FB={note:0,type:"Idée",txt:""};
+const FB_MAIL="huriez.thomas@gmail.com";let FB={note:0,type:"Idée",txt:""};
 function fbPanel(){
   return `<section class="panel" id="avis"><h2>Ton avis</h2>
     <p class="mute" style="margin:2px 0 6px;font-size:13px">Un bug, une idée, une envie ? Ton message part par mail au créateur de l'app, qui s'en sert pour l'améliorer.</p>
@@ -2966,7 +2966,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-35";
+const APP_VERSION="2026-12-03-36";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
