@@ -366,10 +366,10 @@ const P3X={
    ========================================================= */
 const GROUPS={
   dos:{nom:"Dos",col:"#E0263A"},
-  pecs:{nom:"Pectoraux",col:"#FF8A3D",note:"Épaule ou coude qui tire : passe aux haltères, garde 1 à 2 reps en réserve."},
-  jambes:{nom:"Jambes",col:"#3FA796",note:"Genou qui tire : réduis l'amplitude et la charge. Si ça persiste, parles-en à un kiné."},
-  epaules:{nom:"Épaules",col:"#5B8DEF",note:"Priorité au deltoïde latéral pour le V. Les trapèzes hauts restent volontairement légers."},
-  bras:{nom:"Bras",col:"#C46BFF",note:"Coude sensible : charges modérées, descente lente, jamais à l'échec. Stoppe au moindre signal."}
+  pecs:{nom:"Pectoraux",col:"#FF8A3D",note:"Dips : descends jusqu'à épaule au niveau du coude, pas plus bas. Épaule ou coude qui tire : version assistée ou haltères, et 2 reps en réserve."},
+  jambes:{nom:"Jambes",col:"#3FA796",note:"Squat et soulevé de terre : la technique avant la charge, dos neutre, gainage, toujours 2 reps en réserve, sécurités du rack réglées. Genou ou dos qui tire : baisse la charge, et parles-en à un kiné si ça persiste."},
+  epaules:{nom:"Épaules",col:"#5B8DEF",note:"Force (développé militaire), largeur (deltoïde latéral) et santé des épaules (arrière d'épaule, trapèzes)."},
+  bras:{nom:"Bras",col:"#C46BFF",note:"Barre pour la force, haltères et poulie pour le volume. Coude qui tire : baisse la charge, descente lente, et passe aux prises neutres."}
 };
 const GT={
   pecsA:{g:["pecs"],k:"pecsA",nom:"Force",title:"Pectoraux · force",rest:120},
@@ -440,8 +440,31 @@ const GX={
     cues:["Poitrine appuyée sur le banc incliné","Monte les bras en Y, pouces vers le ciel","Abaisse et serre les omoplates"],note:"Trapèzes inférieurs : posture et épaules en bonne santé."},
   oie:{id:"g_oie",n:"Oiseau à l'élastique (pull-apart)",s:3,r:[15,20],w:10,inc:1,unit:"kg (élastique)",mus:["deltsR","traps"],
     cues:["Élastique tenu devant toi, bras tendus","Écarte jusqu'à toucher la poitrine","Retour lent"],note:"Arrière d'épaule et milieu du dos."},
-  shr:{id:"g_shr",n:"Haussements d'épaules haltères",s:2,r:[12,15],w:24,inc:2,unit:"kg / main",mus:["traps"],
-    cues:["Bras tendus le long du corps","Monte les épaules vers les oreilles","Tiens 1 s, redescends lentement"],note:"Volontairement 2 séries seulement : on veut un dos en V, pas des trapèzes hauts massifs."},
+  shr:{id:"g_shr",n:"Haussements d'épaules haltères",s:3,r:[12,15],w:24,inc:2,unit:"kg / main",mus:["traps"],
+    cues:["Bras tendus le long du corps","Monte les épaules vers les oreilles","Tiens 1 s, redescends lentement"],note:"Trapèzes hauts : ils stabilisent les épaules sous les charges lourdes."},
+  /* performance : mouvements polyarticulaires lourds */
+  dipa:{id:"g_dipa",n:"Dips assistés à l'élastique",s:3,r:[6,10],w:20,inc:2.5,assist:true,mus:["pecs","triceps","delts"],
+    cues:["Élastique tendu entre les barres, genoux dessus","Buste légèrement penché vers l'avant pour les pecs","Descends jusqu'à épaule au niveau du coude, pas plus bas"],note:"Le point de départ des dips. La progression, c'est moins d'aide."},
+  dips:{id:"g_dips",n:"Dips",s:3,r:[6,10],w:0,inc:0,bw:true,mus:["pecs","triceps","delts"],
+    cues:["Épaules basses, poitrine ouverte","Descente contrôlée en 2 s","Remonte jusqu'aux bras tendus sans verrouiller brutalement"],note:"Un des meilleurs exercices de poussée au poids du corps."},
+  dipl:{id:"g_dipl",n:"Dips lestés",s:4,r:[5,8],w:2.5,inc:1.25,unit:"kg de lest",mus:["pecs","triceps","delts"],tempo:[[2,1,0],[.5,0,0],[1,0,1]],tlab:["Descente","Bas","Poussée"],
+    cues:["Lest à la ceinture ou haltère entre les pieds","Même amplitude qu'au poids du corps","Garde 2 reps en réserve"],note:"Pour la force pure en poussée. Progression lente, par 1,25 kg."},
+  sq:{id:"g_sq",n:"Squat barre",s:4,r:[5,8],w:50,inc:2.5,mus:["quads","glutes","ischios"],tempo:[[2,1,0],[.5,0,0],[1,0,1]],tlab:["Descente","Bas","Montée"],
+    cues:["Barre sur les trapèzes, sortie du rack en 2 pas","Inspire, gaine fort, descends au moins à la parallèle","Genoux dans l'axe des pieds, remonte en poussant le sol"],note:"Le roi de la force des jambes. Toujours dans le rack, sécurités réglées juste sous la position basse."},
+  rdl:{id:"g_rdl",n:"Soulevé de terre roumain barre",s:3,r:[8,10],w:50,inc:2.5,mus:["ischios","glutes"],
+    cues:["Jambes presque tendues, barre contre les cuisses","Pousse les fesses en arrière, dos plat","Descends jusqu'à l'étirement des ischios, pas plus"],note:"La charnière de hanche : ischios et fessiers, dos neutre du début à la fin."},
+  dl:{id:"g_dl",n:"Soulevé de terre",s:4,r:[3,5],w:70,inc:2.5,mus:["ischios","glutes","lats","traps","forearms"],tempo:[[1.5,0,1],[.5,1,1],[2,1,0]],tlab:["Montée","Verrouillage","Descente"],
+    cues:["Barre au-dessus du milieu du pied, tibias contre la barre","Dos plat, poitrine haute, gaine avant de tirer","Pousse le sol, hanches et épaules montent ensemble"],note:"Le mouvement le plus complet. Chaque rep repart du sol, jamais à l'échec."},
+  ohp:{id:"g_ohp",n:"Développé militaire barre debout",s:4,r:[5,6],w:40,inc:2.5,mus:["delts","triceps","traps"],
+    cues:["Barre sur le haut des pecs, sortie du rack","Fessiers et abdos serrés, pas de cambrure","Passe la tête sous la barre en haut"],note:"La référence de la force des épaules."},
+  shb:{id:"g_shb",n:"Haussements d'épaules barre",s:3,r:[8,12],w:60,inc:2.5,mus:["traps","forearms"],
+    cues:["Barre tenue devant, bras tendus","Monte les épaules droit vers les oreilles","Tiens 1 s en haut"],note:"Trapèzes hauts : stabilité des épaules et du cou sous charge lourde."},
+  cb:{id:"g_cb",n:"Curl barre",s:3,r:[8,10],w:25,inc:2.5,mus:["biceps","forearms"],
+    cues:["Prise largeur d'épaules, coudes fixes","Monte sans balancer le buste","Descends en 3 s"],note:"Le curl qui permet de charger le plus."},
+  cgb:{id:"g_cgb",n:"Développé couché prise serrée",s:3,r:[6,8],w:60,inc:2.5,mus:["triceps","pecs"],
+    cues:["Mains à largeur d'épaules","Coudes près du corps à la descente","Barre vers le bas du sternum"],note:"Le meilleur exercice de force pour les triceps, et il fait progresser ton développé couché."},
+  skb:{id:"g_skb",n:"Barre au front",s:3,r:[8,10],w:20,inc:2.5,mus:["triceps"],
+    cues:["Allongé, barre au-dessus du front","Plie seulement les coudes, ils restent fixes","Remonte jusqu'aux bras tendus"],note:"Charge modérée, descente lente : le coude doit rester confortable."},
   /* bras */
   cm:{id:"g_cm",n:"Curl marteau",s:3,r:[10,12],w:12,inc:1,unit:"kg / main",mus:["biceps","forearms"],
     cues:["Paumes face à face, coudes collés au corps","Monte sans balancer le buste","Descends en 3 s"],note:"La prise neutre est la plus douce pour les coudes."},
@@ -461,12 +484,12 @@ const GX={
     cues:["Mains à largeur d'épaules","Coudes frôlant le corps","Corps gainé du début à la fin"],note:"Triceps au poids du corps."}
 };
 const GL={
-  pecs:{1:{pecsA:[GX.dcb,GX.dch,GX.ehi],pecsB:[GX.dih,GX.dchl,GX.eh,GX.pomp]},
-        2:{pecsA:[GX.dcb,GX.dcbp,GX.dch],pecsB:[GX.dih,GX.eel,GX.ehi,GX.pompd]},
-        3:{pecsA:[GX.dcbp,GX.dcb,GX.dih],pecsB:[GX.dch,GX.eel,GX.eh,GX.pompd]}},
-  jambes:{1:{jambes:[GX.gob,GX.fen,GX.ht,GX.mol]},2:{jambes:[GX.bss,GX.gobt,GX.htu,GX.pbi,GX.mol]},3:{jambes:[GX.bss,GX.step,GX.ht,GX.lce,GX.mol]}},
-  epaules:{1:{epaules:[GX.dmh,GX.el,GX.yr,GX.oie]},2:{epaules:[GX.arn,GX.el,GX.ell,GX.yr,GX.shr]},3:{epaules:[GX.dmh,GX.ell,GX.el,GX.oie,GX.shr]}},
-  bras:{1:{bras:[GX.cm,GX.ci,GX.tpc,GX.etn]},2:{bras:[GX.cpb,GX.cm,GX.tpc,GX.kbe]},3:{bras:[GX.ca,GX.cm,GX.etn,GX.tpc,GX.ps]}}
+  pecs:{1:{pecsA:[GX.dcb,GX.dch,GX.ehi],pecsB:[GX.dih,GX.dipa,GX.eh,GX.pomp]},
+        2:{pecsA:[GX.dcb,GX.dcbp,GX.dch],pecsB:[GX.dih,GX.dips,GX.eel,GX.pompd]},
+        3:{pecsA:[GX.dcbp,GX.dcb,GX.dipl],pecsB:[GX.dih,GX.dch,GX.eel,GX.dips]}},
+  jambes:{1:{jambes:[GX.sq,GX.fen,GX.ht,GX.mol]},2:{jambes:[GX.sq,GX.rdl,GX.bss,GX.mol]},3:{jambes:[GX.sq,GX.dl,GX.bss,GX.ht,GX.mol]}},
+  epaules:{1:{epaules:[GX.dmh,GX.el,GX.yr,GX.oie,GX.shr]},2:{epaules:[GX.ohp,GX.el,GX.ell,GX.yr,GX.shr]},3:{epaules:[GX.ohp,GX.arn,GX.el,GX.oie,GX.shb]}},
+  bras:{1:{bras:[GX.cm,GX.ci,GX.tpc,GX.etn]},2:{bras:[GX.cb,GX.cm,GX.cgb,GX.tpc]},3:{bras:[GX.cb,GX.ca,GX.cgb,GX.skb,GX.ps]}}
 };
 const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
 Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
@@ -1686,7 +1709,7 @@ if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-15";
+const APP_VERSION="2026-12-03-16";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
