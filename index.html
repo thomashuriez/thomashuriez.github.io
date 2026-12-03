@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Éveil">
 <meta name="theme-color" content="#0D0B10">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=kael2">
 <link rel="icon" href="apple-touch-icon.png?v=kael2">
 <link rel="manifest" href="manifest.json">
@@ -488,6 +489,16 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .goalc{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(13,11,16,.55);border:1px solid rgba(242,193,78,.35)}
 .goalc b{display:block;font-size:14.5px;color:#F2C14E;margin-bottom:3px}.goalc span{display:block;font-size:12.5px;color:#E6DFD2;line-height:1.4;margin-top:3px}
 .rt .vbtn{width:36px;height:36px;border-radius:50%;background:var(--ink3);font-size:16px}
+
+#lock .lock{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(80% 50% at 50% 20%,rgba(224,38,58,.3),transparent 60%),#0D0B10}
+#lock.out{transition:opacity .3s;opacity:0}
+.lk1{font-family:var(--display);font-size:44px;letter-spacing:.06em;background:linear-gradient(180deg,#FFF1C2,#F2C14E 55%,#B8862A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(242,193,78,.5))}
+.lk2{font-size:12px;letter-spacing:.3em;font-weight:700;color:#FFB3A8;margin-top:2px}
+#lock p{color:var(--steel);margin:18px 0 14px}
+.lkdots{display:flex;gap:14px;margin-bottom:28px}.lkdots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #5A5262}.lkdots i.on{background:#F2C14E;box-shadow:0 0 10px rgba(242,193,78,.7)}
+.lkdots.bad{animation:bhit .5s}.lkdots.bad i{background:#D7263D!important;box-shadow:none}
+.lkpad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}.lkpad button{width:76px;height:76px;border-radius:50%;background:var(--ink3);font-size:28px;font-family:var(--display);box-shadow:inset 0 0 0 1px var(--line)}
+.lkpad button:active{background:#2E2734}
 </style>
 </head>
 <body>
@@ -2780,7 +2791,7 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?profilePanel()+modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="obOpen()">Relancer le guide de démarrage</button>`+fbPanel():"");}
+function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?profilePanel()+modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:8px" onclick="obOpen()">Relancer le guide de démarrage</button><button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel():"");}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -2870,11 +2881,31 @@ function render(){
 
 document.getElementById("heroimg").src=IMG.hero;
 if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<3*864e5){S.week.start=monday();save();}
-maybeOnboard();
-if(S.week.start!==monday())nextWeek();else render();
+
+/* ---------- accès privé : verrou par code ---------- */
+const LOCK_H="877d2cf5dd4157fdca3d7f2474ea636fe4db626169653f4666a6bd85a8d53bd2";
+const unlocked=()=>{try{return localStorage.getItem("eveil-acces")===LOCK_H;}catch(e){return false;}};
+let LK="";
+async function lkHash(c){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("eveil:"+c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function lockScreen(){
+  let o=document.getElementById("lock");if(!o){o=document.createElement("div");o.id="lock";document.body.appendChild(o);}
+  o.innerHTML=`<div class="lock"><div class="lk1">ÉVEIL</div><div class="lk2">Accès privé</div><p>Entre ton code d'accès.</p>
+    <div class="lkdots">${[0,1,2,3,4,5].map(i=>`<i class="${i<LK.length?"on":""}"></i>`).join("")}</div>
+    <div class="lkpad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>k===""?"<span></span>":`<button onclick="lkKey('${k}')">${k}</button>`).join("")}</div></div>`;
+}
+async function lkKey(k){
+  if(k==="⌫")LK=LK.slice(0,-1);else if(LK.length<6)LK+=k;
+  if(navigator.vibrate)navigator.vibrate(8);lockScreen();
+  if(LK.length===6){const ok=(await lkHash(LK))===LOCK_H;
+    if(ok){try{localStorage.setItem("eveil-acces",LOCK_H);}catch(e){}const o=document.getElementById("lock");o.classList.add("out");setTimeout(()=>{o.remove();boot();},300);}
+    else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
+}
+function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
+function boot(){maybeOnboard();if(S.week.start!==monday())nextWeek();else render();}
+if(unlocked())boot();else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-31";
+const APP_VERSION="2026-12-03-32";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

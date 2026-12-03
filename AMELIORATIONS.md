@@ -11,6 +11,7 @@ Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 5. Textes en français, ton chaleureux, tutoiement, sans jargon inutile.
 6. Pas de nouvelle dépendance externe ni de service payant. Un nouveau média va dans `assets/` et dans la liste MEDIA de `sw.js` ; si un média existant change, changer son nom de fichier.
 7. Noter chaque changement ci-dessous (date, quoi, pourquoi).
+8. **Accès privé :** l'app est verrouillée par un code (empreinte `LOCK_H` dans index.html). Ne jamais retirer, contourner ni affaiblir ce verrou, et ne jamais écrire le code en clair dans le dépôt. Pour tester, définir `localStorage["eveil-acces"]` à la valeur de `LOCK_H` avant de charger la page.
 
 ## Avis des utilisateurs
 Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@gmail.com avec un objet qui commence par `[Avis Éveil]` (anciennement `[Avis Tractions]`).
@@ -33,3 +34,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@
 - 2026-12-03 : mode Élastiques (Progrès > Programme et guide de démarrage) : programme complet aux bandes pour chaque groupe avec 3 phases, dos aux élastiques, consignes adaptées ; fiche « S'entraîner avec des élastiques » (types de bandes, kit de départ, bandes par groupe, sécurité).
 - 2026-12-03 : profil au démarrage (sexe, âge, objectif parmi 5) qui adapte charges de départ, semaine conseillée, conseils, fiches recommandées et affichage simplifié ; carte « Mon profil » ; lecture à voix haute (fiches, consignes des exercices, routines, mode séance) et guidage vocal des routines.
 - 2026-12-03 : contrôle qualité complet ; confirmation avant de changer une séance qui contient déjà des séries ; séance dos sans tractions quand il n'y a pas de barre de traction.
+- 2026-12-03 : accès privé (écran de verrouillage par code à 6 chiffres, retenu par appareil, bouton pour reverrouiller), non référencé par les moteurs de recherche (balise noindex, robots.txt).
