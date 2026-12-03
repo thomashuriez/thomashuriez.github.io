@@ -270,6 +270,7 @@ const TEMPO = {
    assist = charge d'aide (élastique) qui diminue quand tu progresses */
 const EXOS={
   force:[
+    {id:"tsa",n:"Tractions scapulaires (échauffement)",s:2,r:[8,10],w:0,inc:0,bw:true,demo:"scapula",note:"Bras tendus, abaisse les omoplates sans plier les coudes. Juste avant tes tractions."},
     {id:"tvn",n:"Tirage vertical prise neutre",s:4,r:[6,8],w:55,inc:2.5,note:"Barre V, tire vers le haut de la poitrine."},
     {id:"tvl",n:"Tirage vertical prise large",s:3,r:[6,8],w:45,inc:2.5,note:"Coudes vers les hanches, étirement complet en haut."},
     {id:"rb",n:"Rowing banc",s:3,r:[8,10],w:17.5,inc:2.5,demo:"rowing",note:"Buste appuyé, dos neutre, omoplates serrées en fin de mouvement."},
@@ -278,6 +279,7 @@ const EXOS={
     {id:"fp",n:"Face pull à l'élastique",s:3,r:[12,15],w:10,inc:1,adj:true,unit:"kg (élastique)",demo:"facepull",note:"Tire vers le front, coudes hauts et ouverts, épaules basses."}
   ],
   hyper:[
+    {id:"tsb",n:"Tractions scapulaires",s:3,r:[6,8],w:0,inc:0,bw:true,demo:"scapula",note:"2 s de maintien épaules basses à chaque rep. Juste avant tes tractions."},
     {id:"tpe",n:"Tractions pronation à l'élastique",s:3,r:[8,12],w:15,inc:2.5,assist:true,note:"3 s de descente. La progression, c'est moins d'aide."},
     {id:"tvnh",n:"Tirage vertical prise neutre",s:3,r:[10,12],w:45,inc:2.5,note:"3 s de descente, 1 s étiré en haut."},
     {id:"th",n:"Tirage horizontal",s:3,r:[12,15],w:30,inc:2.5,adj:true,note:"Serre les omoplates sans hausser les épaules."},
@@ -363,7 +365,7 @@ function nextWeek(){
     const last=days[days.length-1].ex[e.id];
     const vol=days.reduce((a,d)=>a+d.ex[e.id].reduce((b,x)=>b+(x||0),0),0);
     (S.exHist[e.id]=S.exHist[e.id]||[]).push({date:S.week.start,w:S.w[e.id],vol});
-    if(!pain&&exReady(e,last)){
+    if(!pain&&!e.bw&&exReady(e,last)){
       const nw=e.assist?Math.max(0,S.w[e.id]-e.inc):S.w[e.id]+e.inc;
       const b={date:monday(),type:days[0].type,from:fmtW(S.w[e.id])+" kg",to:fmtW(nw)+" kg",ex:e.n};
       S.w[e.id]=nw;S.badges.push(b);S.celebrate.push(b);
@@ -505,6 +507,26 @@ function headS(c,dir){
 const dbSide=(c,far)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="5.6" fill="${far?"#1C1720":PAD}" stroke="${far?"#4A4452":EQ}" stroke-width="1.5"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="1.6" fill="${EQ}"/>`;
 
 const DEMO={
+  scapula:{n:"Tractions scapulaires",muscle:"Trapèzes inférieurs : abaissement des omoplates",
+    cues:["Suspendu bras tendus, coudes jamais pliés","Abaisse les épaules loin des oreilles, la poitrine s'ouvre","Tiens 2 s, puis relâche doucement"],
+    tempo:[[1,0,1],[2,1,1],[1.5,1,0],[.8,0,0]],lab:["Abaisse","Maintien","Relâche","Suspension"],
+    draw(p,t,id){
+      const cx=60,sy=lp(63,57,p),hy=lp(sy-8,sy-19,p),hL=[43,24],hR=[77,24],hip=sy+40;
+      let s=ln([[8,24],[112,24]],5,"#B9B2C2")+ln([[8,24],[112,24]],1.2,"#F1EBDD",.6);
+      [[cx-6,-1],[cx+6,1]].forEach(([x,m])=>{const k=[x+m*1.5,hip+21],a=[x+m*.5,hip+41];
+        s+=ln([[x,hip-2],k,a],12,"#3B2B38")+ln([[x,hip-2],k,a],10,PANT);});
+      s+=`<path d="M${cx-15},${sy-2} L${cx+15},${sy-2} L${cx+9},${hip} L${cx-9},${hip}Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="4" stroke-linejoin="round"/>`;
+      s+=`<path d="M${cx-16},${sy} L${cx-4},${hy+4} L${cx+4},${hy+4} L${cx+16},${sy}Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="3" stroke-linejoin="round"/>`;
+      s+=ln([[cx-7,sy+8],[cx+7,sy+8]],1.2,SKIN2,.7)+`<rect x="${cx-11}" y="${hip-6}" width="22" height="7" rx="2" fill="#B3121F"/>`;
+      s+=glow(id,[cx-12,sy+8],p,12)+glow(id,[cx+12,sy+8],p,12);
+      s+=`<circle cx="${cx}" cy="${hy-2.4}" r="7.6" fill="${HAIR}"/><circle cx="${cx}" cy="${hy+.6}" r="6.5" fill="${SKIN}"/>`;
+      s+=`<path d="M${cx-7},${hy-5} l-3,-6 l5,3 l2,-6 l3,6 l3,-6 l2,6 l5,-3 l-3,6z" fill="${HAIR}"/>`;
+      s+=armS([cx-15,sy],lpP([cx-15,sy],hL,.5),hL)+armS([cx+15,sy],lpP([cx+15,sy],hR,.5),hR);
+      [hL,hR].forEach(h=>s+=`<circle cx="${h[0]}" cy="${h[1]}" r="4" fill="${SKIN}"/>`);
+      const o=Math.min(1,p*1.6);
+      [cx-27,cx+27].forEach(x=>s+=`<path d="M${x},${sy-16} l0,10 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5" fill="none" stroke="#FFB3A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="${o.toFixed(2)}"/>`);
+      return s;
+    }},
   rowing:{n:"Rowing buste appuyé",muscle:"Milieu du dos : rhomboïdes, trapèzes moyens",
     cues:["Ventre collé au banc incliné","Tire les coudes vers les hanches","Serre les omoplates 1 s en haut"],
     tempo:[[1,0,1],[1,1,1],[3,1,0],[.6,0,0]],lab:["Tirage","Contraction","Retour lent","Bras tendus"],
@@ -548,20 +570,21 @@ const DEMO={
       return s;
     }},
   oiseau:{n:"Oiseau couché sur banc incliné",muscle:"Arrière d'épaule et trapèzes inférieurs",
-    cues:["Poitrine sur le banc, vue de face ici","Bras légèrement fléchis, ouvre sur les côtés","Pas de haussement d'épaules"],
+    cues:["Poitrine sur le banc incliné, comme pour le rowing","Bras presque tendus : ils s'ouvrent sur les côtés (vers toi sur l'animation)","Monte jusqu'à l'horizontale, épaules basses"],
     tempo:[[1.2,0,1],[.8,1,1],[2.5,1,0],[.6,0,0]],lab:["Ouverture","Contraction","Retour lent","Bras en bas"],
     draw(p,t,id){
-      let s=floor+`<rect x="43" y="50" width="34" height="74" rx="5" fill="${PAD}" stroke="#5A5262" stroke-width="1.2"/>`+ln([[49,124],[44,142]],3,EQ)+ln([[71,124],[76,142]],3,EQ);
-      s+=ln([[53,104],[51,123],[49,141]],12.5,"#3B2B38")+ln([[53,104],[51,123],[49,141]],10.5,PANT)+ln([[67,104],[69,123],[71,141]],12.5,"#3B2B38")+ln([[67,104],[69,123],[71,141]],10.5,PANT);
-      s+=`<path d="M41,67 L79,67 L70,106 L50,106Z" fill="${SKIN}" stroke="${SKIN}" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="99" width="24" height="7" rx="2" fill="#B3121F"/>`;
-      s+=`<circle cx="60" cy="54.5" r="7.6" fill="${HAIR}"/><circle cx="60" cy="58" r="6.5" fill="${SKIN}"/>`;
-      s+=glow(id,[43,68],p,12)+glow(id,[77,68],p,12);
-      const a=lp(90,170,p);
-      [[42,68,1],[78,68,-1]].forEach(([x,y,m])=>{
-        const A1=(m>0?a:180-a)*Math.PI/180,A2=(m>0?a-12:192-a)*Math.PI/180;
-        const e=[x+19*Math.cos(A1),y+19*Math.sin(A1)],h=[e[0]+18*Math.cos(A2),e[1]+18*Math.sin(A2)];
-        s+=armS([x,y],e,h)+dbSide(h);
-      });
+      const sh=[40,70],hip=[74,92],hd=[31,60],sh2=[44,67],L=37;
+      const A=lp(0,82,p)*Math.PI/180,c=Math.cos(A),sn=Math.sin(A),z=1+.5*sn,z2=1-.35*sn;
+      const h1=[sh[0]+13*sn,sh[1]+L*c+5*sn],e1=lpP(sh,h1,.5);e1[0]+=2;
+      const h2=[sh2[0]-4*sn,sh2[1]+L*c*.92-3*sn],e2=lpP(sh2,h2,.5);
+      let s=floor+ln([[56,96],[56,142]],3,EQ)+ln([[40,142],[84,142]],3,EQ);
+      s+=`<path d="M40,107 A22,38 0 0 0 ${sh[0]+13},${sh[1]+5}" fill="none" stroke="#FFB3A8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".55"/>`;
+      s+=legS(hip,[92,113],[101,140],1,true)+ln([sh2,e2,h2],6.5*z2,SKIN2)+`<circle cx="${h2[0].toFixed(1)}" cy="${h2[1].toFixed(1)}" r="${(5.6*z2).toFixed(1)}" fill="#1C1720" stroke="#4A4452" stroke-width="1.5"/>`;
+      s+=ln([[34,80],[77,107]],8,PAD)+ln([[34,80],[77,107]],1.4,"#5A5262",.9);
+      s+=legS(hip,[88,113],[96,140],1)+torsoS(hip,sh)+headS(hd,-1)+glow(id,[43,66],p,12);
+      const wb=lpP(e1,h1,.72);
+      s+=ln([sh,e1,h1],7.5*Math.min(z,1.3),SKIN)+`<circle cx="${wb[0].toFixed(1)}" cy="${wb[1].toFixed(1)}" r="${(3.5*z).toFixed(1)}" fill="#1A0F14"/>`;
+      s+=`<circle cx="${h1[0].toFixed(1)}" cy="${h1[1].toFixed(1)}" r="${(5.6*z).toFixed(1)}" fill="${PAD}" stroke="${EQ}" stroke-width="1.5"/><circle cx="${h1[0].toFixed(1)}" cy="${h1[1].toFixed(1)}" r="${(1.6*z).toFixed(1)}" fill="${EQ}"/>`;
       return s;
     }},
   farmer:{n:"Farmer walk",muscle:"Préhension, avant-bras et gainage du tronc",
@@ -609,7 +632,7 @@ function demoCards(){
   return `<div class="exhead"><h2>Exercices complémentaires</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Toujours après les tractions. La zone rouge montre le muscle qui travaille.</p>`+
     Object.keys(DEMO).map(k=>{const d=DEMO[k],e=ALLEX.find(x=>x.demo===k),inA=e&&EXOS.force.includes(e),col=inA?COLORS.force:COLORS.hyper;
       return `<section class="move" id="card_${k}">${demoBox(k,col)}<div><h2 style="color:${col};font-size:17px">${d.n}</h2>
-        <div class="mute" style="font-size:13px">${e?`${inA?"Dos A":"Dos B"} · ${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}`:""}</div>
+        <div class="mute" style="font-size:13px">${ALLEX.filter(x=>x.demo===k).map(x=>`${EXOS.force.includes(x)?"Dos A":"Dos B"} · ${x.s} × ${x.r[0]}-${x.r[1]} ${x.ru||"reps"}`).join("<br>")}</div>
         <span class="musc">${d.muscle}</span><ul>${d.cues.map(x=>`<li>${x}</li>`).join("")}</ul></div>${d.tempo?tempoBar2(d.tempo,d.lab):""}</section>`;}).join("");
 }
 
@@ -749,14 +772,14 @@ function exSection(d){
     const a=(d.ex||{})[e.id]||[];const ready=exReady(e,a);
     const nw=e.assist?Math.max(0,S.w[e.id]-e.inc):S.w[e.id]+e.inc;
     h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}</div>${e.demo?`<button class="seebtn" onclick="seeDemo('${e.demo}')">▶ Voir le mouvement</button>`:""}</div>
-      <div class="stepper"><button onclick="stepW('${e.id}',-1)" aria-label="Moins lourd">−</button>
+      ${e.bw?`<div class="stepper"><div class="w" style="font-size:13px;padding:5px 4px">Corps<small>sans charge</small></div></div>`:`<div class="stepper"><button onclick="stepW('${e.id}',-1)" aria-label="Moins lourd">−</button>
       <div class="w">${fmtW(S.w[e.id])}<small>${e.assist?"kg d'aide":e.unit||"kg"}</small></div>
-      <button onclick="stepW('${e.id}',1)" aria-label="Plus lourd">+</button></div></div>
+      <button onclick="stepW('${e.id}',1)" aria-label="Plus lourd">+</button></div>`}</div>
       <div class="exsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];
         const cls=v==null?"":v===0?"fail":v>=e.r[1]?"mx":"mid";
         const st=v==null?"":v===0?"":v>=e.r[1]?`background:${col};color:${onInk};box-shadow:0 0 14px ${col}55`:`background:${col}33`;
         return `<button class="exset ${cls}" style="${st}" onclick="cycleSet('${e.id}',${k})" aria-label="Série ${k+1}">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
-      <div class="exnote ${ready?"up":""}">${ready?`Toutes les séries au max : ${fmtW(nw)} ${e.assist?"kg d'aide":"kg"} la semaine prochaine.`:(e.adj&&!S.wset[e.id]?"Charge à ajuster avec les − et +. ":"")+e.note}</div></div>`;
+      <div class="exnote ${ready?"up":""}">${ready?(e.bw?"Toutes les séries au max. Garde la qualité du mouvement.":`Toutes les séries au max : ${fmtW(nw)} ${e.assist?"kg d'aide":"kg"} la semaine prochaine.`):(e.adj&&!S.wset[e.id]?"Charge à ajuster avec les − et +. ":"")+e.note}</div></div>`;
   });
   const m=d.mcg||[];
   h+=`<div class="exhead"><h2>McGill Big 3</h2><span class="mute" style="font-size:13px">${m.filter(Boolean).length}/3</span></div>
@@ -805,7 +828,7 @@ function viewSemaine(){
 
 
 function weightsPanel(){
-  const rows=ALLEX.map(e=>{
+  const rows=ALLEX.filter(e=>!e.bw).map(e=>{
     const hist=(S.exHist[e.id]||[]).map(x=>x.w);const pts=[...hist,S.w[e.id]];
     const first=pts[0],cur=S.w[e.id],diff=e.assist?first-cur:cur-first;
     const mn=Math.min(...pts),mx=Math.max(...pts),W=90,H=34;
