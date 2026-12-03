@@ -232,6 +232,10 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .learn th{color:#FF6B5A;font-weight:700}
 .learn .src li{font-size:12px}
 .learn a{color:#FFB3A8}
+.heroedit{margin-left:8px;font-size:11px;font-weight:700;color:#FFB3A8;opacity:.75;padding:2px 7px;border-radius:8px;background:rgba(13,11,16,.45)}
+.fl{display:block;font-size:13px;color:var(--steel);margin:12px 0}
+.fl input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--ink3);color:var(--bone);font:inherit;font-size:16px}
+.fl input:focus{outline:none;border-color:var(--ember)}
 .phbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .phbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;background:var(--ink3);font-size:13px;font-weight:700;cursor:pointer}
 .phbtn svg{width:24px;height:24px;color:#FF6B5A}
@@ -258,7 +262,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
   <video class="heroimg" id="herovid" muted loop playsinline autoplay preload="auto" style="display:none"></video>
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="hero-txt">
-    <div><div class="title" id="htitle">Kael</div><div class="sub2">Le Loup Écarlate</div></div>
+    <div onclick="editHero()" style="cursor:pointer"><div class="title" id="htitle">Kael</div><div class="sub2"><span id="hsub">Le Loup Écarlate</span><span class="heroedit" aria-label="Modifier le nom du héros">✎ modifier</span></div></div>
     <div class="rank" id="rank"></div>
   </div>
 </header>
@@ -347,7 +351,7 @@ function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({typ
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
 function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
@@ -460,7 +464,7 @@ const KSPRITE={back:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
 const KVIEW={force:"front",hyper:"back",leger:"front"};
 const KORDERS={front:[0,1,7,2,3,4,5],back:[0,1,2,3,7,4,5]};
 function kdemo(id,type,big){
-  return `<div class="kdemo ${big?"big":""}" id="${id}" style="--kc:${COLORS[type]||"#E0263A"}"><div class="kf" role="img" aria-label="Kael en traction" style="background-image:url(${KSPRITE[KVIEW[type]||"front"]})"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
+  return `<div class="kdemo ${big?"big":""}" id="${id}" style="--kc:${COLORS[type]||"#E0263A"}"><div class="kf" role="img" aria-label="${HN()} en traction" style="background-image:url(${KSPRITE[KVIEW[type]||"front"]})"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
 }
 function phaseAt(type,t){
   const segs=TEMPO[type],tot=segs.reduce((a,x)=>a+x[0],0);let x=t%tot;
@@ -1022,6 +1026,29 @@ function photoPanel(){
     <li>Garde aussi une copie dans ton app Photos : si tu effaces les données de Safari, celles de l'app partent avec.</li></ul></details></section>`;
   return h;
 }
+
+/* ---------- nom du héros ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HN=()=>esc((S.hero&&S.hero.name)||"Kael"), HT=()=>esc((S.hero&&S.hero.title)||"");
+function heroText(){
+  const n=(S.hero&&S.hero.name)||"Kael",el=document.getElementById("htitle");
+  el.textContent=n;el.style.fontSize=n.length>12?"26px":n.length>8?"31px":"38px";
+  document.getElementById("hsub").textContent=(S.hero&&S.hero.title)||"";
+}
+function editHero(){
+  const o=document.getElementById("overlay");
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel" style="width:100%;max-width:360px">
+    <h2>Ton héros</h2><p class="mute" style="margin:2px 0 4px;font-size:13px">Donne-lui le nom et le titre que tu veux. Tu peux les changer quand tu veux.</p>
+    <label class="fl">Nom<input id="hn" maxlength="18" autocomplete="off" value="${HN()}"></label>
+    <label class="fl">Titre <span style="opacity:.7">(facultatif)</span><input id="ht" maxlength="30" autocomplete="off" value="${HT()}" placeholder="Ex. : Le Loup Écarlate"></label>
+    <button class="cta" onclick="saveHero()">Enregistrer</button>
+    <button class="painbtn" style="width:100%;padding:11px" onclick="closePhoto()">Annuler</button></div></div>`;
+  setTimeout(()=>{const i=document.getElementById("hn");if(i){i.focus();i.select();}},60);
+}
+function saveHero(){
+  const n=document.getElementById("hn").value.trim(),t=document.getElementById("ht").value.trim();
+  S.hero={name:n||"Kael",title:t};save();closePhoto();render();
+}
 function seeDemo(k){TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
 /* =========================================================
@@ -1153,7 +1180,7 @@ function coach(){
   else if(t===0){k="serieux";line="Zéro rep pour l'instant. Choisis ta séance, on y va.";}
   else if(!count("force")||!count("hyper")){k="determine";line=`Encore ${TARGET-t} reps. Place ta séance ${!count("force")?"force":"hypertrophie"} cette semaine.`;}
   else {k="determine";line=`Encore ${TARGET-t} reps pour l'objectif. Garde le rythme.`;}
-  return `<div class="coach"><img src="${IMG[k]}" alt=""><p><b>Kael</b>${line}</p></div>`;
+  return `<div class="coach"><img src="${IMG[k]}" alt=""><p><b>${HN()}</b>${line}</p></div>`;
 }
 
 function viewSemaine(){
@@ -1172,9 +1199,9 @@ function viewSemaine(){
       <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s</span>
       <button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>
       <div class="demo">${kdemo("demoFig",d.type)}
-      <p>${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}<br><span class="mute">Kael suit ton tempo : il monte et descend au rythme de la séance.</span></p></div>`+exSection(d);
+      <p>${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}<br><span class="mute">${HN()} suit ton tempo : il monte et descend au rythme de la séance.</span></p></div>`+exSection(d);
   } else if(d.type==="repos"){
-    h+=`<div class="idle"><img src="${IMG.base}" alt="Kael"><p><b>Jour de repos</b><span class="mute">Kael recharge son aura. Tes dorsaux grandissent aussi pendant ce temps-là.</span></p></div>`;
+    h+=`<div class="idle"><img src="${IMG.base}" alt=""><p><b>Jour de repos</b><span class="mute">${HN()} recharge son aura. Tes dorsaux grandissent aussi pendant ce temps-là.</span></p></div>`;
   } else {
     h+=`<div class="idle"><img src="${IMG.base}" alt="Kael"><p><b>Prêt ?</b><span class="mute">Choisis ta séance du jour : force, hypertrophie, léger ou repos.</span></p></div>`;
   }
@@ -1261,7 +1288,7 @@ function setHero(){
 function render(){
   const life=lifetime(),ri=rankOf(life);
   document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">Stade ${ri+1}/5 · ${life} reps</span>`;
-  setHero();
+  setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre};
   document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;hydratePhotos();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"]]
