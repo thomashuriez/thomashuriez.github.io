@@ -40,3 +40,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-03 : profil — boutons « Refaire le questionnaire de départ » (garde l'historique) et « Tout remettre à zéro » (double confirmation, efface données et photos, garde le déverrouillage).
 - 2026-12-03 : onglet Profil (5e onglet) — profil, nom du héros, musique, mode poids/élastiques, matériel, données, verrouillage, avis, questionnaire et remise à zéro ; retirés de Progrès > Programme.
 - 2026-12-03 : âge saisissable au clavier (questionnaire et onglet Profil, garde-fou 14-95 ans) ; zoom au double appui désactivé.
+- 2026-12-03 : questionnaire de départ — reste affiché tant qu'il n'est pas terminé (reprise à la bonne étape après fermeture), plus de bouton « Passer » au premier lancement, choix du sexe obligatoire (option « ne pas dire »). Corrige un bug : le simple premier affichage faisait considérer l'app comme déjà utilisée.
