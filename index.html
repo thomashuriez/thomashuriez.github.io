@@ -2944,7 +2944,7 @@ document.getElementById("heroimg").src=IMG.hero;
 if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<3*864e5){S.week.start=monday();save();}
 
 /* ---------- accès privé : verrou par code ---------- */
-const LOCK_H="877d2cf5dd4157fdca3d7f2474ea636fe4db626169653f4666a6bd85a8d53bd2";
+const LOCK_H="59814a06cc310208d442e6f1ffdf81fee27915fee55a520c385a5b1762d55744";
 const unlocked=()=>{try{return localStorage.getItem("eveil-acces")===LOCK_H;}catch(e){return false;}};
 let LK="";
 async function lkHash(c){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("eveil:"+c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -2966,7 +2966,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-34";
+const APP_VERSION="2026-12-03-35";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
