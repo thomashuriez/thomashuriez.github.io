@@ -476,6 +476,9 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .rtdone{margin:auto;text-align:center}.rtdone span{display:inline-flex;width:90px;height:90px;border-radius:50%;align-items:center;justify-content:center;font-size:44px;color:#0D0B10;background:linear-gradient(135deg,#FFF1C2,#F2C14E);box-shadow:0 0 30px rgba(242,193,78,.6)}
 .rtdone h1{font-family:var(--display);font-weight:400;font-size:28px;margin:14px 0 4px}.rt .rtdone{position:relative}
 .rsteps{margin:6px 0;padding-left:18px}.rsteps li{font-size:13.5px;margin:4px 0}.rsteps li span{display:block;font-size:12px;color:var(--steel)}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{text-align:left;padding:12px;border-radius:14px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
+.modes button b{display:block;font-size:15px}.modes button span{font-size:12px;color:var(--steel)}.modes button.on{box-shadow:inset 0 0 0 2px #F2C14E;background:linear-gradient(135deg,rgba(242,193,78,.14),var(--ink3))}
 </style>
 </head>
 <body>
@@ -727,9 +730,9 @@ const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
 Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
 Object.values(GX).forEach(e=>{if(!e.g)e.unused=true;});
 const grpOfType=t=>t==null||t==="repos"?null:GT[t]?GT[t].g[0]:"dos";
-function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=GL.avb[(S.grp.avb||{ph:1}).ph].avb;return type==="force"?l.slice(0,2):l.slice(2,4);}
+function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=curGL().avb[(S.grp.avb||{ph:1}).ph].avb;return type==="force"?l.slice(0,2):l.slice(2,4);}
 function grpList(type){const t=GT[type];if(!t)return [];
-  return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=GL[g][ph];return resolveList(ss[g==="pecs"?type:g]||[]);});}
+  return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=curGL()[g][ph];return resolveList(ss[g==="pecs"?type:g]||[]);});}
 function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · hypertrophie";
   const t=GT[type];return t?`${t.title}`:"Séance";}
 let GSEL=null,MVG="dos",WG="dos";
@@ -743,7 +746,7 @@ function groupPicker(d){
 function grpSession(d){
   const t=GT[d.type];
   const ph=t.g.map(g=>`<span class="chip" style="border-color:${GROUPS[g].col}88">${GROUPS[g].nom} · Phase ${S.grp[g].ph} ${GPH_NOM[S.grp[g].ph]}</span>`).join("");
-  const notes=t.g.map(g=>GROUPS[g].note).filter(Boolean).map(n=>`<div class="note" style="margin:10px 0 0">${n}</div>`).join("");
+  const notes=t.g.map(g=>gNote(g)).filter(Boolean).map(n=>`<div class="note" style="margin:10px 0 0">${n}</div>`).join("");
   return `<div class="chips" style="margin-top:10px">${ph}</div>${notes}`+exSection(d);
 }
 function sessDone(d){const l=grpList(d.type);if(!l.length)return 0;return l.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length/l.length;}
@@ -785,10 +788,10 @@ function bodyMap(mus,col){
 const MUS_NOM={pecs:"pectoraux",delts:"deltoïdes",deltsR:"arrière d'épaule",traps:"trapèzes",lats:"grand dorsal",biceps:"biceps",triceps:"triceps",forearms:"avant-bras",abs:"abdos",quads:"quadriceps",glutes:"fessiers",ischios:"ischios",calves:"mollets"};
 function mvGroup(g){
   const X=GROUPS[g],seen=new Set(),items=[];
-  [1,2,3].forEach(ph=>Object.values(GL[g][ph]).forEach(l=>l.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);items.push(e);}})));
+  [1,2,3].forEach(ph=>Object.values(curGL()[g][ph]).forEach(l=>l.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);items.push(e);}})));
   const cur=S.grp[g].ph;
   return `<div class="exhead"><h2 style="color:${X.col}">${X.nom}</h2><span class="mute" style="font-size:13px">Phase ${cur} · ${GPH_NOM[cur]}</span></div>
-    <p class="mute" style="margin:0 0 12px;font-size:13px">${X.note} En couleur sur les silhouettes : les muscles qui travaillent.</p>`+
+    <p class="mute" style="margin:0 0 12px;font-size:13px">${gNote(g)} En couleur sur les silhouettes : les muscles qui travaillent.</p>`+
     items.map(e=>{const lock=e.ph>cur;
       return `<section class="move gmove${lock?" lock":""}" id="card_${e.demo||e.id}">${e.demo&&DEMO[e.demo]?demoBox(e.demo,X.col,e.id):`<div class="bmapw">${bodyMap(e.mus,X.col)}</div>`}<div>
         <h2 style="font-size:16px;color:${lock?"#8E8796":X.col}">${e.n}</h2>
@@ -797,7 +800,52 @@ function mvGroup(g){
         <ul>${e.cues.map(c=>`<li>${c}</li>`).join("")}</ul></div>${exTempo(e)}</section>`;}).join("");
 }
 
-const ALLEX=[...Object.values(GX),...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
+
+/* ---------- mode Élastiques : programme complet aux bandes ---------- */
+const BU="kg (élastique)";
+const B=(id,n,s,r,w,mus,cues,note,x)=>Object.assign({id:"b_"+id,n,s,r,w,inc:2.5,unit:BU,band:true,mus,cues,note},x||{});
+const GXB={
+  dp:B("dp","Développé debout à l'élastique",4,[10,15],15,["pecs","delts","triceps"],["Élastique ancré dans ton dos, à hauteur de poitrine","Un pas en avant pour mettre la bande en tension","Pousse devant toi, mains qui se rapprochent"],"La tension est maximale bras tendus : contrôle le retour."),
+  di:B("di","Développé incliné à l'élastique",3,[10,15],12,["pecs","delts"],["Élastique ancré en bas, derrière toi","Pousse vers le haut et l'avant, à 45°","Retour lent en 3 s"],"Le haut des pectoraux."),
+  pe:B("pe","Pompes avec élastique dans le dos",3,[8,15],10,["pecs","triceps","delts"],["Bande passée dans le dos, extrémités sous les mains","Corps gainé comme une planche","Pousse fort : la bande résiste en haut"],"Plus dur que des pompes classiques, quand elles deviennent faciles."),
+  tv:B("tv","Tirage vertical à l'élastique",4,[10,12],20,["lats","biceps"],["Élastique ancré en haut (porte ou barre), à genoux","Tire les coudes vers les hanches","Remonte lentement, bras tendus en haut"],"Le remplaçant du tirage à la poulie."),
+  tvu:B("tvu","Tirage vertical unilatéral à l'élastique",3,[12,15],10,["lats"],["Un bras à la fois, ancrage en haut","Coude vers la hanche, buste immobile","Étirement complet en haut"],"Isole chaque grand dorsal.",{ru:"reps / bras"}),
+  row:B("row","Rowing assis à l'élastique",3,[12,15],20,["lats","traps","deltsR"],["Assis jambes tendues, bande autour des pieds","Tire vers le nombril, coudes le long du corps","Serre les omoplates 1 s"],"Le milieu du dos, sans charger les lombaires."),
+  rowu:B("rowu","Rowing unilatéral à l'élastique",3,[12,15],10,["lats","traps"],["Bande sous le pied avant, buste penché","Tire le coude vers la hanche","Retour lent"],"",{ru:"reps / bras"}),
+  po:B("po","Pull-over à l'élastique, bras tendus",3,[12,15],10,["lats"],["Ancrage en haut, buste penché à 30°","Bras presque tendus, ramène les mains aux cuisses","3 s pour remonter"],"Le grand dorsal sans les biceps."),
+  fp:B("fp","Face pull à l'élastique",3,[15,20],10,["deltsR","traps"],["Ancrage à hauteur du visage","Tire vers le front, coudes hauts et ouverts","Épaules basses"],"Arrière d'épaule et posture."),
+  re:B("re","Rotation externe à l'élastique",3,[15,15],3,["deltsR"],["Coude collé au corps, plié à 90°","Ouvre l'avant-bras vers l'extérieur","Lentement, sans tourner le buste"],"La coiffe des rotateurs : épaules en bonne santé.",{ru:"reps / bras"}),
+  sq:B("sq","Squat à l'élastique",4,[12,15],20,["quads","glutes"],["Bande sous les pieds, passée sur les épaules","Descends au moins à la parallèle, dos droit","Pousse le sol : la bande résiste en haut"],"La tension augmente en montant, là où le squat est le plus facile."),
+  pont:B("pont","Pont fessier à l'élastique",3,[12,15],15,["glutes","ischios"],["Allongé, bande tendue sur les hanches, tenue au sol de chaque côté","Monte les hanches en poussant dans les talons","Serre les fessiers 1 s en haut"],"Les fessiers sans aucune charge sur le dos."),
+  mw:B("mw","Marche latérale avec mini-bande",3,[12,15],10,["glutes"],["Mini-bande au-dessus des genoux ou aux chevilles","Demi-squat, pas latéraux sans relâcher la tension","Les genoux ne rentrent pas"],"Le moyen fessier : bassin stable et genoux protégés.",{ru:"pas / côté"}),
+  rdl:B("rdl","Soulevé de terre roumain à l'élastique",3,[12,15],20,["ischios","glutes"],["Bande sous les pieds, poignées en main","Pousse les fesses en arrière, dos plat","Remonte en serrant les fessiers"],"La charnière de hanche, en douceur pour le dos."),
+  fen:B("fen","Fente arrière à l'élastique",3,[10,12],10,["quads","glutes"],["Bande sous le pied avant, poignées aux épaules","Grand pas en arrière, genou vers le sol","Remonte en poussant dans le talon avant"],"",{ru:"reps / jambe"}),
+  kb:B("kb","Kickback fessier à l'élastique",3,[15,15],5,["glutes"],["À quatre pattes, bande autour du pied","Pousse le talon vers le plafond","Le dos ne se creuse pas"],"",{ru:"reps / jambe"}),
+  mol:B("mol","Mollets à l'élastique",3,[15,20],10,["calves"],["Assis, jambe tendue, bande sous l'avant du pied","Pousse la pointe du pied loin de toi","Retour lent"],""),
+  dep:B("dep","Développé épaules à l'élastique",4,[10,15],10,["delts","triceps"],["Debout, bande sous les pieds, poignées aux épaules","Pousse au-dessus de la tête","Abdos serrés, pas de cambrure"],"La force des épaules."),
+  shr:B("shr","Haussements d'épaules à l'élastique",3,[15,20],15,["traps"],["Bande sous les pieds, bras tendus","Monte les épaules vers les oreilles","Tiens 1 s"],""),
+  cu:B("cu","Curl à l'élastique",3,[12,15],10,["biceps"],["Bande sous les pieds, paumes vers le haut","Coudes collés au corps","Descends en 3 s"],""),
+  cm:B("cm","Curl marteau à l'élastique",3,[12,15],10,["biceps","forearms"],["Paumes face à face","Coudes fixes","Retour lent"],"Prise neutre, douce pour les coudes."),
+  toh:B("toh","Extension triceps au-dessus de la tête à l'élastique",3,[12,15],8,["triceps"],["Bande sous le pied arrière, mains derrière la tête","Tends les bras vers le plafond","Coudes vers l'avant"],""),
+  pd:B("pd","Extension triceps vers le bas à l'élastique",3,[12,15],10,["triceps"],["Ancrage en haut","Coudes collés au corps","Tends complètement, 1 s en bas"],""),
+  fing:B("fing","Ouverture des doigts à l'élastique",3,[20,30],2,["forearms"],["Petit élastique autour des cinq doigts","Écarte les doigts au maximum","Ferme lentement"],"Équilibre la force de serrage et protège le coude."),
+  wf:B("wf","Flexion des poignets à l'élastique",3,[15,20],5,["forearms"],["Avant-bras sur la cuisse, paume vers le haut","Fléchis le poignet contre la bande","Retour lent"],""),
+  we:B("we","Extension des poignets à l'élastique, lente",3,[15,20],3,["forearms"],["Paume vers le bas","Monte le dos de la main","Descends en 4 s"],"Renforce aussi les tendons du coude.")
+};
+const EXOSB={force:[GXB.tv,GXB.row,GXB.po,GXB.fp],hyper:[GXB.tvu,GXB.rowu,GX.oie,GXB.re]};
+const GLB={
+  pecs:{1:{pecsA:[GXB.dp,GX.eel,GX.pomp],pecsB:[GXB.di,GX.eel,GX.pomp]},2:{pecsA:[GXB.dp,GXB.pe,GX.eel],pecsB:[GXB.di,GXB.dp,GX.pompd,GX.eel]},3:{pecsA:[GXB.pe,GXB.dp,GXB.di],pecsB:[GXB.di,GX.eel,GX.pompd,GXB.pe]}},
+  jambes:{1:{jambes:[GXB.sq,GXB.pont,GXB.mw,GXB.mol]},2:{jambes:[GXB.sq,GXB.rdl,GXB.fen,GXB.mw,GX.lce]},3:{jambes:[GXB.fen,GXB.sq,GXB.rdl,GXB.kb,GXB.mol]}},
+  epaules:{1:{epaules:[GXB.dep,GX.ell,GX.oie,GXB.re]},2:{epaules:[GXB.dep,GX.ell,GXB.fp,GX.oie,GXB.shr]},3:{epaules:[GXB.dep,GX.ell,GXB.fp,GXB.re,GXB.shr]}},
+  bras:{1:{bras:[GXB.cu,GXB.cm,GXB.pd,GXB.toh]},2:{bras:[GXB.cu,GXB.cm,GXB.pd,GX.kbe]},3:{bras:[GXB.cu,GXB.cm,GXB.toh,GXB.pd,GX.ps]}},
+  avb:{1:{avb:[GXB.fing,GXB.wf,GXB.we]},2:{avb:[GXB.fing,GXB.wf,GXB.we,GXB.cm]},3:{avb:[GXB.fing,GXB.wf,GXB.we,GX.hang]}}
+};
+Object.entries(GLB).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{if(e.band){if(!e.g)e.g=g;if(!e.bph||+ph<e.bph)e.bph=+ph;e.ph=e.bph;}e.adj=true;}))));
+const bandMode=()=>S&&S.mode==="elastiques";
+const curGL=()=>bandMode()?GLB:GL;
+function dosEx(t){return bandMode()&&EXOSB[t]?EXOSB[t]:EXOS[t];}
+
+const ALLEX=[...Object.values(GXB),...Object.values(GX),...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
 const MCGILL=["Bird dog","Side plank","Dead bug"];
 
 let TAB="semaine", SEL=(new Date().getDay()+6)%7, timerEnd=0, timerTotal=0, timerId=null;
@@ -1345,6 +1393,30 @@ DEMO.frontlever={n:"Front lever",muscle:"Grand dorsal, abdos et gainage complet"
    Onglet Comprendre : comment le corps se muscle
    ========================================================= */
 const LEARN=[
+["S'entraîner avec des élastiques",`
+<p>Les élastiques permettent un programme complet, à la maison ou en déplacement, sans aucun poids. Les études qui comparent élastiques et charges classiques trouvent des gains de force comparables, à condition de pousser les séries près de l'échec. Leur particularité : <b>la résistance augmente quand la bande s'étire</b>. L'effort est donc plus doux en début de mouvement, là où les articulations sont le plus vulnérables, et maximal en fin de mouvement.</p>
+<p><b>Les 3 types de bandes</b></p>
+<ul><li><b>Les mini-bandes</b> : petites boucles fermées, en latex ou en tissu. Pour les fessiers et les hanches (marche latérale, pont, kickback) et l'échauffement des épaules.</li>
+<li><b>Les grandes bandes en boucle</b> (« power bands », environ 2 m) : pour le squat, le soulevé de terre, les tirages, le développé, et l'aide aux tractions.</li>
+<li><b>Les tubes à poignées</b> avec <b>ancrage de porte</b> : souvent vendus en lot cumulable. Pour les pectoraux, le dos, les épaules et les bras, avec des mouvements à une main.</li></ul>
+<p><b>Le kit pour bien démarrer</b></p>
+<table><tr><th>Bandes</th><th>Résistances conseillées</th></tr>
+<tr><td>Mini-bandes</td><td>Un lot de 3 : légère, moyenne, forte</td></tr>
+<tr><td>Grandes bandes en boucle</td><td>3 ou 4 bandes, d'environ 5-15 kg à 35-55 kg</td></tr>
+<tr><td>Tubes à poignées + ancrage de porte</td><td>Un lot cumulable jusqu'à 40-50 kg environ</td></tr>
+<tr><td>Élastique de doigts</td><td>Optionnel, pour les avant-bras</td></tr></table>
+<p><b>Ce qu'il te faut par groupe</b></p>
+<table><tr><th>Groupe</th><th>Bande</th></tr>
+<tr><td>Pectoraux</td><td>Tubes avec ancrage de porte, ou grande bande moyenne</td></tr>
+<tr><td>Dos</td><td>Grande bande moyenne à forte + ancrage en hauteur. Bande forte pour l'aide aux tractions</td></tr>
+<tr><td>Jambes</td><td>Grande bande forte (squat, soulevé de terre) + mini-bandes moyennes à fortes (fessiers)</td></tr>
+<tr><td>Épaules</td><td>Tube léger à moyen, mini-bande légère pour les rotations</td></tr>
+<tr><td>Bras</td><td>Tube léger à moyen</td></tr>
+<tr><td>Avant-bras</td><td>Élastique de doigts, tube léger</td></tr></table>
+<ul><li><b>Les couleurs ne sont pas standardisées</b> d'une marque à l'autre : choisis toujours d'après la résistance indiquée en kg.</li>
+<li><b>Pour progresser :</b> plus de répétitions, puis une bande plus forte, puis deux bandes ensemble, ou une prise plus courte.</li>
+<li><b>Sécurité :</b> vérifie l'usure avant chaque séance (une fissure, et on change), ancre la bande côté charnière d'une porte fermée à clé, et ne la tends jamais vers ton visage.</li></ul>
+<div class="key">Dans l'app, active le mode Élastiques (Progrès > Programme) : chaque groupe passe à un programme aux bandes, avec 3 phases et une progression qui indique quand changer de bande. La « charge » affichée est la résistance de ta bande, en kg.</div>`],
 ["Le matériel pour bien te lancer",`
 <p>Tout le programme se fait à la maison. Voici ce qu'il faut, du plus indispensable au plus confortable.</p>
 <p><b>1. L'essentiel pour commencer</b></p>
@@ -1365,7 +1437,7 @@ const LEARN=[
 <li><b>Des chaussures plates</b> pour le squat et le soulevé de terre : la stabilité passe par les pieds.</li></ul>
 <table><tr><th>Il te manque…</th><th>Remplace par…</th></tr>
 <tr><td>Le rack</td><td>Goblet squat lourd et split squat bulgare ; développé couché aux haltères</td></tr>
-<tr><td>La poulie</td><td>Les élastiques : mêmes mouvements, tension différente</td></tr>
+<tr><td>La poulie</td><td>Les élastiques : mêmes mouvements, tension différente. Tu peux aussi passer en mode Élastiques</td></tr>
 <tr><td>Les barres à dips</td><td>Pompes en déficit, lestées avec un sac à dos</td></tr>
 <tr><td>La ceinture de lest</td><td>Un haltère tenu entre les pieds</td></tr></table>
 <div class="key">La sécurité d'abord : sécurités du rack réglées juste sous ta position basse, colliers sur la barre, et un sol protégé sous les poids.</div>`],
@@ -1926,7 +1998,7 @@ function flameCal(){
 function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
 /* ---------- mode séance plein écran ---------- */
 function focusItems(d){const it=[];if(cluster(d.type))it.push({k:"cluster"});
-  const l=[...(EXOS[d.type]||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
+  const l=[...(dosEx(d.type)||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i};document.body.classList.add("focusing");renderFocus();}
@@ -2001,7 +2073,7 @@ let BOSS_LAST=null;
 function weekIdx(){return Math.floor(new Date(S.week.start+"T12:00:00").getTime()/(7*864e5));}
 function bossName(){if(isLegend())return "Le Seigneur de l'Abîme";return BOSSES[((weekIdx()%BOSSES.length)+BOSSES.length)%BOSSES.length];}
 function plannedSets(t){if(!t||t==="repos")return 0;const c=cluster(t);let n=c?c[0]:0;
-  [...(EXOS[t]||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)].forEach(e=>n+=e.s);return n;}
+  [...(dosEx(t)||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)].forEach(e=>n+=e.s);return n;}
 function bossHP(){let tot=0;S.week.days.forEach((d,i)=>{tot+=plannedSets(d.type||S.plan[i]);});return Math.max(30,Math.round(tot*(isLegend()?1.4:1)));}
 function bossDone(){const w=weekSets();return Object.values(w).reduce((a,b)=>a+b,0);}
 function bossSVG(dead){
@@ -2240,6 +2312,7 @@ const isLegend=()=>(((weekIdx()%9)+9)%9)===8;
 /* ---------- guide de démarrage ---------- */
 let OB=null;
 const PLANS={3:["force","repos","pecsA","repos","jambes","repos","repos"],4:["force","pecsA","repos","jambes","hyper","repos","repos"],6:["force","pecsA","jambes","hyper","pecsB","epbras","repos"]};
+function obMode(m){S.mode=m;if(m==="elastiques"){S.equip.elastiques=true;["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}obRender();}
 function obOpen(){OB={i:0,niv:2,plan:6};obRender();}
 function obClose(){S.onboarded=true;save();OB=null;const o=document.getElementById("ob");if(o)o.remove();render();}
 function obNext(){
@@ -2253,7 +2326,7 @@ function obRender(){
   const steps=[
     `<img class="obimg" src="${IMG.hero}" alt=""><h1>Bienvenue dans Éveil</h1><p>Ton entraînement à la maison devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi.</p>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
-    `<h1>Ton matériel</h1><p>Décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
+    `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
     `<h1>Ton niveau</h1><p>Pour régler les charges de départ. Tu les ajusteras ensuite séance par séance.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s}</span></button>`).join("")}</div>`,
     `<h1>Ta semaine</h1><p>Combien de séances par semaine ?</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}</b><span>${s}</span></button>`).join("")}</div>`,
     `<h1>C'est parti</h1><p>Chaque jour, l'app te propose ta séance : touche « Lancer » et laisse-toi guider. Pense à noter ta nuit et tes protéines, et à faire une sauvegarde chaque mois.</p><p class="mute">Tout se règle ensuite dans Progrès > Programme.</p>`];
@@ -2417,6 +2490,21 @@ function mvProfond(){
       ${R.note?`<p class="mute" style="font-size:12px;margin:4px 0 8px">${R.note}</p>`:""}<button class="cta" style="margin:6px 0 0;background:linear-gradient(135deg,${R.col}cc,${R.col}66);color:#0D0B10" onclick="routStart('${k}')">▶ Lancer la routine</button></section>`;}).join("");
 }
 
+
+/* ---------- mode Élastiques : réglages ---------- */
+function activeIds(){const ids=new Set();Object.values(curGL()).forEach(phs=>Object.values(phs).forEach(ss=>Object.values(ss).forEach(l=>l.forEach(e=>ids.add(e.id)))));
+  ["force","hyper"].forEach(t=>(dosEx(t)||[]).forEach(e=>ids.add(e.id)));[...Object.values(P2X),...Object.values(P3X)].forEach(e=>ids.add(e.id));return ids;}
+const NOTEB={pecs:"Ancre la bande solidement, côté charnière d'une porte fermée. Contrôle toujours le retour : c'est là que l'élastique travaille pour toi.",
+  jambes:"La bande résiste le plus en haut du mouvement : va jusqu'au bout. Genou qui tire : réduis l'amplitude.",
+  epaules:"Résistance légère à moyenne : les épaules progressent par la qualité, pas par la force brute.",
+  bras:"Coudes fixes, retour lent en 3 s. Quand le haut de fourchette devient facile, passe à une bande plus forte.",
+  avb:"Les doigts et les poignets se renforcent vite : petites bandes, beaucoup de répétitions."};
+function gNote(g){return bandMode()&&NOTEB[g]?NOTEB[g]:GROUPS[g].note;}
+function setMode(m){S.mode=m;if(m==="elastiques")S.equip.elastiques=true;save();render();}
+function modeBtns(cb){return `<div class="modes">${[["poids","🏋️ Poids","Barre, haltères, poulie"],["elastiques","🎗️ Élastiques","Uniquement des bandes"]].map(([k,t,d])=>`<button class="${(S.mode||"poids")===k?"on":""}" onclick="${cb||"setMode"}('${k}')"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;}
+function modePanel(){return `<section class="panel"><h2>Mode d'entraînement</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">En mode Élastiques, tous les groupes passent à un programme complet aux bandes, avec ses propres phases. Tes tractions restent si tu as une barre.</p>${modeBtns()}
+  ${bandMode()?`<button class="painbtn" style="width:100%;padding:11px;margin-top:10px" onclick="PG='bilan';go('comprendre');setTimeout(()=>{const d=[...document.querySelectorAll('.learn summary')].find(x=>x.textContent.includes('élastiques'));if(d){d.parentNode.open=true;d.scrollIntoView({behavior:'smooth'});}},120)">Quelles bandes acheter ?</button>`:""}</section>`;}
+
 function seeDemo(k){const gx=ALLEX.find(x=>x.demo===k&&x.g);MVG=gx?gx.g:"dos";TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
 /* =========================================================
@@ -2521,7 +2609,7 @@ function closeBurst(){document.getElementById("overlay").innerHTML="";if(S.celeb
    ========================================================= */
 
 function exSection(d){
-  const list0=EXOS[d.type]||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),fin=avbFinisher(d.type),list=resolveList([...list0,...p2l,...fin]);
+  const list0=dosEx(d.type)||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),fin=avbFinisher(d.type),list=resolveList([...list0,...p2l,...fin]);
   const col=COLORS[d.type],onInk="#0D0B10";
   const doneEx=list.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length;
   let h=`<div class="exhead"><h2>${sessTitle(d.type)}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
@@ -2594,7 +2682,7 @@ function viewSemaine(){
 
 
 function weightsPanel(){
-  const rows=ALLEX.filter(e=>!e.bw&&!e.unused&&(e.g||"dos")===WG&&(!e.g||e.ph<=S.grp[e.g].ph)&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
+  const AIDS=activeIds();const rows=ALLEX.filter(e=>!e.bw&&!e.unused&&AIDS.has(e.id)&&(e.g||"dos")===WG&&(!e.g||e.ph<=S.grp[e.g].ph)&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
     const hist=(S.exHist[e.id]||[]).map(x=>x.w);const pts=[...hist,S.w[e.id]];
     const first=pts[0],cur=S.w[e.id],diff=e.assist?first-cur:cur-first;
     const mn=Math.min(...pts),mx=Math.max(...pts),W=90,H=34;
@@ -2608,7 +2696,7 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="obOpen()">Relancer le guide de démarrage</button>`+fbPanel():"");}
+function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="obOpen()">Relancer le guide de démarrage</button>`+fbPanel():"");}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -2702,7 +2790,7 @@ maybeOnboard();
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-26";
+const APP_VERSION="2026-12-03-28";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
