@@ -1091,11 +1091,15 @@ function toggleSound(ev){if(ev)ev.stopPropagation();S.sound=!soundOn();save();if
 function tickTimer(){
   const el=document.getElementById("timer");const left=Math.max(0,(timerEnd-Date.now())/1000);
   const p=left/timerTotal,C=2*Math.PI*20;
-  el.innerHTML=`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#232029" stroke-width="5"/>
-    <circle cx="24" cy="24" r="20" fill="none" stroke="${left<4?"#3FA796":TC.a}" stroke-width="5" stroke-linecap="round"
-    stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 24 24)"/></svg>
-    <div><div class="t">${Math.ceil(left)}s</div><div class="mute" style="font-size:12px">${left>0?"Repos":"C'est reparti"}</div></div>
-    <button onclick="toggleSound(event)" aria-label="${soundOn()?"Couper le son":"Activer le son"}" style="padding:6px 9px">${soundOn()?"🔊":"🔇"}</button><button onclick="stopTimer()">Passer</button>`;
+  const key=(soundOn()?"1":"0")+TC.a;
+  if(el.dataset.k!==key||!document.getElementById("tmRing")){el.dataset.k=key;
+    el.innerHTML=`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#232029" stroke-width="5"/>
+    <circle id="tmRing" cx="24" cy="24" r="20" fill="none" stroke="${TC.a}" stroke-width="5" stroke-linecap="round"
+    stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 24 24)"/></svg>
+    <div><div class="t" id="tmT"></div><div class="mute" style="font-size:12px" id="tmL"></div></div>
+    <button onclick="toggleSound(event)" aria-label="${soundOn()?"Couper le son":"Activer le son"}" style="padding:6px 9px">${soundOn()?"🔊":"🔇"}</button><button onclick="stopTimer()">Passer</button>`;}
+  const rg=document.getElementById("tmRing");rg.setAttribute("stroke",left<4?"#3FA796":TC.a);rg.setAttribute("stroke-dashoffset",C*(1-p));
+  document.getElementById("tmT").textContent=Math.ceil(left)+"s";document.getElementById("tmL").textContent=left>0?"Repos":"C'est reparti";
   el.classList.add("show");
   const sec=Math.ceil(left);
   if(timerId&&sec!==lastSec){if(sec>0&&sec<=3&&lastSec!=null)soundTick();lastSec=sec;}
@@ -2464,7 +2468,9 @@ const isLegend=()=>(((weekIdx()%9)+9)%9)===8;
 /* ---------- guide de démarrage ---------- */
 let OB=null;
 const PLANS={3:["force","repos","pecsA","repos","jambes","repos","repos"],4:["force","pecsA","repos","jambes","hyper","repos","repos"],6:["force","pecsA","jambes","hyper","pecsB","epbras","repos"]};
-function obMode(m){S.mode=m;if(m==="elastiques"){S.equip.elastiques=true;["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}obRender();}
+function switchMode(m,cut){if(m===(S.mode||"poids"))return;if(m==="elastiques"){S.equipPoids=Object.assign({},S.equip);S.equip.elastiques=true;if(cut)["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}
+  else{const back=S.equipPoids;S.equip={};EQUIP.forEach(([k])=>{S.equip[k]=back&&back[k]===false?false:true;});delete S.equipPoids;}S.mode=m;save();}
+function obMode(m){switchMode(m,true);obRender();}
 function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.assign({i:0,niv:2,plan:6,sexe:null,age:30,goals:[],totem:S.totem||null},D):{i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goals:goalKeys(P),totem:S.totem||(S.onboarded?"kael":null)};if(!Array.isArray(OB.goals))OB.goals=OB.goal&&GOALS[OB.goal]?[OB.goal]:[];obRender();}
 function obClose(){S.onboarded=true;delete S.obDraft;save();OB=null;stopTTS();const o=document.getElementById("ob");if(o)o.remove();render();}
 function obNext(){
@@ -2639,12 +2645,20 @@ function routDraw(ph){
   if(!RT)return;const R=ROUT[RT.k],st=R.steps[RT.i];ph=ph||routPhase(st,RT.el);
   let o=document.getElementById("rt");if(!o){musicStop(true);o=document.createElement("div");o.id="rt";o.style.animation="mIn .25s";document.body.appendChild(o);}
   const tot=stepDur(st),C=2*Math.PI*88,left=Math.max(0,Math.ceil(tot-RT.el));
-  const scale=st[2]==="t"?1:.62+.38*ph.p;
-  const html=`<div class="rt" style="--rc:${R.col}"><div class="ftop"><button onclick="routClose()" aria-label="Fermer">✕</button><div class="fdots">${R.steps.map((_,i)=>`<i class="${i<RT.i?"ok":""} ${i===RT.i?"cur":""}"></i>`).join("")}</div><button class="vbtn" onclick="S.voice=S.voice===false;save();if(S.voice===false)stopTTS();else routSay();routDraw()" aria-label="Guidage vocal">${S.voice===false?"🔇":"🗣️"}</button><span>${RT.i+1}/${R.steps.length}</span></div>
-    <div class="rtb"><div class="fsub" style="color:${R.col}">${R.ico} ${R.n}</div><h1>${st[0]}</h1><p class="rtcue">${st[1]}</p>
-      <div class="rtc"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#241E2B" stroke-width="8"/><circle cx="100" cy="100" r="88" fill="none" stroke="${R.col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(RT.el/tot)}" transform="rotate(-90 100 100)"/></svg>
-        <div class="rtorb" style="transform:scale(${scale.toFixed(3)});background:radial-gradient(circle,${R.col}cc,${R.col}22 70%,transparent)"></div>
-        <div class="rtl"><b>${ph.lab}</b><span>${st[2]==="t"?left+" s":Math.ceil(ph.left)+" s"}</span>${ph.rep?`<em>${ph.rep}</em>`:""}</div></div>
+  const scale=st[2]==="t"?1:.62+.38*ph.p,col=R.col==="#E0263A"?TC.a:R.col;
+  const key=[RT.k,RT.i,RT.pause,S.voice!==false,col,!!ph.rep].join("|");
+  if(o.dataset.k===key&&document.getElementById("rtRing")){
+    document.getElementById("rtRing").setAttribute("stroke-dashoffset",C*(RT.el/tot));
+    document.getElementById("rtOrb").style.transform=`scale(${scale.toFixed(3)})`;
+    document.getElementById("rtLab").textContent=ph.lab;
+    document.getElementById("rtLeft").textContent=st[2]==="t"?left+" s":Math.ceil(ph.left)+" s";
+    const rp=document.getElementById("rtRep");if(rp)rp.textContent=ph.rep||"";return;}
+  o.dataset.k=key;
+  const html=`<div class="rt" style="--rc:${col}"><div class="ftop"><button onclick="routClose()" aria-label="Fermer">✕</button><div class="fdots">${R.steps.map((_,i)=>`<i class="${i<RT.i?"ok":""} ${i===RT.i?"cur":""}"></i>`).join("")}</div><button class="vbtn" onclick="S.voice=S.voice===false;save();if(S.voice===false)stopTTS();else routSay();routDraw()" aria-label="Guidage vocal">${S.voice===false?"🔇":"🗣️"}</button><span>${RT.i+1}/${R.steps.length}</span></div>
+    <div class="rtb"><div class="fsub" style="color:${col}">${R.ico} ${R.n}</div><h1>${st[0]}</h1><p class="rtcue">${st[1]}</p>
+      <div class="rtc"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#241E2B" stroke-width="8"/><circle id="rtRing" cx="100" cy="100" r="88" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(RT.el/tot)}" transform="rotate(-90 100 100)"/></svg>
+        <div class="rtorb" id="rtOrb" style="transform:scale(${scale.toFixed(3)});background:radial-gradient(circle,${col}cc,${col}22 70%,transparent)"></div>
+        <div class="rtl"><b id="rtLab">${ph.lab}</b><span id="rtLeft">${st[2]==="t"?left+" s":Math.ceil(ph.left)+" s"}</span>${ph.rep?`<em id="rtRep">${ph.rep}</em>`:""}</div></div>
       ${R.note&&RT.i===0?`<p class="mute" style="font-size:12.5px;text-align:center">${R.note}</p>`:""}</div>
     <div class="rtf"><button class="painbtn" onclick="routStep(${RT.i-1})" ${RT.i===0?"disabled":""}>◀</button><button class="cta" style="margin:0" onclick="routPause()">${RT.pause?"▶ Reprendre":"❚❚ Pause"}</button><button class="painbtn" onclick="routStep(${RT.i+1})">▶▶</button></div></div>`;
   o.innerHTML=html;
@@ -2667,7 +2681,7 @@ const NOTEB={pecs:"Ancre la bande solidement, côté charnière d'une porte ferm
   bras:"Coudes fixes, retour lent en 3 s. Quand le haut de fourchette devient facile, passe à une bande plus forte.",
   avb:"Les doigts et les poignets se renforcent vite : petites bandes, beaucoup de répétitions."};
 function gNote(g){return bandMode()&&NOTEB[g]?NOTEB[g]:GROUPS[g].note;}
-function setMode(m){S.mode=m;if(m==="elastiques")S.equip.elastiques=true;save();render();}
+function setMode(m){switchMode(m,true);render();}
 function modeBtns(cb){return `<div class="modes">${[["poids","🏋️ Poids","Barre, haltères, poulie"],["elastiques","🎗️ Élastiques","Uniquement des bandes"]].map(([k,t,d])=>`<button class="${(S.mode||"poids")===k?"on":""}" onclick="${cb||"setMode"}('${k}')"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;}
 function modePanel(){return `<section class="panel"><h2>Mode d'entraînement</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">En mode Élastiques, tous les groupes passent à un programme complet aux bandes, avec ses propres phases. Tes tractions restent si tu as une barre.</p>${modeBtns()}
   ${bandMode()?`<button class="painbtn" style="width:100%;padding:11px;margin-top:10px" onclick="PG='bilan';go('comprendre');setTimeout(()=>{const d=[...document.querySelectorAll('.learn summary')].find(x=>x.textContent.includes('élastiques'));if(d){d.parentNode.open=true;d.scrollIntoView({behavior:'smooth'});}},120)">Quelles bandes acheter ?</button>`:""}</section>`;}
@@ -3071,7 +3085,7 @@ applyTotem(S.totem||"kael");
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-43";
+const APP_VERSION="2026-12-03-44";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
