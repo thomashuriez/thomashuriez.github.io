@@ -453,6 +453,28 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .obch{display:flex;flex-direction:column;gap:8px}.obch button{text-align:left;padding:14px;border-radius:14px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
 .obch button b{display:block;font-size:16px}.obch button span{font-size:13px;color:var(--steel)}.obch button.on{box-shadow:inset 0 0 0 2px #F2C14E;background:linear-gradient(90deg,rgba(242,193,78,.12),var(--ink3))}
 .obf{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.obf .painbtn{padding:14px}
+
+/* ===== corps profond ===== */
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rcard{position:relative;text-align:left;padding:12px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 18%,transparent),var(--ink3) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 35%,transparent)}
+.rcard .ri{font-size:20px;display:block}.rcard b{display:block;font-size:13.5px;margin-top:4px;line-height:1.2}.rcard small{font-size:11.5px;color:var(--steel)}
+.rcard.sug{box-shadow:inset 0 0 0 1.5px var(--rc),0 0 14px color-mix(in srgb,var(--rc) 30%,transparent)}
+.rcard.ok{box-shadow:inset 0 0 0 1.5px #F2C14E}.rcard.ok .ri{color:#F2C14E}
+.rt{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 14px);background:radial-gradient(90% 60% at 50% 30%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 65%),#0D0B10}
+.rt .ftop{display:flex;align-items:center;gap:12px}.rt .ftop>button{font-size:20px;width:36px;height:36px;border-radius:50%;background:var(--ink3)}.rt .ftop span{font-size:12px;color:var(--steel)}
+.rt .fdots i.ok{background:var(--rc)}
+.rtb{flex:1;overflow:auto;padding:14px 0;text-align:center}
+.rtb h1{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;margin:6px 0 8px}
+.rtcue{font-size:15px;line-height:1.5;color:#E6DFD2;margin:0 auto 10px;max-width:360px}
+.rtc{position:relative;width:240px;height:240px;margin:6px auto}
+.rtc svg{position:absolute;inset:0;width:100%;height:100%}
+.rtorb{position:absolute;inset:34px;border-radius:50%;transition:transform .12s linear;filter:blur(1px)}
+.rtl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rtl b{font-family:var(--display);font-weight:400;font-size:30px}.rtl span{font-size:18px;color:#F1EBDD}.rtl em{font-style:normal;font-size:12px;color:var(--steel);margin-top:2px}
+.rtf{display:grid;grid-template-columns:60px 1fr 60px;gap:10px}.rtf .painbtn{padding:14px 0}.rtf .painbtn:disabled{opacity:.35}
+.rtdone{margin:auto;text-align:center}.rtdone span{display:inline-flex;width:90px;height:90px;border-radius:50%;align-items:center;justify-content:center;font-size:44px;color:#0D0B10;background:linear-gradient(135deg,#FFF1C2,#F2C14E);box-shadow:0 0 30px rgba(242,193,78,.6)}
+.rtdone h1{font-family:var(--display);font-weight:400;font-size:28px;margin:14px 0 4px}.rt .rtdone{position:relative}
+.rsteps{margin:6px 0;padding-left:18px}.rsteps li{font-size:13.5px;margin:4px 0}.rsteps li span{display:block;font-size:12px;color:var(--steel)}
 </style>
 </head>
 <body>
@@ -741,7 +763,7 @@ function groupsPanel(){
         ${G.ph<3?`<div class="gbar"><i style="width:${pS*100}%;background:${X.col}"></i></div><div class="mute" style="font-size:12px">${Math.min(G.ses,8)}/8 séances · ${Math.min(G.ups,3)}/3 hausses de charge</div>`:`<div class="mute" style="font-size:12px">Phase finale atteinte. Continue à battre tes charges.</div>`}</div>`;}).join("")}</section>`;
 }
 function wgChips(){return `<div class="gchips" style="margin:8px 0 2px">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===WG?"on":""}" style="${k===WG?`background:${x.col};color:#0D0B10`:""}" onclick="WG='${k}';render()">${x.nom}</button>`).join("")}</div>`;}
-function mvChips(){return `<div style="height:14px"></div><div class="gchips">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===MVG?"on":""}" style="${k===MVG?`background:${x.col};color:#0D0B10`:""}" onclick="MVG='${k}';render();window.scrollTo({top:0})">${x.nom}</button>`).join("")}</div>`;}
+function mvChips(){return `<div style="height:14px"></div><div class="gchips">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===MVG?"on":""}" style="${k===MVG?`background:${x.col};color:#0D0B10`:""}" onclick="MVG='${k}';render();window.scrollTo({top:0})">${x.nom}</button>`).join("")}<button class="${MVG==="profond"?"on":""}" style="${MVG==="profond"?"background:#4FD1C5;color:#0D0B10":""}" onclick="MVG='profond';render();window.scrollTo({top:0})">Profond</button></div>`;}
 
 /* ---------- silhouette musculaire (face et dos) ---------- */
 function bodyMap(mus,col){
@@ -1361,6 +1383,33 @@ const LEARN=[
 <p><b>3. Le sommeil : le chantier de nuit.</b> Une grande partie de la récupération se fait pendant que tu dors. Vise 7 à 9 h.</p>
 <div class="key">En sèche, le sommeil pèse lourd. Dans une étude de 2010, des personnes au régime ont dormi 5 h 30 au lieu de 8 h 30 pendant deux semaines. Pour la même perte de poids, elles ont perdu 55 % de gras en moins et 60 % de masse maigre en plus.</div>
 <p><b>Pourquoi cet ordre ?</b> On peut progresser en dormant moyennement et en mangeant imparfaitement, mais jamais sans le signal de l'entraînement. Une fois l'entraînement en place, ce sont la nutrition et le sommeil qui font la différence entre des progrès lents et des progrès rapides.</p>`],
+["Les muscles profonds",`
+<p>Tes muscles se rangent en deux familles :</p>
+<ul><li><b>Les muscles superficiels</b> (grand dorsal, pectoraux, grand droit de l'abdomen, quadriceps…) : gros, visibles, ils <b>produisent le mouvement</b> et la force.</li>
+<li><b>Les muscles profonds</b> : petits, collés aux os et aux articulations, souvent invisibles. Ils <b>stabilisent</b> : ils se contractent juste avant le mouvement pour verrouiller l'articulation, et ils tiennent longtemps sans se fatiguer.</li></ul>
+<p><b>Le caisson du tronc</b> en est le meilleur exemple. Quatre muscles profonds forment une boîte autour de ta colonne :</p>
+<table><tr><th>Muscle</th><th>Rôle dans le caisson</th></tr>
+<tr><td>Diaphragme</td><td>Le toit : il descend quand tu inspires</td></tr>
+<tr><td>Périnée</td><td>Le plancher : il retient la pression par le bas</td></tr>
+<tr><td>Transverse</td><td>La ceinture : il serre la taille comme un corset</td></tr>
+<tr><td>Multifides</td><td>L'arrière : de petits muscles qui tiennent chaque vertèbre</td></tr></table>
+<p>Quand ils travaillent ensemble, la pression monte dans le ventre et <b>la colonne devient rigide</b> : c'est ce qui protège le bas du dos sous une barre lourde.</p>
+<p><b>Les autres stabilisateurs à connaître</b> : la coiffe des rotateurs (elle tient l'épaule dans son logement), le moyen fessier (il garde le bassin droit en courant), les fléchisseurs profonds du cou et les petits muscles du pied.</p>
+<div class="key">Les gros exercices les sollicitent déjà un peu, mais les entraîner à part améliore le contrôle et l'endurance de la stabilité. Une articulation bien tenue, c'est moins de blessures et plus de force transmise. C'est le rôle de la routine « Muscles profonds » et du McGill Big 3.</div>`],
+["Respiration, périnée et vacuum",`
+<p><b>La respiration</b> a deux usages très différents :</p>
+<ul><li><b>Récupérer</b> : la respiration lente (environ 6 par minute, 5 s d'inspiration et 5 s d'expiration) apaise le système nerveux. Quelques minutes suffisent, le soir ou après une séance.</li>
+<li><b>Gainer</b> : avant une rep lourde, inspire à 360° (ventre, côtés, bas du dos), bloque brièvement en serrant la ceinture abdominale, puis expire en fin d'effort. Tu crées ainsi la pression qui protège ta colonne. Si tu as de la tension artérielle, parles-en à ton médecin avant de bloquer ta respiration sous charge.</li></ul>
+<p><b>Le périnée</b> est le plancher du caisson. On en parle surtout pour les femmes, mais chez l'homme aussi il tient la pression lors des charges lourdes, des sauts et de la course, et il contribue à la continence. On le travaille en alternant contractions et vrais relâchements : un périnée qui sait se détendre compte autant qu'un périnée fort.</p>
+<p><b>Le vacuum</b> consiste à vider l'air puis aspirer le ventre vers la colonne, et à tenir. Il cible le transverse, la ceinture profonde. Il améliore le contrôle de la sangle abdominale et le maintien de la taille. En revanche, il ne fait pas fondre le gras : ça, c'est le rôle de la sèche.</p>
+<div class="key">Ces trois-là se travaillent en quelques minutes par jour, n'importe quand. La régularité compte plus que la durée.</div>`],
+["S'étirer : pourquoi, quand, comment",`
+<p>Les tractions, le développé couché et la course ont tendance à raccourcir certains muscles : pectoraux, avant des épaules, fléchisseurs de hanche, ischios, mollets. S'étirer garde l'amplitude dont tu as besoin pour bien exécuter tes mouvements.</p>
+<ul><li><b>Quand ?</b> Après la séance, ou le soir, au calme. Avant une séance lourde, préfère un échauffement dynamique (mouvements à vide, séries légères) : de longs étirements tenus juste avant peuvent diminuer un peu la force.</li>
+<li><b>Combien ?</b> 30 s environ par position, 1 à 3 fois, en respirant lentement.</li>
+<li><b>Comment ?</b> Une tension nette, mais jamais de douleur. Tu ne dois pas grimacer.</li>
+<li><b>Mobilité ou souplesse ?</b> La souplesse, c'est l'amplitude passive. La mobilité, c'est savoir contrôler cette amplitude. La routine du matin travaille la mobilité ; les étirements d'après séance, la souplesse.</li></ul>
+<div class="key">Comme pour la muscu, c'est la régularité qui paie : 5 à 10 minutes, plusieurs fois par semaine, valent mieux qu'une longue séance par mois.</div>`],
 ["Ta semaine type",`
 <p>Avec tous les groupes musculaires, voici une organisation sur 6 jours qui fait travailler chaque muscle environ 2 fois par semaine, directement ou indirectement :</p>
 <table><tr><th>Jour</th><th>Séance</th></tr>
@@ -1699,7 +1748,7 @@ function dayXP(d){
 }
 function weekXP(){const o={};S.week.days.forEach(d=>{const x=dayXP(d);for(const g in x)o[g]=(o[g]||0)+x[g];});return o;}
 const gXP=g=>(S.gxp[g]||0)+(weekXP()[g]||0);
-const totXP=()=>Object.keys(GROUPS).reduce((a,g)=>a+gXP(g),0);
+const totXP=()=>Object.keys(GROUPS).reduce((a,g)=>a+gXP(g),0)+(typeof rxp==="function"?rxp():0);
 function lvl(xp){let n=1;while(xp>=50*n*(n+1))n++;return n;}
 const lvlRange=n=>[50*(n-1)*n,50*n*(n+1)];
 function weekStreak(){
@@ -1711,6 +1760,7 @@ function weekStreak(){
 }
 /* archivage en fin de semaine : XP, jours entraînés, journal par exercice */
 function archiveWeek(){
+  S.rxp=(S.rxp||0)+routWeekCount()*15;
   {const fs=feelStats();S.deloadNext=fs.n>=4&&fs.h/fs.n>=.5;}
   if(S.week.boss){S.trophies=S.trophies||[];S.trophies.push({date:S.week.start,name:bossName(),rare:isLegend()});}
   const w=weekXP();for(const g in w)S.gxp[g]=(S.gxp[g]||0)+w[g];
@@ -2159,7 +2209,7 @@ function recoveryPanel(){
     <div class="gbar" style="margin-top:6px"><i style="width:${Math.min(100,p/t*100)}%;background:${p>=t?"#F2C14E":"#E0263A"}"></i></div>
     <p class="mute" style="font-size:11.5px;margin:6px 0 0">Repère : un œuf ≈ 6 g · 100 g de poulet ≈ 30 g · un shaker de whey ≈ 25 g · 200 g de skyr ≈ 20 g.</p></section>`;
 }
-function recoveryQuests(){const r=S.daily[dkey()]||{};return [["Note ta nuit de sommeil",r.sleep!=null,0],[`Protéines : ${r.prot||0} / ${protTarget()} g`,(r.prot||0)>=protTarget(),0]];}
+function recoveryQuests(){const r=S.daily[dkey()]||{};return [["Une routine Corps profond",RKEYS.some(k=>routDone(k)),15],["Note ta nuit de sommeil",r.sleep!=null,0],[`Protéines : ${r.prot||0} / ${protTarget()} g`,(r.prot||0)>=protTarget(),0]];}
 function recoveryInsight(){
   const days=Object.entries(S.daily).filter(([d,r])=>daysBetween(d,todayISO())<28);
   const sl=days.filter(([,r])=>r.sleep!=null),pr=days.filter(([,r])=>r.prot);
@@ -2249,6 +2299,122 @@ DEMO.press={grp:true,n:"Développé militaire",muscle:"Deltoïdes, triceps, trap
     s+=ln([[18,y],[102,y]],3,"#B9B2C2")+ln([[14,y-9],[14,y+9]],7,"#3D6FE0")+ln([[106,y-9],[106,y+9]],7,"#3D6FE0");
     return s;}};
 GX.dcb.demo="bench";GX.dcbp.demo="bench";GX.cgb.demo="bench";GX.sq.demo="squat";GX.ohp.demo="press";GX.dmh.demo="press";
+
+
+/* =========================================================
+   ÉVEIL · le corps profond : respiration, périnée, vacuum, étirements, muscles profonds
+   routines guidées avec minuteur, hors du créneau de séance du jour
+   ========================================================= */
+/* étape : [nom, consigne, type, réglages]
+   type "t" = tenir d secondes · "r" = rythme serre/relâche (on, off, cycles) · "b" = respiration (inspire, bloque, expire, cycles) */
+const ROUT={
+  respi:{n:"Respiration",ico:"🌬️",min:6,col:"#5B8DEF",but:"Calme le système nerveux, améliore la récupération et t'apprend à gainer sous charge lourde.",
+    steps:[["Respiration ventrale","Allongé, une main sur le ventre, une sur la poitrine. Inspire par le nez : seul le ventre monte. Expire lentement par la bouche.","b",[4,0,6,6]],
+      ["Cohérence cardiaque","Assis, dos droit. 5 s d'inspiration, 5 s d'expiration, sans forcer. C'est le rythme qui apaise le cœur.","b",[5,0,5,18]],
+      ["Respiration de gainage","Debout. Inspire grand à 360° (ventre, côtés, bas du dos), bloque 3 s en serrant la ceinture abdominale, puis expire en gardant le gainage. C'est la respiration du squat et du soulevé de terre.","b",[3,3,4,6]]]},
+  perinee:{n:"Périnée",ico:"⚡",min:5,col:"#C46BFF",but:"Le plancher du tronc : il tient la pression quand tu portes lourd, et protège la continence. Les hommes aussi en ont besoin.",
+    steps:[["Trouver le muscle","Allongé, genoux pliés. Imagine retenir un gaz et le jet d'urine en même temps : c'est le périnée. Les fessiers, les cuisses et les abdos restent relâchés. Respire normalement.","t",[30]],
+      ["Contractions rapides","Serre fort 1 s, relâche complètement 2 s. Le relâchement compte autant que la contraction.","r",[1,2,12]],
+      ["Contractions tenues","Serre en expirant et tiens 5 s, puis relâche totalement 8 s.","r",[5,8,6]],
+      ["Ascenseur","Monte en 3 étages : un tiers, deux tiers, à fond, 2 s par étage. Puis redescends étage par étage.","r",[6,8,4]]]},
+  vacuum:{n:"Vacuum",ico:"🌀",min:5,col:"#4FD1C5",but:"Renforce le transverse, la ceinture abdominale profonde qui affine la taille et stabilise le bas du dos.",
+    steps:[["Vacuum à quatre pattes","Expire tout l'air, puis rentre le nombril vers la colonne comme pour le coller au dos. Tiens en respirant tout doucement par le haut de la poitrine.","r",[15,15,3]],
+      ["Vacuum allongé","Allongé, genoux pliés. Même principe : vide l'air, aspire le ventre vers le dos, tiens.","r",[20,15,3]],
+      ["Vacuum debout","Debout, mains sur les cuisses puis bras le long du corps. Le plus difficile : garde le ventre aspiré sans bloquer la respiration.","r",[20,15,3]]],
+    note:"Le matin à jeun, jamais juste après un repas. Arrête si la tête tourne."},
+  etireH:{n:"Étirements haut du corps",ico:"🧘",min:8,col:"#3FA796",but:"Après une séance dos, pecs, épaules ou bras. Garde l'amplitude que les tractions et le développé ont tendance à réduire.",
+    steps:[["Pectoraux à l'encadrement de porte (gauche)","Avant-bras contre le montant, coude à hauteur d'épaule. Avance doucement le buste jusqu'à sentir l'étirement.","t",[30]],["Pectoraux à l'encadrement de porte (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Grand dorsal à la barre","Suspendu, ou mains sur le banc et fesses vers l'arrière. Laisse les aisselles s'ouvrir.","t",[30]],
+      ["Arrière d'épaule (gauche)","Bras tendu devant la poitrine, tiré par l'autre main au-dessus du coude.","t",[30]],["Arrière d'épaule (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Triceps","Main dans le dos derrière la tête, l'autre main pousse doucement le coude.","t",[30]],
+      ["Avant-bras, paume vers soi","Bras tendu, doigts tirés vers toi, paume vers le haut, puis vers le bas.","t",[40]],
+      ["Respiration lente","Assis, 5 respirations profondes pour finir.","b",[4,0,6,5]]]},
+  etireB:{n:"Étirements bas du corps",ico:"🦵",min:9,col:"#3FA796",but:"Après les jambes ou la course : hanches libres, dos soulagé, foulée plus fluide.",
+    steps:[["Fléchisseurs de hanche (gauche)","Fente, genou arrière au sol. Serre le fessier et avance le bassin, buste droit.","t",[35]],["Fléchisseurs de hanche (droite)","Même chose de l'autre côté.","t",[35]],
+      ["Ischios (gauche)","Talon sur le banc, jambe tendue, dos plat. Penche-toi depuis les hanches.","t",[35]],["Ischios (droite)","Même chose de l'autre côté.","t",[35]],
+      ["Fessiers en 4 (gauche)","Allongé, cheville sur le genou opposé, tire la cuisse vers toi.","t",[35]],["Fessiers en 4 (droite)","Même chose de l'autre côté.","t",[35]],
+      ["Quadriceps","Debout ou allongé sur le côté, talon vers la fesse, genoux serrés.","t",[40]],
+      ["Mollets au mur","Mains au mur, jambe arrière tendue, talon au sol. 20 s par jambe.","t",[40]]]},
+  mobilite:{n:"Mobilité du matin",ico:"🌅",min:5,col:"#E8B04B",but:"Cinq minutes pour dérouiller le dos, les hanches et les épaules au réveil.",
+    steps:[["Chat-vache, doux","À quatre pattes, arrondis puis creuse le dos lentement, sans forcer, au rythme de la respiration.","r",[3,3,8]],
+      ["Rotations thoraciques","À quatre pattes, une main derrière la tête : ouvre le coude vers le plafond. Alterne les côtés.","t",[60]],
+      ["Hanches 90/90","Assis au sol, jambes pliées à 90°. Bascule les genoux d'un côté puis de l'autre.","t",[60]],
+      ["Cercles d'épaules","Bras tendus, grands cercles lents vers l'arrière puis vers l'avant.","t",[45]],
+      ["Squat profond tenu","Pieds largeur d'épaules, descends tout en bas, coudes poussent les genoux, dos long.","t",[45]]]},
+  profond:{n:"Muscles profonds",ico:"🎯",min:12,col:"#E0263A",but:"Les stabilisateurs qui protègent tes articulations : transverse, multifides, moyen fessier, coiffe des rotateurs, cou.",
+    steps:[["Dead bug lent","Allongé, bras au ciel, genoux à 90°. Descends un bras et la jambe opposée en expirant, bas du dos collé au sol.","t",[45]],
+      ["Bird dog avec pause","À quatre pattes, tends un bras et la jambe opposée, tiens 3 s, change. Le bassin ne bouge pas.","t",[45]],
+      ["Pallof press à l'élastique (gauche)","Élastique accroché sur le côté, à hauteur de poitrine. Pousse les mains devant toi et résiste à la rotation.","t",[30]],["Pallof press à l'élastique (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Clamshell à l'élastique","Allongé sur le côté, élastique au-dessus des genoux. Ouvre le genou du dessus, pieds collés. 15 par côté.","t",[60]],
+      ["Rotation externe d'épaule à l'élastique","Coude collé au corps à 90°, ouvre l'avant-bras vers l'extérieur. 15 par côté, lentement.","t",[60]],
+      ["Flexeurs profonds du cou","Allongé, rentre le menton comme pour faire un double menton, tête posée. Tiens.","r",[10,5,5]],
+      ["Gainage latéral","Sur l'avant-bras, corps aligné, 20 s par côté.","t",[40]]]}
+};
+const RKEYS=Object.keys(ROUT);
+function routDone(k,d){return !!((S.rout||{})[d||todayISO()]||{})[k];}
+function routWeekCount(){let n=0;for(let i=0;i<7;i++){const r=(S.rout||{})[dateOfDay(i)];if(r)n+=Object.keys(r).length;}return n;}
+function rxp(){return (S.rxp||0)+routWeekCount()*15;}
+function stepDur(st){const [,,k,a]=st;return k==="t"?a[0]:k==="r"?(a[0]+a[1])*a[2]:(a[0]+a[1]+a[2])*a[3];}
+const routDur=k=>ROUT[k].steps.reduce((s,x)=>s+stepDur(x),0);
+function routSuggest(){const d=S.week.days[todayI()],t=d.type||S.plan[todayI()],h=new Date().getHours();
+  const out=[];if(h<11)out.push("mobilite");
+  if(["force","hyper","leger","pecsA","pecsB","epaules","bras","epbras","avb"].includes(t))out.push("etireH");
+  if(t==="jambes")out.push("etireB");
+  out.push("respi","perinee");if(h<12)out.push("vacuum");out.push("profond");
+  return [...new Set(out)].slice(0,4);}
+function routinesPanel(){
+  const sug=routSuggest(),done=RKEYS.filter(k=>routDone(k));
+  return `<section class="panel rpanel"><h2>Corps profond</h2>
+    <p class="mute" style="margin:2px 0 8px;font-size:13px">Petites routines guidées, en plus de ta séance : respiration, périnée, vacuum, étirements, muscles profonds. ${done.length?`<b style="color:#F2C14E">${done.length} faite${done.length>1?"s":""} aujourd'hui.</b>`:""}</p>
+    <div class="rgrid">${RKEYS.map(k=>{const R=ROUT[k],ok=routDone(k),s=sug.includes(k);return `<button class="rcard${ok?" ok":""}${s?" sug":""}" style="--rc:${R.col}" onclick="routStart('${k}')"><span class="ri">${ok?"✓":R.ico}</span><b>${R.n}</b><small>${Math.round(routDur(k)/60)} min${s&&!ok?" · conseillé":""}</small></button>`;}).join("")}</div></section>`;
+}
+/* ---------- lecteur guidé ---------- */
+let RT=null;
+function routStart(k){RT={k,i:0,el:0,last:performance.now(),pause:false,phase:""};audioUnlock();routTick();clearInterval(RT.iv);RT.iv=setInterval(routTick,100);}
+function routClose(){if(RT)clearInterval(RT.iv);RT=null;const o=document.getElementById("rt");if(o)o.remove();render();}
+function routStep(n){if(!RT)return;const R=ROUT[RT.k];if(n>=R.steps.length){routFinish();return;}RT.i=Math.max(0,n);RT.el=0;RT.phase="";soundTick();routDraw();}
+function routPause(){RT.pause=!RT.pause;RT.last=performance.now();routDraw();}
+function routFinish(){
+  const k=RT.k;clearInterval(RT.iv);S.rout=S.rout||{};const d=todayISO();(S.rout[d]=S.rout[d]||{})[k]=1;save();soundSet();
+  const o=document.getElementById("rt");if(o)o.innerHTML=`<div class="rt"><div class="rtdone"><span>✓</span><h1>${ROUT[k].n}</h1><p>Routine terminée · <b style="color:#F2C14E">+15 XP</b></p><button class="cta" onclick="routClose()">Fermer</button></div></div>`;
+  RT=null;if(navigator.vibrate)navigator.vibrate([40,40,80]);
+}
+function routPhase(st,el){
+  const [,,k,a]=st;
+  if(k==="t")return {lab:"Tiens",p:el/a[0],left:a[0]-el};
+  if(k==="r"){const cyc=a[0]+a[1],c=Math.floor(el/cyc),x=el-c*cyc,on=x<a[0];return {lab:on?"Serre":"Relâche",p:on?x/a[0]:1-(x-a[0])/a[1],left:on?a[0]-x:cyc-x,rep:`${Math.min(c+1,a[2])} / ${a[2]}`,on};}
+  const cyc=a[0]+a[1]+a[2],c=Math.floor(el/cyc),x=el-c*cyc;
+  if(x<a[0])return {lab:"Inspire",p:x/a[0],left:a[0]-x,rep:`${Math.min(c+1,a[3])} / ${a[3]}`,on:true};
+  if(x<a[0]+a[1])return {lab:"Bloque",p:1,left:a[0]+a[1]-x,rep:`${c+1} / ${a[3]}`,on:true};
+  return {lab:"Expire",p:1-(x-a[0]-a[1])/a[2],left:cyc-x,rep:`${Math.min(c+1,a[3])} / ${a[3]}`,on:false};
+}
+function routTick(){
+  if(!RT)return;const now=performance.now();if(!RT.pause)RT.el+=(now-RT.last)/1000;RT.last=now;
+  const R=ROUT[RT.k],st=R.steps[RT.i];if(RT.el>=stepDur(st)){routStep(RT.i+1);return;}
+  const ph=routPhase(st,RT.el);if(ph.lab!==RT.phase){if(RT.phase&&st[2]!=="t")soundTick();RT.phase=ph.lab;if(navigator.vibrate&&st[2]!=="t")navigator.vibrate(15);}
+  routDraw(ph);
+}
+function routDraw(ph){
+  if(!RT)return;const R=ROUT[RT.k],st=R.steps[RT.i];ph=ph||routPhase(st,RT.el);
+  let o=document.getElementById("rt");if(!o){o=document.createElement("div");o.id="rt";o.style.animation="mIn .25s";document.body.appendChild(o);}
+  const tot=stepDur(st),C=2*Math.PI*88,left=Math.max(0,Math.ceil(tot-RT.el));
+  const scale=st[2]==="t"?1:.62+.38*ph.p;
+  const html=`<div class="rt" style="--rc:${R.col}"><div class="ftop"><button onclick="routClose()" aria-label="Fermer">✕</button><div class="fdots">${R.steps.map((_,i)=>`<i class="${i<RT.i?"ok":""} ${i===RT.i?"cur":""}"></i>`).join("")}</div><span>${RT.i+1}/${R.steps.length}</span></div>
+    <div class="rtb"><div class="fsub" style="color:${R.col}">${R.ico} ${R.n}</div><h1>${st[0]}</h1><p class="rtcue">${st[1]}</p>
+      <div class="rtc"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#241E2B" stroke-width="8"/><circle cx="100" cy="100" r="88" fill="none" stroke="${R.col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(RT.el/tot)}" transform="rotate(-90 100 100)"/></svg>
+        <div class="rtorb" style="transform:scale(${scale.toFixed(3)});background:radial-gradient(circle,${R.col}cc,${R.col}22 70%,transparent)"></div>
+        <div class="rtl"><b>${ph.lab}</b><span>${st[2]==="t"?left+" s":Math.ceil(ph.left)+" s"}</span>${ph.rep?`<em>${ph.rep}</em>`:""}</div></div>
+      ${R.note&&RT.i===0?`<p class="mute" style="font-size:12.5px;text-align:center">${R.note}</p>`:""}</div>
+    <div class="rtf"><button class="painbtn" onclick="routStep(${RT.i-1})" ${RT.i===0?"disabled":""}>◀</button><button class="cta" style="margin:0" onclick="routPause()">${RT.pause?"▶ Reprendre":"❚❚ Pause"}</button><button class="painbtn" onclick="routStep(${RT.i+1})">▶▶</button></div></div>`;
+  o.innerHTML=html;
+}
+/* ---------- onglet Mouvements : la section Profond ---------- */
+function mvProfond(){
+  return `<div class="exhead"><h2 style="color:#4FD1C5">Le corps profond</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Ce qu'on ne travaille presque jamais, et qui tient tout le reste. Chaque routine se lance depuis l'onglet Semaine, ou ici.</p>`+
+    RKEYS.map(k=>{const R=ROUT[k];return `<section class="panel"><div class="exhead" style="margin:0"><h2 style="color:${R.col};font-size:17px">${R.ico} ${R.n}</h2><span class="mute" style="font-size:12px">${Math.round(routDur(k)/60)} min</span></div>
+      <p style="font-size:13.5px;margin:6px 0">${R.but}</p><ol class="rsteps">${R.steps.map(st=>`<li><b>${st[0]}</b><span>${st[2]==="t"?st[3][0]+" s":st[2]==="r"?`${st[3][2]} × (${st[3][0]} s / ${st[3][1]} s)`:`${st[3][3]} respirations`}</span></li>`).join("")}</ol>
+      ${R.note?`<p class="mute" style="font-size:12px;margin:4px 0 8px">${R.note}</p>`:""}<button class="cta" style="margin:6px 0 0;background:linear-gradient(135deg,${R.col}cc,${R.col}66);color:#0D0B10" onclick="routStart('${k}')">▶ Lancer la routine</button></section>`;}).join("");
+}
 
 function seeDemo(k){const gx=ALLEX.find(x=>x.demo===k&&x.g);MVG=gx?gx.g:"dos";TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
 
@@ -2421,7 +2587,7 @@ function viewSemaine(){
     h+=planIdle(d);
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
-  h+=recoveryPanel();
+  h+=recoveryPanel()+routinesPanel();
   return h;
 }
 
@@ -2468,7 +2634,7 @@ function viewProgres0(){
   return h;
 }
 
-function viewMouvements(){return mvChips()+(MVG==="dos"?viewMouvementsDos():mvGroup(MVG));}
+function viewMouvements(){return mvChips()+(MVG==="profond"?mvProfond():MVG==="dos"?viewMouvementsDos():mvGroup(MVG));}
 function viewMouvementsDos(){
   const info={
     force:["Prise supination, largeur d'épaules","Montée explosive","Arrête la série si la technique lâche"],
@@ -2535,7 +2701,7 @@ maybeOnboard();
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-24";
+const APP_VERSION="2026-12-03-25";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
