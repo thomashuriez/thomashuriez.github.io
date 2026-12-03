@@ -220,7 +220,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .tab svg{display:block;margin:0 auto 3px;width:24px;height:24px}
 .tab.act{color:var(--bone)}
 .tab.act svg{color:var(--gold)}
-.view{animation:fade .25s}
+.view.vin{animation:fade .25s}
 .learn details{background:var(--ink2);border-radius:18px;padding:2px 16px 4px;margin-bottom:10px}
 .learn summary{font-family:var(--display);font-size:15.5px;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .learn summary::-webkit-details-marker{display:none}
@@ -285,7 +285,8 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .pgtabs button.on,.gchips.pgtabs button.on{background:var(--ember);color:var(--ink)}
 #minibar{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 18px 9px;background:rgba(13,11,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(var(--ar),.25);transform:translateY(-105%);transition:transform .25s}
 #minibar.show{transform:none}#minibar b{font-family:var(--display);font-weight:400;color:var(--al)}#minibar span{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ap)}
-.focus{position:fixed;inset:0;z-index:40;background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--fc) 25%,transparent),transparent 60%),#0D0B10;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 14px);animation:fade .25s}
+.focus{position:fixed;inset:0;z-index:40;background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--fc) 25%,transparent),transparent 60%),#0D0B10;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 14px)}
+.focus.fin{animation:fade .25s}
 body.focusing{overflow:hidden}
 .ftop{display:flex;align-items:center;gap:12px}.ftop>button{font-size:20px;width:36px;height:36px;border-radius:50%;background:var(--ink3)}.ftop span{font-size:12px;color:var(--steel)}
 .fdots{flex:1;display:flex;gap:4px}.fdots i{flex:1;height:5px;border-radius:3px;background:#2A2430;cursor:pointer}.fdots i.ok{background:var(--fc)}.fdots i.cur{box-shadow:0 0 0 1.5px #F1EBDD}
@@ -504,7 +505,8 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .musbtn.ext{box-shadow:inset 0 0 0 1px rgba(242,193,78,.8),0 0 14px rgba(242,193,78,.35)}
 #minibar{padding-right:62px}
 .muspanel{position:fixed;inset:0;z-index:90;background:rgba(5,4,8,.72);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.musbox{width:100%;max-width:520px;background:var(--ink2,#17141B);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:mIn .25s}
+.musbox{width:100%;max-width:520px;background:var(--ink2,#17141B);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.muspanel.new .musbox{animation:mIn .25s}
 .mushead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mushead h2{margin:0}
 .musx{width:34px;height:34px;border-radius:50%;padding:0;background:var(--ink3)}
 .musopt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1061,7 +1063,7 @@ function musBtn(){const b=document.getElementById("musbtn");if(b&&S){b.style.dis
 function musPanel(close){
   let o=document.getElementById("muspanel");
   if(close){if(o)o.remove();return;}
-  if(!o){o=document.createElement("div");o.id="muspanel";o.className="muspanel";o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);}
+  if(!o){o=document.createElement("div");o.id="muspanel";o.className="muspanel new";setTimeout(()=>o.classList.remove("new"),300);o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);}
   const m=musMode(),opt=(k,t,d)=>`<button class="musopt ${m===k?"on":""}" onclick="setMusic('${k}')"><b>${t}</b><span>${d}</span></button>`;
   o.innerHTML=`<div class="musbox"><div class="mushead"><h2>Musique</h2><button class="musx" onclick="musPanel(1)" aria-label="Fermer">✕</button></div>
     ${opt("theme","🎻 Thème d'Éveil","Orchestre sombre, volume bas. Il se tait pendant les repos chronométrés et les routines guidées.")}
@@ -2157,7 +2159,7 @@ function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"clus
   const l=[...(dosEx(d.type)||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
-function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i};document.body.classList.add("focusing");renderFocus();}
+function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;}
 function closeFocus(){FOC=null;document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
 function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){closeFocus();return;}FOC.i=Math.max(0,n);renderFocus();}
 function renderFocus(){
@@ -2177,7 +2179,7 @@ function renderFocus(){
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
       ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
-  el.innerHTML=`<div class="focus" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
+  el.innerHTML=`<div class="focus${FOC.fresh?" fin":""}" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
     <div class="fdots">${it.map((x,i)=>`<i class="${itemDone(d,x)?"ok":""} ${i===FOC.i?"cur":""}" onclick="focusGo(${i})"></i>`).join("")}</div><span>${FOC.i+1}/${it.length}</span></div>
     <div class="fbody">${body}</div>
     <div class="fbot"><button class="painbtn" ${FOC.i===0?"disabled":""} onclick="focusGo(${FOC.i-1})">◀ Précédent</button><button class="cta" style="margin:0" onclick="focusGo(${FOC.i+1})">${FOC.i===it.length-1?"Terminer ✓":"Suivant ▶"}</button></div></div>`;
@@ -3040,7 +3042,8 @@ function render(){
   document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">Stade ${ri+1}/5 · ${life} reps</span>`;
   setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
-  document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();
+  const vin=render.lastTab!==TAB;render.lastTab=TAB;
+  document.getElementById("app").innerHTML=`<div class="view${vin?" vin":""}">${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"],["profil","Profil"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
@@ -3085,7 +3088,7 @@ applyTotem(S.totem||"kael");
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-44";
+const APP_VERSION="2026-12-03-45";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
