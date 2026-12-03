@@ -1,6 +1,6 @@
 # Éveil (ex-appli Tractions) : journal et règles d'amélioration
 
-App web d'une seule page (`index.html`), publiée par GitHub Pages sur https://thomashuriez.github.io.
+App web d'une seule page (`index.html`), publiée par GitHub Pages sur https://thomashuriez.github.io. Images et vidéos dans `assets/`, fonctionnement hors connexion par `sw.js`, fiche d'installation `manifest.json`.
 Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 
 ## Règles pour toute modification (humaine ou automatique)
@@ -9,7 +9,7 @@ Propriétaire : Thomas. Héros par défaut : Kael (nom modifiable dans l'app).
 3. **Petites modifications, testées.** Ouvrir l'app dans Chrome headless (Playwright), cliquer dans les 4 onglets, vérifier qu'il n'y a aucune erreur JavaScript, regarder des captures.
 4. **Incrémenter `APP_VERSION`** (en bas du script) à chaque publication : c'est ce qui déclenche la mise à jour automatique chez les utilisateurs.
 5. Textes en français, ton chaleureux, tutoiement, sans jargon inutile.
-6. Pas de nouvelle dépendance externe ni de service payant.
+6. Pas de nouvelle dépendance externe ni de service payant. Un nouveau média va dans `assets/` et dans la liste MEDIA de `sw.js` ; si un média existant change, changer son nom de fichier.
 7. Noter chaque changement ci-dessous (date, quoi, pourquoi).
 
 ## Avis des utilisateurs
@@ -29,3 +29,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriezthomas@
 - 2026-12-03 : boss de la semaine (PV = séries prévues, trophée si vaincu), arbre d'éveil en constellation, aura vivante en particules autour du héros (couleur selon le niveau), moments manga (niveau, record, boss), story du mois avec image à partager, avant/après à glisser, ambiance selon l'heure, signature sonore (série, coup, niveau, boss).
 - 2026-12-03 : calculateur de disques et échauffement automatique, ressenti par exercice (progression adaptée, semaine allégée conseillée), matériel et mode blessure avec remplacements automatiques, sommeil et protéines (quêtes et bilan), titres à débloquer, boss légendaire en fin de cycle, animations développé couché / squat / développé militaire, guide de démarrage.
 - 2026-12-03 : section « Corps profond » : routines guidées (respiration, périnée, vacuum, étirements haut et bas, mobilité du matin, muscles profonds) avec minuteur, rythme et sons ; onglet Mouvements « Profond » ; fiches Comprendre (muscles profonds ; respiration, périnée et vacuum ; étirements) ; quête et XP associées.
+- 2026-12-03 : app allégée (1,8 Mo → 270 Ko) : images et vidéos sorties dans assets/ ; mode hors connexion (sw.js) ; manifest.json.

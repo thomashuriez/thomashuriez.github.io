@@ -1,0 +1,11 @@
+{
+  "name": "Éveil · Forge ton corps",
+  "short_name": "Éveil",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D0B10",
+  "theme_color": "#0D0B10",
+  "lang": "fr",
+  "icons": [{ "src": "apple-touch-icon.png?v=kael2", "sizes": "180x180", "type": "image/png" }]
+}
