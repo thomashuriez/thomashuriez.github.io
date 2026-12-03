@@ -517,6 +517,12 @@ body.amb-nuit{background:radial-gradient(120% 40% at 50% 0%,rgba(60,50,140,.08),
 .resetzone p{font-size:12px;margin:6px 2px 14px;line-height:1.4}
 .resetq{width:100%;padding:12px;border-radius:12px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45);color:#F2C14E;font-weight:700}
 .resetall{width:100%;padding:11px;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1px rgba(224,38,58,.6);color:#FF6B5A;font-weight:700}
+.profcard{display:flex;gap:14px;align-items:center}
+.pfav{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #F2C14E,0 0 22px rgba(242,193,78,.35)}.pfav img{width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+.pfname{font-family:var(--display);font-size:26px;color:#F2C14E;line-height:1.1}
+.pfedit{margin-top:6px;padding:5px 10px;font-size:12px;border-radius:9px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
+.profgo{display:block;width:100%;padding:13px;margin:4px 0 14px;border-radius:12px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45);color:#F2C14E;font-weight:700}
+.tab{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -1026,7 +1032,7 @@ const MUSAPPS=[["Spotify","spotify:","https://open.spotify.com","#1DB954"],["Dee
 function openMusApp(i){const a=MUSAPPS[i];S.musApp=i;setMusic("ext");
   const t0=Date.now();location.href=a[1];
   setTimeout(()=>{if(document.visibilityState==="visible"&&Date.now()-t0<2500)window.open(a[2],"_blank");},1400);}
-function setMusic(m){S.music=m;save();if(m==="theme"){if(!soundOn()){S.sound=true;save();}audioUnlock();musicPlay();}else musicStop(true);musPanel();musBtn();}
+function setMusic(m){S.music=m;save();if(m==="theme"){if(!soundOn()){S.sound=true;save();}audioUnlock();musicPlay();}else musicStop(true);musPanel();musBtn();if(TAB==="profil")render();}
 function musBtn(){const b=document.getElementById("musbtn");if(b&&S){b.style.display="";b.textContent=musMode()==="off"||!soundOn()?"🔇":"🎵";b.classList.toggle("ext",musMode()==="ext");}}
 function musPanel(close){
   let o=document.getElementById("muspanel");
@@ -1503,7 +1509,7 @@ const LEARN=[
 <ul><li><b>Les couleurs ne sont pas standardisées</b> d'une marque à l'autre : choisis toujours d'après la résistance indiquée en kg.</li>
 <li><b>Pour progresser :</b> plus de répétitions, puis une bande plus forte, puis deux bandes ensemble, ou une prise plus courte.</li>
 <li><b>Sécurité :</b> vérifie l'usure avant chaque séance (une fissure, et on change), ancre la bande côté charnière d'une porte fermée à clé, et ne la tends jamais vers ton visage.</li></ul>
-<div class="key">Dans l'app, active le mode Élastiques (Progrès > Programme) : chaque groupe passe à un programme aux bandes, avec 3 phases et une progression qui indique quand changer de bande. La « charge » affichée est la résistance de ta bande, en kg.</div>`],
+<div class="key">Dans l'app, active le mode Élastiques (onglet Profil) : chaque groupe passe à un programme aux bandes, avec 3 phases et une progression qui indique quand changer de bande. La « charge » affichée est la résistance de ta bande, en kg.</div>`],
 ["Le matériel pour bien te lancer",`
 <p>Tout le programme se fait à la maison. Voici ce qu'il faut, du plus indispensable au plus confortable.</p>
 <p><b>1. L'essentiel pour commencer</b></p>
@@ -1672,7 +1678,7 @@ function viewComprendre(){
       const card=([x,i],open)=>`<details${open?" open":""}><summary>${recFiche(x[0])?'<span class="recb">Pour toi</span>':""}<span>${x[0]}</span></summary>${ttsBtn("L"+i)}${x[1]}</details>`;
       return (rec.length?`<div class="sys-sub">RECOMMANDÉ POUR TON OBJECTIF</div>${rec.map((r,k)=>card(r,k===0)).join("")}<div class="sys-sub" style="margin-top:18px">TOUTES LES FICHES</div>`:"")+oth.map((r,k)=>card(r,!rec.length&&k===0)).join("");})()}
     <p class="mute" style="font-size:12px;margin:16px 0 4px">Sources</p>
-    <button class="cta" style="margin-top:16px" onclick="PG='programme';go('progres');setTimeout(()=>{const a=document.getElementById('avis');if(a)a.scrollIntoView({behavior:'smooth'});},80)">Donner mon avis sur l'app</button>
+    <button class="cta" style="margin-top:16px" onclick="go('profil');setTimeout(()=>{const a=document.getElementById('avis');if(a)a.scrollIntoView({behavior:'smooth'});},80)">Donner mon avis sur l'app</button>
     <ul class="src">${LEARN_SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>`;
 }
 
@@ -2428,7 +2434,7 @@ function obRender(){
     `<h1>Ton parcours</h1>${G?`<div class="goalc" style="margin-bottom:12px"><b>${G.ico} ${G.n}</b><span>${G.tip}</span></div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
       <p>Chaque jour, touche « Lancer » sur ta séance et laisse-toi guider.</p>
       <p>Dans <b>Comprendre</b>, les fiches utiles pour ton objectif sont en tête. Toutes les fiches, les consignes et les routines peuvent être <b>lues à voix haute</b> : touche 🔊 Écouter.</p>
-      <p class="mute">Tout se règle ensuite dans Progrès > Programme.</p>`];
+      <p class="mute">Tout se règle ensuite dans l'onglet Profil, en bas à droite.</p>`];
   o.innerHTML=`<div class="ob"><div class="obdots">${steps.map((_,i)=>`<i class="${i<=OB.i?"on":""}"></i>`).join("")}</div><div class="obb">${steps[OB.i]}</div>
     <div class="obf">${OB.i>0?`<button class="painbtn" onclick="OB.i--;obRender()">Retour</button>`:`<button class="painbtn" onclick="obClose()">Passer</button>`}<button class="cta" style="margin:0" onclick="obNext()">${OB.i===7?"Commencer ▶":"Suivant"}</button></div></div>`;
 }
@@ -2628,7 +2634,7 @@ function ageNote(){const a=+(S.profile||{}).age;if(!a)return "";
   if(a<18)return "Moins de 18 ans : pas de charges maximales, priorité à la technique, et demande l'avis d'un adulte ou d'un médecin.";
   if(a>=55)return "Après 55 ans : échauffe-toi 10 minutes, priorité à la technique et à la régularité, et fais un bilan médical si tu reprends le sport.";
   return "";}
-function goalLine(){const G=goal();if(!G)return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><button class="goalc" onclick="PG='programme';go('progres')"><b>🎯 Choisis ton objectif</b><span>L'app mettra en avant ce qui compte pour toi.</span></button>`;const an=ageNote();
+function goalLine(){const G=goal();if(!G)return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><button class="goalc" onclick="go('profil')"><b>🎯 Choisis ton objectif</b><span>L'app mettra en avant ce qui compte pour toi.</span></button>`;const an=ageNote();
   return `<div class="sys-sub" style="margin-top:12px">TON OBJECTIF</div><div class="goalc"><b>${G.ico} ${G.n}</b><span>${G.tip}</span>${an?`<span style="color:#FFB070">${an}</span>`:""}</div>`;}
 function setProfile(k,v){S.profile=S.profile||{};S.profile[k]=v;if(k==="goal"&&GOALS[v])S.simple=!!GOALS[v].simple;save();render();}
 function profilePanel(){
@@ -2869,7 +2875,16 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?profilePanel()+modePanel()+titlesPanel()+equipPanel()+dataPanel()+`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:8px" onclick="obOpen()">Relancer le guide de démarrage</button><button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel():"");}
+function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
+function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
+  const mm={theme:"🎻 Thème d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
+  return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt=""></div><div style="flex:1;min-width:0">
+      <div class="pfname">${HN()}</div>
+      <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",G?G.ico+" "+G.n:""].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
+      <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
+    <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
+    +profilePanel()+modePanel()+equipPanel()+dataPanel()
+    +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel();}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -2916,13 +2931,14 @@ const TABICON={
   comprendre:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6M9 12h6"/></svg>`,
   semaine:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   progres:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+  profil:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`,
   mouvements:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M7 5v4a2 2 0 002 2M17 5v4a2 2 0 01-2 2"/><path d="M12 14v7M9 18l3 3 3-3"/></svg>`
 };
 
 const VID={nuit:"assets/nuit.mp4",lune:"assets/lune.mp4"};
 const VURL={};
 function vidURL(k){return VID[k];}
-const HERO={comprendre:["img","hero","50% 40%","square"],semaine:["vid","nuit","64% 40%","wide"],progres:["img","hero","50% 40%","square"],mouvements:["vid","lune","50% 35%","band"]};
+const HERO={profil:["img","hero","50% 30%","square"],comprendre:["img","hero","50% 40%","square"],semaine:["vid","nuit","64% 40%","wide"],progres:["img","hero","50% 40%","square"],mouvements:["vid","lune","50% 35%","band"]};
 let heroNow=null;
 function setHero(){
   const [kind,key,pos,cls]=HERO[TAB];if(heroNow===TAB)return;heroNow=TAB;
@@ -2938,9 +2954,9 @@ function render(){
   const life=lifetime(),ri=rankOf(life);
   document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">Stade ${ri+1}/5 · ${life} reps</span>`;
   setHero();heroText();
-  const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre};
+  const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
   document.getElementById("app").innerHTML=`<div class="view">${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();
-  document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"]]
+  document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"],["profil","Profil"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
   const d=S.week.days[SEL];
@@ -2983,7 +2999,7 @@ function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())n
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-38";
+const APP_VERSION="2026-12-03-39";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
