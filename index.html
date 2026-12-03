@@ -232,6 +232,16 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .learn th{color:#FF6B5A;font-weight:700}
 .learn .src li{font-size:12px}
 .learn a{color:#FFB3A8}
+.gchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px;padding:2px 0 4px}
+.gchips button{flex:none;padding:8px 13px;border-radius:20px;background:var(--ink3);font-size:13px;font-weight:700;color:var(--bone);transition:background .2s,transform .15s}
+.gchips button:active{transform:scale(.95)}
+.grow2{padding:10px 0;border-bottom:1px solid var(--line)}.grow2:last-child{border:none}
+.gbar{height:6px;border-radius:4px;background:var(--ink3);margin:7px 0 5px;overflow:hidden}.gbar i{display:block;height:100%;border-radius:4px}
+.bmapw{background:radial-gradient(circle at 50% 45%,#2A1E26,#141017 75%);border-radius:16px;padding:8px 4px 4px;align-self:start}
+.bmap{width:100%;height:auto;display:block}
+.gmove{grid-template-columns:132px 1fr}
+.gmove.lock{opacity:.55}
+.gmove .extempo{grid-column:1/-1;margin-top:0}
 .extempo{margin-top:10px}.extempo svg{display:block;height:24px}
 .fbstars{display:flex;gap:4px;margin:6px 0 2px}.fbstars button{font-size:30px;line-height:1;color:#38323F;padding:2px}.fbstars button.on{color:#FF8A3D}
 #avis textarea{display:block;width:100%;margin:10px 0 4px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--ink3);color:var(--bone);font:inherit;font-size:16px;resize:vertical}
@@ -349,7 +359,187 @@ const P3X={
   oan:{id:"p3oan",p2:true,p3:true,n:"Négatives à un bras",s:3,r:[1,3],ru:"reps / bras",w:0,inc:0,bw:true,tempo:[[1,0,1],[.5,1,1],[5,1,0]],tlab:["Montée à 2 bras","Haut","Descente à 1 bras"],note:"Monte avec les deux bras, lâche une main, puis descends en 5 s sur un seul bras."},
   flp:{id:"p3flp",p2:true,p3:true,n:"Tractions en front lever",s:3,r:[2,5],w:0,inc:0,bw:true,note:"Corps à l'horizontale à ton niveau de front lever, tire la poitrine vers la barre, bras tendus en bas."}
 };
-const ALLEX=[...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
+/* =========================================================
+   Groupes musculaires : pectoraux, jambes, épaules & trapèzes, bras
+   Matériel : banc de développé couché, banc de tirage vertical/horizontal (poulie),
+   haltères, barre et disques, élastiques. Rien d'autre.
+   ========================================================= */
+const GROUPS={
+  dos:{nom:"Dos",col:"#E0263A"},
+  pecs:{nom:"Pectoraux",col:"#FF8A3D",note:"Épaule ou coude qui tire : passe aux haltères, garde 1 à 2 reps en réserve."},
+  jambes:{nom:"Jambes",col:"#3FA796",note:"Genou qui tire : réduis l'amplitude et la charge. Si ça persiste, parles-en à un kiné."},
+  epaules:{nom:"Épaules",col:"#5B8DEF",note:"Priorité au deltoïde latéral pour le V. Les trapèzes hauts restent volontairement légers."},
+  bras:{nom:"Bras",col:"#C46BFF",note:"Coude sensible : charges modérées, descente lente, jamais à l'échec. Stoppe au moindre signal."}
+};
+const GT={
+  pecsA:{g:["pecs"],k:"pecsA",nom:"Force",title:"Pectoraux · force",rest:120},
+  pecsB:{g:["pecs"],k:"pecsB",nom:"Volume",title:"Pectoraux · volume",rest:90},
+  jambes:{g:["jambes"],nom:"Jambes",title:"Jambes",rest:90},
+  epaules:{g:["epaules"],nom:"Épaules",title:"Épaules & trapèzes",rest:75},
+  bras:{g:["bras"],nom:"Bras",title:"Bras · biceps & triceps",rest:60},
+  epbras:{g:["epaules","bras"],nom:"Épaules + bras",title:"Épaules + bras",rest:75}
+};
+const GSESS={pecs:["pecsA","pecsB"],jambes:["jambes"],epaules:["epaules","epbras"],bras:["bras","epbras"]};
+Object.assign(LABELS,{pecsA:"Pecs force",pecsB:"Pecs volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Épaules + bras"});
+Object.assign(SHORT,{pecsA:"Force",pecsB:"Volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Ép. + bras"});
+Object.assign(COLORS,{pecsA:"#FF8A3D",pecsB:"#FFB070",jambes:"#3FA796",epaules:"#5B8DEF",bras:"#C46BFF",epbras:"#8F7BF5"});
+const T313=[[1,0,1],[1,1,1],[3,1,0]];
+const GX={
+  /* pectoraux */
+  dcb:{id:"g_dcb",n:"Développé couché barre",s:4,r:[3,5],w:80,inc:2.5,mus:["pecs","delts","triceps"],tempo:[[1,0,1],[.5,1,1],[2,1,0]],tlab:["Poussée","Bras tendus","Descente"],
+    cues:["Omoplates serrées et basses, pieds ancrés au sol","Barre vers le bas des pecs, coudes à 45° environ","Fesses collées au banc pendant toute la poussée"],note:"Lourd et propre, 2 à 3 min de repos. Garde 1 rep en réserve."},
+  dcbp:{id:"g_dcbp",n:"Développé couché barre, pause 1 s",s:5,r:[3,3],w:72.5,inc:2.5,mus:["pecs","delts","triceps"],tempo:[[2,1,0],[1,0,0],[1,0,1]],tlab:["Descente","Pause poitrine","Poussée"],
+    cues:["Descends en contrôle jusqu'à la poitrine","Marque 1 s d'arrêt complet, sans rebond","Pousse fort et droit"],note:"La pause supprime l'élan : idéal pour gagner de la force en bas du mouvement."},
+  dch:{id:"g_dch",n:"Développé couché haltères",s:3,r:[6,8],w:30,inc:2,unit:"kg / main",mus:["pecs","delts","triceps"],
+    cues:["Haltères au-dessus des épaules, paumes face aux pieds","Descends jusqu'à l'étirement des pecs","Remonte en rapprochant légèrement les haltères"],note:"Plus doux pour les épaules et les coudes que la barre."},
+  dchl:{id:"g_dchl",n:"Développé couché haltères lent",s:3,r:[10,12],w:24,inc:2,unit:"kg / main",mus:["pecs","delts","triceps"],
+    cues:["3 s de descente pleines","1 s étiré en bas","Remontée dynamique"],note:"Moins lourd, mais chaque rep compte double grâce au tempo."},
+  dih:{id:"g_dih",n:"Développé incliné haltères",s:4,r:[8,10],w:24,inc:2,unit:"kg / main",mus:["pecs","delts"],
+    cues:["Banc incliné à 30° environ","Coudes un peu sous les épaules","Pousse vers le haut et légèrement vers l'arrière"],note:"Le haut des pecs : c'est lui qui donne une poitrine pleine."},
+  ehi:{id:"g_ehi",n:"Écarté haltères incliné",s:3,r:[10,12],w:14,inc:1,unit:"kg / main",mus:["pecs"],
+    cues:["Bras légèrement fléchis et bloqués","Ouvre jusqu'à l'étirement, pas plus","Referme comme pour enlacer un tronc d'arbre"],note:"Charge légère, sensation avant tout."},
+  eh:{id:"g_eh",n:"Écarté haltères à plat",s:3,r:[12,15],w:14,inc:1,unit:"kg / main",mus:["pecs"],
+    cues:["Omoplates serrées sur le banc","Ouvre lentement, coudes fixes","Contracte 1 s en haut"],note:"Finisher : pas besoin de lourd."},
+  eel:{id:"g_eel",n:"Écarté à l'élastique, debout",s:3,r:[12,15],w:10,inc:1,unit:"kg (élastique)",mus:["pecs"],
+    cues:["Élastique accroché derrière toi, à hauteur de poitrine","Bras légèrement fléchis, referme devant toi","Tiens 1 s mains jointes"],note:"La tension est maximale bras fermés, là où les haltères en donnent peu."},
+  pomp:{id:"g_pomp",n:"Pompes",s:2,r:[12,20],w:0,inc:0,bw:true,mus:["pecs","triceps","delts"],
+    cues:["Corps gainé, comme une planche","Poitrine jusqu'à frôler le sol","Coudes à 45°, pas en croix"],note:"En fin de séance, pour finir les pecs."},
+  pompd:{id:"g_pompd",n:"Pompes en déficit (mains sur haltères)",s:3,r:[10,15],w:0,inc:0,bw:true,mus:["pecs","triceps","delts"],
+    cues:["Mains sur deux haltères posés au sol","Descends plus bas que les mains","Remonte sans casser le gainage"],note:"Plus d'amplitude, plus d'étirement."},
+  /* jambes */
+  gob:{id:"g_gob",n:"Goblet squat sur le banc",s:3,r:[8,10],w:16,inc:2,mus:["quads","glutes"],
+    cues:["Haltère tenu contre la poitrine","Descends jusqu'à frôler le banc, dos droit","Genoux dans l'axe des pieds"],note:"Le banc sert de repère de profondeur et protège le dos."},
+  gobt:{id:"g_gobt",n:"Goblet squat tempo 3-1-1",s:3,r:[8,10],w:14,inc:2,mus:["quads","glutes"],tempo:[[3,1,0],[1,0,0],[1,0,1]],tlab:["Descente","Pause","Montée"],
+    cues:["3 s de descente","1 s assis sur le banc sans relâcher","Remonte en poussant dans les talons"],note:"Moins lourd, beaucoup plus de tension."},
+  fen:{id:"g_fen",n:"Fente arrière haltères",s:3,r:[8,10],ru:"reps / jambe",w:10,inc:2,unit:"kg / main",mus:["quads","glutes"],
+    cues:["Grand pas en arrière","Genou arrière vers le sol, buste droit","Pousse dans le talon avant pour revenir"],note:"La fente arrière ménage plus le genou que la fente avant."},
+  bss:{id:"g_bss",n:"Split squat bulgare",s:3,r:[8,10],ru:"reps / jambe",w:10,inc:2,unit:"kg / main",mus:["quads","glutes"],
+    cues:["Pied arrière posé sur le banc","Descends droit, genou avant au-dessus du pied","Remonte sans pousser avec la jambe arrière"],note:"L'exercice roi des jambes à la maison."},
+  step:{id:"g_step",n:"Montée sur le banc (step-up)",s:3,r:[8,10],ru:"reps / jambe",w:8,inc:2,unit:"kg / main",mus:["quads","glutes"],
+    cues:["Pied entier sur le banc","Monte en poussant sur la jambe du haut","Redescends lentement, sans te laisser tomber"],note:"Excellent pour la course : force sur une jambe."},
+  ht:{id:"g_ht",n:"Hip thrust sur le banc",s:3,r:[10,12],w:24,inc:2,mus:["glutes","ischios"],
+    cues:["Haut du dos appuyé sur le banc, haltère sur les hanches","Pousse les hanches jusqu'à l'alignement","Serre les fessiers 1 s en haut, sans cambrer"],note:"Grands fessiers sans charger les lombaires."},
+  htu:{id:"g_htu",n:"Hip thrust unilatéral",s:3,r:[10,12],ru:"reps / jambe",w:0,inc:0,bw:true,mus:["glutes","ischios"],
+    cues:["Une jambe tendue en l'air","Pousse sur le talon au sol","Bassin bien droit, il ne bascule pas"],note:"Équilibre et fessiers pour la foulée."},
+  pbi:{id:"g_pbi",n:"Pont ischios, talons sur le banc",s:3,r:[10,12],w:0,inc:0,bw:true,mus:["ischios","glutes"],
+    cues:["Allongé au sol, talons sur le banc","Monte les hanches en poussant dans les talons","Redescends en 3 s"],note:"Les ischios sans aucune charge sur le dos."},
+  lce:{id:"g_lce",n:"Leg curl à l'élastique",s:3,r:[12,15],w:10,inc:1,unit:"kg (élastique)",mus:["ischios"],
+    cues:["Allongé sur le ventre, élastique aux chevilles","Ramène les talons vers les fesses","Retour lent en 3 s"],note:"Isole l'arrière de la cuisse."},
+  mol:{id:"g_mol",n:"Mollets debout unilatéral",s:3,r:[12,15],ru:"reps / jambe",w:10,inc:2,mus:["calves"],tempo:[[1,0,1],[1,1,1],[2,1,0]],tlab:["Montée","Haut","Descente"],
+    cues:["Avant du pied sur un disque, talon dans le vide","Monte le plus haut possible","Descends sous le niveau du disque"],note:"Mollets solides = foulée plus économique."},
+  /* épaules & trapèzes */
+  dmh:{id:"g_dmh",n:"Développé militaire haltères, assis",s:4,r:[6,8],w:18,inc:2,unit:"kg / main",mus:["delts","triceps","traps"],
+    cues:["Dossier du banc relevé, dos bien appuyé","Haltères à hauteur d'oreilles","Pousse au-dessus de la tête sans cambrer"],note:"Assis et dos appuyé : aucune charge pour les lombaires."},
+  arn:{id:"g_arn",n:"Développé Arnold",s:3,r:[8,10],w:14,inc:2,unit:"kg / main",mus:["delts","triceps"],
+    cues:["Départ paumes vers toi, devant le visage","Tourne les poignets en poussant","Arrivée paumes vers l'avant"],note:"Travaille l'avant et le côté de l'épaule."},
+  el:{id:"g_el",n:"Élévations latérales",s:4,r:[12,15],w:8,inc:1,unit:"kg / main",mus:["delts"],
+    cues:["Buste légèrement penché vers l'avant","Monte les coudes sur les côtés jusqu'aux épaules","Épaules basses, pas de haussement"],note:"Le muscle n° 1 de la largeur des épaules."},
+  ell:{id:"g_ell",n:"Élévation latérale à l'élastique",s:3,r:[12,15],ru:"reps / bras",w:5,inc:1,unit:"kg (élastique)",mus:["delts"],
+    cues:["Élastique sous le pied opposé","Monte le bras sur le côté","Tiens 1 s en haut"],note:"La tension augmente en haut, là où l'haltère est le plus facile."},
+  yr:{id:"g_yr",n:"Y-raise, poitrine sur banc incliné",s:3,r:[10,12],w:3,inc:1,unit:"kg / main",mus:["traps","deltsR"],
+    cues:["Poitrine appuyée sur le banc incliné","Monte les bras en Y, pouces vers le ciel","Abaisse et serre les omoplates"],note:"Trapèzes inférieurs : posture et épaules en bonne santé."},
+  oie:{id:"g_oie",n:"Oiseau à l'élastique (pull-apart)",s:3,r:[15,20],w:10,inc:1,unit:"kg (élastique)",mus:["deltsR","traps"],
+    cues:["Élastique tenu devant toi, bras tendus","Écarte jusqu'à toucher la poitrine","Retour lent"],note:"Arrière d'épaule et milieu du dos."},
+  shr:{id:"g_shr",n:"Haussements d'épaules haltères",s:2,r:[12,15],w:24,inc:2,unit:"kg / main",mus:["traps"],
+    cues:["Bras tendus le long du corps","Monte les épaules vers les oreilles","Tiens 1 s, redescends lentement"],note:"Volontairement 2 séries seulement : on veut un dos en V, pas des trapèzes hauts massifs."},
+  /* bras */
+  cm:{id:"g_cm",n:"Curl marteau",s:3,r:[10,12],w:12,inc:1,unit:"kg / main",mus:["biceps","forearms"],
+    cues:["Paumes face à face, coudes collés au corps","Monte sans balancer le buste","Descends en 3 s"],note:"La prise neutre est la plus douce pour les coudes."},
+  ci:{id:"g_ci",n:"Curl incliné haltères",s:3,r:[10,12],w:10,inc:1,unit:"kg / main",mus:["biceps"],
+    cues:["Dossier incliné à 45°, bras pendants","Monte en gardant les coudes en arrière","Étirement complet en bas"],note:"Étire le biceps : grosse efficacité, charge modeste."},
+  ca:{id:"g_ca",n:"Curl araignée",s:3,r:[10,12],w:8,inc:1,unit:"kg / main",mus:["biceps"],
+    cues:["Ventre sur le banc incliné, bras pendants","Monte en serrant le biceps","Pause 1 s en haut"],note:"Impossible de tricher avec le dos."},
+  cpb:{id:"g_cpb",n:"Curl à la poulie basse",s:3,r:[10,12],w:15,inc:2.5,mus:["biceps"],
+    cues:["Assis au banc de tirage horizontal, barre V","Coudes fixes contre le corps","Tension continue, aucun repos en haut"],note:"La poulie garde le muscle sous tension tout du long."},
+  tpc:{id:"g_tpc",n:"Extension triceps à la poulie haute",s:3,r:[12,15],w:15,inc:2.5,mus:["triceps"],
+    cues:["Barre V à la poulie haute du banc de tirage","Coudes collés au corps","Tends complètement les bras, 1 s en bas"],note:"Le triceps fait les deux tiers du volume du bras."},
+  etn:{id:"g_etn",n:"Extension triceps au-dessus de la tête",s:3,r:[10,12],w:14,inc:1,mus:["triceps"],
+    cues:["Assis, dos appuyé, un haltère à deux mains","Descends derrière la tête, coudes vers le ciel","Remonte sans écarter les coudes"],note:"Étire la longue portion du triceps. Charge modérée pour les coudes."},
+  kbe:{id:"g_kbe",n:"Kickback à l'élastique",s:3,r:[12,15],ru:"reps / bras",w:5,inc:1,unit:"kg (élastique)",mus:["triceps"],
+    cues:["Buste penché, coude collé au corps","Tends le bras vers l'arrière","Tiens 1 s bras tendu"],note:"Finisher léger, sans stress pour le coude."},
+  ps:{id:"g_ps",n:"Pompes serrées",s:3,r:[8,15],w:0,inc:0,bw:true,mus:["triceps","pecs"],
+    cues:["Mains à largeur d'épaules","Coudes frôlant le corps","Corps gainé du début à la fin"],note:"Triceps au poids du corps."}
+};
+const GL={
+  pecs:{1:{pecsA:[GX.dcb,GX.dch,GX.ehi],pecsB:[GX.dih,GX.dchl,GX.eh,GX.pomp]},
+        2:{pecsA:[GX.dcb,GX.dcbp,GX.dch],pecsB:[GX.dih,GX.eel,GX.ehi,GX.pompd]},
+        3:{pecsA:[GX.dcbp,GX.dcb,GX.dih],pecsB:[GX.dch,GX.eel,GX.eh,GX.pompd]}},
+  jambes:{1:{jambes:[GX.gob,GX.fen,GX.ht,GX.mol]},2:{jambes:[GX.bss,GX.gobt,GX.htu,GX.pbi,GX.mol]},3:{jambes:[GX.bss,GX.step,GX.ht,GX.lce,GX.mol]}},
+  epaules:{1:{epaules:[GX.dmh,GX.el,GX.yr,GX.oie]},2:{epaules:[GX.arn,GX.el,GX.ell,GX.yr,GX.shr]},3:{epaules:[GX.dmh,GX.ell,GX.el,GX.oie,GX.shr]}},
+  bras:{1:{bras:[GX.cm,GX.ci,GX.tpc,GX.etn]},2:{bras:[GX.cpb,GX.cm,GX.tpc,GX.kbe]},3:{bras:[GX.ca,GX.cm,GX.etn,GX.tpc,GX.ps]}}
+};
+const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
+Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
+const grpOfType=t=>t==null||t==="repos"?null:GT[t]?GT[t].g[0]:"dos";
+function grpList(type){const t=GT[type];if(!t)return [];
+  return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=GL[g][ph];return ss[g==="pecs"?type:g]||[];});}
+function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · hypertrophie";
+  const t=GT[type];return t?`${t.title}`:"Séance";}
+let GSEL=null,MVG="dos",WG="dos";
+
+function groupPicker(d){
+  const g=GSEL,G=GROUPS[g];
+  const chips=`<div class="gchips">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===g?"on":""}" style="${k===g?`background:${x.col};color:#0D0B10;box-shadow:0 4px 16px ${x.col}55`:""}" onclick="GSEL='${k}';render()">${x.nom}</button>`).join("")}</div>`;
+  const types=[...(g==="dos"?["force","hyper","leger"]:GSESS[g]),"repos"];
+  return chips+`<div class="types" style="grid-template-columns:repeat(${types.length},1fr)">${types.map(k=>`<button class="type ${d.type===k?"on":""}" style="${d.type===k?`background:${COLORS[k]};`:`color:${COLORS[k]}`}" onclick="setType('${k}')">${ICON[k]}<span style="${d.type===k?"":"color:#F1EBDD"}">${SHORT[k]}</span></button>`).join("")}</div>`;
+}
+function grpSession(d){
+  const t=GT[d.type];
+  const ph=t.g.map(g=>`<span class="chip" style="border-color:${GROUPS[g].col}88">${GROUPS[g].nom} · Phase ${S.grp[g].ph} ${GPH_NOM[S.grp[g].ph]}</span>`).join("");
+  const notes=t.g.map(g=>GROUPS[g].note).filter(Boolean).map(n=>`<div class="note" style="margin:10px 0 0">${n}</div>`).join("");
+  return `<div class="chips" style="margin-top:10px">${ph}</div>${notes}`+exSection(d);
+}
+function sessDone(d){const l=grpList(d.type);if(!l.length)return 0;return l.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length/l.length;}
+function grpWeek(pain){
+  Object.keys(GL).forEach(g=>{
+    const G=S.grp[g];
+    S.week.days.forEach(d=>{if(GT[d.type]&&GT[d.type].g.includes(g)&&sessDone(d)===1&&!pain)G.ses++;});
+    if(G.ph<3&&G.ses>=8&&G.ups>=3){G.ph++;G.ses=0;G.ups=0;
+      S.celebrate.push({date:monday(),type:"force",from:"Phase "+(G.ph-1),to:"Phase "+G.ph,ex:GROUPS[g].nom,msg:`${GROUPS[g].nom} : Phase ${G.ph} « ${GPH_NOM[G.ph]} » débloquée. De nouveaux exercices t'attendent.`});}
+  });
+}
+function groupsPanel(){
+  return `<section class="panel"><h2>Groupes musculaires</h2>
+    <p class="mute" style="margin:2px 0 8px;font-size:13px">Chaque groupe a 3 phases. La suivante s'ouvre après 8 séances complètes et 3 hausses de charge, sans douleur.</p>
+    ${Object.keys(GL).map(g=>{const G=S.grp[g],X=GROUPS[g],pS=Math.min(1,G.ses/8),pU=Math.min(1,G.ups/3);
+      return `<div class="grow2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:${X.col}">${X.nom}</b><span class="mute" style="font-size:12px">Phase ${G.ph} · ${GPH_NOM[G.ph]}</span></div>
+        ${G.ph<3?`<div class="gbar"><i style="width:${pS*100}%;background:${X.col}"></i></div><div class="mute" style="font-size:12px">${Math.min(G.ses,8)}/8 séances · ${Math.min(G.ups,3)}/3 hausses de charge</div>`:`<div class="mute" style="font-size:12px">Phase finale atteinte. Continue à battre tes charges.</div>`}</div>`;}).join("")}</section>`;
+}
+function wgChips(){return `<div class="gchips" style="margin:8px 0 2px">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===WG?"on":""}" style="${k===WG?`background:${x.col};color:#0D0B10`:""}" onclick="WG='${k}';render()">${x.nom}</button>`).join("")}</div>`;}
+function mvChips(){return `<div style="height:14px"></div><div class="gchips">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===MVG?"on":""}" style="${k===MVG?`background:${x.col};color:#0D0B10`:""}" onclick="MVG='${k}';render();window.scrollTo({top:0})">${x.nom}</button>`).join("")}</div>`;}
+
+/* ---------- silhouette musculaire (face et dos) ---------- */
+function bodyMap(mus,col){
+  const on=k=>mus.includes(k),f=k=>on(k)?col:"#3B3343",gl=k=>on(k)?` style="filter:drop-shadow(0 0 3px ${col})"`:"";
+  const E=(k,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f(k)}"${gl(k)}/>`;
+  const front=`<g>${`<circle cx="30" cy="9" r="6" fill="#3A3240"/>`}
+    ${E("delts",18.5,22,5,4.5)}${E("delts",41.5,22,5,4.5)}${E("pecs",24.5,28,6,4.6)}${E("pecs",35.5,28,6,4.6)}
+    ${E("biceps",15,33,3.2,6)}${E("biceps",45,33,3.2,6)}${E("forearms",13,46,2.6,6.5)}${E("forearms",47,46,2.6,6.5)}
+    <rect x="25" y="34" width="10" height="16" rx="3" fill="${f("abs")}"/>
+    ${E("quads",25,63,4.6,11)}${E("quads",35,63,4.6,11)}${E("calves",25,81,3,7)}${E("calves",35,81,3,7)}</g>`;
+  const back=`<g transform="translate(62 0)"><circle cx="30" cy="9" r="6" fill="#3A3240"/>
+    <path d="M23 16 L37 16 L40 23 L30 31 L20 23Z" fill="${f("traps")}"${gl("traps")}/>
+    ${E("deltsR",18.5,22,5,4.5)}${E("deltsR",41.5,22,5,4.5)}${E("lats",23.5,35,5,9)}${E("lats",36.5,35,5,9)}
+    ${E("triceps",15,33,3.2,6)}${E("triceps",45,33,3.2,6)}${E("forearms",13,46,2.6,6.5)}${E("forearms",47,46,2.6,6.5)}
+    ${E("glutes",25,53,5,5)}${E("glutes",35,53,5,5)}${E("ischios",25,66,4.6,9)}${E("ischios",35,66,4.6,9)}${E("calves",25,81,3.4,7)}${E("calves",35,81,3.4,7)}</g>`;
+  return `<svg class="bmap" viewBox="0 0 122 92">${front}${back}<text x="30" y="91" font-size="5.5" fill="#8E8796" text-anchor="middle">face</text><text x="92" y="91" font-size="5.5" fill="#8E8796" text-anchor="middle">dos</text></svg>`;
+}
+const MUS_NOM={pecs:"pectoraux",delts:"deltoïdes",deltsR:"arrière d'épaule",traps:"trapèzes",lats:"grand dorsal",biceps:"biceps",triceps:"triceps",forearms:"avant-bras",abs:"abdos",quads:"quadriceps",glutes:"fessiers",ischios:"ischios",calves:"mollets"};
+function mvGroup(g){
+  const X=GROUPS[g],seen=new Set(),items=[];
+  [1,2,3].forEach(ph=>Object.values(GL[g][ph]).forEach(l=>l.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);items.push(e);}})));
+  const cur=S.grp[g].ph;
+  return `<div class="exhead"><h2 style="color:${X.col}">${X.nom}</h2><span class="mute" style="font-size:13px">Phase ${cur} · ${GPH_NOM[cur]}</span></div>
+    <p class="mute" style="margin:0 0 12px;font-size:13px">${X.note} En couleur sur les silhouettes : les muscles qui travaillent.</p>`+
+    items.map(e=>{const lock=e.ph>cur;
+      return `<section class="move gmove${lock?" lock":""}"><div class="bmapw">${bodyMap(e.mus,X.col)}</div><div>
+        <h2 style="font-size:16px;color:${lock?"#8E8796":X.col}">${e.n}</h2>
+        <div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"} · ${lock?`🔒 Phase ${e.ph}`:`dès la Phase ${e.ph}`}</div>
+        <span class="musc" style="background:${X.col}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>
+        <ul>${e.cues.map(c=>`<li>${c}</li>`).join("")}</ul></div>${exTempo(e)}</section>`;}).join("");
+}
+
+const ALLEX=[...Object.values(GX),...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
 const MCGILL=["Bird dog","Side plank","Dead bug"];
 
 let TAB="semaine", SEL=(new Date().getDay()+6)%7, timerEnd=0, timerTotal=0, timerId=null;
@@ -360,7 +550,7 @@ function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({typ
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
 function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
@@ -379,7 +569,7 @@ function rankOf(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r[0])i=k;});return i;}
 /* =========================================================
    Actions
    ========================================================= */
-function selDay(i){SEL=i;render();}
+function selDay(i){SEL=i;GSEL=grpOfType(S.week.days[i].type)||GSEL;render();}
 function setType(t){const d=S.week.days[SEL];d.type=d.type===t?null:t;d.done=[];d.ex={};d.mcg=[];save();stopTimer();render();}
 function tapSet(k){
   const d=S.week.days[SEL];d.done[k]=!d.done[k];save();
@@ -398,7 +588,7 @@ function cycleSet(id,k){
   const v=a[k];
   if(v==null)a[k]=e.r[1];else if(v>e.r[0])a[k]=Math.max(e.r[0],v-(e.rs||1));else if(v===e.r[0])a[k]=0;else a[k]=null;
   save();if(navigator.vibrate)navigator.vibrate(8);
-  if(a[k]===e.r[1]&&k<e.s-1)startTimer(d.type==="force"?120:75);
+  if(a[k]===e.r[1]&&k<e.s-1)startTimer(GT[d.type]?GT[d.type].rest:d.type==="force"?120:75);
   render();
 }
 function stepW(id,dir){const e=ALLEX.find(x=>x.id===id);S.w[id]=e.lv?Math.max(0,Math.min(e.lv.length-1,S.w[id]+dir)):Math.max(0,Math.round((S.w[id]+dir*(e.inc>=2.5?2.5:e.inc>=1.25?1.25:1))*100)/100);S.wset[id]=true;save();render();}
@@ -430,9 +620,10 @@ function nextWeek(){
     if(!pain&&!e.bw&&!p3Deload()&&exReady(e,last)){
       const nw=nextW(e);
       if(nw===S.w[e.id])return;const b={date:monday(),type:days[0].type,from:wLabel(e,S.w[e.id]),to:wLabel(e,nw),ex:e.n};
-      S.w[e.id]=nw;S.badges.push(b);S.celebrate.push(b);
+      S.w[e.id]=nw;if(e.g&&S.grp[e.g])S.grp[e.g].ups++;S.badges.push(b);S.celebrate.push(b);
     }
   });
+  grpWeek(pain);
   S.history.push({start:S.week.start,reps:total(),by:byType(),pain});
   S.week=emptyWeek();save();render();
 }
@@ -464,10 +655,12 @@ function tone(f,t0,dur,vol,type,det){
 function soundTick(){if(!soundOn()||!AC)return;const t=AC.currentTime;tone(1046.5,t,.09,.10,"sine");tone(2093,t,.05,.025,"sine");}
 function soundGo(){
   if(!soundOn()||!AC)return;const t=AC.currentTime+.02;
-  /* arpège montant en mi majeur, façon « niveau suivant », puis un accord qui scintille */
-  [[659.25,0],[830.61,.085],[987.77,.17],[1318.51,.255]].forEach(([f,d])=>{tone(f,t+d,.55,.16,"triangle");tone(f,t+d,.5,.05,"sine",7);tone(f*2,t+d,.25,.025,"sine");});
-  [1318.51,1661.22,1975.53,2637.02].forEach((f,i)=>{tone(f,t+.36,1.6,.06-.01*i,"sine");tone(f,t+.36,1.6,.025,"sine",-6);});
-  tone(164.81,t+.34,.9,.12,"sine");
+  /* son grave et chaleureux : arpège mi grave (mi-si-mi) en dents de scie filtrées, avec une sous-basse */
+  const lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=4;lp.frequency.setValueAtTime(2200,t);lp.frequency.exponentialRampToValueAtTime(320,t+1.5);lp.connect(MASTER);
+  const v=(f,d,dur,vol,type,det)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;
+    g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+dur);o.connect(g);g.connect(lp);o.start(t+d);o.stop(t+d+dur+.05);};
+  [[82.41,0],[123.47,.1],[164.81,.2]].forEach(([f,d])=>{v(f,d,1.4,.2,"sawtooth",-8);v(f,d,1.4,.2,"sawtooth",8);v(f/2,d,1.3,.32,"sine");});
+  v(246.94,.32,1.7,.07,"triangle");v(329.63,.32,1.7,.05,"triangle");
 }
 function toggleSound(ev){if(ev)ev.stopPropagation();S.sound=!soundOn();save();if(soundOn()){audioUnlock();setTimeout(soundGo,60);}tickTimer();}
 function tickTimer(){
@@ -797,7 +990,7 @@ function pullBox(id,type){
 }
 
 /* ---------- Phase 2 : logique ---------- */
-function p2List(type){if(S.p3&&S.p3.on)return p3List(type);return S.p2&&S.p2.on?(P2[S.p2.stage][type]||[]):[];}
+function p2List(type){if(type!=="force"&&type!=="hyper")return [];if(S.p3&&S.p3.on)return p3List(type);return S.p2&&S.p2.on?(P2[S.p2.stage][type]||[]):[];}
 function p2Head(){if(S.p3&&S.p3.on)return p3Head();return `<div class="exhead"><h2>Phase 2 · ${P2[S.p2.stage].nom}</h2><span class="mute" style="font-size:13px">Étape ${S.p2.stage}/3</span></div><p class="mute" style="margin:0;font-size:13px">En plus de tes tractions en clusters, qui restent au dernier palier.</p>`;}
 function nextW(e){
   const w=S.w[e.id];
@@ -907,6 +1100,21 @@ const LEARN=[
 <p><b>3. Le sommeil : le chantier de nuit.</b> Une grande partie de la récupération se fait pendant que tu dors. Vise 7 à 9 h.</p>
 <div class="key">En sèche, le sommeil pèse lourd. Dans une étude de 2010, des personnes au régime ont dormi 5 h 30 au lieu de 8 h 30 pendant deux semaines. Pour la même perte de poids, elles ont perdu 55 % de gras en moins et 60 % de masse maigre en plus.</div>
 <p><b>Pourquoi cet ordre ?</b> On peut progresser en dormant moyennement et en mangeant imparfaitement, mais jamais sans le signal de l'entraînement. Une fois l'entraînement en place, ce sont la nutrition et le sommeil qui font la différence entre des progrès lents et des progrès rapides.</p>`],
+["Ta semaine type",`
+<p>Avec tous les groupes musculaires, voici une organisation sur 6 jours qui fait travailler chaque muscle environ 2 fois par semaine, directement ou indirectement :</p>
+<table><tr><th>Jour</th><th>Séance</th></tr>
+<tr><td>Lundi</td><td><b>Dos</b> · Force (tractions + Dos A)</td></tr>
+<tr><td>Mardi</td><td><b>Pectoraux</b> · Force</td></tr>
+<tr><td>Mercredi</td><td><b>Jambes</b></td></tr>
+<tr><td>Jeudi</td><td><b>Dos</b> · Hyper (tractions + Dos B)</td></tr>
+<tr><td>Vendredi</td><td><b>Pectoraux</b> · Volume</td></tr>
+<tr><td>Samedi</td><td><b>Épaules + bras</b></td></tr>
+<tr><td>Dimanche</td><td>Repos</td></tr></table>
+<ul><li>Les <b>bras</b> travaillent aussi pendant le dos (biceps) et les pecs (triceps), d'où une seule séance dédiée.</li>
+<li>Les <b>jambes</b> travaillent aussi en courant : une séance de musculation suffit pour les renforcer sans t'alourdir.</li>
+<li>Les tractions <b>Léger</b> peuvent se glisser un jour de pecs ou de jambes, en début de séance.</li>
+<li>Le <b>McGill Big 3</b> termine chaque séance.</li></ul>
+<div class="key">Chaque groupe a ses 3 phases : Fondations, Progression, Maîtrise. La suivante s'ouvre après 8 séances complètes et 3 hausses de charge, sans douleur. Tu choisis le groupe dans l'onglet Semaine, puis la séance.</div>`],
 ["L'hypertrophie : grossir le muscle",`
 <p>L'hypertrophie, c'est l'augmentation du <b>diamètre des fibres</b> : chaque fibre contient plus de myofibrilles, donc plus de « moteurs ». On ne crée pratiquement pas de nouvelles fibres, on grossit celles qu'on a.</p>
 <p>Ce qui la déclenche :</p>
@@ -1212,6 +1420,14 @@ const ICON={
   repos:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A8 8 0 019 4a8 8 0 1011 11z"/></svg>`,
   check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`
 };
+Object.assign(ICON,{
+  pecsA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h18M6 6v6M18 6v6M9 9v8M15 9v8"/></svg>`,
+  pecsB:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c3 0 5 2 8 2s5-2 8-2v5c0 4-4 7-8 7s-8-3-8-7z"/></svg>`,
+  jambes:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l-1 8 3 5-1 5h5M14 3l1 7"/></svg>`,
+  epaules:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5"/><path d="M4 14c0-3 3-5 8-5s8 2 8 5M7 14v6M17 14v6"/></svg>`,
+  bras:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-5 2-8 5-9l2-5h3l-1 4c3 0 5 3 5 6 0 2-2 4-5 4z"/></svg>`,
+  epbras:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>`
+});
 function medal(type){
   const c=COLORS[type]||"#E0263A";
   return `<svg viewBox="0 0 44 44"><path d="M13 1h7l4 13h-7z" fill="${c}" opacity=".6"/><path d="M31 1h-7l-4 13h7z" fill="${c}"/>
@@ -1220,11 +1436,11 @@ function medal(type){
 }
 function dayRing(d){
   const c=cluster(d.type),C=2*Math.PI*12;
-  const p=c?doneCount(d)/c[0]:0,col=COLORS[d.type]||"#38323F";
+  const p=c?doneCount(d)/c[0]:GT[d.type]?sessDone(d):0,col=COLORS[d.type]||"#38323F";
   const inner=d.type==="repos"?`<g transform="translate(9 9) scale(.5)" style="color:#6E6A80">${ICON.repos.replace('<svg viewBox="0 0 24 24"','<svg width="24" height="24" viewBox="0 0 24 24"')}</g>`
-    :p===1?`<path d="M10 15.5l3.5 3.5 6.5-7" stroke="${col}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:"";
+    :p>=1?`<path d="M10 15.5l3.5 3.5 6.5-7" stroke="${col}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:"";
   return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#232029" stroke-width="3.5"/>
-    ${c?`<circle cx="15" cy="15" r="12" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 15 15)"/>`:""}${inner}</svg>`;
+    ${(c||GT[d.type])?`<circle cx="15" cy="15" r="12" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 15 15)"/>`:""}${inner}</svg>`;
 }
 function gauge(){
   const t=total(),p=Math.min(1,t/TARGET),C=2*Math.PI*48;
@@ -1295,10 +1511,10 @@ function closeBurst(){document.getElementById("overlay").innerHTML="";if(S.celeb
    ========================================================= */
 
 function exSection(d){
-  const list0=EXOS[d.type];if(!list0)return "";const p2l=p2List(d.type),list=[...list0,...p2l];
+  const list0=EXOS[d.type]||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),list=[...list0,...p2l];
   const col=COLORS[d.type],onInk="#0D0B10";
   const doneEx=list.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length;
-  let h=`<div class="exhead"><h2>${d.type==="force"?"Dos A · force":"Dos B · hypertrophie"}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
+  let h=`<div class="exhead"><h2>${sessTitle(d.type)}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
     <p class="mute" style="margin:0;font-size:13px">Touche une série : réussie au haut de la fourchette. Retouche pour baisser d'une rep.</p>`;
   list.forEach((e,ix)=>{
     if(p2l.length&&ix===list0.length)h+=p2Head();
@@ -1344,17 +1560,19 @@ function viewSemaine(){
   if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:#FF6B5A">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span></button>`).join("")}</div>`;
   h+=`<section class="panel"><h2>${JOURS[SEL]==="Lun"?"Lundi":{Mar:"Mardi",Mer:"Mercredi",Jeu:"Jeudi",Ven:"Vendredi",Sam:"Samedi",Dim:"Dimanche"}[JOURS[SEL]]}${SEL===todayIdx?" · aujourd'hui":""}</h2>
-    <div class="types">${Object.keys(LABELS).map(k=>`<button class="type ${d.type===k?"on":""}" style="${d.type===k?`background:${COLORS[k]};`:`color:${COLORS[k]}`}" onclick="setType('${k}')">${ICON[k]}<span style="${d.type===k?"":"color:#F1EBDD"}">${SHORT[k]}</span></button>`).join("")}</div>`;
+    ${(GSEL==null?(GSEL=grpOfType(d.type)||"dos"):GSEL)&&groupPicker(d)}`;
   if(c){
     h+=`<div class="sets">${Array.from({length:c[0]},(_,k)=>`<button class="set ${d.done[k]?"ok":""}" style="${d.done[k]?`background:${COLORS[d.type]};box-shadow:0 0 18px ${COLORS[d.type]}66;color:${"#0D0B10"}`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?ICON.check:k+1}</button>`).join("")}</div>
       <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s</span>
       <button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>
       <div class="demo">${kdemo("demoFig",d.type)}
       <p>${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}<br><span class="mute">${HN()} suit ton tempo : il monte et descend au rythme de la séance.</span></p></div><div class="extempo" style="margin-top:12px">${tempoBar(d.type)}</div>`+exSection(d);
+  } else if(GT[d.type]){
+    h+=grpSession(d);
   } else if(d.type==="repos"){
-    h+=`<div class="idle"><img src="${IMG.base}" alt=""><p><b>Jour de repos</b><span class="mute">${HN()} recharge son aura. Tes dorsaux grandissent aussi pendant ce temps-là.</span></p></div>`;
+    h+=`<div class="idle"><img src="${IMG.base}" alt=""><p><b>Jour de repos</b><span class="mute">${HN()} recharge son aura. Tes muscles grandissent aussi pendant ce temps-là.</span></p></div>`;
   } else {
-    h+=`<div class="idle"><img src="${IMG.base}" alt="Kael"><p><b>Prêt ?</b><span class="mute">Choisis ta séance du jour : force, hypertrophie, léger ou repos.</span></p></div>`;
+    h+=`<div class="idle"><img src="${IMG.base}" alt="Kael"><p><b>Prêt ?</b><span class="mute">Choisis un groupe musculaire, puis ta séance du jour.</span></p></div>`;
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
   return h;
@@ -1362,18 +1580,18 @@ function viewSemaine(){
 
 
 function weightsPanel(){
-  const rows=ALLEX.filter(e=>!e.bw&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
+  const rows=ALLEX.filter(e=>!e.bw&&(e.g||"dos")===WG&&(!e.g||e.ph<=S.grp[e.g].ph)&&(!e.p2||S.p2.on)&&(!e.p3||S.p3.on)).map(e=>{
     const hist=(S.exHist[e.id]||[]).map(x=>x.w);const pts=[...hist,S.w[e.id]];
     const first=pts[0],cur=S.w[e.id],diff=e.assist?first-cur:cur-first;
     const mn=Math.min(...pts),mx=Math.max(...pts),W=90,H=34;
     const xy=pts.map((v,i)=>[pts.length>1?4+i*(W-8)/(pts.length-1):W/2,mx===mn?H/2:4+(H-8)*(1-(v-mn)/(mx-mn))]);
-    const col=EXOS.force.includes(e)?COLORS.force:COLORS.hyper;
+    const col=e.g?GROUPS[e.g].col:EXOS.force.includes(e)?COLORS.force:COLORS.hyper;
     const svg=`<svg viewBox="0 0 ${W} ${H}">${xy.length>1?`<polyline points="${xy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:`<line x1="4" x2="${W-4}" y1="${H/2}" y2="${H/2}" stroke="#38323F" stroke-width="2" stroke-dasharray="3 4"/>`}
       <circle cx="${xy.at(-1)[0]}" cy="${xy.at(-1)[1]}" r="3.5" fill="${col}"/></svg>`;
-    return `<div class="spark"><div class="nm">${e.n}<div class="mute" style="font-size:12px">${e.p3?"Phase 3":e.p2?"Phase 2":EXOS.force.includes(e)?"Dos A":"Dos B"}</div></div>${svg}
+    return `<div class="spark"><div class="nm">${e.n}<div class="mute" style="font-size:12px">${e.g?GROUPS[e.g].nom:e.p3?"Phase 3":e.p2?"Phase 2":EXOS.force.includes(e)?"Dos A":"Dos B"}</div></div>${svg}
       <div class="val">${e.lv?e.lv[cur]:fmtW(cur)}<small class="mute">${e.lv?"niveau":e.assist?"kg d'aide":"kg"}${diff>0?` · <span style="color:#3FA796">${e.assist?"−":"+"}${fmtW(diff)}</span>`:""}</small></div></div>`;
   }).join("");
-  return `<section class="panel"><h2>Charges du dos</h2><p class="mute" style="margin:0 0 4px;font-size:13px">La courbe avance chaque fois que tu clôtures une semaine.</p>${rows}</section>`;
+  return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">La courbe avance chaque fois que tu clôtures une semaine.</p>${rows}</section>`;
 }
 
 function viewProgres(){return viewProgres0()+fbPanel();}
@@ -1392,6 +1610,7 @@ function viewProgres0(){
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
   h+=p2Panel();
   h+=p3Panel();
+  h+=groupsPanel();
   h+=weightsPanel();
   h+=`<section class="panel"><h2>Paliers</h2>
     <div class="mute" style="font-size:13px;margin-top:8px">Force</div>${ladder("force")}
@@ -1402,7 +1621,8 @@ function viewProgres0(){
   return h;
 }
 
-function viewMouvements(){
+function viewMouvements(){return mvChips()+(MVG==="dos"?viewMouvementsDos():mvGroup(MVG));}
+function viewMouvementsDos(){
   const info={
     force:["Prise supination, largeur d'épaules","Montée explosive","Arrête la série si la technique lâche"],
     hyper:["Pense « coudes dans les poches »","Poitrine vers la barre en haut","Omoplates basses au départ"],
@@ -1466,7 +1686,7 @@ if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<
 if(S.week.start!==monday())nextWeek();else render();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-14";
+const APP_VERSION="2026-12-03-15";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
