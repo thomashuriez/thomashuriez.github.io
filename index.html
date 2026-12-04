@@ -549,6 +549,14 @@ html,body{touch-action:manipulation}
 .tot .stage:not(.locked) img.sg1{filter:saturate(.7) brightness(.85)}
 .tot .stage:not(.locked) img.sg3{filter:saturate(1.25) contrast(1.05)}
 .tot .stage:not(.locked) img.sg4{filter:saturate(1.45) brightness(1.08) contrast(1.08)}
+#rotate{display:none}
+@media (orientation:landscape) and (max-height:560px){
+  #rotate{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0D0B10;color:#F1EBDD;text-align:center;padding:20px}
+  #rotate b{font-family:var(--display);font-size:22px;color:var(--a)}#rotate span{color:var(--steel);font-size:15px}
+  .rotph{font-size:46px;animation:rotph 1.8s ease-in-out infinite}
+  @keyframes rotph{0%,30%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
+  body{overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -565,6 +573,7 @@ html,body{touch-action:manipulation}
 <div class="timer" id="timer" role="status" aria-live="polite"></div>
 <div id="overlay"></div>
 <div id="focus"></div>
+<div id="rotate" aria-hidden="true"><div class="rotph">📱</div><b>Tourne ton téléphone</b><span>Éveil s'utilise en mode portrait.</span></div>
 <div id="minibar"></div>
 <button id="musbtn" class="musbtn" onclick="audioUnlock();musPanel()" aria-label="Musique" style="display:none">🎵</button>
 <nav class="tabs" id="tabs"></nav>
@@ -3085,10 +3094,11 @@ async function lkKey(k){
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
 function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();}
 applyTotem(S.totem||"kael");
+try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-03-45";
+const APP_VERSION="2026-12-04-01";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

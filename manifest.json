@@ -7,5 +7,12 @@
   "background_color": "#0D0B10",
   "theme_color": "#0D0B10",
   "lang": "fr",
-  "icons": [{ "src": "apple-touch-icon.png?v=kael2", "sizes": "180x180", "type": "image/png" }]
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=kael2",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait"
 }
