@@ -723,6 +723,12 @@ body.focusing .timer #tmL{font-size:14.5px;max-width:none;white-space:normal;mar
 body.focusing .timer button{font-size:15px;padding:0 18px;min-height:44px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .uninote{margin:6px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(91,141,239,.14);box-shadow:inset 0 0 0 1px rgba(91,141,239,.45);font-size:14px;line-height:1.4;color:var(--bone)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 2px}
+.mvbtn{min-height:40px;padding:0 14px;border-radius:20px;background:rgba(var(--ar),.16);box-shadow:inset 0 0 0 1px rgba(var(--ar),.6);color:var(--bone);font:700 14px/1 system-ui}
+#mvsheet{z-index:2100}.mvbox{max-height:calc(100vh - 40px);overflow:auto}
+.mvhead{display:flex;align-items:center;gap:10px;margin:0 0 8px}.mvhead b{flex:1}
+.mvfig{display:flex;justify-content:center;margin:0 0 10px}.mvfig .kdemo{width:200px;max-width:70%}.mvfig .bmapw{max-width:240px}
+.mvcues{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1694,6 +1700,25 @@ function drawPull(el,type,t){
   el.querySelector(".rail i").style.height=(p*100)+"%";
   const ph=el.querySelector(".ph");if(ph.textContent!==lab)ph.textContent=lab;
 }
+/* ---------- fiche « voir le mouvement » depuis le mode séance (sans quitter la séance ni le minuteur) ---------- */
+const PULL_CUES={force:["Prise supination, largeur d'épaules","Montée explosive, descente contrôlée","Arrête la série si la technique lâche"],
+  hyper:["Pense « coudes dans les poches »","Poitrine vers la barre en haut","Omoplates basses au départ, 3 s de descente"],
+  leger:["Gainage, jambes serrées","Mouvement propre et facile","Au moindre signal au coude : stop"]};
+let MVS=null;
+function moveSheet(){if(!FOC)return;const d=S.week.days[SEL],cur=focusItems(d)[FOC.i];if(!cur||cur.k==="mcg")return;
+  let fig,title,cues,extra="",col=COLORS[d.type]||TC.a;
+  if(cur.k==="cluster"){fig=pullBox("mvs_fig",d.type);title="Tractions · "+LABELS[d.type];cues=PULL_CUES[d.type]||PULL_CUES.hyper;extra=tempoBar(d.type);MVS={pull:d.type};}
+  else{const e=cur.e,gc=e.g?GROUPS[e.g].col:col;title=e.n;cues=e.cues||[];
+    if(e.demo&&DEMO[e.demo]){fig=demoBox(e.demo,gc,"mvs");MVS={demo:e.demo};}else{fig=e.mus?`<div class="bmapw">${bodyMap(e.mus,gc)}</div>`:"";MVS={};}
+    extra=(e.mus?`<span class="musc" style="background:${gc}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>`:"")+uniNote(e)+exTempo(e);}
+  let o=document.getElementById("mvsheet");if(o)o.remove();o=document.createElement("div");o.id="mvsheet";o.className="hlp";
+  o.innerHTML=`<div class="hbox mvbox" role="dialog" aria-label="Le mouvement : ${esc(title)}"><div class="mvhead"><b>${title}</b><button class="musx" onclick="moveClose()" aria-label="Fermer">✕</button></div>
+    <div class="mvfig">${fig}</div>${extra}${cues.length?`<ul class="mvcues">${cues.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}${cur.e&&cur.e.note?`<p class="mute" style="font-size:14px;margin:6px 0 0">${cur.e.note}</p>`:""}
+    <button class="cta" style="margin-top:14px" onclick="moveClose()">Retour à ma série</button></div>`;
+  o.onclick=e=>{if(e.target===o)moveClose();};document.body.appendChild(o);
+  const g=o.querySelector(".kdemo");if(g&&!reduce){MVS.g=g;const step=ts=>{if(!MVS||!MVS.g||!MVS.g.isConnected)return;const t=ts/1000;if(MVS.demo)drawDemo(MVS.g,MVS.demo,t);else if(MVS.pull)drawPull(MVS.g,MVS.pull,t);MVS.raf=requestAnimationFrame(step);};MVS.raf=requestAnimationFrame(step);}
+  else if(g){if(MVS.demo)drawDemo(g,MVS.demo,null);else if(MVS.pull)drawPull(g,MVS.pull,null);}}
+function moveClose(){if(MVS&&MVS.raf)cancelAnimationFrame(MVS.raf);MVS=null;const o=document.getElementById("mvsheet");if(o)o.remove();}
 function pullBox(id,type){
   return `<div class="kdemo big" id="${id}" style="--kc:${COLORS[type]}"><svg class="exs" viewBox="0 0 120 150" role="img" aria-label="Démonstration : traction ${LABELS[type]}"></svg><div class="kf frame"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
 }
@@ -2417,7 +2442,7 @@ function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"clus
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;runSave();}
-function closeFocus(){FOC=null;FOCPEND=false;setTimeout(()=>{runSave();if(UPD_WAIT)checkUpdate();},0);if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
+function closeFocus(){moveClose();FOC=null;FOCPEND=false;setTimeout(()=>{runSave();if(UPD_WAIT)checkUpdate();},0);if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
 function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){const si=SEL;closeFocus();showSummary(si);return;}FOC.i=Math.max(0,n);renderFocus();runSave();}
 let TOUCH=0,FOCPEND=false;
 document.addEventListener("touchstart",()=>{TOUCH=Date.now();},{passive:true,capture:true});
@@ -2430,12 +2455,12 @@ function renderFocus(){
   if(cur.k==="cluster"){const c=cluster(d.type);
     body=`<div class="fsub">Tractions en séries courtes ${hq("courtes")}</div><h1>${LABELS[d.type]} · ${c[0]} × ${c[1]}</h1>
       <div class="fsets">${Array.from({length:c[0]},(_,k)=>`<button class="${d.done[k]?"ok":""}" style="${d.done[k]?`background:${col};box-shadow:0 0 20px ${col}88`:""}" onclick="tapSet(${k})">${d.done[k]?"✓":k+1}</button>`).join("")}</div>
-      <p class="mute">${c[1]} reps par série · repos ${REST_S[d.type]} s</p><div class="extempo">${tempoBar(d.type)}</div>`;
+      <p class="mute">${c[1]} reps par série · repos ${REST_S[d.type]} s</p><button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><div class="extempo">${tempoBar(d.type)}</div>`;
   }else if(cur.k==="mcg"){const m=d.mcg||[];
     body=`<div class="fsub">Fin de séance</div><h1>McGill Big 3</h1><p class="mute">Gainage pour protéger le bas du dos, sans le charger.</p>
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
-    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1>${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}
+    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1><div class="frow">${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}<button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button></div>
       <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}</div>${uniNote(e)}${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
@@ -3818,7 +3843,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-22";
+const APP_VERSION="2026-12-04-23";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
