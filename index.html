@@ -710,6 +710,8 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dlist .link{width:auto;min-height:40px;padding:0 14px;border-radius:12px;background:var(--ink3)}
 .dlink{display:block;margin:18px auto 0;width:auto;opacity:.45;font-size:13px}
 .musnow{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:6px;border-radius:14px;background:var(--ink3)}.musnow span{flex:1;text-align:center;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musnow button{width:44px;height:40px;border-radius:10px;background:var(--ink2);color:var(--bone);font-size:16px}
+.fcam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 14px;border-radius:16px;background:rgba(var(--ar),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--ar),.7);color:var(--bone);font:800 16px/1.2 system-ui}
+.ftop>button{width:44px;height:44px;flex:none}
 </style>
 </head>
 <body>
@@ -2372,10 +2374,14 @@ function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"clus
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;}
-function closeFocus(){if(VOX)voxToggle(false);FOC=null;document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
+function closeFocus(){FOC=null;FOCPEND=false;if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
 function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){const si=SEL;closeFocus();showSummary(si);return;}FOC.i=Math.max(0,n);renderFocus();}
+let TOUCH=0,FOCPEND=false;
+document.addEventListener("touchstart",()=>{TOUCH=Date.now();},{passive:true,capture:true});
+document.addEventListener("touchend",()=>{setTimeout(()=>{TOUCH=0;if(FOCPEND){FOCPEND=false;renderFocus();}},80);},{passive:true,capture:true});
+document.addEventListener("touchcancel",()=>{TOUCH=0;},{passive:true,capture:true});
 function renderFocus(){
-  if(!FOC)return;const el=document.getElementById("focus"),d=S.week.days[SEL];if(!d.type||d.type==="repos"){closeFocus();return;}
+  if(!FOC)return;if(TOUCH&&Date.now()-TOUCH<2500){FOCPEND=true;return;}const el=document.getElementById("focus"),d=S.week.days[SEL];if(!d.type||d.type==="repos"){closeFocus();return;}
   const it=focusItems(d);if(FOC.i>=it.length)FOC.i=it.length-1;const cur=it[FOC.i],col=COLORS[d.type]||"#E0263A";
   let body="";
   if(cur.k==="cluster"){const c=cluster(d.type);
@@ -2393,8 +2399,8 @@ function renderFocus(){
       ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
   el.innerHTML=`<div class="focus${FOC.fresh?" fin":""}" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
     <div class="fdots">${it.map((x,i)=>`<i class="${itemDone(d,x)?"ok":""} ${i===FOC.i?"cur":""}" onclick="focusGo(${i})"></i>`).join("")}</div><span>${FOC.i+1}/${it.length}</span></div>
-    <div class="ftools">${isPullItem(cur)?`<button onclick="camOpen()">📷 Compter à la caméra</button>`:""}<button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
-    <div class="fbody">${body}</div>
+    <div class="ftools"><button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
+    <div class="fbody">${isPullItem(cur)?`<button class="fcam" onclick="camOpen()">📷 Compter mes tractions à la caméra</button>`:""}${body}</div>
     <div class="fbot"><button class="painbtn" ${FOC.i===0?"disabled":""} onclick="focusGo(${FOC.i-1})">◀ Précédent</button><button class="cta" style="margin:0" onclick="focusGo(${FOC.i+1})">${FOC.i===it.length-1?"Terminer ✓":"Suivant ▶"}</button></div></div>`;
 }
 /* ---------- barre compacte au défilement ---------- */
@@ -2970,12 +2976,14 @@ function toText(html){const d=document.createElement("div");d.innerHTML=String(h
 function ttsBtn(id,label){if(!ttsOK())return "";const on=TTS.cur===id;
   return `<button class="ttsb${on?" on":""}" data-tts="${id}" onclick="event.preventDefault();event.stopPropagation();readAloud('${id}')">${on?"⏹ Arrêter":"🔊 "+(label||"Écouter")}</button>`;}
 function markTTS(){document.querySelectorAll("[data-tts]").forEach(b=>{const on=b.dataset.tts===TTS.cur;b.classList.toggle("on",on);b.textContent=on?"⏹ Arrêter":"🔊 Écouter";});}
-function readAloud(id){musicStop(true);
+let VOXRES=false;
+function voxResume(){if(VOXRES){VOXRES=false;if(FOC)setTimeout(()=>voxToggle(true),300);}}
+function readAloud(id){musicStop(true);if(VOX){VOXRES=true;voxToggle(false,true);}
   if(!ttsOK())return;
-  if(TTS.cur===id){speechSynthesis.cancel();TTS.cur=null;markTTS();return;}
+  if(TTS.cur===id){speechSynthesis.cancel();TTS.cur=null;markTTS();voxResume();return;}
   speechSynthesis.cancel();TTS.cur=id;const txt=TTSRC[id]?TTSRC[id]():"";
   const parts=(txt.match(/[^.!?:;]+[.!?:;]*/g)||[txt]).map(x=>x.trim()).filter(Boolean);let i=0;
-  const next=()=>{if(TTS.cur!==id)return;if(i>=parts.length){TTS.cur=null;markTTS();return;}say(parts[i++],next);};
+  const next=()=>{if(TTS.cur!==id)return;if(i>=parts.length){TTS.cur=null;markTTS();voxResume();return;}say(parts[i++],next);};
   next();markTTS();
 }
 function stopTTS(){if(ttsOK())speechSynthesis.cancel();TTS.cur=null;}
@@ -3256,12 +3264,13 @@ function voxCmd(raw){const t=norm(raw);let msg=null;const c=curItem();
   if(n!=null&&/(rep|fait|serie|^\d|^[a-z -]+$)/.test(t)){msg=setRepsNext(c&&c.it.e?n:null);return msg||"Toutes les séries sont déjà notées";}
   if(/\b(fait|c est fait|valide|termine|ok|top|serie)\b/.test(t)){msg=setRepsNext(null);return msg||"Toutes les séries sont déjà notées";}
   return null;}
-function voxToggle(on){if(on===undefined)on=!VOX;
-  if(!on){if(VOX){VOX.stop=true;try{VOX.r.stop();}catch(e){}}VOX=null;renderFocus();return;}
+function voxToggle(on,quiet){if(on===undefined)on=!VOX;
+  if(!on){if(VOX){VOX.stop=true;try{VOX.r.abort?VOX.r.abort():VOX.r.stop();}catch(e){}}VOX=null;if(MUSwant)musRamp(MUSVOL,1);if(!quiet)toast("🎙️ Micro coupé");renderFocus();return;}
+  if(MUSwant)musRamp(MUSVOL*.35,.5);
   if(!SR){toast("La commande vocale n'est pas disponible dans ce navigateur. Sur iPhone, ouvre Éveil dans Safari pour l'utiliser.");return;}
   const r=new SR();r.lang="fr-FR";r.continuous=true;r.interimResults=false;VOX={r,stop:false,last:""};
   r.onresult=ev=>{const res=ev.results[ev.results.length-1];if(!res.isFinal)return;const txt=res[0].transcript;VOX&&(VOX.last=txt);const m=voxCmd(txt);
-    if(m){toast("🎙️ "+m);if(S.voice!==false&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(m);u.lang="fr-FR";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}}renderFocus();};
+    if(m){toast("🎙️ "+m);if(S.voice!==false&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(m);u.lang="fr-FR";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}renderFocus();}};
   r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){toast("Autorise le micro pour Éveil dans les réglages du téléphone.");voxToggle(false);}};
   r.onend=()=>{if(VOX&&!VOX.stop){try{r.start();}catch(e){}}};
   try{r.start();toast("🎙️ Micro actif : dis « fait », « douze », « trop dur » ou « suivant ».");}catch(e){toast("Impossible de démarrer le micro.");VOX=null;}
@@ -3764,7 +3773,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-15";
+const APP_VERSION="2026-12-04-16";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
