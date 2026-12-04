@@ -1222,8 +1222,17 @@ function nextWeek(){
 /* =========================================================
    Minuteur de repos
    ========================================================= */
-function startTimer(sec){sec+=meteoRest();if(musMode()==="theme"&&!MUSwant)musicPlay();lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
-function stopTimer(){clearInterval(timerId);timerId=null;document.getElementById("timer").classList.remove("show");}
+/* ---------- reprise après sortie de l'appli : séance et minuteur gardés ---------- */
+function runSave(){try{const r={at:Date.now(),wk:S.week.start};if(FOC){r.open=1;r.sel=SEL;r.i=FOC.i;}if(timerId||(timerEnd&&timerEnd>Date.now())){r.tEnd=timerEnd;r.tTot=timerTotal;}
+  if(!r.open&&!r.tEnd)localStorage.removeItem("eveil-run");else localStorage.setItem("eveil-run",JSON.stringify(r));}catch(e){}}
+function runRestore(){let r=null;try{r=JSON.parse(localStorage.getItem("eveil-run")||"null");}catch(e){}if(!r||Date.now()-r.at>4*3600e3||r.wk!==S.week.start){try{localStorage.removeItem("eveil-run");}catch(e){}return;}
+  if(r.open&&S.week.days[r.sel]&&S.week.days[r.sel].type){SEL=r.sel;openFocus();if(FOC){FOC.i=r.i||0;renderFocus();}}
+  if(r.tEnd){const left=r.tEnd-Date.now();if(left>0){timerTotal=r.tTot||Math.ceil(left/1000);timerEnd=r.tEnd;lastSec=null;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
+    else if(left>-15*60e3){toast("⏱️ Ton repos est terminé : c'est reparti !");if(soundOn())setTimeout(()=>{audioUnlock();soundGo();},200);}}
+  runSave();}
+let UPD_WAIT=false;
+function startTimer(sec){sec+=meteoRest();if(musMode()==="theme"&&!MUSwant)musicPlay();lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();runSave();}
+function stopTimer(){clearInterval(timerId);timerId=null;timerEnd=0;setTimeout(runSave,0);document.getElementById("timer").classList.remove("show");}
 
 /* ---------- son de fin de repos (synthétisé, aucun fichier) ---------- */
 let AC=null,MASTER=null,lastSec=null;
@@ -1287,7 +1296,7 @@ function musPanel(close){
     ${opt("off","🔇 Silence","Pas de musique. Les bips de repos restent actifs.")}
     <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Musique : Tanner Helland (tannerhelland.com), licence CC BY 4.0.</p></div>`;
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){if(MUS&&!MUS.paused){MUSwant=false;MUS.pause();if(MUSG)MUSG.gain.value=0;}}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){runSave();if(MUS&&!MUS.paused){MUSwant=false;MUS.pause();if(MUSG)MUSG.gain.value=0;}}});
 
 function tone(f,t0,dur,vol,type,det){
   const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;if(det)o.detune.value=det;
@@ -2387,9 +2396,9 @@ function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"clus
   const l=[...(dosEx(d.type)||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
-function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;}
-function closeFocus(){FOC=null;FOCPEND=false;if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
-function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){const si=SEL;closeFocus();showSummary(si);return;}FOC.i=Math.max(0,n);renderFocus();}
+function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;runSave();}
+function closeFocus(){FOC=null;FOCPEND=false;setTimeout(()=>{runSave();if(UPD_WAIT)checkUpdate();},0);if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
+function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){const si=SEL;closeFocus();showSummary(si);return;}FOC.i=Math.max(0,n);renderFocus();runSave();}
 let TOUCH=0,FOCPEND=false;
 document.addEventListener("touchstart",()=>{TOUCH=Date.now();},{passive:true,capture:true});
 document.addEventListener("touchend",()=>{setTimeout(()=>{TOUCH=0;if(FOCPEND){FOCPEND=false;renderFocus();}},80);},{passive:true,capture:true});
@@ -3782,16 +3791,16 @@ async function lkKey(k){
     else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
 }
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
-function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);}
+function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
 addEventListener("hashchange",()=>{if(unlocked())defiHash();});
 applyTotem(S.totem||"kael");document.body.classList.toggle("big",!!S.big);
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-18";
+const APP_VERSION="2026-12-04-19";
 async function checkUpdate(){
-  if(location.protocol==="file:")return;
+  if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
     const m=t.match(/const APP_VERSION="([^"]+)"/);
     if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem("maj")!==m[1]){sessionStorage.setItem("maj",m[1]);location.replace(location.pathname+"?v="+encodeURIComponent(m[1]));}
