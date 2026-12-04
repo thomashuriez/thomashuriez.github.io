@@ -557,6 +557,61 @@ html,body{touch-action:manipulation}
   @keyframes rotph{0%,30%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
   body{overflow:hidden}
 }
+/* ---------- innovations ---------- */
+.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:2000;max-width:520px;margin:0 auto;background:#F1EBDD;color:#0D0B10;font-weight:700;font-size:14px;padding:12px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.on{opacity:1;transform:none}
+.meteo .mq{display:flex;flex-direction:column;gap:6px;margin:8px 0}.meteo .mq>span{font-size:14px;font-weight:700}
+.meteo .mq div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.meteo .mq button{padding:10px 4px;border-radius:12px;background:var(--ink3,#232029);font-size:14px;min-height:42px;box-shadow:inset 0 0 0 1px var(--line)}
+.meteo .mq button.on{background:var(--a);color:#0D0B10;font-weight:800}
+.meteo .cta:disabled{opacity:.45}
+.mhead{display:flex;gap:12px;align-items:flex-start}.mico{font-size:38px;line-height:1}.mhead h2{margin:0 0 4px}.mhead p{margin:0;font-size:14px;color:var(--bone);opacity:.9;line-height:1.45}
+.m-vert{box-shadow:inset 0 0 0 1.5px rgba(63,167,150,.6)}.m-orange{box-shadow:inset 0 0 0 1.5px rgba(255,176,112,.65)}.m-rouge{box-shadow:inset 0 0 0 1.5px rgba(215,38,61,.7)}
+.mact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.mchip{font-size:18px;margin-left:auto}
+.pred .prow{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.pred .prow:last-child{border:0}
+.pred .prow b{display:block;font-size:15px}.pred .prow small{color:var(--steel);font-size:12.5px}.psp{width:120px;height:36px;flex:none}
+.pbig{font-family:var(--display);color:#F2C14E;font-size:16px;text-align:right;flex:none}
+.ghost{display:flex;gap:10px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ghost .gi{font-size:24px;opacity:.8}.ghost b{display:block;font-size:14px}.ghost small{color:var(--steel);font-size:13px}
+.ghost.beat{background:rgba(242,193,78,.1);box-shadow:inset 0 0 0 1.5px #F2C14E}.ghost.beat b{color:#F2C14E}
+.ftools{display:flex;gap:8px;align-items:center;margin:2px 0 8px;flex-wrap:wrap}.ftools button{padding:8px 12px;border-radius:20px;font-size:13px;background:var(--ink3,#232029);box-shadow:inset 0 0 0 1px var(--line);min-height:38px}
+.ftools button.on{background:var(--a);color:#0D0B10;font-weight:800;animation:vpulse 1.6s ease-in-out infinite}@keyframes vpulse{50%{box-shadow:0 0 0 6px rgba(var(--ar),.25)}}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 0 8px;border-radius:14px;overflow:hidden;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+.fcard .fim{position:relative;display:block;width:100%;aspect-ratio:.8;overflow:hidden;background:#000}.fcard img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.fcard .fim i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px;background:rgba(0,0,0,.55)}
+.fcard b{font-size:12.5px;margin:6px 8px 0;line-height:1.2}.fcard small{font-size:11px;margin:2px 8px 0;color:var(--steel);line-height:1.25}
+.fcard.on{box-shadow:inset 0 0 0 2px var(--a),0 0 18px rgba(var(--ar),.35)}.fcard.lock img{filter:grayscale(1) brightness(.6)!important}
+.fbar{display:block;width:calc(100% - 16px);height:4px;margin:6px 8px 0;border-radius:3px;background:var(--line);overflow:hidden}.fbar i{display:block;height:100%;background:var(--a)}
+.fx-nuit img,body.form-nuit .hero img,body.form-nuit .hero video,body.form-nuit .pfav img{filter:saturate(.55) hue-rotate(195deg) brightness(.8) contrast(1.2)}
+.fx-ardente img,body.form-ardente .hero img,body.form-ardente .hero video,body.form-ardente .pfav img{filter:sepia(.35) saturate(1.8) hue-rotate(-12deg) contrast(1.1) brightness(1.05)}
+.fx-cuirasse img,body.form-cuirasse .hero img,body.form-cuirasse .hero video,body.form-cuirasse .pfav img{filter:grayscale(.55) contrast(1.35) brightness(.95)}
+.fx-spectre img,body.form-spectre .hero img,body.form-spectre .hero video,body.form-spectre .pfav img{filter:invert(.08) saturate(.4) hue-rotate(120deg) brightness(1.15) contrast(1.2)}
+.fx-celeste img,body.form-celeste .hero img,body.form-celeste .hero video,body.form-celeste .pfav img{filter:sepia(.5) saturate(1.6) hue-rotate(5deg) brightness(1.2) contrast(1.05)}
+.saga .stxt{font-size:15px;line-height:1.6;margin:6px 0;font-style:italic;color:var(--bone)}
+.saga .slost{font-size:13.5px;color:#FFB070;margin:6px 0}.saga .sgoal{font-size:14px;font-weight:700;color:var(--al);margin:8px 0 0}
+.sprev{margin-top:10px;font-size:14px}.sprev summary{color:var(--steel);font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}.sprev p{margin:8px 0;line-height:1.5;color:var(--steel)}.sprev b{color:var(--bone)}
+.defi .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.defi .dgrid .painbtn{padding:12px 8px;font-size:13.5px;min-height:56px}
+.dlist{margin-top:12px}.drow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.drow:last-child{border:0}.drow b.w{color:#3FA796}.drow b.l{color:#D7263D}.drow small{color:var(--steel);font-weight:400}
+.cam,.defiov{position:fixed;inset:0;z-index:1500;background:#0D0B10;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px);overflow:auto}
+.defiov.fin,.cam{animation:fade .25s}
+.camtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}.camtop button{width:42px;height:42px;border-radius:50%;background:var(--ink3,#232029);font-size:18px}
+.camv{position:relative;margin:12px 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:58vh}
+.camv video,.camv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camn{position:absolute;top:10px;right:14px;font-family:var(--display);font-size:72px;color:#fff;text-shadow:0 0 24px rgba(var(--ar),.9)}
+.cammsg{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(13,11,16,.75);font-weight:700;font-size:14px;text-align:center}
+.camstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.camstats b{display:block;font-family:var(--display);font-size:22px;color:var(--a)}.camstats small{color:var(--steel);font-size:12px}
+.camtip{font-size:12.5px;margin:10px 0}.cambot{display:grid;grid-template-columns:70px 1fr 70px;gap:8px;margin-top:auto}
+.dfrom{margin:12px 0;padding:12px;border-radius:14px;background:rgba(var(--ar),.12);text-align:center;font-size:15px}
+.dmain{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:14px;text-align:center}
+.dbig{font-family:var(--display);font-size:64px;color:var(--a)}.dtime{font-family:var(--display);font-size:44px;color:#F2C14E}
+.dtap{min-height:38vh;border-radius:26px;background:radial-gradient(circle at 50% 40%,rgba(var(--ar),.35),rgba(var(--ar),.08));box-shadow:inset 0 0 0 2px rgba(var(--ar),.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dtap b{font-family:var(--display);font-size:96px;line-height:1}.dtap small{color:var(--steel)}.dtap:active{transform:scale(.98)}.dtap:disabled{opacity:.5}
+.drow2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.drow2 .painbtn{padding:10px 14px}
+.dlink{width:100%;font-size:13px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--ink2);color:var(--bone)}
+.dfoot{margin-top:auto}
+#filmcv{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#000}.filmv{width:100%;max-height:64vh;border-radius:16px;background:#000}
+.fprog{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.fprog i{display:block;height:100%;width:0;background:var(--a)}
+.storybtn.alt{background:var(--ink3,#232029);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(var(--ar),.5);margin-top:-4px}
 </style>
 </head>
 <body>
@@ -1021,7 +1076,7 @@ function nextWeek(){
 /* =========================================================
    Minuteur de repos
    ========================================================= */
-function startTimer(sec){musicStop(true);lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
+function startTimer(sec){sec+=meteoRest();musicStop(true);lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
 function stopTimer(){clearInterval(timerId);timerId=null;document.getElementById("timer").classList.remove("show");}
 
 /* ---------- son de fin de repos (synthétisé, aucun fichier) ---------- */
@@ -2000,6 +2055,7 @@ function weekStreak(){
 }
 /* archivage en fin de semaine : XP, jours entraînés, journal par exercice */
 function archiveWeek(){
+  sagaWeek();
   S.rxp=(S.rxp||0)+routWeekCount()*15;
   {const fs=feelStats();S.deloadNext=fs.n>=4&&fs.h/fs.n>=.5;}
   if(S.week.boss){S.trophies=S.trophies||[];S.trophies.push({date:S.week.start,name:bossName(),rare:isLegend()});}
@@ -2169,7 +2225,7 @@ function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"clus
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;}
-function closeFocus(){FOC=null;document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
+function closeFocus(){if(VOX)voxToggle(false);FOC=null;document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
 function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){closeFocus();return;}FOC.i=Math.max(0,n);renderFocus();}
 function renderFocus(){
   if(!FOC)return;const el=document.getElementById("focus"),d=S.week.days[SEL];if(!d.type||d.type==="repos"){closeFocus();return;}
@@ -2184,12 +2240,13 @@ function renderFocus(){
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
     body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1>${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}
-      <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}</div>${subNote(e)}${lastTxt(e)}${warmTxt(e)}
+      <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}</div>${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
       ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
   el.innerHTML=`<div class="focus${FOC.fresh?" fin":""}" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
     <div class="fdots">${it.map((x,i)=>`<i class="${itemDone(d,x)?"ok":""} ${i===FOC.i?"cur":""}" onclick="focusGo(${i})"></i>`).join("")}</div><span>${FOC.i+1}/${it.length}</span></div>
+    <div class="ftools">${isPullItem(cur)?`<button onclick="camOpen()">📷 Compter à la caméra</button>`:""}<button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
     <div class="fbody">${body}</div>
     <div class="fbot"><button class="painbtn" ${FOC.i===0?"disabled":""} onclick="focusGo(${FOC.i-1})">◀ Précédent</button><button class="cta" style="margin:0" onclick="focusGo(${FOC.i+1})">${FOC.i===it.length-1?"Terminer ✓":"Suivant ▶"}</button></div></div>`;
 }
@@ -2894,7 +2951,7 @@ function exSection(d){
       ${e.bw?`<div class="stepper"><div class="w" style="font-size:13px;padding:5px 4px">Corps<small>sans charge</small></div></div>`:`<div class="stepper"><button onclick="stepW('${e.id}',-1)" aria-label="Moins lourd">−</button>
       <div class="w${BUMP===e.id?" bump":""}"${e.lv?' style="font-size:12px;min-width:76px"':""}>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}<small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div>
       <button onclick="stepW('${e.id}',1)" aria-label="Plus lourd">+</button></div>`}</div>
-      ${subNote(e)}${lastTxt(e)}${warmTxt(e)}${platesTxt(e)}${exTempo(e)}<div class="exsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];
+      ${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}${platesTxt(e)}${exTempo(e)}<div class="exsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];
         const cls=v==null?"":v===0?"fail":v>=e.r[1]?"mx":"mid";
         const st=v==null?"":v===0?"":v>=e.r[1]?`background:${col};color:${onInk};box-shadow:0 0 14px ${col}55`:`background:${col}33`;
         return `<button class="exset ${cls}" style="${st}" onclick="cycleSet('${e.id}',${k})" aria-label="Série ${k+1}">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
@@ -2924,10 +2981,319 @@ function dosGauge(){return `<section class="gauge">${gauge()}<div>
     <div class="num">${Math.max(0,TARGET-total())||"✓"}</div>
     <p class="mute">${total()>=TARGET?"Objectif de la semaine atteint":"reps restantes pour l'objectif"}</p>
     <div class="chips">${["force","hyper","leger"].map(k=>`<span class="chip" style="border-color:${COLORS[k]}66">${SHORT[k]} ${cluster(k).join("×")}</span>`).join("")}</div></div></section>`;}
+/* =========================================================
+   INNOVATIONS : météo du corps, prédiction, fantôme, formes, saga
+   ========================================================= */
+/* ---------- météo du corps ---------- */
+const METEO_Q=[["s","😴 Sommeil",["Mauvais","Correct","Bon"]],["c","🔥 Courbatures",["Fortes","Légères","Aucune"]],["e","⚡ Énergie",["Basse","Moyenne","Haute"]]];
+let MDRAFT={};
+function meteoToday(){const m=S.meteo;return m&&m.date===todayISO()?m:null;}
+function meteoColor(m){if(!m)return null;const sc=m.s+m.c+m.e;if((m.s===1&&m.e===1)||sc<=4)return "rouge";if(sc<=6||m.s===1||m.c===1||m.e===1)return "orange";return "vert";}
+function meteoRest(){const c=meteoColor(meteoToday());return c==="rouge"?45:c==="orange"?30:0;}
+const METEO_TXT={vert:["☀️","Jour vert","Tout est au vert : séance normale, vas-y franchement."],
+  orange:["⛅","Jour orange","Garde 2 à 3 reps en réserve et fais une série de moins par exercice si ça tire. Repos rallongé de 30 s."],
+  rouge:["🌧️","Jour rouge","Priorité à la récupération : séance légère ou mobilité. Si tu t'entraînes quand même, reste loin de l'échec. Repos rallongé de 45 s."]};
+function meteoSet(k,v){MDRAFT[k]=v;render();}
+function meteoSave(){if(METEO_Q.some(([k])=>!MDRAFT[k]))return;S.meteo=Object.assign({date:todayISO()},MDRAFT);MDRAFT={};S.meteoLog=(S.meteoLog||[]).filter(x=>x.date!==S.meteo.date);S.meteoLog.push(S.meteo);if(S.meteoLog.length>120)S.meteoLog.shift();save();render();}
+function meteoEdit(){const m=meteoToday();if(m)MDRAFT={s:m.s,c:m.c,e:m.e};S.meteo=null;save();render();}
+function meteoPanel(){const m=meteoToday();
+  if(!m)return `<section class="panel meteo"><h2>Météo du corps</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">3 questions, 5 secondes : l'appli adapte ta journée.</p>
+    ${METEO_Q.map(([k,l,o])=>`<div class="mq"><span>${l}</span><div>${o.map((t,i)=>`<button class="${MDRAFT[k]===i+1?"on":""}" aria-pressed="${MDRAFT[k]===i+1}" onclick="meteoSet('${k}',${i+1})">${t}</button>`).join("")}</div></div>`).join("")}
+    <button class="cta" style="margin-top:10px" ${METEO_Q.every(([k])=>MDRAFT[k])?"":"disabled"} onclick="meteoSave()">Voir ma météo</button></section>`;
+  const c=meteoColor(m),[ico,t,txt]=METEO_TXT[c],d=S.week.days[SEL];
+  const dosHard=d.type==="force"||d.type==="hyper";
+  return `<section class="panel meteo m-${c}"><div class="mhead"><span class="mico">${ico}</span><div><h2>${t}</h2><p>${txt}</p></div></div>
+    <div class="mact">${c==="rouge"&&dosHard?`<button class="painbtn" onclick="meteoLight()">Passer en séance légère</button>`:""}${c!=="vert"?`<button class="painbtn" onclick="routStart('mobilite')">Routine mobilité</button>`:""}<button class="link" onclick="meteoEdit()">Modifier</button></div></section>`;}
+function meteoLight(){const d=S.week.days[SEL];if(dayHasData(d)){toast("Des séries sont déjà notées aujourd'hui : je ne change pas la séance.");return;}d.type="leger";d.done=[];d.ex={};d.mcg=[];save();render();toast("Séance légère du dos pour aujourd'hui.");}
+function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t);}t.textContent=m;t.classList.add("on");clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove("on"),3400);}
+
+/* ---------- prédiction ---------- */
+function linFit(P){const n=P.length;if(n<2)return null;const mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;
+  let sxy=0,sxx=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;});if(!sxx)return null;const b=sxy/sxx;return {b,a:my-b*mx};}
+const dayN=s=>Math.floor(new Date(s+"T12:00:00").getTime()/864e5);
+const dateFr=n=>new Date(n*864e5).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+function predictions(){const out=[],today=dayN(todayISO());
+  ALLEX.forEach(e=>{if(e.bw||e.lv||e.unused)return;const H=exHistory(e.id).filter(h=>h.w!=null&&h.sets.some(x=>x>0));if(H.length<3)return;
+    const P=H.map(h=>[dayN(h.date),+h.w]);if(P.at(-1)[0]-P[0][0]<14)return;const f=linFit(P);if(!f)return;
+    const cur=+S.w[e.id];let goal,good;
+    if(e.assist){if(f.b>=-0.005||cur<=0)return;goal=0;good="sans aide";}
+    else{if(f.b<=0.005)return;const st=cur>=40?5:2.5;goal=Math.floor(cur/st)*st+st;good=fmtW(goal)+" kg";}
+    const when=Math.ceil((goal-f.a)/f.b);if(!isFinite(when))return;const dd=Math.max(when,today+3);if(dd-today>240)return;
+    out.push({e,goal,good,when:dd,days:dd-today,P,f,cur});});
+  return out.sort((a,b)=>a.days-b.days).slice(0,4);}
+function weeklyPred(){const H=S.history.map(h=>[dayN(h.start),h.reps]).filter(x=>x[1]>0);if(H.length<3)return null;
+  const f=linFit(H.slice(-8));if(!f||f.b<=0)return null;const last=H.at(-1)[1];if(last>=TARGET)return {done:true};
+  const when=Math.ceil((TARGET-f.a)/f.b);const today=dayN(todayISO());if(when-today>240)return null;return {when:Math.max(when,today+7)};}
+function predSpark(p){const W=120,H=36,pts=[...p.P,[p.when,p.goal]],xs=pts.map(x=>x[0]),ys=pts.map(x=>x[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=x=>4+(W-8)*(x-x0)/Math.max(1,x1-x0),Y=y=>H-4-(H-8)*(y-y0)/Math.max(.01,y1-y0);
+  return `<svg viewBox="0 0 ${W} ${H}" class="psp"><polyline points="${p.P.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="${TC.a}" stroke-width="2.2" stroke-linejoin="round"/><line x1="${X(p.P.at(-1)[0])}" y1="${Y(p.P.at(-1)[1])}" x2="${X(p.when)}" y2="${Y(p.goal)}" stroke="#F2C14E" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(p.when)}" cy="${Y(p.goal)}" r="4" fill="#F2C14E"/></svg>`;}
+function predictPanel(){const L=predictions(),w=weeklyPred();
+  let h=`<section class="panel pred"><h2>Prédictions</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">D'après ton rythme réel. Elles bougent à chaque séance.</p>`;
+  if(w)h+=`<div class="prow"><div><b>${w.done?`Objectif de ${TARGET} tractions par semaine atteint`:`${TARGET} tractions par semaine`}</b><small>${w.done?"Bravo : vise plus haut dans ton programme.":"vers le "+dateFr(w.when)}</small></div><span class="pbig">${w.done?"✓":new Date(w.when*864e5).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span></div>`;
+  h+=L.map(p=>`<div class="prow"><div><b>${p.e.n}</b><small>${p.e.assist?`${fmtW(p.cur)} kg d'aide aujourd'hui → ${p.good}`:`${fmtW(p.cur)} kg → ${p.good}`} · vers le ${dateFr(p.when)}</small></div>${predSpark(p)}</div>`).join("");
+  if(!w&&!L.length)h+=`<p class="mute" style="font-size:14px;margin:0">Il me faut au moins 3 séances sur 2 semaines pour un même exercice avec charge (ou 3 semaines de tractions) pour prédire tes prochains paliers. Continue : elles apparaîtront ici.</p>`;
+  return h+`</section>`;}
+
+/* ---------- le fantôme : toi il y a 4 semaines ---------- */
+function ghostOf(id){const today=dayN(todayISO());const L=(S.log[id]||[]).filter(h=>h.sets&&h.sets.some(x=>x>0));
+  let best=null,bd=1e9;L.forEach(h=>{const ago=today-dayN(h.date);if(ago<18||ago>45)return;const df=Math.abs(ago-28);if(df<bd){bd=df;best=h;}});
+  if(!best){const old=L.filter(h=>today-dayN(h.date)>=14);best=old.at(-1)||null;}return best;}
+function ghostBeaten(e,g,a,w){if(!a||a.slice(0,e.s).some(x=>x==null))return false;const r=a.reduce((s,x)=>s+(x||0),0),gr=g.sets.reduce((s,x)=>s+(x||0),0);
+  if(e.bw||g.w==null||w==null)return r>gr;const better=e.lv?w>g.w:e.assist?w<g.w:w>g.w,same=Math.abs(w-g.w)<.01;return (same&&r>gr)||(better&&r>=gr*.9);}
+function ghostHTML(e,d){const g=ghostOf(e.id);if(!g)return "";const a=(d.ex||{})[e.id],w=(d.w||{})[e.id]??S.w[e.id];
+  const ago=Math.round((dayN(todayISO())-dayN(g.date))/7),beat=ghostBeaten(e,g,a,w);
+  if(beat){d.ghost=d.ghost||{};if(!d.ghost[e.id]){d.ghost[e.id]=1;save();setTimeout(()=>manga("FANTÔME BATTU",`Tu fais mieux que toi il y a ${ago} semaines`),350);}}
+  const gw=g.w==null||e.bw?"":` à ${e.lv?e.lv[g.w]:fmtW(g.w)+(e.assist?" kg d'aide":" kg")}`;
+  return `<div class="ghost${beat?" beat":""}"><span class="gi">👻</span><div><b>${beat?"Fantôme battu !":`Ton fantôme · il y a ${ago} sem.`}</b><small>${g.sets.filter(x=>x!=null).join(" · ")} reps${gw}</small></div></div>`;}
+
+/* ---------- formes du totem ---------- */
+const FORMS=[{k:"base",n:"Forme d'origine",req:"Ton totem tel qu'il s'est éveillé",p:()=>1},
+  {k:"nuit",n:"Forme nocturne",req:"10 jours d'entraînement",p:()=>S.trained.length/10},
+  {k:"ardente",n:"Forme ardente",req:"100 tractions dans une semaine",p:()=>Math.max(total(),...S.history.map(h=>h.reps),0)/100},
+  {k:"cuirasse",n:"Forme cuirassée",req:"Une traction ou un dip lesté",p:()=>(["tl","g_dipl"].some(id=>exHistory(id).some(h=>h.w>0&&h.sets.some(x=>x>0)))||Object.keys(S.log).some(id=>/lest/i.test((ALLEX.find(e=>e.id===id)||{}).n||"")&&S.log[id].some(h=>h.w>0)))?1:0},
+  {k:"spectre",n:"Forme spectrale",req:"5 boss vaincus",p:()=>(S.trophies||[]).length/5},
+  {k:"celeste",n:"Forme céleste",req:"30 jours d'entraînement",p:()=>S.trained.length/30}];
+function formsCheck(){S.formsGot=S.formsGot||["base"];FORMS.forEach(f=>{if(f.p()>=1&&!S.formsGot.includes(f.k)){S.formsGot.push(f.k);save();setTimeout(()=>manga("NOUVELLE FORME",`${HN()} · ${f.n}`),600);}});
+  const cur=S.form&&S.formsGot.includes(S.form)?S.form:"base";FORMS.forEach(f=>document.body.classList.toggle("form-"+f.k,f.k===cur&&f.k!=="base"));}
+function setForm(k){if(!(S.formsGot||[]).includes(k))return;S.form=k;save();render();toast(FORMS.find(f=>f.k===k).n+" activée");}
+function formsPanel(){formsCheck();const cur=S.form||"base";
+  return `<section class="panel"><h2>Formes de ${HN()}</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">Des apparences qui se gagnent par de vrais exploits.</p><div class="fgrid">${FORMS.map(f=>{const got=S.formsGot.includes(f.k),p=Math.min(1,f.p());
+    return `<button class="fcard${got?"":" lock"}${cur===f.k?" on":""}" ${got?`onclick="setForm('${f.k}')"`:""} aria-pressed="${cur===f.k}"><span class="fim fx-${f.k}"><img src="${IMG.hero}" alt="">${got?"":`<i>🔒</i>`}</span><b>${f.n}</b><small>${got?(cur===f.k?"Active":"Touche pour l'activer"):f.req}</small>${got?"":`<span class="fbar"><i style="width:${(p*100).toFixed(0)}%"></i></span>`}</button>`;}).join("")}</div></section>`;}
+
+/* ---------- la saga ---------- */
+const SAGA=[
+ ["L'appel","Une brume froide recouvre la vallée. {A} s'agite sous la peau de {H} : quelque chose approche. Cette semaine, {B} barre la route du col."],
+ ["Le premier sang","{H} a tenu bon. Mais chaque victoire réveille un ennemi plus rusé. {B} rôde déjà près du campement."],
+ ["Les ruines","Au milieu des pierres d'un ancien temple, {H} découvre des gravures : un héros, {A}, et une flamme qui ne s'éteint jamais. {B} garde l'entrée."],
+ ["La forge","Le forgeron aveugle reconnaît {H} au bruit de ses pas. « Ta force ne vient pas des armes, mais de ta régularité. » Pour l'atteindre, il faut vaincre {B}."],
+ ["Le serment","{H} jure de ne plus jamais reculer. {A} hurle avec lui jusqu'à l'aube. Le serment sera mis à l'épreuve par {B}."],
+ ["La tempête","Le ciel se déchire. Ceux qui abandonnent sont emportés ; ceux qui s'entraînent restent debout. Au cœur de l'orage attend {B}."],
+ ["Le miroir","Dans un lac immobile, {H} voit son reflet d'il y a un mois. Plus faible. Il sourit. Mais le reflet se lève : c'est {B}."],
+ ["Le col des loups","Le passage est étroit, le froid mord. Chaque séance est un pas de plus vers le sommet. {B} tient le dernier pont."],
+ ["La flamme","La flamme gravée dans les ruines brûle désormais dans la poitrine de {H}. {A} n'est plus un esprit : c'est une armure. {B} le sent, et prend peur."],
+ ["L'armée des excuses","Fatigue, manque de temps, demain peut-être : une armée entière se dresse. À sa tête, {B}."],
+ ["Le sommet","Le sommet est en vue. L'air est rare, chaque répétition pèse double. {B} est le dernier gardien."],
+ ["L'Éveil","{H} et {A} ne font plus qu'un. La vallée est libre. Mais tout héros sait qu'une saga ne s'arrête jamais vraiment : une nouvelle ère commence."]];
+function sagaFill(t,b){return t.replaceAll("{H}",HN()).replaceAll("{A}",TOT().an.toLowerCase()).replaceAll("{B}",b||bossName());}
+function sagaWeek(){S.saga=S.saga||{ch:0,lost:0,era:1};if(S.week.boss){S.saga.b=S.saga.b||[];S.saga.b[S.saga.ch]=bossName();S.saga.ch++;S.saga.lost=0;if(S.saga.ch>=SAGA.length){S.saga.ch=0;S.saga.era++;}}else S.saga.lost++;}
+function sagaPanel(){const g=S.saga||{ch:0,lost:0,era:1},c=SAGA[g.ch],won=S.week.boss;
+  const prev=SAGA.slice(0,g.ch);
+  return `<section class="panel saga"><div class="sys-sub">SAGA${g.era>1?" · ÈRE "+g.era:""} · CHAPITRE ${g.ch+1}/${SAGA.length}</div><h2>${c[0]}</h2><p class="stxt">${sagaFill(c[1])}</p>
+    ${g.lost?`<p class="slost">⚠️ La semaine dernière, l'ennemi a gagné du terrain${g.lost>1?` (${g.lost} semaines)`:""}. Le chapitre recommence.</p>`:""}
+    <p class="sgoal">${won?`✓ ${bossName()} est vaincu. Le chapitre ${g.ch+2>SAGA.length?"final":g.ch+2} s'ouvrira lundi.`:`Bats ${bossName()} cette semaine pour écrire la suite.`}</p>
+    ${prev.length?`<details class="sprev"><summary>Relire les chapitres (${prev.length})</summary>${prev.map((x,i)=>`<p><b>${i+1}. ${x[0]}</b> ${sagaFill(x[1],(g.b||[])[i])}</p>`).join("")}</details>`:""}</section>`;}
+/* ---------- action « série faite » commune (voix, caméra) ---------- */
+function curItem(){if(!FOC)return null;const d=S.week.days[SEL];return {d,it:focusItems(d)[FOC.i]};}
+function setRepsNext(n){const c=curItem();if(!c)return false;const {d,it}=c;
+  if(it.k==="cluster"){const cl=cluster(d.type);const k=Array.from({length:cl[0]},(_,i)=>i).find(i=>!d.done[i]);if(k==null)return false;tapSet(k);return `Série ${k+1} validée`;}
+  if(it.k==="mcg"){const m=d.mcg||[];const k=[0,1,2].find(i=>!m[i]);if(k==null)return false;toggleMcg(k);return MCGILL[k]+" fait";}
+  const e=it.e;d.ex=d.ex||{};const a=d.ex[e.id]=d.ex[e.id]||[];const k=Array.from({length:e.s},(_,i)=>i).find(i=>a[i]==null);if(k==null)return false;
+  d.w=d.w||{};d.w[e.id]=S.w[e.id];const v=n==null?e.r[1]:Math.max(0,Math.min(99,n));a[k]=v;soundSet();save();checkRecord(e,d);
+  if(k<e.s-1&&v>0)startTimer(GT[d.type]?GT[d.type].rest:d.type==="force"?120:75);render();return `Série ${k+1} : ${v} ${e.ru||"reps"}`;}
+
+/* ---------- coach mains libres (voix) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let VOX=null;
+const NUMW={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,"dix-sept":17,"dix sept":17,"dix-huit":18,"dix huit":18,"dix-neuf":19,"dix neuf":19,vingt:20,"vingt et un":21,"vingt-et-un":21,"vingt-deux":22,"vingt deux":22,"vingt-trois":23,"vingt trois":23,"vingt-quatre":24,"vingt quatre":24,"vingt-cinq":25,"vingt cinq":25,trente:30};
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim();
+function voxNum(t){const m=t.match(/\b(\d{1,2})\b/);if(m)return +m[1];const keys=Object.keys(NUMW).sort((a,b)=>b.length-a.length);for(const k of keys){if(new RegExp("(^| )"+norm(k)+"( |$)").test(t))return NUMW[k];}return null;}
+function voxCmd(raw){const t=norm(raw);let msg=null;const c=curItem();
+  if(/\b(stop micro|arrete le micro|coupe le micro)\b/.test(t)){voxToggle(false);return "Micro coupé";}
+  if(/\b(suivant|exercice suivant|on passe)\b/.test(t)){focusGo(FOC.i+1);return "Exercice suivant";}
+  if(/\b(precedent|retour)\b/.test(t)){focusGo(FOC.i-1);return "Exercice précédent";}
+  if(/\b(repos fini|c est reparti|passe le repos|go|reprise)\b/.test(t)){stopTimer();return "C'est reparti";}
+  if(c&&c.it.e&&/\b(trop dur|tres dur|dur)\b/.test(t)&&!/facile/.test(t)){setFeel(c.it.e.id,3);return "Noté : très dur";}
+  if(c&&c.it.e&&/\bfacile\b/.test(t)){setFeel(c.it.e.id,1);return "Noté : facile";}
+  if(c&&c.it.e&&/\bjuste\b/.test(t)){setFeel(c.it.e.id,2);return "Noté : juste";}
+  const n=voxNum(t);
+  if(n!=null&&/(rep|fait|serie|^\d|^[a-z -]+$)/.test(t)){msg=setRepsNext(c&&c.it.e?n:null);return msg||"Toutes les séries sont déjà notées";}
+  if(/\b(fait|c est fait|valide|termine|ok|top|serie)\b/.test(t)){msg=setRepsNext(null);return msg||"Toutes les séries sont déjà notées";}
+  return null;}
+function voxToggle(on){if(on===undefined)on=!VOX;
+  if(!on){if(VOX){VOX.stop=true;try{VOX.r.stop();}catch(e){}}VOX=null;renderFocus();return;}
+  if(!SR){toast("La commande vocale n'est pas disponible dans ce navigateur. Sur iPhone, ouvre Éveil dans Safari pour l'utiliser.");return;}
+  const r=new SR();r.lang="fr-FR";r.continuous=true;r.interimResults=false;VOX={r,stop:false,last:""};
+  r.onresult=ev=>{const res=ev.results[ev.results.length-1];if(!res.isFinal)return;const txt=res[0].transcript;VOX&&(VOX.last=txt);const m=voxCmd(txt);
+    if(m){toast("🎙️ "+m);if(S.voice!==false&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(m);u.lang="fr-FR";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}}renderFocus();};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){toast("Autorise le micro pour Éveil dans les réglages du téléphone.");voxToggle(false);}};
+  r.onend=()=>{if(VOX&&!VOX.stop){try{r.start();}catch(e){}}};
+  try{r.start();toast("🎙️ Micro actif : dis « fait », « douze », « trop dur » ou « suivant ».");}catch(e){toast("Impossible de démarrer le micro.");VOX=null;}
+  renderFocus();}
+
+/* ---------- caméra : compteur de tractions ---------- */
+let CAM=null,MPL=null;
+const MPV="assets/mp/";
+async function camLoad(){if(MPL)return MPL;const v=await import(new URL(MPV+"vision_bundle.mjs",location.href).href);
+  const fs=await v.FilesetResolver.forVisionTasks(new URL(MPV+"wasm",location.href).href);
+  try{MPL=await v.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:new URL(MPV+"pose_landmarker_lite.task",location.href).href,delegate:"GPU"},runningMode:"VIDEO",numPoses:1});}
+  catch(e){MPL=await v.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:new URL(MPV+"pose_landmarker_lite.task",location.href).href,delegate:"CPU"},runningMode:"VIDEO",numPoses:1});}
+  return MPL;}
+function repNew(){return {n:0,st:"bas",reach:0,top:false,tTopLeave:0,desc:[],partHaut:0,partBas:0,arm:0,msg:"Accroche-toi à la barre, bras tendus",seen:0};}
+/* une image analysée → met à jour le compteur. lm : 33 points normalisés (y vers le bas) */
+function repStep(R,lm,t){const ok=i=>lm[i]&&(lm[i].visibility==null||lm[i].visibility>.45);
+  if(![0,11,12,15,16].every(ok)){R.msg="Je ne te vois pas en entier : recule le téléphone";R.seen=0;return R;}
+  R.seen++;const wy=(lm[15].y+lm[16].y)/2,sy=(lm[11].y+lm[12].y)/2,ny=lm[0].y;
+  const hang=sy-wy;R.arm=Math.max(R.arm*0.998,hang);if(R.arm<0.08){R.msg="Lève les bras et attrape la barre";return R;}
+  const atTop=ny<=wy+0.015,atBot=hang>=R.arm*0.82;
+  if(R.st==="bas"&&R.pend&&(hang>=R.arm*0.95||(R.lastHang!=null&&hang<R.lastHang-0.01))){const ds=(t-R.pend)/1000;R.pend=0;R.desc.push(ds);R.msg=ds<1.2?`Descente ≈ ${ds.toFixed(1)} s : ralentis`:`Descente ≈ ${ds.toFixed(1)} s, bien contrôlée`;}
+  if(R.st==="bas"){R.reach=Math.max(R.reach,(R.arm-hang)/R.arm);
+    if(atTop){R.n++;R.st="haut";R.top=true;R.tTopLeave=0;R.tTopLast=t;R.pend=0;R.msg="Menton au-dessus de la barre ✓";R.reach=0;if(R.onRep)R.onRep(R.n);}
+    else if(atBot&&R.reach>0.35&&R.reach<0.8){R.partHaut++;R.reach=0;R.msg="Plus haut : menton au-dessus de la barre";}
+    else if(atBot&&R.reach<=0.35)R.reach=0;}
+  else{if(!atTop&&!R.tTopLeave)R.tTopLeave=t;if(ny<=wy+0.04)R.tTopLast=t;
+    if(atBot){R.pend=R.tTopLast||R.tTopLeave;R.st="bas";R.reach=0;}
+    else if(atTop&&R.tTopLeave){R.tTopLeave=0;}
+    else if(R.tTopLeave&&t-R.tTopLeave>400&&hang<R.arm*0.55&&(R.lastHang||0)>hang+0.01){R.partBas++;R.msg="Descends bras tendus avant de remonter";R.st="bas";R.reach=0;}}
+  R.lastHang=hang;return R;}
+async function camOpen(opt){opt=opt||{};if(CAM)return;
+  const o=document.createElement("div");o.id="cam";o.className="cam";
+  o.innerHTML=`<div class="camtop"><button onclick="camClose()" aria-label="Fermer">✕</button><span>Compteur caméra</span><span id="camfps"></span></div>
+    <div class="camv"><video id="camvid" playsinline muted autoplay></video><canvas id="camcv"></canvas><div class="camn" id="camn">0</div><div class="cammsg" id="cammsg">Chargement de la détection…</div></div>
+    <div class="camstats" id="camst"></div>
+    <p class="mute camtip">Pose le téléphone à 2 ou 3 m, debout contre un objet, pour voir tes mains sur la barre et ton bassin. Tout est analysé sur ton téléphone : aucune image n'est envoyée.</p>
+    <div class="cambot"><button class="painbtn" onclick="camAdj(-1)">−1</button><button class="cta" style="margin:0" onclick="camDone()">${opt.label||"Valider la série"}</button><button class="painbtn" onclick="camAdj(1)">+1</button></div>`;
+  document.body.appendChild(o);musicStop(true);
+  CAM={opt,R:repNew(),run:true,stream:null};CAM.R.onRep=n=>{soundSet();if(opt.onRep)opt.onRep(n);if(n===opt.target)setTimeout(()=>toast("Objectif atteint : "+n+" reps"),50);};
+  camStats();
+  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});}
+  catch(e){camMsg("Caméra refusée : autorise-la pour Éveil dans les réglages du téléphone. Tu peux compter avec −1 / +1.");return;}
+  const v=document.getElementById("camvid");if(!v)return;v.srcObject=CAM.stream;try{await v.play();}catch(e){}
+  try{await camLoad();}catch(e){camMsg("La détection n'a pas pu se charger (connexion ?). Compte avec −1 / +1.");return;}
+  camMsg(CAM.R.msg);camLoop();}
+function camMsg(m){const x=document.getElementById("cammsg");if(x)x.textContent=m;}
+function camStats(){const R=CAM.R,el=document.getElementById("camst");if(!el)return;const avg=R.desc.length?R.desc.reduce((a,b)=>a+b,0)/R.desc.length:0;
+  el.innerHTML=`<div><b>${R.n}</b><small>reps</small></div><div><b>${avg?avg.toFixed(1)+" s":"–"}</b><small>descente moy.</small></div><div><b>${R.partHaut+R.partBas}</b><small>incomplètes</small></div>`;
+  const n=document.getElementById("camn");if(n)n.textContent=R.n;}
+function camLoop(){if(!CAM||!CAM.run)return;const v=document.getElementById("camvid"),cv=document.getElementById("camcv");
+  if(v&&v.readyState>=2&&MPL){const t=performance.now();let res=null;try{res=MPL.detectForVideo(v,t);}catch(e){}
+    const lm=res&&res.landmarks&&res.landmarks[0];const before=CAM.R.n;
+    if(lm){repStep(CAM.R,lm,t);camDraw(cv,v,lm);}else{CAM.R.msg="Je ne te vois pas : place-toi face au téléphone";const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);}
+    camMsg(CAM.R.msg);camLoop.k=(camLoop.k||0)+1;if(CAM.R.n!==before||camLoop.k%10===0)camStats();}
+  requestAnimationFrame(camLoop);}
+function camDraw(cv,v,lm){const W=cv.width=v.videoWidth||640,H=cv.height=v.videoHeight||480,x=cv.getContext("2d");x.clearRect(0,0,W,H);
+  const L=[[11,13],[13,15],[12,14],[14,16],[11,12],[11,23],[12,24],[23,24]];x.lineWidth=5;x.strokeStyle=TC.a;x.lineCap="round";
+  L.forEach(([a,b])=>{x.beginPath();x.moveTo(lm[a].x*W,lm[a].y*H);x.lineTo(lm[b].x*W,lm[b].y*H);x.stroke();});
+  const wy=(lm[15].y+lm[16].y)/2*H;x.setLineDash([10,8]);x.strokeStyle="#F2C14E";x.lineWidth=3;x.beginPath();x.moveTo(0,wy);x.lineTo(W,wy);x.stroke();x.setLineDash([]);
+  x.fillStyle="#fff";x.beginPath();x.arc(lm[0].x*W,lm[0].y*H,8,0,7);x.fill();}
+function camAdj(d){if(!CAM)return;CAM.R.n=Math.max(0,CAM.R.n+d);camStats();}
+function camStop(){if(!CAM)return;CAM.run=false;if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());const o=document.getElementById("cam");if(o)o.remove();}
+function camClose(){const c=CAM;camStop();CAM=null;if(c&&c.opt.onCancel)c.opt.onCancel();}
+function camDone(){const c=CAM;if(!c)return;const n=c.R.n,R=c.R;camStop();CAM=null;
+  if(c.opt.onDone){c.opt.onDone(n,R);return;}
+  const m=setRepsNext(n);toast(m?`📷 ${m}`:"Toutes les séries sont déjà notées");}
+const isPullItem=it=>it&&(it.k==="cluster"||(it.e&&/^Tractions|^Chin|traction/i.test(it.e.n)&&!/scapulaire|inversée|australienne/i.test(it.e.n)));
+/* ---------- défi par lien ---------- */
+const DEFIS={max2:{n:"Max de tractions en 2 minutes",sec:120,cam:1,u:"tractions"},maxset:{n:"Max de tractions d'affilée",sec:0,cam:1,u:"tractions"},pompes:{n:"Max de pompes en 1 minute",sec:60,u:"pompes"},gainage:{n:"Gainage le plus long",chrono:1,u:"s"}};
+let DF=null;
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const fmtSc=(t,v)=>DEFIS[t].chrono?(v>=60?Math.floor(v/60)+" min "+String(v%60).padStart(2,"0")+" s":v+" s"):v+" "+DEFIS[t].u;
+function defiPanel(){const L=(S.duels||[]).slice(-4).reverse();
+  return `<section class="panel defi"><h2>⚔️ Défis</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">Fais une épreuve, envoie le lien à un ami : il la relève dans son appli, et son score te revient.</p>
+    <div class="dgrid">${Object.entries(DEFIS).map(([k,x])=>`<button class="painbtn" onclick="defiStart('${k}')">${x.n}</button>`).join("")}</div>
+    ${L.length?`<div class="dlist">${L.map(d=>`<div class="drow"><span>${DEFIS[d.t]?DEFIS[d.t].n:"Défi"}</span><b class="${d.res==="win"?"w":d.res==="lose"?"l":""}">${d.me!=null?fmtSc(d.t,d.me):"–"} <small>contre</small> ${d.them!=null?fmtSc(d.t,d.them):"en attente"}${d.who?` <small>(${esc(d.who)})</small>`:""}</b></div>`).join("")}</div>`:""}</section>`;}
+function defiStart(t,from){DF={t,from:from||null,v:0,run:false,left:DEFIS[t].sec||0,el:0};defiRender();}
+function defiRender(){let o=document.getElementById("defi");const X=DEFIS[DF.t];
+  if(!o){o=document.createElement("div");o.id="defi";o.className="defiov fin";document.body.appendChild(o);setTimeout(()=>o.classList.remove("fin"),300);}
+  const f=DF.from;
+  o.innerHTML=`<div class="camtop"><button onclick="defiClose()" aria-label="Fermer">✕</button><span>${X.n}</span><span></span></div>
+    ${f?`<div class="dfrom">${esc(f.from)} te défie · son score : <b>${fmtSc(DF.t,f.sc)}</b></div>`:""}
+    <div class="dmain">${X.chrono?`<div class="dbig" id="dval">${fmtSc(DF.t,DF.v)}</div><p class="mute">Lance le chrono, tiens la position, arrête-le quand tu lâches.</p>
+       <button class="cta" onclick="defiChrono()">${DF.run?"■ Stop":DF.v?"Recommencer":"▶ Lancer le chrono"}</button>`
+     :`${X.sec?`<div class="dtime" id="dtime">${DF.run||DF.v?Math.ceil(DF.left)+" s":X.sec+" s"}</div>`:""}
+       <button class="dtap" id="dtap" onclick="defiTap(1)" ${X.sec&&!DF.run&&DF.left<=0?"disabled":""}><b id="dval">${DF.v}</b><small>touche à chaque ${X.u==="pompes"?"pompe":"traction"}</small></button>
+       <div class="drow2"><button class="painbtn" onclick="defiTap(-1)">−1</button>${X.cam?`<button class="painbtn" onclick="defiCam()">📷 Compter à la caméra</button>`:""}</div>
+       ${X.sec&&!DF.run&&DF.left>0?`<button class="cta" onclick="defiGo()">▶ Lancer les ${X.sec} s</button>`:""}`}</div>
+    <div class="dfoot">${DF.v>0&&!DF.run?`<button class="cta" onclick="defiEnd()">Valider : ${fmtSc(DF.t,DF.v)}</button>`:""}</div>`;}
+function defiTap(d){if(!DF)return;const X=DEFIS[DF.t];if(X.sec&&!DF.run&&d>0){if(DF.left>0)defiGo();else return;}DF.v=Math.max(0,DF.v+d);if(d>0)soundSet();const v=document.getElementById("dval");if(v)v.textContent=DF.v;if(!DF.run)defiRender();}
+function defiGo(){const X=DEFIS[DF.t];DF.run=true;DF.left=X.sec;DF.t0=Date.now();defiRender();clearInterval(DF.iv);
+  DF.iv=setInterval(()=>{if(!DF){return;}DF.left=X.sec-(Date.now()-DF.t0)/1000;const e=document.getElementById("dtime");if(e)e.textContent=Math.max(0,Math.ceil(DF.left))+" s";
+    if(DF.left<=0){clearInterval(DF.iv);DF.run=false;DF.left=0;soundGo&&soundGo();defiRender();}},200);}
+function defiChrono(){if(DF.run){clearInterval(DF.iv);DF.run=false;DF.v=Math.round((Date.now()-DF.t0)/1000);soundGo&&soundGo();defiRender();return;}
+  DF.run=true;DF.v=0;DF.t0=Date.now();defiRender();DF.iv=setInterval(()=>{const e=document.getElementById("dval");if(e)e.textContent=fmtSc(DF.t,Math.floor((Date.now()-DF.t0)/1000));},250);}
+function defiCam(){const X=DEFIS[DF.t];const d=document.getElementById("defi");if(d)d.style.display="none";
+  if(X.sec&&!DF.run&&DF.left>0)defiGo();
+  camOpen({label:"Terminer",onRep:n=>{DF.v=n;},onDone:n=>{DF.v=n;if(d)d.style.display="";defiRender();},onCancel:()=>{if(d)d.style.display="";defiRender();}});}
+function defiClose(){if(DF)clearInterval(DF.iv);DF=null;const o=document.getElementById("defi");if(o)o.remove();}
+function defiEnd(){const t=DF.t,v=DF.v,f=DF.from;clearInterval(DF.iv);S.duels=S.duels||[];
+  if(f){const res=v>f.sc?"win":v<f.sc?"lose":"tie";const d={id:f.id,t,me:v,them:f.sc,who:f.from,res,date:todayISO()};S.duels.push(d);save();
+    const url=location.origin+location.pathname+"#rep="+b64e({v:1,id:f.id,t,from:HN(),sc:v});
+    defiShareView(res==="win"?"Victoire !":res==="lose"?"Défaite… cette fois.":"Égalité !",`${fmtSc(t,v)} contre ${fmtSc(t,f.sc)} pour ${esc(f.from)}. Renvoie-lui le résultat :`,url,`J'ai relevé ton défi « ${DEFIS[t].n} » : ${fmtSc(t,v)} !`);}
+  else{const id=Math.random().toString(36).slice(2,9);S.duels.push({id,t,me:v,them:null,who:null,date:todayISO()});save();
+    const url=location.origin+location.pathname+"#defi="+b64e({v:1,id,t,from:HN(),tot:S.totem||"kael",sc:v});
+    defiShareView("Défi prêt",`Ton score : ${fmtSc(t,v)}. Envoie ce lien à qui tu veux :`,url,`${HN()} te défie : « ${DEFIS[t].n} ». Score à battre : ${fmtSc(t,v)}. Relève le défi dans Éveil :`);}
+  render();}
+function defiShareView(t,p,url,text){const o=document.getElementById("defi");if(!o)return;DF=null;
+  o.innerHTML=`<div class="camtop"><button onclick="defiClose()" aria-label="Fermer">✕</button><span>Défi</span><span></span></div><div class="dmain"><div class="dbig" style="font-size:40px">${t}</div><p>${p}</p>
+    <input class="dlink" readonly value="${esc(url)}" onclick="this.select()"><button class="cta" onclick='defiShare(${JSON.stringify(text)},${JSON.stringify(url)})'>Partager le lien</button>
+    <button class="painbtn" onclick='defiCopy(${JSON.stringify(url)})'>Copier le lien</button></div>`;}
+async function defiShare(text,url){try{if(navigator.share){await navigator.share({title:"Défi Éveil",text,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}defiCopy(url);}
+async function defiCopy(url){try{await navigator.clipboard.writeText(url);toast("Lien copié");}catch(e){const i=document.querySelector(".dlink");if(i){i.select();toast("Sélectionne et copie le lien");}}}
+function defiHash(){const h=location.hash;if(!h||h.length<6)return;let m;
+  try{if((m=h.match(/^#defi=(.+)$/))){const f=b64d(m[1]);if(!DEFIS[f.t])throw 0;history.replaceState(null,"",location.pathname);
+      const mine=(S.duels||[]).some(d=>d.id===f.id&&d.them==null&&d.who==null&&!d.from);if(mine){toast("C'est ton propre défi : envoie le lien à un ami.");return;}
+      setTimeout(()=>{defiStart(f.t,f);},400);}
+    else if((m=h.match(/^#rep=(.+)$/))){const r=b64d(m[1]);defiClose();history.replaceState(null,"",location.pathname);S.duels=S.duels||[];const d=S.duels.find(x=>x.id===r.id);
+      if(d){d.them=r.sc;d.who=r.from;d.res=d.me>r.sc?"win":d.me<r.sc?"lose":"tie";save();render();
+        setTimeout(()=>manga(d.res==="win"?"DÉFI GAGNÉ":d.res==="lose"?"DÉFI PERDU":"ÉGALITÉ",`${fmtSc(d.t,d.me)} contre ${fmtSc(d.t,r.sc)} (${r.from})`,d.res==="win"?"boss":null),500);}
+      else toast("Résultat de défi reçu, mais ce défi n'a pas été lancé depuis ce téléphone.");}}catch(e){history.replaceState(null,"",location.pathname);toast("Lien de défi illisible.");}}
+
+/* ---------- le film du mois ---------- */
+let FILM=null;
+function filmPick(){const t=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];for(const m of t)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return "";}
+async function filmPhotos(){const ph=S.photos.slice().sort((a,b)=>a.date<b.date?-1:1).slice(-4);const out=[];
+  for(const p of ph){try{const v=await pGet(p.id);if(!v)continue;const src=typeof v==="string"?v:URL.createObjectURL(v);const im=new Image();im.src=src;await im.decode();out.push({im,date:p.date});}catch(e){}}return out;}
+async function filmOpen(){if(FILM)return;const mt=filmPick();
+  const o=document.createElement("div");o.id="film";o.className="defiov fin";document.body.appendChild(o);setTimeout(()=>o.classList.remove("fin"),300);
+  if(!mt||!HTMLCanvasElement.prototype.captureStream){o.innerHTML=`<div class="camtop"><button onclick="filmClose()">✕</button><span>Film du mois</span><span></span></div><div class="dmain"><p>Ce téléphone ne sait pas enregistrer de vidéo depuis l'appli. Mets iOS à jour, ou ouvre Éveil dans Safari.</p></div>`;return;}
+  o.innerHTML=`<div class="camtop"><button onclick="filmClose()" aria-label="Fermer">✕</button><span>Film du mois</span><span></span></div><div class="dmain"><canvas id="filmcv" width="720" height="1280"></canvas><div class="fprog"><i id="fprog"></i></div><p class="mute" id="fmsg">Préparation…</p></div>`;
+  FILM={run:true};const cv=document.getElementById("filmcv"),x=cv.getContext("2d"),D=monthData(),T=TOT();
+  const hero=new Image();hero.src=IMG.hero;try{await hero.decode();}catch(e){}
+  const photos=await filmPhotos();
+  const scenes=[{d:3.2,k:"intro"},{d:3.6,k:"stats"},...(D.recs.length?[{d:3.4,k:"recs"}]:[]),...(photos.length?[{d:Math.max(3,photos.length*1.6),k:"photos"}]:[]),{d:3.4,k:"aura"},{d:3.2,k:"fin"}];
+  const tot=scenes.reduce((a,s)=>a+s.d,0);
+  // son : le thème épique de l'appli
+  let ac=null,dest=null,src=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();dest=ac.createMediaStreamDestination();const buf=await (await fetch("assets/theme2.mp3")).arrayBuffer();const ab=await ac.decodeAudioData(buf);
+    src=ac.createBufferSource();src.buffer=ab;const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.9,ac.currentTime+1);g.gain.setValueAtTime(.9,ac.currentTime+tot-2);g.gain.linearRampToValueAtTime(0,ac.currentTime+tot);src.connect(g);g.connect(dest);}catch(e){ac=null;}
+  const vs=cv.captureStream(30);const stream=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
+  const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:5e6});const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  const P=[];for(let i=0;i<90;i++)P.push({x:Math.random()*720,y:Math.random()*1280,v:.6+Math.random()*2.2,r:1+Math.random()*2.6,ph:Math.random()*6});
+  const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const txt=(s,y,sz,col,a,w,glow)=>{x.save();x.globalAlpha=a;x.font=`${w||800} ${sz}px "Dela Gothic One",system-ui,sans-serif`;x.textAlign="center";x.fillStyle=col;if(glow){x.shadowColor=glow;x.shadowBlur=30;}x.fillText(s,360,y);x.restore();};
+  const cover=(im,s,ox,oy)=>{if(!im||!im.width)return;const r=Math.max(720/im.width,1280/im.height)*s;const w=im.width*r,h=im.height*r;x.drawImage(im,360-w/2+(ox||0),(oy||0)+(1280-h)*0.25,w,h);};
+  function frame(t){x.fillStyle="#0D0B10";x.fillRect(0,0,720,1280);let acc=0,sc=scenes[0],lt=0;for(const s of scenes){if(t<acc+s.d){sc=s;lt=t-acc;break;}acc+=s.d;}
+    const a=ease(lt/.4)*(1-ease((lt-sc.d+.35)/.35));
+    if(sc.k==="intro"){x.globalAlpha=a;cover(hero,1.05+lt*.02);x.globalAlpha=1;const g=x.createLinearGradient(0,700,0,1280);g.addColorStop(0,"rgba(13,11,16,0)");g.addColorStop(1,"rgba(13,11,16,.95)");x.fillStyle=g;x.fillRect(0,700,720,580);
+      txt(HN().toUpperCase(),1040,92,"#fff",a,900,TC.a);txt(T.ti,1110,34,TC.l,a*ease((lt-.5)/.5),700);txt("Mon mois de "+D.mois,1180,30,"#F1EBDD",a*ease((lt-.9)/.5),500);}
+    if(sc.k==="stats"){const R=[[D.days,"jours d'entraînement"],[D.reps,"tractions"],D.ton>=100?[Math.round(D.ton/100)/10+" t","soulevées"]:[(S.trophies||[]).length,"boss vaincus"]];x.fillStyle=`rgba(${TC.ar},.12)`;x.fillRect(0,0,720,1280);
+      txt("CE MOIS-CI",250,40,TC.l,a,800);R.forEach((r,i)=>{const p=ease((lt-.25-i*.35)/.5);const val=typeof r[0]==="number"?Math.round(r[0]*p):r[0];txt(String(val),470+i*260,130,"#fff",a*p,900,TC.a);txt(r[1],520+i*260,30,"#F1EBDD",a*p,500);});}
+    if(sc.k==="recs"){txt("RECORDS",230,54,"#F2C14E",a,900,"#F2C14E");D.recs.forEach((r,i)=>{const p=ease((lt-.2-i*.35)/.5);txt(r[0],440+i*190,36,"#F1EBDD",a*p,700);txt(fmtW(Math.round(r[1]*2)/2)+" kg",500+i*190,56,TC.l,a*p,900);});}
+    if(sc.k==="photos"){const per=sc.d/photos.length,i=Math.min(photos.length-1,Math.floor(lt/per)),f=(lt-i*per)/per;
+      x.globalAlpha=a;cover(photos[i].im,1+f*.04);if(i+1<photos.length&&f>.75){x.globalAlpha=a*ease((f-.75)/.25);cover(photos[i+1].im,1);}x.globalAlpha=1;
+      txt(new Date(photos[i].date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}),1180,40,"#fff",a,800,"#000");}
+    if(sc.k==="aura"){x.globalAlpha=a*.55;cover(hero,1.15);x.globalAlpha=1;x.fillStyle="rgba(13,11,16,.55)";x.fillRect(0,0,720,1280);
+      txt("NIVEAU "+D.L,560,110,"#F2C14E",a*ease(lt/.6),900,"#F2C14E");txt(D.streak>1?D.streak+" semaines d'affilée":"La flamme est allumée",650,36,"#F1EBDD",a*ease((lt-.5)/.5),600);
+      if((S.trophies||[]).length)txt((S.trophies||[]).length+" boss vaincus",720,36,TC.l,a*ease((lt-.9)/.5),600);}
+    if(sc.k==="fin"){txt("ÉVEIL",600,120,"#FFE9B4",a,900,"#F2AA28");txt("Le mois prochain, encore plus fort.",690,30,"#F1EBDD",a*ease((lt-.6)/.5),500);}
+    P.forEach(p=>{p.y-=p.v;p.x+=Math.sin((t+p.ph)*1.4)*.6;if(p.y<-10){p.y=1290;p.x=Math.random()*720;}x.globalAlpha=.75*(.5+.5*Math.sin(t*3+p.ph));x.fillStyle=TC.l;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});x.globalAlpha=1;
+    const flash=Math.max(0,1-lt/.18)*.5;if(flash){x.fillStyle=`rgba(255,255,255,${flash})`;x.fillRect(0,0,720,1280);}}
+  rec.start(500);if(src){try{src.start(0,61);}catch(e){}}
+  const t0=performance.now();const msg=document.getElementById("fmsg");if(msg)msg.textContent="Tournage en cours… garde l'appli ouverte.";
+  await new Promise(res=>{(function loop(){if(!FILM||!FILM.run)return res();const t=(performance.now()-t0)/1000;frame(Math.min(t,tot-.01));const p=document.getElementById("fprog");if(p)p.style.width=(100*t/tot).toFixed(1)+"%";
+    if(t>=tot)return res();requestAnimationFrame(loop);})();});
+  await new Promise(r=>{rec.onstop=r;rec.stop();});try{src&&src.stop();ac&&ac.close();}catch(e){}
+  if(!FILM)return;const ext=mt.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mt.split(";")[0]}),url=URL.createObjectURL(blob);FILM.blob=blob;FILM.url=url;FILM.name=`Eveil-${D.mois}.${ext}`;
+  const dm=o.querySelector(".dmain");dm.innerHTML=`<video src="${url}#t=0.6" controls playsinline preload="metadata" class="filmv"></video><button class="cta" onclick="filmShare()">Partager mon film</button><a class="painbtn" style="display:block;text-align:center;text-decoration:none;color:var(--bone);padding:12px" href="${url}" download="${FILM.name}">Enregistrer</a>`;}
+async function filmShare(){if(!FILM||!FILM.blob)return;const f=new File([FILM.blob],FILM.name,{type:FILM.blob.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mon mois dans Éveil"});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  toast("Partage impossible ici : utilise « Enregistrer ».");}
+function filmClose(){if(FILM){FILM.run=false;if(FILM.url)setTimeout(()=>URL.revokeObjectURL(FILM.url),1000);}FILM=null;const o=document.getElementById("film");if(o)o.remove();}
+
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
   let h=homeCard();
   h+=coach();
+  h+=meteoPanel();
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
   if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="PG='corps';go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:var(--al)">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span>${!x.type&&S.plan[i]&&S.plan[i]!=="repos"?`<i class="pdot" style="background:${COLORS[S.plan[i]]}"></i>`:""}</button>`).join("")}</div>`;
@@ -2949,7 +3315,7 @@ function viewSemaine(){
     h+=planIdle(d);
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
-  h+=recoveryPanel()+routinesPanel();
+  h+=sagaPanel()+defiPanel()+recoveryPanel()+routinesPanel();
   return h;
 }
 
@@ -2969,7 +3335,7 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
+function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button><button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`+predictPanel()+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
 function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
   const mm={theme:"🎻 Thème d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
   return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt=""></div><div style="flex:1;min-width:0">
@@ -2977,7 +3343,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
       <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
-    +`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`
+    +`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`+formsPanel()
     +profilePanel()+modePanel()+equipPanel()+dataPanel()
     +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel();}
 function viewProgres0(){
@@ -3052,7 +3418,7 @@ function render(){
   setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
   const vin=render.lastTab!==TAB;render.lastTab=TAB;
-  document.getElementById("app").innerHTML=`<div class="view${vin?" vin":""}">${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();
+  document.getElementById("app").innerHTML=`<div class="view${vin?" vin":""}">${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();formsCheck();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"],["profil","Profil"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
@@ -3092,13 +3458,14 @@ async function lkKey(k){
     else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
 }
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
-function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();}
+function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);}
+addEventListener("hashchange",()=>{if(unlocked())defiHash();});
 applyTotem(S.totem||"kael");
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-01";
+const APP_VERSION="2026-12-04-03";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

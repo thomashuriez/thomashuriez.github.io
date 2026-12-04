@@ -1,0 +1,2 @@
+MediaPipe Tasks Vision 0.10.21 (Apache-2.0, Google) et modèle pose_landmarker_lite (Apache-2.0, Google).
+Utilisés par le compteur de tractions à la caméra : tout tourne sur le téléphone, aucune image ne quitte l'appareil.
