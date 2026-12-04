@@ -709,6 +709,7 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .dgrid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.dgrid span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font:700 11px/1.15 system-ui;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dlist .link{width:auto;min-height:40px;padding:0 14px;border-radius:12px;background:var(--ink3)}
 .dlink{display:block;margin:18px auto 0;width:auto;opacity:.45;font-size:13px}
+.musnow{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:6px;border-radius:14px;background:var(--ink3)}.musnow span{flex:1;text-align:center;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musnow button{width:44px;height:40px;border-radius:10px;background:var(--ink2);color:var(--bone);font-size:16px}
 </style>
 </head>
 <body>
@@ -1206,7 +1207,7 @@ function nextWeek(){
 /* =========================================================
    Minuteur de repos
    ========================================================= */
-function startTimer(sec){sec+=meteoRest();musicStop(true);lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
+function startTimer(sec){sec+=meteoRest();if(musMode()==="theme"&&!MUSwant)musicPlay();lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();}
 function stopTimer(){clearInterval(timerId);timerId=null;document.getElementById("timer").classList.remove("show");}
 
 /* ---------- son de fin de repos (synthétisé, aucun fichier) ---------- */
@@ -1228,14 +1229,17 @@ const soundOn=()=>S.sound!==false;
 /* Musique : Tanner Helland (tannerhelland.com), licence Creative Commons Attribution 4.0 */
 const musMode=()=>S&&S.music?S.music:"theme";
 const MUSVOL=.2;let MUS=null,MUSG=null,MUSwant=false,MUSblob={};
-const musTrack=()=>(S.rank||0)>=2?"assets/theme2.mp3":"assets/theme1.mp3";
-function musBusy(){return !!timerId||!!document.getElementById("rt")||(ttsOK()&&speechSynthesis.speaking);}
+const PLAYLIST=[["assets/theme1.mp3","March of the Zargansk"],["assets/m/m1.mp3","Defiance"],["assets/m/m2.mp3","Crossroads"],["assets/theme2.mp3","Dark Knight"],["assets/m/m3.mp3","Retribution"],["assets/m/m4.mp3","Destiny"],["assets/m/m5.mp3","Assault on Mist Castle"],["assets/m/m6.mp3","King of the Desert"],["assets/m/m7.mp3","Cyaron's Gate"],["assets/m/m8.mp3","Daybreak"]];
+const musCur=()=>PLAYLIST[((S.musIdx||0)%PLAYLIST.length+PLAYLIST.length)%PLAYLIST.length];
+const musTrack=()=>musCur()[0];
+function musNext(d){S.musIdx=(S.musIdx||0)+(d||1);save();if(MUS&&MUSwant){MUSwant=false;musicPlay();}const el=document.getElementById("mustit");if(el)el.textContent=musCur()[1];}
+function musBusy(){return !!document.getElementById("rt")||(ttsOK()&&speechSynthesis.speaking);}
 function musRamp(v,d){if(!MUSG)return;const t=AC.currentTime;MUSG.gain.cancelScheduledValues(t);MUSG.gain.setValueAtTime(MUSG.gain.value,t);MUSG.gain.linearRampToValueAtTime(v,t+d);}
 function musicPlay(){
   if(!S||musMode()!=="theme"||!soundOn()||!AC||musBusy()||document.visibilityState!=="visible")return;
   if(MUSwant&&MUS&&!MUS.paused)return;
   try{
-    if(!MUS){MUS=new Audio();MUS.loop=true;MUS.setAttribute("playsinline","");MUSG=AC.createGain();MUSG.gain.value=0;
+    if(!MUS){MUS=new Audio();MUS.loop=false;MUS.addEventListener("ended",()=>{if(MUSwant)musNext(1);});MUS.setAttribute("playsinline","");MUSG=AC.createGain();MUSG.gain.value=0;
       AC.createMediaElementSource(MUS).connect(MUSG);MUSG.connect(AC.destination);}
     MUSwant=true;const tr=musTrack();
     const go=()=>{if(!MUSwant)return;MUS.play().then(()=>musRamp(MUSVOL,2.5)).catch(()=>{});};
@@ -1260,11 +1264,12 @@ function musPanel(close){
   if(!o){o=document.createElement("div");o.id="muspanel";o.className="muspanel new";setTimeout(()=>o.classList.remove("new"),300);o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);}
   const m=musMode(),opt=(k,t,d)=>`<button class="musopt ${m===k?"on":""}" onclick="setMusic('${k}')"><b>${t}</b><span>${d}</span></button>`;
   o.innerHTML=`<div class="musbox"><div class="mushead"><h2>Musique</h2><button class="musx" onclick="musPanel(1)" aria-label="Fermer">✕</button></div>
-    ${opt("theme","🎻 Thème d'Éveil","Orchestre sombre, volume bas. Il se tait pendant les repos chronométrés et les routines guidées.")}
+    ${opt("theme","🎻 Bande-son d'Éveil",`${PLAYLIST.length} morceaux épiques, environ 30 minutes qui s'enchaînent. Elle continue pendant les repos ; le bip de fin de repos la baisse juste un instant.`)}
+    ${m==="theme"?`<div class="musnow"><button onclick="musNext(-1)" aria-label="Morceau précédent">⏮</button><span>♪ <b id="mustit">${musCur()[1]}</b></span><button onclick="musNext(1)" aria-label="Morceau suivant">⏭</button></div>`:""}
     ${opt("ext","🎧 Ma musique","Choisis ta playlist dans ton appli, puis reviens ici : elle continue de jouer, les bips de repos la baissent juste un instant.")}
     <div class="musapps">${MUSAPPS.map((a,i)=>`<button onclick="openMusApp(${i})" style="--c:${a[3]}" class="${m==="ext"&&S.musApp===i?"on":""}">${a[0]}</button>`).join("")}</div>
     ${opt("off","🔇 Silence","Pas de musique. Les bips de repos restent actifs.")}
-    <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Thème : « March of the Zargansk » et « Dark Knight », Tanner Helland (tannerhelland.com), licence CC BY 4.0. Le second thème arrive au stade 3 de l'aura.</p></div>`;
+    <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Musique : Tanner Helland (tannerhelland.com), licence CC BY 4.0.</p></div>`;
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){if(MUS&&!MUS.paused){MUSwant=false;MUS.pause();if(MUSG)MUSG.gain.value=0;}}});
 
@@ -1275,7 +1280,7 @@ function tone(f,t0,dur,vol,type,det){
 }
 function soundTick(){if(!soundOn()||!AC)return;const t=AC.currentTime;tone(1046.5,t,.09,.10,"sine");tone(2093,t,.05,.025,"sine");}
 function soundGo(){
-  if(!soundOn()||!AC)return;const t=AC.currentTime+.02;
+  if(!soundOn()||!AC)return;if(MUS&&MUSwant&&!MUS.paused){musRamp(MUSVOL*.3,.15);setTimeout(()=>{if(MUSwant)musRamp(MUSVOL,1.2);},1900);}const t=AC.currentTime+.02;
   /* son grave et chaleureux : arpège mi grave (mi-si-mi) en dents de scie filtrées, avec une sous-basse */
   const lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=4;lp.frequency.setValueAtTime(2200,t);lp.frequency.exponentialRampToValueAtTime(320,t+1.5);lp.connect(MASTER);
   const v=(f,d,dur,vol,type,det)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;
@@ -3622,7 +3627,7 @@ function weightsPanel(){
 
 function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
 function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
-  const mm={theme:"🎻 Thème d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
+  const mm={theme:"🎻 Bande-son d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
   return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt=""></div><div style="flex:1;min-width:0">
       <div class="pfname">${HN()}</div>
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
@@ -3759,7 +3764,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-14";
+const APP_VERSION="2026-12-04-15";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
