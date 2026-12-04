@@ -996,9 +996,16 @@ const GPH_NOM={1:"Fondations",2:"Progression",3:"Maîtrise"};
 Object.entries(GL).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{e.g=g;if(!e.ph||+ph<e.ph)e.ph=+ph;e.adj=true;}))));
 Object.values(GX).forEach(e=>{if(!e.g)e.unused=true;});
 const grpOfType=t=>t==null||t==="repos"?null:GT[t]?GT[t].g[0]:"dos";
-function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=curGL().avb[(S.grp.avb||{ph:1}).ph].avb;return type==="force"?l.slice(0,2):l.slice(2,4);}
-function grpList(type){const t=GT[type];if(!t)return [];
-  return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=curGL()[g][ph];return resolveList(ss[g==="pecs"?type:g]||[]);});}
+/* ---------- longueur des séances selon le niveau (1 débutant, 2 intermédiaire, 3 confirmé) ---------- */
+const NIV=()=>S&&S.niv?S.niv:2;
+const NIVS=[[1,"Débutant","Séances courtes, 2 à 3 séries"],[2,"Intermédiaire","Séances d'environ 40 min"],[3,"Confirmé","Un exercice de plus"]];
+function nivSets(e,i){if(NIV()!==1||e.bw)return e;const m=i===0?3:2;return e.s>m?Object.assign({},e,{s:m}):e;}
+function setNiv(n){S.niv=n;save();render();toast("Niveau : "+NIVS[n-1][1]+". Tes séances s'adaptent.");}
+function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=curGL().avb[(S.grp.avb||{ph:1}).ph].avb,odd=parseInt((S.week&&S.week.start||"0").slice(8,10),10)%2;
+  const pair=type==="force"?l.slice(0,2):l.slice(2,4);const e=pair[odd%pair.length]||pair[0];return e?[nivSets(e,1)]:[];}
+function grpList(type){const t=GT[type];if(!t)return [];const multi=t.g.length>1,cap=multi?(NIV()===1?2:3):4+(NIV()===1?-1:NIV()===3?1:0);
+  return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=curGL()[g][ph];let l=resolveList(ss[g==="pecs"?type:g]||[]);
+    if(g==="bras"&&l.length===4)l=[l[0],l[2],l[1],l[3]];return l.slice(0,cap).map(nivSets);});}
 function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · volume";
   const t=GT[type];return t?`${t.title}`:"Séance";}
 let GSEL=null,MVG="dos",WG="dos";
@@ -1109,7 +1116,11 @@ const GLB={
 Object.entries(GLB).forEach(([g,phs])=>Object.entries(phs).forEach(([ph,ss])=>Object.values(ss).forEach(l=>l.forEach(e=>{if(e.band){if(!e.g)e.g=g;if(!e.bph||+ph<e.bph)e.bph=+ph;e.ph=e.bph;}e.adj=true;}))));
 const bandMode=()=>S&&S.mode==="elastiques";
 const curGL=()=>bandMode()?GLB:GL;
-function dosEx(t){return bandMode()&&EXOSB[t]?EXOSB[t]:EXOS[t];}
+const DOS_PRIO={force:["tvn","rb","fp","ru","tvl","po"],hyper:["tvnh","ruh","oi","th","tpe"]};
+function dosEx(t){if(!EXOS[t])return undefined;const n=NIV(),cap=n===1?2:n===3?4:3;
+  if(bandMode()&&EXOSB[t])return EXOSB[t].slice(0,cap+(n===1?0:0)).map(nivSets);
+  const warm=EXOS[t].find(e=>e.bw&&/scapulaire/i.test(e.n));const main=DOS_PRIO[t].map(id=>EXOS[t].find(e=>e.id===id)).filter(Boolean).slice(0,cap);
+  return [...(warm?[warm.s>2?Object.assign({},warm,{s:2}):warm]:[]),...main.map(nivSets)];}
 
 const ALLEX=[...Object.values(GXB),...Object.values(GX),...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
 const MCGILL=["Bird dog","Side plank","Dead bug"];
@@ -2699,7 +2710,7 @@ function obNext(){
   if(OB.i===2){if(!OB.totem){obMsg("Choisis ton totem pour continuer.");return;}setTotem(OB.totem,true);}
   if(OB.i===3){if(!OB.goals.length){obMsg("Choisis au moins un objectif pour continuer.");return;}S.profile.goals=OB.goals.slice();S.profile.goal=OB.goals[0];S.simple=goalsSimple(OB.goals);OB.plan=goalsPlan(OB.goals);}
   if(OB.i===4){const n=document.getElementById("obn").value.trim();S.hero.name=n||TOT().n;}
-  if(OB.i===6){const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
+  if(OB.i===6){S.niv=OB.niv||2;const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
   if(OB.i===7){S.plan=PLANS[OB.plan].slice();}
   OB.i++;save();if(OB.i>8)obClose();else obRender();
 }
@@ -2717,7 +2728,7 @@ function obRender(){
     `<h1>Tes objectifs</h1><p>Ce que tu veux obtenir. Plusieurs choix possibles : l'app mettra en avant ce qui compte pour toi.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goals.includes(k)?"on":""}" aria-pressed="${OB.goals.includes(k)}" onclick="OB.goals=OB.goals.includes('${k}')?OB.goals.filter(x=>x!=='${k}'):[...OB.goals,'${k}'];obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
-    `<h1>Ton niveau</h1><p>Pour régler les charges de départ. Tu les ajusteras ensuite séance par séance.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
+    `<h1>Ton niveau</h1><p>Pour régler les charges de départ et la longueur de tes séances. Tu pourras le changer dans Profil.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
     `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${GL.length?` Pour ${GL.length>1?"tes objectifs":"« "+G.n+" »"}, on te conseille ${goalsPlan(OB.goals)}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
     `<h1>Ton parcours</h1>${GL.length?`<div class="goalc" style="margin-bottom:12px">${GL.map(g=>`<b>${g.ico} ${g.n}</b><span>${g.tip}</span>`).join("")}</div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
       <p>Chaque jour, touche « Lancer » sur ta séance et laisse-toi guider.</p>
@@ -2947,6 +2958,8 @@ function profilePanel(){
     <div class="tgl">${SEXES.map(([k,l])=>`<button class="${P.sexe===k?"on":""}" onclick="setProfile('sexe','${k}')">${l}</button>`).join("")}</div>
     <div class="row2"><span>Âge</span><div class="stepper"><button onclick="setProfile('age',Math.max(14,(+(S.profile||{}).age||30)-1))">−</button><div class="w ageW"><input class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${P.age||""}" placeholder="–" aria-label="Âge" onfocus="this.select()" onchange="setProfile('age',ageOf(this.value,+(S.profile||{}).age||30))" onkeydown="if(event.key==='Enter')this.blur()"><small>ans</small></div><button onclick="setProfile('age',Math.min(95,(+(S.profile||{}).age||30)+1))">+</button></div></div>
     <p class="mute" style="margin:14px 0 0;font-size:13px">Tes objectifs : plusieurs choix possibles.</p><div class="obch" style="margin-top:8px">${Object.entries(GOALS).map(([k,G])=>`<button class="${goalKeys(P).includes(k)?"on":""}" aria-pressed="${goalKeys(P).includes(k)}" onclick="toggleGoal('${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
+    <p class="mute" style="margin:14px 0 6px;font-size:13px">Ton niveau : il règle le nombre d'exercices et de séries.</p><div class="tgl">${NIVS.map(([n,l])=>`<button class="${NIV()===n?"on":""}" aria-pressed="${NIV()===n}" onclick="setNiv(${n})">${l}</button>`).join("")}</div>
+    <p class="mute" style="font-size:12.5px;margin:6px 0 0">${NIVS[NIV()-1][2]}.</p>
     <div class="row2"><span>Tractions : version simple<br><small class="mute">Cache les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
     <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
       <p class="mute">Sexe, âge, objectif, nom du héros, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
@@ -3773,7 +3786,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-16";
+const APP_VERSION="2026-12-04-17";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
