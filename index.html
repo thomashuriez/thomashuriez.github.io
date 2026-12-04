@@ -700,6 +700,7 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .auraban span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font:700 14px/1.2 system-ui;color:var(--bone);background:linear-gradient(transparent,rgba(0,0,0,.8))}
 @keyframes auraPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.12) saturate(1.1)}}
 .stages.land .stage img{object-position:56% 18%}
+.tot .celebrate img.big{width:min(350px,88vw);max-width:none;aspect-ratio:2.4/1;object-fit:cover}
 </style>
 </head>
 <body>
@@ -1316,7 +1317,7 @@ const TOTEMS={
  elya:{n:"Elya",sx:"f",an:"Le phénix",ti:"Le Phénix Ardent",tg:"Le Phénix Doré",v:"Résilience · Renaissance · Espoir",a:"#FF6A1F",img:"assets/t/elya.webp",atk:["Serres de Feu","Envol du Phénix","Chant du Phénix","Renaissance"]},
  soren:{n:"Soren",sx:"f",an:"Le cerf",ti:"Le Cerf Lunaire",tg:"Le Cerf Doré",v:"Harmonie · Protection · Équilibre",a:"#7FB6FF",img:"assets/t/soren.webp",atk:["Charge du Cerf","Course Lunaire","Brame","Ramure Sacrée"]},
  mira:{n:"Mira",sx:"f",an:"Le serpent",ti:"Le Serpent Pourpre",tg:"Le Serpent Doré",v:"Intelligence · Transformation · Régénération",a:"#B04BFF",img:"assets/t/mira.webp",atk:["Morsure du Serpent","Ondulation","Sifflement","Mue Pourpre"]},
- lyra:{n:"Lyra",sx:"f",an:"La lionne",ti:"La Lionne Solaire",tg:"La Lionne Dorée",v:"Protection · Leadership · Courage",a:"#EFC46E",img:"assets/t/lyra.webp",atk:["Griffe de la Lionne","Course de la Lionne","Rugissement","Fierté de la Lionne"]}};
+ lyra:{n:"Lyra",sx:"f",an:"La lionne",ti:"La Lionne Solaire",tg:"La Lionne Dorée",v:"Protection · Leadership · Courage",a:"#EFC46E",img:"assets/t/lyra.webp",atk:["Griffe du Lion","Bond Solaire","Rugissement","Crinière de Feu"]}};
 const TOTK=Object.keys(TOTEMS);
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
 function mixC(h,t,k){const a=hexRgb(h),b=hexRgb(t);return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("").toUpperCase();}
@@ -1572,7 +1573,7 @@ const DEMO={
       return s;
     }}
 };
-["darius","ryu","voran","elya","soren","mira","lyra"].forEach(t=>{const T=TOTEMS[t];T.alt=Object.assign({},T.alt);["serieux","determine","confiant","colere","souffrance"].forEach(e=>T.alt[e]=`assets/t/x/${t}-${e}.webp`);[1,2,3,4,5].forEach(n=>T.alt["aura"+n]=`assets/t/x/${t}-aura${n}.webp`);T.auraLand=true;});
+["darius","ryu","voran","elya","soren","mira","lyra"].forEach(t=>{const T=TOTEMS[t];T.alt=Object.assign({},T.alt);["serieux","determine","confiant","colere","souffrance"].forEach(e=>T.alt[e]=`assets/t/x/${t}-${e}.webp`);[1,2,3,4,5].forEach(n=>T.alt["aura"+n]=`assets/t/x/${t}-aura${n}.webp`);["griffe","course","cri","rugissement"].forEach(k=>T.alt[k]=`assets/t/x/${t}-${k}.webp`);T.auraLand=true;});
 function easeSeg(segs,t){
   const tot=segs.reduce((a,s)=>a+s[0],0);let x=t%tot;
   for(const [d,a,b] of segs){if(x<=d){const k=d?x/d:1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [a+(b-a)*e,b>a?0:b<a?2:a===1?1:3];}x-=d;}
@@ -3715,7 +3716,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-11";
+const APP_VERSION="2026-12-04-12";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

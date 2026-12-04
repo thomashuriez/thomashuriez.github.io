@@ -54,3 +54,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-04 : icônes maison (SVG, 28 icônes : volets, routines, objectifs, météo, résumé, rappels, sauvegarde) à la place des émojis, teintées par la couleur du totem.
 - 2026-12-04 : 5 expressions par totem pour les 7 totems (assets/t/x, découpées de la planche fournie par Thomas) : la bulle du héros change de visage selon la situation.
 - 2026-12-04 : 5 stades d'aura pour les 7 totems (assets/t/x/*-aura1..5, planche de Thomas) : grande bannière animée du stade actuel dans Progrès › Bilan, vignettes recadrées, célébration de passage de stade avec la nouvelle aura.
+- 2026-12-04 : 4 attaques pour les 7 totems (assets/t/x/*-griffe|course|cri|rugissement, légendes de la planche retirées), affichées en grand format paysage dans les célébrations de palier ; noms d'attaque de Lyra alignés sur la planche.
