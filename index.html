@@ -657,6 +657,10 @@ html,body{touch-action:manipulation}
 .tutob{margin:0 0 12px;background:var(--ink2)!important;color:var(--bone)!important;box-shadow:inset 0 0 0 1px rgba(var(--ar),.5)!important;font-size:16px}
 .link,.painbtn{min-height:40px}
 body.big #app,body.big #focus,body.big .defiov,body.big .tuto,body.big .hlp{zoom:1.12}
+.bkcard{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:14px;border-radius:18px;background:var(--ink2);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45)}
+.bkcard b{display:block;font-size:16px;color:#F2C14E}.bkcard span{font-size:14px;color:var(--bone)}
+.bkb{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.bkb .cta{margin:0;padding:12px;font-size:16px}.bkb .link{padding:0 14px}
+.bkhow{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5}.bkline{display:block;width:100%;color:#F2C14E;box-shadow:inset 0 0 0 1px rgba(242,193,78,.4)}
 </style>
 </head>
 <body>
@@ -2188,27 +2192,36 @@ function planIdle(d){
 /* ---------- sauvegarde ---------- */
 async function exportData(){
   const photos={};for(const p of S.photos){try{photos[p.k]=PCACHE[p.k]||await pGet(p.k);}catch(e){}}
-  S.lastExport=todayISO();save();
+  const ok=()=>{S.lastExport=todayISO();delete S.bkSnooze;save();toast("Sauvegarde faite ✓ Garde-la dans Fichiers ou iCloud Drive.");};
   const blob=new Blob([JSON.stringify({app:"eveil",v:1,date:todayISO(),S,photos})],{type:"application/json"}),name=`eveil-sauvegarde-${todayISO()}.json`;
   try{const file=new File([blob],name,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Sauvegarde Éveil"});render();return;}}catch(e){if(e&&e.name==="AbortError"){render();return;}}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);render();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Sauvegarde Éveil"});ok();render();return;}}catch(e){if(e&&e.name==="AbortError"){render();return;}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);ok();render();
 }
+function bkAge(){return S.lastExport?daysBetween(S.lastExport,todayISO()):null;}
+function backupDue(){const has=S.history.length||(S.trained||[]).length;if(!has)return false;if(S.bkSnooze&&S.bkSnooze>todayISO())return false;const a=bkAge();return a==null||a>=7;}
+function bkSnooze(){const d=new Date();d.setDate(d.getDate()+3);S.bkSnooze=d.toISOString().slice(0,10);save();render();}
+function backupCard(){if(!backupDue())return "";const a=bkAge();
+  return `<section class="bkcard"><div><b>💾 Protège ta progression</b><span>${a==null?"Aucune sauvegarde pour l'instant.":`Dernière sauvegarde il y a ${a} jours.`} 10 secondes, une fois par semaine.</span></div>
+    <div class="bkb"><button class="cta" onclick="exportData()">Sauvegarder</button><button class="link" onclick="bkSnooze()">Plus tard</button></div></section>`;}
+function undoRestore(){const o=localStorage.getItem("tractions-avant-restauration");if(!o)return;if(!confirm("Revenir aux données d'avant la restauration ?"))return;localStorage.setItem("tractions",o);localStorage.removeItem("tractions-avant-restauration");location.reload();}
 async function importData(inp){
   const f=inp.files&&inp.files[0];inp.value="";if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j.S||!j.S.week)throw new Error("format");
     if(!confirm(`Restaurer la sauvegarde du ${j.date||"?"} ? Tes données actuelles seront remplacées.`))return;
     for(const k in (j.photos||{}))await pPut(k,j.photos[k]);
+    try{localStorage.setItem("tractions-avant-restauration",JSON.stringify(S));}catch(e){}
     localStorage.setItem("tractions",JSON.stringify(j.S));location.reload();
   }catch(e){alert("Ce fichier n'est pas une sauvegarde valide.");}
 }
 function dataPanel(){
-  const old=!S.lastExport||daysBetween(S.lastExport,todayISO())>30;
+  const old=!S.lastExport||daysBetween(S.lastExport,todayISO())>=7;
   return `<section class="panel"><h2>Sauvegarde</h2>
-    <p class="mute" style="margin:2px 0 8px;font-size:13px">Tes séances, ta progression et tes photos sont sur ce téléphone uniquement. Une sauvegarde par mois te protège si Safari efface ses données ou si tu changes de téléphone.</p>
+    <p class="mute" style="margin:2px 0 8px;font-size:13px">Tes séances, ta progression et tes photos sont sur ce téléphone uniquement. Une sauvegarde par semaine te protège si Safari efface ses données ou si tu changes de téléphone.</p>
+    <ol class="bkhow"><li>Touche « Sauvegarder mes données ».</li><li>Choisis <b>Enregistrer dans Fichiers</b>.</li><li>Choisis <b>iCloud Drive</b> : ta sauvegarde suit ton compte Apple, même sur un nouveau téléphone.</li></ol>
     ${old?`<div class="note">${S.lastExport?`Dernière sauvegarde le ${fmtLong(S.lastExport)}.`:"Aucune sauvegarde pour l'instant."} Pense à en faire une.</div>`:`<p class="mute" style="font-size:13px">Dernière sauvegarde le ${fmtLong(S.lastExport)}.</p>`}
     <button class="cta" onclick="exportData()">Sauvegarder mes données</button>
-    <label class="painbtn" style="display:block;text-align:center;padding:11px;position:relative">Restaurer une sauvegarde<input type="file" accept="application/json,.json" style="position:absolute;inset:0;opacity:0" onchange="importData(this)"></label></section>`;
+    <label class="painbtn" style="display:block;text-align:center;padding:11px;position:relative">Restaurer une sauvegarde<input type="file" accept="application/json,.json" style="position:absolute;inset:0;opacity:0" onchange="importData(this)"></label>${localStorage.getItem("tractions-avant-restauration")?`<button class="link" style="margin-top:8px" onclick="undoRestore()">↶ Annuler la dernière restauration</button>`:""}</section>`;
 }
 /* ---------- fenêtre de statut (accueil) ---------- */
 function radar(){
@@ -3372,6 +3385,7 @@ function showSummary(i){const d=S.week.days[i];if(!d||!d.type||d.type==="repos")
     <div class="sgrid"><div><b>${sets}</b><small>séries</small></div><div><b>${reps}</b><small>répétitions</small></div><div><b>${ton>=1000?(Math.round(ton/100)/10)+" t":Math.round(ton)+" kg"}</b><small>soulevés</small></div><div><b>+${xp}</b><small>XP</small></div></div>
     ${recs.length?`<div class="sline gold">🏅 Record${recs.length>1?"s":""} : ${recs.map(esc).join(", ")}</div>`:""}${gh?`<div class="sline">👻 Fantôme battu sur ${gh} exercice${gh>1?"s":""}</div>`:""}
     <div class="sline">${nx?`📅 Prochaine séance : <b>${JLONG[nx[0]]} · ${sessTitle(nx[1])}</b>`:"📅 Plus de séance prévue cette semaine : profite du repos."}</div>
+    ${backupDue()?`<button class="sline bkline" onclick="exportData()">💾 Pense à sauvegarder ta progression : <b>toucher ici</b></button>`:""}
     <button class="cta" onclick="document.getElementById('summ').remove()">Terminer</button></div>`;
   document.body.appendChild(o);soundLevel&&soundLevel();}
 /* ---------- Essentiel / Complet : on découvre petit à petit ---------- */
@@ -3443,7 +3457,7 @@ function tabHint(){if(!S.onboarded)return "";S.hints=S.hints||{};if(S.hints[TAB]
 
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
-  let h=todayCard()+(featOn("statut")?fold("statut","🗡️","Fenêtre de statut",statusSub(),homeCard()):"");
+  let h=todayCard()+backupCard()+(featOn("statut")?fold("statut","🗡️","Fenêtre de statut",statusSub(),homeCard()):"");
   h+=coach();
   h+=fold("meteo",meteoToday()?METEO_TXT[meteoColor(meteoToday())][0]:"☀️","Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
@@ -3628,7 +3642,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-06";
+const APP_VERSION="2026-12-04-07";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
