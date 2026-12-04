@@ -816,8 +816,8 @@ const PALIERS = {
   hyper: [[4,4],[5,4],[4,5],[5,5],[6,5]],
   leger: [[4,2],[5,2],[6,2],[5,3]]
 };
-const LABELS = {force:"Force", hyper:"Volume", leger:"Léger", repos:"Repos"};
-const SHORT  = {force:"Force", hyper:"Volume", leger:"Léger", repos:"Repos"};
+const LABELS = {force:"Force", hyper:"Hypertrophie", leger:"Léger", repos:"Repos"};
+const SHORT  = {force:"Force", hyper:"Hypertrophie", leger:"Léger", repos:"Repos"};
 const COLORS = {force:"#EC3B4F", hyper:"#FF8A3D", leger:"#3FA796", repos:"#6E6A80"};
 const REST_S = {force:25, hyper:40, leger:30};
 const JOURS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
@@ -893,7 +893,7 @@ const GROUPS={
 };
 const GT={
   pecsA:{g:["pecs"],k:"pecsA",nom:"Force",title:"Pectoraux · force",rest:120},
-  pecsB:{g:["pecs"],k:"pecsB",nom:"Volume",title:"Pectoraux · volume",rest:90},
+  pecsB:{g:["pecs"],k:"pecsB",nom:"Hypertrophie",title:"Pectoraux · hypertrophie",rest:90},
   jambes:{g:["jambes"],nom:"Jambes",title:"Jambes",rest:90},
   epaules:{g:["epaules"],nom:"Épaules",title:"Épaules & trapèzes",rest:75},
   bras:{g:["bras"],nom:"Bras",title:"Bras · biceps & triceps",rest:60},
@@ -901,8 +901,8 @@ const GT={
   epbras:{g:["epaules","bras"],nom:"Épaules + bras",title:"Épaules + bras",rest:75}
 };
 const GSESS={pecs:["pecsA","pecsB"],jambes:["jambes"],epaules:["epaules","epbras"],bras:["bras","epbras"],avb:["avb"]};
-Object.assign(LABELS,{avb:"Avant-bras",pecsA:"Pecs force",pecsB:"Pecs volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Épaules + bras"});
-Object.assign(SHORT,{avb:"Grip",pecsA:"Force",pecsB:"Volume",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Ép. + bras"});
+Object.assign(LABELS,{avb:"Avant-bras",pecsA:"Pecs force",pecsB:"Pecs hypertrophie",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Épaules + bras"});
+Object.assign(SHORT,{avb:"Grip",pecsA:"Force",pecsB:"Hypertrophie",jambes:"Jambes",epaules:"Épaules",bras:"Bras",epbras:"Ép. + bras"});
 Object.assign(COLORS,{avb:"#E8B04B",pecsA:"#FF8A3D",pecsB:"#FFB070",jambes:"#3FA796",epaules:"#5B8DEF",bras:"#C46BFF",epbras:"#8F7BF5"});
 const T313=[[1,0,1],[1,1,1],[3,1,0]];
 const GX={
@@ -1048,7 +1048,7 @@ function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=c
 function grpList(type){const t=GT[type];if(!t)return [];const multi=t.g.length>1,cap=multi?(NIV()===1?2:3):4+(NIV()===1?-1:NIV()===3?1:0);
   return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=curGL()[g][ph];let l=resolveList(ss[g==="pecs"?type:g]||[]);
     if(g==="bras"&&l.length===4)l=[l[0],l[2],l[1],l[3]];return l.slice(0,cap).map(nivSets);});}
-function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · volume";
+function sessTitle(type){if(type==="force")return "Dos A · force";if(type==="hyper")return "Dos B · hypertrophie";
   const t=GT[type];return t?`${t.title}`:"Séance";}
 let GSEL=null,MVG="dos",WG="dos";
 
@@ -1808,7 +1808,7 @@ function p2Panel(){
   const row=(ok,txt,extra)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span style="width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;${ok?"background:#3FA796;color:#0D0B10":"box-shadow:inset 0 0 0 1.5px #38323F"}">${ok?"✓":""}</span><span style="flex:1;font-size:14px">${txt}</span>${extra||""}</div>`;
   return `<section class="panel"><h2>Phase 2 · à débloquer</h2>
     <p class="mute" style="margin:2px 0 6px;font-size:13px">La suite du programme : tension, variantes et front lever, puis lest. Elle s'ouvre toute seule quand les 3 conditions sont remplies.</p>
-    ${row(p.streak>=3,`Derniers paliers Force et Volume validés <span class="mute">${Math.min(p.streak,3)}/3 sem.</span>`)}
+    ${row(p.streak>=3,`Derniers paliers Force et Hypertrophie validés <span class="mute">${Math.min(p.streak,3)}/3 sem.</span>`)}
     ${row(p.painFree>=4,`Semaines sans douleur au coude <span class="mute">${Math.min(p.painFree,4)}/4</span>`)}
     ${row(p.test10,"Test : 10 tractions strictes d'affilée",`<button class="painbtn ${p.test10?"on":""}" style="${p.test10?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="toggleTest()">${p.test10?"Réussi":"Je l'ai fait"}</button>`)}
     ${lad}</section>`;
@@ -1953,8 +1953,8 @@ const LEARN=[
 <tr><td>Lundi</td><td><b>Dos</b> · Force (tractions + Dos A)</td></tr>
 <tr><td>Mardi</td><td><b>Pectoraux</b> · Force</td></tr>
 <tr><td>Mercredi</td><td><b>Jambes</b></td></tr>
-<tr><td>Jeudi</td><td><b>Dos</b> · Volume (tractions + Dos B)</td></tr>
-<tr><td>Vendredi</td><td><b>Pectoraux</b> · Volume</td></tr>
+<tr><td>Jeudi</td><td><b>Dos</b> · Hypertrophie (tractions + Dos B)</td></tr>
+<tr><td>Vendredi</td><td><b>Pectoraux</b> · Hypertrophie</td></tr>
 <tr><td>Samedi</td><td><b>Épaules + bras</b></td></tr>
 <tr><td>Dimanche</td><td>Repos</td></tr></table>
 <ul><li>Les <b>bras</b> travaillent aussi pendant le dos (biceps) et les pecs (triceps), d'où une seule séance dédiée.</li>
@@ -2025,7 +2025,7 @@ const LEARN=[
 <li><b>Régularité</b> : la progression vient des semaines qui s'enchaînent, pas d'une séance héroïque.</li></ul>
 <div class="key">En sèche, si tes charges tiennent ou montent, tu gardes ton muscle. Si elles baissent nettement plusieurs semaines de suite, le déficit est sans doute trop fort.</div>`],
 ["Ton programme, décodé",`
-<ul><li><b>Les séries courtes</b> (ou « clusters ») : des mini-séries avec un repos court. Tu fais plus de reps de qualité en te fatiguant moins, et tes coudes encaissent mieux qu'avec des séries à l'échec.</li>
+<ul><li><b>Les clusters</b> : des mini-séries avec un repos court. Tu fais plus de reps de qualité en te fatiguant moins, et tes coudes encaissent mieux qu'avec des séries à l'échec.</li>
 <li><b>Force + Hypertrophie + Léger</b> : la force pour le système nerveux, l'hypertrophie pour le volume, le léger pour la technique et la récupération.</li>
 <li><b>Le tempo lent en descente</b> : plus de tension à chaque rep, pour un geste plus contrôlé et plus doux pour les articulations.</li>
 <li><b>La double progression</b> : tu montes les reps jusqu'au haut de la fourchette, puis la charge. C'est la surcharge progressive, appliquée automatiquement.</li>
@@ -2340,12 +2340,12 @@ function exDetail(id){
     const X=i=>10+i*(W-20)/(pts.length-1),Y=v=>Hh-12-(Hh-28)*((v-mn)/((mx-mn)||1));
     const line=(k,c,dash)=>{const p=pts.map((q,i)=>q[k]!=null?`${X(i)},${Y(q[k])}`:null).filter(Boolean);return p.length>1?`<polyline points="${p.join(" ")}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" ${dash?'stroke-dasharray="5 4"':""}/>`:"";};
     chartS=`<svg viewBox="0 0 ${W} ${Hh}" width="100%">${line("r","#F1EBDD",1)}${line("w",col)}${pts.map((q,i)=>q.w!=null?`<circle cx="${X(i)}" cy="${Y(q.w)}" r="3" fill="${col}"/>`:"").join("")}</svg>
-      <div class="legend mute"><span><i style="background:${col}"></i>Charge</span>${kgEx(e)?`<span><i style="background:#F1EBDD"></i>charge max estimée</span>`:""}</div>`;}
+      <div class="legend mute"><span><i style="background:${col}"></i>Charge</span>${kgEx(e)?`<span><i style="background:#F1EBDD"></i>1RM estimé</span>`:""}</div>`;}
   const best=kgEx(e)?Math.max(0,...pts.map(p=>p.r||0)):0;
   const o=document.getElementById("overlay");
   o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel sheet">
     <div class="exhead" style="margin:0 0 6px"><h2 style="color:${col}">${e.n}</h2><button class="painbtn" onclick="closePhoto()">Fermer</button></div>
-    ${best?`<div class="stats" style="margin:6px 0"><div class="stat"><b>${fmtW(S.w[e.id])}</b><span class="mute">kg actuels</span></div><div class="stat"><b>${fmtW(Math.round(best*2)/2)}</b><span class="mute">charge max estimée ${hq("chargemax")}</span></div><div class="stat"><b>${H.length}</b><span class="mute">séances</span></div></div>`:""}
+    ${best?`<div class="stats" style="margin:6px 0"><div class="stat"><b>${fmtW(S.w[e.id])}</b><span class="mute">kg actuels</span></div><div class="stat"><b>${fmtW(Math.round(best*2)/2)}</b><span class="mute">1RM estimé ${hq("chargemax")}</span></div><div class="stat"><b>${H.length}</b><span class="mute">séances</span></div></div>`:""}
     ${chartS||`<p class="mute" style="font-size:13px">La courbe apparaît dès ta 2e séance sur cet exercice.</p>`}
     <div class="hlist">${H.slice().reverse().slice(0,12).map(h=>`<div><span>${fmtD(h.date)}</span><span>${h.sets.filter(x=>x!=null).map(x=>x===0?"×":x).join(" · ")}</span><b>${e.bw?"":e.lv?e.lv[h.w]??"":h.w!=null?fmtW(h.w)+" kg":""}</b></div>`).join("")||`<p class="mute" style="font-size:13px">Pas encore de séance enregistrée.</p>`}</div>
     ${kgEx(e)?`<p class="mute" style="font-size:12px;margin:8px 0 0">Charge max estimée : la charge que tu pourrais soulever une fois, calculée à partir de ta meilleure série. C'est un repère, pas un test à faire.</p>`:""}</div></div>`;
@@ -2372,7 +2372,7 @@ function bodyPanel(){
     ${f&&B.length>1?`<p class="mute" style="font-size:12px;margin:0">Écarts depuis ta première mesure, le ${fmtLong(f.date)}.</p>`:""}</section>`;
 }
 /* ---------- planning de la semaine ---------- */
-const PLAN_OPTS=[["","—"],["force","Dos · Force"],["hyper","Dos · Volume"],["leger","Dos · Léger"],["pecsA","Pecs · Force"],["pecsB","Pecs · Volume"],["jambes","Jambes"],["epaules","Épaules"],["bras","Bras"],["epbras","Épaules + bras"],["avb","Avant-bras"],["repos","Repos"]];
+const PLAN_OPTS=[["","—"],["force","Dos · Force"],["hyper","Dos · Hypertrophie"],["leger","Dos · Léger"],["pecsA","Pecs · Force"],["pecsB","Pecs · Hypertrophie"],["jambes","Jambes"],["epaules","Épaules"],["bras","Bras"],["epbras","Épaules + bras"],["avb","Avant-bras"],["repos","Repos"]];
 const planName=t=>(PLAN_OPTS.find(o=>o[0]===t)||["",""])[1];
 function setPlan(i,v){S.plan[i]=v||null;save();render();}
 function planPanel(){
@@ -2516,7 +2516,7 @@ function renderFocus(){
   const it=focusItems(d);if(FOC.i>=it.length)FOC.i=it.length-1;const cur=it[FOC.i],col=COLORS[d.type]||"#E0263A";
   let body="";
   if(cur.k==="cluster"){const c=cluster(d.type);
-    body=`<div class="fhd"><div class="fhl"><div class="fsub">Tractions en séries courtes ${hq("courtes")}</div><h1>${LABELS[d.type]} · ${c[0]} × ${c[1]}</h1></div>${fMini("pull",d.type,COLORS[d.type])}</div>
+    body=`<div class="fhd"><div class="fhl"><div class="fsub">Tractions en clusters ${hq("courtes")}</div><h1>${LABELS[d.type]} · ${c[0]} × ${c[1]}</h1></div>${fMini("pull",d.type,COLORS[d.type])}</div>
       <div class="fsets">${Array.from({length:c[0]},(_,k)=>`<button class="${d.done[k]?"ok":""}" style="${d.done[k]?`background:${col};box-shadow:0 0 20px ${col}88`:""}" onclick="tapSet(${k})">${d.done[k]?"✓":k+1}</button>`).join("")}</div>
       <p class="mute">${c[1]} reps par série · repos ${REST_S[d.type]} s</p><button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><div class="extempo">${tempoBar(d.type)}</div>`;
   }else if(cur.k==="mcg"){const m=d.mcg||[];
@@ -2572,7 +2572,7 @@ function checkRecord(e,d){
   d.rec=d.rec||{};if(d.rec[e.id])return;
   const past=(S.log[e.id]||[]).map(h=>e1rm(h.w,h.sets)||0);if(!past.length)return;
   const now=e1rm((d.w||{})[e.id]??S.w[e.id],a);if(now&&now>Math.max(...past)+.01){d.rec[e.id]=1;save();
-    setTimeout(()=>manga("RECORD !",`${e.n} · charge max ${fmtW(Math.round(now*2)/2)} kg`),300);}
+    setTimeout(()=>manga("RECORD !",`${e.n} · 1RM estimé ${fmtW(Math.round(now*2)/2)} kg`),300);}
 }
 
 /* ---------- boss de la semaine ---------- */
@@ -3453,7 +3453,7 @@ function coach(){
   else if(t>=TARGET){k="confiant";line="65 reps posées. La meute est fière de toi.";}
   else if(fail){k="colere";line="Une série t'a résisté. La prochaine fois, c'est elle qui plie.";}
   else if(t===0){k="serieux";const tp=S.plan[todayI()];line=tp&&tp!=="repos"?"Ta séance t'attend. Un bouton, et on y va.":"Zéro rep pour l'instant. Choisis ta séance, on y va.";}
-  else if(!count("force")||!count("hyper")){k="determine";line=`Encore ${TARGET-t} reps. Place ta séance ${!count("force")?"force":"volume"} cette semaine.`;}
+  else if(!count("force")||!count("hyper")){k="determine";line=`Encore ${TARGET-t} reps. Place ta séance ${!count("force")?"force":"hypertrophie"} cette semaine.`;}
   else {k="determine";line=`Encore ${TARGET-t} reps pour l'objectif. Garde le rythme.`;}
   return `<div class="coach"><img src="${IMG[k]}" alt=""><p><b>${HN()}</b>${line}</p></div>`;
 }
@@ -3826,13 +3826,13 @@ function uiPanel(){const m=uiMode();return `<section class="panel"><h2>Affichage
 function setBig(v){S.big=!!v;save();document.body.classList.toggle("big",S.big);render();}
 /* ---------- aide « ? » ---------- */
 const GLOSS={
- courtes:["Séries courtes","Au lieu d'une longue série jusqu'à l'épuisement, tu fais plusieurs petites séries (par exemple 6 × 3) avec un repos court. Tu fais plus de tractions propres, sans t'épuiser."],
- types:["Force, Volume, Léger","Force : peu de répétitions, plus lourd, pour devenir fort. Volume : plus de répétitions avec une descente lente, pour faire grossir le muscle. Léger : facile, pour récupérer tout en gardant le geste."],
- palier:["Palier","Une marche de progression. Quand toutes tes séries d'une semaine sont réussies, tu montes d'un palier la semaine suivante : un peu plus de séries ou de répétitions."],
- phase:["Phase","Une étape du programme des tractions. La phase 1 construit la base ; les phases 2 et 3 s'ouvrent quand tu as tout validé, avec des variantes plus difficiles."],
- chargemax:["Charge max estimée","La charge que tu pourrais soulever une seule fois, calculée à partir de tes séries. Tu n'as jamais besoin de la tester : elle sert juste à voir tes progrès."],
- tempo:["Tempo","La vitesse du mouvement : par exemple 1 s pour monter, 1 s en haut, 3 s pour descendre. La descente lente fait beaucoup travailler le muscle."],
- reserve:["Reps en réserve","Le nombre de répétitions que tu aurais encore pu faire. « 2 en réserve » veut dire : arrête-toi quand il t'en resterait encore 2."],
+ courtes:["Clusters","Une série découpée en mini-séries (par exemple 6 × 3) séparées par un repos court. Tu accumules plus de répétitions de qualité, à intensité élevée, sans aller jusqu'à l'échec : moins de fatigue nerveuse et articulaire."],
+ types:["Force, hypertrophie, léger","Force : charges lourdes, 1 à 6 répétitions, repos complets. On développe surtout la force nerveuse (recrutement et synchronisation des unités motrices). Hypertrophie : 6 à 15 répétitions, phase excentrique lente, proche de l'échec : on augmente la section transversale du muscle. Léger : séance de technique et de récupération active."],
+ palier:["Palier","Une étape de surcharge progressive. Quand toutes tes séries d'une semaine sont validées, tu passes au palier suivant : un peu plus de séries ou de répétitions."],
+ phase:["Phase","Un bloc du programme de tractions. La phase 1 construit la base ; les phases 2 et 3 s'ouvrent quand tout est validé, avec des variantes plus exigeantes (excentriques, isométries, unilatéral)."],
+ chargemax:["1RM estimé","La répétition maximale (1RM) : la charge que tu pourrais soulever une seule fois. Elle est estimée à partir de tes séries par la formule d'Epley (charge × (1 + reps / 30)), sans jamais la tester."],
+ tempo:["Tempo","La durée de chaque phase du mouvement : concentrique (montée), isométrique (tenue) et excentrique (descente). Une excentrique lente augmente le temps sous tension."],
+ reserve:["RIR (reps en réserve)","Le nombre de répétitions que tu aurais encore pu faire avant l'échec. « RIR 2 » : arrête-toi quand il t'en reste encore 2."],
  xp:["XP et niveaux","Chaque série te rapporte des points d'expérience (XP). Ils font monter ton niveau et l'aura de ton héros."]};
 const hq=k=>`<button class="hq" onclick="event.stopPropagation();helpTip('${k}')" aria-label="Explication : ${GLOSS[k][0]}">?</button>`;
 function helpTip(k){const g=GLOSS[k];if(!g)return;let o=document.getElementById("hlp");if(o)o.remove();o=document.createElement("div");o.id="hlp";o.className="hlp";
@@ -3957,7 +3957,7 @@ function weightsPanel(){
     return `<div class="spark" onclick="exDetail('${e.id}')" style="cursor:pointer"><div class="nm">${e.n}<div class="mute" style="font-size:12px">${e.g?GROUPS[e.g].nom:e.p3?"Phase 3":e.p2?"Phase 2":EXOS.force.includes(e)?"Dos A":"Dos B"}</div></div>${svg}
       <div class="val">${e.lv?e.lv[cur]:fmtW(cur)}<small class="mute">${e.lv?"niveau":e.assist?"kg d'aide":"kg"}${diff>0?` · <span style="color:#3FA796">${e.assist?"−":"+"}${fmtW(diff)}</span>`:""}</small></div></div>`;
   }).join("");
-  return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ta charge max estimée.</p>${rows}</section>`;
+  return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
 function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
@@ -3992,14 +3992,14 @@ function viewProgres0(){
     ${TOT().auraLand?`<div class="auraban"><img src="${IMG["aura"+(ri+1)]}" style="${TOT().banPos?"object-position:"+TOT().banPos:""}" alt="${RANKS[ri][1]}"><span>Stade ${ri+1}/5 · ${RANKS[ri][1]}</span></div>`:""}
     <div class="stages${TOT().auraLand?" land":""}${TOT().banPos?" tall":""}">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
-    <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Volume</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
+    <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
   if(PG==="programme"&&!isSimple())h+=p2Panel()+p3Panel();
   if(PG==="bilan")h+=constellation()+groupsPanel();
   if(PG==="charges")h+=weightsPanel();
   if(PG==="charges"&&!isSimple())h+=`<section class="panel"><h2>Paliers des tractions</h2>
     <div class="mute" style="font-size:13px;margin-top:8px">Force</div>${ladder("force")}
-    <div class="mute" style="font-size:13px">Volume</div>${ladder("hyper")}
+    <div class="mute" style="font-size:13px">Hypertrophie</div>${ladder("hyper")}
     <div class="mute" style="font-size:13px">Léger</div>${ladder("leger")}</section>`;
   if(PG==="programme")h+=`<section class="panel"><h2>Badges</h2>${S.badges.length?S.badges.slice().reverse().map(b=>`<div class="badge"><img class="att" src="${IMG[(ATTACK[b.ex?"dos":b.type]||ATTACK.dos)[0]]}" alt=""><div><b style="color:#F2C14E;font-size:12px;display:block">${(ATTACK[b.ex?"dos":b.type]||ATTACK.dos)[1]}</b><b>${b.ex?b.ex+" "+b.to:LABELS[b.type]+" "+b.to}</b><div class="mute" style="font-size:13px">Semaine du ${fmt(b.date)}, avant ${b.from}</div></div></div>`).join("")
     :`<div class="badge" style="opacity:.55">${medal("repos")}<div class="mute" style="font-size:14px">Valide toutes tes séries d'un type sur une semaine, sans douleur, pour gagner ton premier badge.</div></div>`}</section>`;
@@ -4099,7 +4099,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-30";
+const APP_VERSION="2026-12-04-31";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
