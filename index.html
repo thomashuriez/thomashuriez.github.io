@@ -3598,10 +3598,10 @@ function tutoClose(){TU=null;S.tutoSeen=true;save();const o=document.getElementB
 function tabHint(){if(!S.onboarded)return "";S.hints=S.hints||{};if(S.hints[TAB]||!TUTO.some(x=>x.tab===TAB))return "";
   return `<div class="thint"><span>👋 Première fois ici ?</span><button onclick="S.hints[TAB]=1;save();tutoOpen(TAB)">Voir en images</button><button class="x" aria-label="Masquer" onclick="S.hints[TAB]=1;save();render()">✕</button></div>`;}
 
-/* ---------- mode aperçu (réservé, avec code) : tout débloqué, sur une copie ---------- */
-const DEMO_H="b2c983c42b5bd8c19fdc50f11b721dc6ce799c128abf102e5e8f9d5c7543a572";
+/* ---------- mode développeur (réservé, avec code) : tout débloqué, sur une copie ---------- */
+const DEMO_H="b43a19624a685a6d7141ffd7d3fe49fe65d7e69bc6871e0c7e080241cf2a3aae";
 function demoAsk(){let o=document.getElementById("hlp");if(o)o.remove();o=document.createElement("div");o.id="hlp";o.className="hlp";
-  o.innerHTML=`<div class="hbox" role="dialog" aria-label="Mode aperçu"><b>Mode aperçu</b><p>Tout est débloqué sur une copie : tes vraies données ne bougent pas.</p>
+  o.innerHTML=`<div class="hbox" role="dialog" aria-label="Mode développeur"><b>Mode développeur</b><p>Tout est débloqué sur une copie : tes vraies données ne bougent pas.</p>
    <input id="dmc" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Code" style="width:100%;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:14px;margin:0 0 12px">
    <button class="cta" onclick="demoTry()">Entrer</button></div>`;o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);setTimeout(()=>document.getElementById("dmc").focus(),100);}
 async function demoTry(){const c=(document.getElementById("dmc")||{}).value||"";const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("eveil-apercu:"+c));
@@ -3617,16 +3617,16 @@ function demoState(){const D=JSON.parse(JSON.stringify(S)),day=864e5,now=Date.no
   D.titles=TITLES.map(t=>t[0]);D.formsGot=FORMS.map(f=>f.k);D.saga={ch:SAGA.length-1,lost:0,era:2,b:SAGA.map((_,k)=>"Boss "+(k+1))};
   D.log=D.log||{};ALLEX.forEach(e=>{if(e.bw||e.lv)return;const w0=e.w||10,inc=e.inc||2.5;D.log[e.id]=Array.from({length:8},(_,k)=>({date:iso(now-(56-k*7)*day),w:w0+k*inc,sets:Array(e.s||3).fill((e.r||[8])[0]+(k%3))}));D.w[e.id]=w0+8*inc;});
   D.rank=RANKS.length-1;D.lastLvl=99;return D;}
-function demoStart(){try{localStorage.setItem("tractions-apercu",JSON.stringify(demoState()));localStorage.setItem("eveil-apercu","1");}catch(e){toast("Impossible d'ouvrir l'aperçu.");return;}location.reload();}
+function demoStart(){try{localStorage.setItem("tractions-apercu",JSON.stringify(demoState()));localStorage.setItem("eveil-apercu","1");}catch(e){toast("Impossible d'ouvrir le mode développeur.");return;}location.reload();}
 function demoStop(){try{localStorage.removeItem("eveil-apercu");localStorage.removeItem("tractions-apercu");}catch(e){}location.reload();}
-function demoBar(){return APERCU?`<div class="dbar"><span>Mode aperçu · tes vraies données sont à l'abri</span><button onclick="demoStop()">Quitter</button></div>`:"";}
+function demoBar(){return APERCU?`<div class="dbar"><span>Mode développeur · tes vraies données sont à l'abri</span><button onclick="demoStop()">Quitter</button></div>`:"";}
 function demoPanel(){if(!APERCU)return "";const T=TOT(),at=["force","hyper","leger","dos"],q=x=>String(x).replace(/'/g,"\\'");
   return `<section class="panel dpanel"><h2>Galerie des célébrations</h2><p class="mute" style="font-size:13.5px;margin:0 0 10px">Rejoue chaque moment fort avec ${T.n}. Change de totem juste en dessous pour voir les autres.</p>
    <div class="dgrid">${RANKS.map((r,i)=>`<button onclick="burst('Stade ${i+1} : ${q(r[1])}','Ton aura monte d\\'un cran.','force',IMG['aura${i+1}'])"><img src="${IMG["aura"+(i+1)]}" alt=""><span>${r[1]}</span></button>`).join("")}
    ${at.map(k=>`<button onclick="burst(ATTACK['${k}'][1],'Palier franchi','${k}',IMG[ATTACK['${k}'][0]])"><img src="${IMG[ATTACK[k][0]]}" alt=""><span>${ATTACK[k][1]}</span></button>`).join("")}</div>
    <div class="dlist"><button class="link" onclick="manga('NIVEAU 12',HN()+' s\\'éveille encore')">Niveau</button><button class="link" onclick="manga('NOUVEAU TITRE','${q(TITLES[TITLES.length-1][0])}')">Titre</button>
    <button class="link" onclick="manga('NOUVELLE FORME',HN()+' · Forme céleste')">Forme</button><button class="link" onclick="showSummaryDemo()">Résumé de séance</button><button class="link" onclick="tutoOpen()">Guide</button><button class="link" onclick="go('semaine');setTimeout(()=>{SEL=tIdx();openFocus();},300)">Mode séance</button></div>
-   <button class="cta alt" style="margin-top:12px" onclick="demoStop()">Quitter l'aperçu</button></section>`;}
+   <button class="cta alt" style="margin-top:12px" onclick="demoStop()">Quitter le mode développeur</button></section>`;}
 function showSummaryDemo(){const i=tIdx(),d=S.week.days[i];d.type=d.type&&d.type!=="repos"?d.type:"force";d.done=d.done||[];d.ex=d.ex||{};const c=cluster(d.type);if(c)d.done=Array(c[0]).fill(true);focusItems(d).forEach(x=>{if(x.e)d.ex[x.e.id]=Array(x.e.s).fill(x.e.r[0]);});d.rec={tl:1};save();showSummary(i);}
 
 function viewSemaine(){
@@ -3697,7 +3697,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
     +fold("paff",ic("eye"),"Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
     +fold("prem",ic("bell"),"Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
     +fold("pdata",ic("shield"),"Mes données","Sauvegarde et restauration",dataPanel())
-    +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel()+(APERCU?"":`<button class="link dlink" onclick="demoAsk()">Mode aperçu</button>`);}
+    +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel()+(APERCU?"":`<button class="link dlink" onclick="demoAsk()">Mode développeur</button>`);}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -3818,7 +3818,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-21";
+const APP_VERSION="2026-12-04-22";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
