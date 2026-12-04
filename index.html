@@ -722,6 +722,7 @@ body.focusing .timer .t{font-size:52px;line-height:1}
 body.focusing .timer #tmL{font-size:14.5px;max-width:none;white-space:normal;margin-top:4px;color:var(--bone)}
 body.focusing .timer button{font-size:15px;padding:0 18px;min-height:44px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 body.focusing .timer button[onclick^="toggleSound"]{order:5}
+.uninote{margin:6px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(91,141,239,.14);box-shadow:inset 0 0 0 1px rgba(91,141,239,.45);font-size:14px;line-height:1.4;color:var(--bone)}
 </style>
 </head>
 <body>
@@ -1078,7 +1079,7 @@ function mvGroup(g){
     items.map(e=>{const lock=e.ph>cur;
       return `<section class="move gmove${lock?" lock":""}" id="card_${e.demo||e.id}">${e.demo&&DEMO[e.demo]?demoBox(e.demo,X.col,e.id):`<div class="bmapw">${bodyMap(e.mus,X.col)}</div>`}<div>
         <h2 style="font-size:16px;color:${lock?"#8E8796":X.col}">${e.n}</h2>
-        <div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"} · ${lock?`🔒 Phase ${e.ph}`:`dès la Phase ${e.ph}`}</div>
+        <div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)} · ${lock?`🔒 Phase ${e.ph}`:`dès la Phase ${e.ph}`}</div>
         ${(TTSRC["E"+e.id]=()=>e.n+". "+e.cues.join(". ")+". "+(e.note||""),ttsBtn("E"+e.id))}<span class="musc" style="background:${X.col}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>
         <ul>${e.cues.map(c=>`<li>${c}</li>`).join("")}</ul></div>${exTempo(e)}</section>`;}).join("");
 }
@@ -1179,6 +1180,11 @@ function tapSet(k){
   render();
 }
 
+/* exercices unilatéraux : une série = les deux côtés */
+function uniSide(e){if(!e||!/unilat|un bras|fente|bulgare|archer|alternée/i.test(e.n))return null;return /fente|bulgare|hip thrust|mollet/i.test(e.n)?"jambe":/archer/i.test(e.n)?"côté":"bras";}
+const uniRx=e=>{const u=uniSide(e);return u?` par ${u}`:"";};
+function uniNote(e){const u=uniSide(e);if(!u)return "";const g=u==="jambe"?["jambe gauche","jambe droite"]:u==="côté"?["côté gauche","côté droit"]:["bras gauche","bras droit"];
+  return `<div class="uninote">↔ <b>1 série = ${g[0]} puis ${g[1]}</b>, sans pause entre les deux. Touche la bulle une fois les deux côtés faits ; le repos vient après.</div>`;}
 const fmtW=v=>(Math.round(v*100)/100).toString().replace(".",",");
 function cycleSet(id,k){
   const d=S.week.days[SEL];d.ex=d.ex||{};const e=ALLEX.find(x=>x.id===id);const a=d.ex[id]=d.ex[id]||[];d.w=d.w||{};d.w[id]=S.w[id];
@@ -2430,7 +2436,7 @@ function renderFocus(){
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
     body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1>${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}
-      <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}</div>${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
+      <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}</div>${uniNote(e)}${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
       ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
@@ -3141,7 +3147,7 @@ function exSection(d){
     if(fin.length&&ix===list0.length+p2l.length)h+=`<div class="exhead"><h2 style="color:${GROUPS.avb.col}">Finisher préhension</h2><span class="mute" style="font-size:13px">Avant-bras · Phase ${S.grp.avb.ph}</span></div><p class="mute" style="margin:0;font-size:13px">Deux exercices courts pour la prise : c'est elle qui lâche souvent en premier sur la barre.</p>`;
     const a=(d.ex||{})[e.id]||[];const ready=exReady(e,a);
     const nw=nextW(e);
-    h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}${p3Deload()&&(e.p2||e.p3)?` · <b style="color:#3FA796">allègement : ${Math.ceil(e.s/2)} séries</b>`:""}</div>${e.demo?`<button class="seebtn" onclick="seeDemo('${e.demo}')">▶ Voir le mouvement</button>`:""}</div>
+    h+=`<div class="ex"><div class="top"><div><div class="name">${e.n}</div><div class="rx">${e.s} × ${e.r[0]}-${e.r[1]} ${e.ru||"reps"}${uniRx(e)}${p3Deload()&&(e.p2||e.p3)?` · <b style="color:#3FA796">allègement : ${Math.ceil(e.s/2)} séries</b>`:""}</div>${e.demo?`<button class="seebtn" onclick="seeDemo('${e.demo}')">▶ Voir le mouvement</button>`:""}</div>
       ${e.bw?`<div class="stepper"><div class="w" style="font-size:13px;padding:5px 4px">Corps<small>sans charge</small></div></div>`:`<div class="stepper"><button onclick="stepW('${e.id}',-1)" aria-label="Moins lourd">−</button>
       <div class="w${BUMP===e.id?" bump":""}"${e.lv?' style="font-size:12px;min-width:76px"':""}>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}<small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div>
       <button onclick="stepW('${e.id}',1)" aria-label="Plus lourd">+</button></div>`}</div>
@@ -3812,7 +3818,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-20";
+const APP_VERSION="2026-12-04-21";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
