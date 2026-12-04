@@ -745,6 +745,7 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .fmini{position:relative;flex:none;padding:0;background:none;border-radius:16px;margin-top:2px}.fmini .kdemo{width:104px;height:128px}
 .fmini.fmap{width:96px;height:118px;border-radius:16px;background:var(--ink2);overflow:hidden}.fmini.fmap svg{width:100%;height:100%}
 .fzoom{position:absolute;top:5px;left:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(13,11,16,.75);color:var(--bone)}
+.mush3{font-size:14px;margin:14px 2px 8px;color:var(--bone)}.sndrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sndrow button{display:flex;flex-direction:column;gap:3px;padding:10px 8px;border-radius:14px;background:var(--ink3);text-align:left;min-height:70px}.sndrow b{font-size:14px;color:var(--bone)}.sndrow small{font-size:11.5px;color:var(--steel,#8E8796);line-height:1.25}.sndrow button.on{box-shadow:inset 0 0 0 1.5px #F2C14E}
 </style>
 </head>
 <body>
@@ -1354,7 +1355,8 @@ function musPanel(close){
     ${m==="theme"?`<div class="musnow"><button onclick="musNext(-1)" aria-label="Morceau précédent">⏮</button><span>♪ <b id="mustit">${musCur()[1]}</b></span><button onclick="musNext(1)" aria-label="Morceau suivant">⏭</button></div>`:""}
     ${opt("ext","🎧 Ma musique","Choisis ta playlist dans ton appli, puis reviens ici : elle continue de jouer, les bips de repos la baissent juste un instant.")}
     <div class="musapps">${MUSAPPS.map((a,i)=>`<button onclick="openMusApp(${i})" style="--c:${a[3]}" class="${m==="ext"&&S.musApp===i?"on":""}">${a[0]}</button>`).join("")}</div>
-    ${opt("off","🔇 Silence","Pas de musique. Les bips de repos restent actifs.")}
+    ${opt("off","🔇 Silence","Pas de musique. Le son de fin de repos reste actif.")}
+    <h3 class="mush3">Son de fin de repos</h3><div class="sndrow">${RESTSND.map(([k,l,d])=>`<button class="${(S.restSnd||"cristal")===k?"on":""}" onclick="previewRest('${k}')"><b>${l}</b><small>${d}</small></button>`).join("")}</div>
     <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Musique : Tanner Helland (tannerhelland.com), licence CC BY 4.0.</p></div>`;
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){runSave();if(MUS&&!MUS.paused){MUSwant=false;MUS.pause();if(MUSG)MUSG.gain.value=0;}}});
@@ -1364,16 +1366,27 @@ function tone(f,t0,dur,vol,type,det){
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
   o.connect(g);g.connect(MASTER);o.start(t0);o.stop(t0+dur+.05);
 }
-function soundTick(){if(!soundOn()||!AC)return;const t=AC.currentTime;tone(1046.5,t,.09,.10,"sine");tone(2093,t,.05,.025,"sine");}
-function soundGo(){
-  if(!soundOn()||!AC)return;if(MUS&&MUSwant&&!MUS.paused){musRamp(MUSVOL*.3,.15);setTimeout(()=>{if(MUSwant)musRamp(MUSVOL,1.2);},1900);}const t=AC.currentTime+.02;
-  /* son grave et chaleureux : arpège mi grave (mi-si-mi) en dents de scie filtrées, avec une sous-basse */
-  const lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=4;lp.frequency.setValueAtTime(2200,t);lp.frequency.exponentialRampToValueAtTime(320,t+1.5);lp.connect(MASTER);
-  const v=(f,d,dur,vol,type,det)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;
-    g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+dur);o.connect(g);g.connect(lp);o.start(t+d);o.stop(t+d+dur+.05);};
-  [[82.41,0],[123.47,.1],[164.81,.2]].forEach(([f,d])=>{v(f,d,1.4,.2,"sawtooth",-8);v(f,d,1.4,.2,"sawtooth",8);v(f/2,d,1.3,.32,"sine");});
-  v(246.94,.32,1.7,.07,"triangle");v(329.63,.32,1.7,.05,"triangle");
+function soundTick(){if(!soundOn()||!AC)return;const t=AC.currentTime;bell(2637,t,.18,.05,[[1,1],[2.4,.2]]);}
+/* ---------- sons haut de gamme : synthèse avec réverbération ---------- */
+let VERB=null;
+function verb(){if(VERB||!AC)return VERB;const len=AC.sampleRate*2.6,b=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
+  const cv=AC.createConvolver();cv.buffer=b;const wet=AC.createGain();wet.gain.value=.32;cv.connect(wet);wet.connect(MASTER);VERB=cv;return VERB;}
+function bell(f,t,dur,vol,parts){const out=AC.createGain();out.gain.value=1;out.connect(MASTER);const v=verb();if(v)out.connect(v);
+  (parts||[[1,1],[2.76,.35],[5.4,.12],[8.93,.05]]).forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f*m;
+    const d=dur/Math.sqrt(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05);});}
+const RESTSND=[["cristal","Cristal","Deux notes claires et lumineuses"],["bol","Bol tibétain","Une résonance grave et apaisante"],["impact","Impact","Un coup cinématographique, façon bande-annonce"]];
+function soundGo(kind){
+  if(!soundOn()||!AC)return;if(MUS&&MUSwant&&!MUS.paused){musRamp(MUSVOL*.3,.15);setTimeout(()=>{if(MUSwant)musRamp(MUSVOL,1.2);},1900);}const t=AC.currentTime+.02,k=kind||S.restSnd||"cristal";
+  if(k==="bol"){bell(196,t,4.2,.32,[[1,1],[2.01,.5],[2.98,.28],[4.2,.12],[5.43,.06]]);bell(197.2,t,4.2,.18,[[1,1]]);}
+  else if(k==="impact"){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(38,t+.9);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+1.5);
+    const n=AC.createBufferSource(),nb=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,4);
+    n.buffer=nb;const lpf=AC.createBiquadFilter();lpf.type="lowpass";lpf.frequency.value=1400;const ng=AC.createGain();ng.gain.value=.35;n.connect(lpf);lpf.connect(ng);ng.connect(MASTER);const v=verb();if(v)ng.connect(v);n.start(t);
+    bell(1318.5,t+.04,2.2,.07);bell(1975.5,t+.04,2,.04);}
+  else{bell(1318.5,t,1.9,.16);bell(1975.5,t+.13,2.3,.13);}
 }
+function previewRest(k){audioUnlock();S.restSnd=k;save();setTimeout(()=>soundGo(k),60);musPanel();}
 function toggleSound(ev){if(ev)ev.stopPropagation();S.sound=!soundOn();save();if(soundOn()){audioUnlock();setTimeout(soundGo,60);}else musicStop(true);musBtn();tickTimer();}
 function tickTimer(){
   const el=document.getElementById("timer");const left=Math.max(0,(timerEnd-Date.now())/1000);
@@ -4100,7 +4113,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-32";
+const APP_VERSION="2026-12-04-33";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
