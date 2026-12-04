@@ -700,7 +700,8 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .auraban span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font:700 14px/1.2 system-ui;color:var(--bone);background:linear-gradient(transparent,rgba(0,0,0,.8))}
 @keyframes auraPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.12) saturate(1.1)}}
 .stages.land .stage img{object-position:56% 18%}
-.tot .celebrate img.big{width:min(350px,88vw);max-width:none;aspect-ratio:2.4/1;object-fit:cover}
+.celebrate img.big{width:min(350px,88vw);max-width:none;aspect-ratio:1.6/1;object-fit:cover;object-position:50% 12%}.tot .celebrate img.big{aspect-ratio:2.4/1;object-position:50% 50%}
+.stages.land.tall .stage img{object-position:50% 20%}
 </style>
 </head>
 <body>
@@ -754,7 +755,7 @@ const ICP={
  calendar:'<rect class="f" x="3" y="5" width="18" height="16" rx="4"/><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
  save:'<path class="f" d="M5 3h11l3 3v15H5z"/><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-6h8v6"/>'};
 const ic=(k,cls)=>`<svg class="ic${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[k]||""}</svg>`;
-const IMG={"base":"assets/base.webp","aura1": "assets/aura1.jpg", "aura2": "assets/aura2.jpg", "aura3": "assets/aura3.jpg", "aura4": "assets/aura4.jpg", "aura5": "assets/aura5.jpg", "serieux": "assets/serieux.jpg", "colere": "assets/colere.jpg", "determine": "assets/determine.jpg", "souffrance": "assets/souffrance.jpg", "confiant": "assets/confiant.jpg", "eveil": "assets/eveil.jpg", "cri": "assets/cri.jpg", "course": "assets/course.jpg", "griffe": "assets/griffe.jpg", "rugissement": "assets/rugissement.jpg", "hero": "assets/hero.jpg"};
+const IMG={"base":"assets/base.webp","aura1": "assets/k/aura1.webp", "aura2": "assets/k/aura2.webp", "aura3": "assets/k/aura3.webp", "aura4": "assets/k/aura4.webp", "aura5": "assets/k/aura5.webp", "serieux": "assets/serieux.jpg", "colere": "assets/colere.jpg", "determine": "assets/determine.jpg", "souffrance": "assets/souffrance.jpg", "confiant": "assets/confiant.jpg", "eveil": "assets/eveil.jpg", "cri": "assets/k/cri.webp", "course": "assets/k/course.webp", "griffe": "assets/k/griffe.webp", "rugissement": "assets/k/rugissement.webp", "hero": "assets/hero.jpg"};
 </script>
 <script>
 /* =========================================================
@@ -1310,7 +1311,7 @@ function pose(p){ /* p : 0 bras tendus → 1 menton au-dessus */
 /* ---------- totems : 8 héros, chacun avec sa couleur ---------- */
 const IMG0=Object.assign({},IMG);
 const TOTEMS={
- kael:{n:"Kael",sx:"h",an:"Le loup",ti:"Le Loup Écarlate",tg:"Le Loup Doré",v:"Instinct · Loyauté · Force",a:"#EC3B4F",atk:["Griffe du Prédateur","Course Écarlate","Cri du Loup","Rugissement Bestial"]},
+ kael:{n:"Kael",sx:"h",an:"Le loup",ti:"Le Loup Écarlate",tg:"Le Loup Doré",v:"Instinct · Loyauté · Force",a:"#EC3B4F",auraLand:true,banPos:"50% 9%",atk:["Morsure du Loup","Charge Sauvage","Hurlement du Loup","Instinct Ultime"]},
  darius:{n:"Darius",sx:"h",an:"L'aigle",ti:"L'Aigle d'Azur",tg:"L'Aigle Doré",v:"Vision · Liberté · Stratégie",a:"#3D7BFF",img:"assets/t/darius.webp",alt:{eveil:"assets/t/darius2.webp",cri:"assets/t/darius3.webp",aura4:"assets/t/darius2.webp",aura5:"assets/t/darius3.webp"},atk:["Serres de l'Aigle","Piqué Fulgurant","Cri de l'Aigle","Envol Céleste"]},
  ryu:{n:"Ryu",sx:"h",an:"Le dragon",ti:"Le Dragon d'Or",tg:"Le Dragon Céleste",v:"Puissance · Sagesse · Discipline",a:"#F59E0B",img:"assets/t/ryu.webp",atk:["Croc du Dragon","Vol du Dragon","Souffle du Dragon","Rugissement du Dragon"]},
  voran:{n:"Voran",sx:"h",an:"Le tigre",ti:"Le Tigre de Glace",tg:"Le Tigre Doré",v:"Courage · Détermination · Maîtrise",a:"#22C3F0",img:"assets/t/voran.webp",pos:"50% 22%",atk:["Griffe du Tigre","Bond du Tigre","Feulement","Rugissement du Tigre"]},
@@ -3606,8 +3607,8 @@ function viewProgres0(){
   if(PG==="bilan")h+=flameCal();
   if(PG==="bilan")h+=`<section class="panel"><h2>Aura : ${RANKS[ri][1]}</h2>
     <p class="mute" style="margin:0;font-size:14px">${next?`Encore ${next[0]-life} reps pour atteindre le stade ${ri+2} : ${next[1]}.`:"Fusion totale atteinte. "+TOT().an+" ne fait plus qu'un avec toi."}</p>
-    ${TOT().auraLand?`<div class="auraban"><img src="${IMG["aura"+(ri+1)]}" alt="${RANKS[ri][1]}"><span>Stade ${ri+1}/5 · ${RANKS[ri][1]}</span></div>`:""}
-    <div class="stages${TOT().auraLand?" land":""}">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
+    ${TOT().auraLand?`<div class="auraban"><img src="${IMG["aura"+(ri+1)]}" style="${TOT().banPos?"object-position:"+TOT().banPos:""}" alt="${RANKS[ri][1]}"><span>Stade ${ri+1}/5 · ${RANKS[ri][1]}</span></div>`:""}
+    <div class="stages${TOT().auraLand?" land":""}${TOT().banPos?" tall":""}">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
     <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Volume</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
@@ -3716,7 +3717,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-12";
+const APP_VERSION="2026-12-04-13";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
