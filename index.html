@@ -688,6 +688,13 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 @keyframes todayIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .view:not(.vin) .today{animation:none}
 .wrap{scroll-margin-top:60px}
+.ic{width:22px;height:22px;display:inline-block;vertical-align:-.2em;flex:none}.fico .ic{display:block}.ic .f{fill:currentColor;fill-opacity:.22;stroke:none}
+.fico{color:var(--al);background:radial-gradient(circle at 30% 25%,rgba(var(--ar),.32),rgba(var(--ar),.1) 70%);box-shadow:inset 0 0 0 1px rgba(var(--ar),.35)}
+.fold[open]>summary .fico{color:var(--bone);box-shadow:inset 0 0 0 1px rgba(var(--ar),.7),0 0 14px rgba(var(--ar),.35)}
+.ic.il{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:2px}
+.sic{display:grid;place-items:center;margin:14px auto 0;width:96px;height:96px;border-radius:50%;color:#F2C14E;background:radial-gradient(circle,rgba(242,193,78,.25),transparent 70%)}.sic .ic{width:64px;height:64px;stroke-width:1.4}
+.rcard .ic,.obch .ic,.goalc .ic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
+.rtb .fsub .ic,.exhead h2 .ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em}
 </style>
 </head>
 <body>
@@ -710,6 +717,37 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 <nav class="tabs" id="tabs"></nav>
 
 <script>
+/* ---------- icônes maison (remplacent les émojis) ---------- */
+const ICP={
+ sword:'<path class="f" d="M14.5 3.5H20.5V9.5L10 20 4 14z"/><path d="M14.5 3.5H20.5V9.5L10 20 4 14zM6.5 11.5l6 6M3 21l3-3M13 8l3 3"/>',
+ scroll:'<path class="f" d="M7 4h11a2 2 0 012 2v12a2 2 0 01-2 2H7z"/><path d="M7 4h11a2 2 0 012 2v12a2 2 0 01-2 2H6M7 4a3 3 0 00-3 3v2h3M7 4v14a2 2 0 11-2-2h2M11 9h5M11 13h5"/>',
+ duel:'<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M9.5 15.5l-3 3M14.5 15.5l3 3M5 17l2 2M19 17l-2 2M7 14l3 3M17 14l-3 3"/>',
+ moon:'<path class="f" d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5zM17 3.5v3M15.5 5h3"/>',
+ lotus:'<path class="f" d="M12 5c2.2 2.2 2.8 6.5 0 10-2.8-3.5-2.2-7.8 0-10z"/><path d="M12 5c2.2 2.2 2.8 6.5 0 10-2.8-3.5-2.2-7.8 0-10zM12 15c-3.5 0-7-1.5-8-5 3 0 5.5 1 6.6 3M12 15c3.5 0 7-1.5 8-5-3 0-5.5 1-6.6 3M5 19h14"/>',
+ claw:'<path d="M6 3c3 4 3 9 0 18M11 3c3 4 3 9 0 18M16 3c3 4 3 9 0 18"/>',
+ spark:'<path class="f" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2zM19 18l.8 2.2L22 21l-2.2.8L19 24"/>',
+ user:'<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ dumbbell:'<path class="f" d="M5 7h3v10H5zM16 7h3v10h-3z"/><path d="M5 7h3v10H5zM16 7h3v10h-3zM2 10v4M22 10v4M8 12h8"/>',
+ rack:'<path d="M5 3v18M19 3v18M3 21h4M17 21h4M5 8h14M5 14h3M16 14h3"/><path class="f" d="M2 6.5h3v3H2zM19 6.5h3v3h-3z"/>',
+ eye:'<path class="f" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bell:'<path class="f" d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4M12 3V2"/>',
+ shield:'<path class="f" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>',
+ sun:'<circle class="f" cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+ cloudsun:'<path d="M8 3v1.5M3 8h1.5M4.5 4.5l1 1M12.5 4.5l-1 1"/><path d="M5.5 10.5A3.5 3.5 0 0112 8.5"/><path class="f" d="M7 20a4 4 0 01-.3-8A5 5 0 0116.5 11 4.5 4.5 0 0117 20z"/><path d="M7 20a4 4 0 01-.3-8A5 5 0 0116.5 11 4.5 4.5 0 0117 20z"/>',
+ storm:'<path class="f" d="M6.5 15a4 4 0 01-.3-8A5.5 5.5 0 0116.8 6 4.5 4.5 0 0117 15z"/><path d="M6.5 15a4 4 0 01-.3-8A5.5 5.5 0 0116.8 6 4.5 4.5 0 0117 15zM12.5 13l-2.5 4h4l-2.5 5"/>',
+ wind:'<path d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h8"/>',
+ bolt:'<path class="f" d="M13 2L4 14h7l-1 8 9-12h-7z"/><path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ spiral:'<path d="M12 12a1.5 1.5 0 11-1.5-1.5A3 3 0 0113.5 13.5 4.5 4.5 0 019 18 6 6 0 013 12a7.5 7.5 0 0115-1.5"/>',
+ stretch:'<circle class="f" cx="15" cy="4.5" r="2"/><circle cx="15" cy="4.5" r="2"/><path d="M14 8l-4 4 3 3-2 6M10 12l-6 1M14 8l5 4M13 15l6 2"/>',
+ sunrise:'<path class="f" d="M7 17a5 5 0 0110 0z"/><path d="M7 17a5 5 0 0110 0M2 17h20M5 21h14M12 3v5M9 6l3-3 3 3M4.2 10.2l1.4 1.4M19.8 10.2l-1.4 1.4"/>',
+ target:'<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ arm:'<path class="f" d="M5 20c-1-4 0-9 3-12l3-4 3 1-1.5 3.5 2 1c3.5-1 6.5 1 6.5 5 0 4-4 6-9 6z"/><path d="M5 20c-1-4 0-9 3-12l3-4 3 1-1.5 3.5 2 1c3.5-1 6.5 1 6.5 5 0 4-4 6-9 6zM10 13c1.5-1 3.5-1 5 0"/>',
+ flame:'<path class="f" d="M12 22a7 7 0 007-7c0-4-3-6-4-10-2 2-2.5 4-2.5 5.5C11 9 9.5 7.5 9 6c-2 2-4 5-4 9a7 7 0 007 7z"/><path d="M12 22a7 7 0 007-7c0-4-3-6-4-10-2 2-2.5 4-2.5 5.5C11 9 9.5 7.5 9 6c-2 2-4 5-4 9a7 7 0 007 7zM12 22a3 3 0 01-3-3c0-2 1.5-3 3-4.5 1.5 1.5 3 2.5 3 4.5a3 3 0 01-3 3z"/>',
+ leaf:'<path class="f" d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15z"/><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l9-9M3 21l2-2"/>',
+ trophy:'<path class="f" d="M7 3h10v6a5 5 0 01-10 0z"/><path d="M7 3h10v6a5 5 0 01-10 0zM7 5H3.5a3.5 3.5 0 003.7 4.5M17 5h3.5a3.5 3.5 0 01-3.7 4.5M12 14v4M8 21h8M9.5 18h5"/>',
+ calendar:'<rect class="f" x="3" y="5" width="18" height="16" rx="4"/><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+ save:'<path class="f" d="M5 3h11l3 3v15H5z"/><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-6h8v6"/>'};
+const ic=(k,cls)=>`<svg class="ic${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[k]||""}</svg>`;
 const IMG={"base":"assets/base.webp","aura1": "assets/aura1.jpg", "aura2": "assets/aura2.jpg", "aura3": "assets/aura3.jpg", "aura4": "assets/aura4.jpg", "aura5": "assets/aura5.jpg", "serieux": "assets/serieux.jpg", "colere": "assets/colere.jpg", "determine": "assets/determine.jpg", "souffrance": "assets/souffrance.jpg", "confiant": "assets/confiant.jpg", "eveil": "assets/eveil.jpg", "cri": "assets/cri.jpg", "course": "assets/course.jpg", "griffe": "assets/griffe.jpg", "rugissement": "assets/rugissement.jpg", "hero": "assets/hero.jpg"};
 </script>
 <script>
@@ -2230,7 +2268,7 @@ function bkAge(){return S.lastExport?daysBetween(S.lastExport,todayISO()):null;}
 function backupDue(){const has=S.history.length||(S.trained||[]).length;if(!has)return false;if(S.bkSnooze&&S.bkSnooze>todayISO())return false;const a=bkAge();return a==null||a>=7;}
 function bkSnooze(){const d=new Date();d.setDate(d.getDate()+3);S.bkSnooze=d.toISOString().slice(0,10);save();render();}
 function backupCard(){if(!backupDue())return "";const a=bkAge();
-  return `<section class="bkcard"><div><b>💾 Protège ta progression</b><span>${a==null?"Aucune sauvegarde pour l'instant.":`Dernière sauvegarde il y a ${a} jours.`} 10 secondes, une fois par semaine.</span></div>
+  return `<section class="bkcard"><div><b>${ic("shield","il")} Protège ta progression</b><span>${a==null?"Aucune sauvegarde pour l'instant.":`Dernière sauvegarde il y a ${a} jours.`} 10 secondes, une fois par semaine.</span></div>
     <div class="bkb"><button class="cta" onclick="exportData()">Sauvegarder</button><button class="link" onclick="bkSnooze()">Plus tard</button></div></section>`;}
 function undoRestore(){const o=localStorage.getItem("tractions-avant-restauration");if(!o)return;if(!confirm("Revenir aux données d'avant la restauration ?"))return;localStorage.setItem("tractions",o);localStorage.removeItem("tractions-avant-restauration");location.reload();}
 async function importData(inp){
@@ -2708,40 +2746,40 @@ GX.dcb.demo="bench";GX.dcbp.demo="bench";GX.cgb.demo="bench";GX.sq.demo="squat";
 /* étape : [nom, consigne, type, réglages]
    type "t" = tenir d secondes · "r" = rythme serre/relâche (on, off, cycles) · "b" = respiration (inspire, bloque, expire, cycles) */
 const ROUT={
-  respi:{n:"Respiration",ico:"🌬️",min:6,col:"#5B8DEF",but:"Calme le système nerveux, améliore la récupération et t'apprend à gainer sous charge lourde.",
+  respi:{n:"Respiration",ico:ic("wind"),min:6,col:"#5B8DEF",but:"Calme le système nerveux, améliore la récupération et t'apprend à gainer sous charge lourde.",
     steps:[["Respiration ventrale","Allongé, une main sur le ventre, une sur la poitrine. Inspire par le nez : seul le ventre monte. Expire lentement par la bouche.","b",[4,0,6,6]],
       ["Cohérence cardiaque","Assis, dos droit. 5 s d'inspiration, 5 s d'expiration, sans forcer. C'est le rythme qui apaise le cœur.","b",[5,0,5,18]],
       ["Respiration de gainage","Debout. Inspire grand à 360° (ventre, côtés, bas du dos), bloque 3 s en serrant la ceinture abdominale, puis expire en gardant le gainage. C'est la respiration du squat et du soulevé de terre.","b",[3,3,4,6]]]},
-  perinee:{n:"Périnée",ico:"⚡",min:5,col:"#C46BFF",but:"Le plancher du tronc : il tient la pression quand tu portes lourd, et protège la continence. Les hommes aussi en ont besoin.",
+  perinee:{n:"Périnée",ico:ic("bolt"),min:5,col:"#C46BFF",but:"Le plancher du tronc : il tient la pression quand tu portes lourd, et protège la continence. Les hommes aussi en ont besoin.",
     steps:[["Trouver le muscle","Allongé, genoux pliés. Imagine retenir un gaz et le jet d'urine en même temps : c'est le périnée. Les fessiers, les cuisses et les abdos restent relâchés. Respire normalement.","t",[30]],
       ["Contractions rapides","Serre fort 1 s, relâche complètement 2 s. Le relâchement compte autant que la contraction.","r",[1,2,12]],
       ["Contractions tenues","Serre en expirant et tiens 5 s, puis relâche totalement 8 s.","r",[5,8,6]],
       ["Ascenseur","Monte en 3 étages : un tiers, deux tiers, à fond, 2 s par étage. Puis redescends étage par étage.","r",[6,8,4]]]},
-  vacuum:{n:"Vacuum",ico:"🌀",min:5,col:"#4FD1C5",but:"Renforce le transverse, la ceinture abdominale profonde qui affine la taille et stabilise le bas du dos.",
+  vacuum:{n:"Vacuum",ico:ic("spiral"),min:5,col:"#4FD1C5",but:"Renforce le transverse, la ceinture abdominale profonde qui affine la taille et stabilise le bas du dos.",
     steps:[["Vacuum à quatre pattes","Expire tout l'air, puis rentre le nombril vers la colonne comme pour le coller au dos. Tiens en respirant tout doucement par le haut de la poitrine.","r",[15,15,3]],
       ["Vacuum allongé","Allongé, genoux pliés. Même principe : vide l'air, aspire le ventre vers le dos, tiens.","r",[20,15,3]],
       ["Vacuum debout","Debout, mains sur les cuisses puis bras le long du corps. Le plus difficile : garde le ventre aspiré sans bloquer la respiration.","r",[20,15,3]]],
     note:"Le matin à jeun, jamais juste après un repas. Arrête si la tête tourne."},
-  etireH:{n:"Étirements haut du corps",ico:"🧘",min:8,col:"#3FA796",but:"Après une séance dos, pecs, épaules ou bras. Garde l'amplitude que les tractions et le développé ont tendance à réduire.",
+  etireH:{n:"Étirements haut du corps",ico:ic("lotus"),min:8,col:"#3FA796",but:"Après une séance dos, pecs, épaules ou bras. Garde l'amplitude que les tractions et le développé ont tendance à réduire.",
     steps:[["Pectoraux à l'encadrement de porte (gauche)","Avant-bras contre le montant, coude à hauteur d'épaule. Avance doucement le buste jusqu'à sentir l'étirement.","t",[30]],["Pectoraux à l'encadrement de porte (droite)","Même chose de l'autre côté.","t",[30]],
       ["Grand dorsal à la barre","Suspendu, ou mains sur le banc et fesses vers l'arrière. Laisse les aisselles s'ouvrir.","t",[30]],
       ["Arrière d'épaule (gauche)","Bras tendu devant la poitrine, tiré par l'autre main au-dessus du coude.","t",[30]],["Arrière d'épaule (droite)","Même chose de l'autre côté.","t",[30]],
       ["Triceps","Main dans le dos derrière la tête, l'autre main pousse doucement le coude.","t",[30]],
       ["Avant-bras, paume vers soi","Bras tendu, doigts tirés vers toi, paume vers le haut, puis vers le bas.","t",[40]],
       ["Respiration lente","Assis, 5 respirations profondes pour finir.","b",[4,0,6,5]]]},
-  etireB:{n:"Étirements bas du corps",ico:"🦵",min:9,col:"#3FA796",but:"Après les jambes ou la course : hanches libres, dos soulagé, foulée plus fluide.",
+  etireB:{n:"Étirements bas du corps",ico:ic("stretch"),min:9,col:"#3FA796",but:"Après les jambes ou la course : hanches libres, dos soulagé, foulée plus fluide.",
     steps:[["Fléchisseurs de hanche (gauche)","Fente, genou arrière au sol. Serre le fessier et avance le bassin, buste droit.","t",[35]],["Fléchisseurs de hanche (droite)","Même chose de l'autre côté.","t",[35]],
       ["Ischios (gauche)","Talon sur le banc, jambe tendue, dos plat. Penche-toi depuis les hanches.","t",[35]],["Ischios (droite)","Même chose de l'autre côté.","t",[35]],
       ["Fessiers en 4 (gauche)","Allongé, cheville sur le genou opposé, tire la cuisse vers toi.","t",[35]],["Fessiers en 4 (droite)","Même chose de l'autre côté.","t",[35]],
       ["Quadriceps","Debout ou allongé sur le côté, talon vers la fesse, genoux serrés.","t",[40]],
       ["Mollets au mur","Mains au mur, jambe arrière tendue, talon au sol. 20 s par jambe.","t",[40]]]},
-  mobilite:{n:"Mobilité du matin",ico:"🌅",min:5,col:"#E8B04B",but:"Cinq minutes pour dérouiller le dos, les hanches et les épaules au réveil.",
+  mobilite:{n:"Mobilité du matin",ico:ic("sunrise"),min:5,col:"#E8B04B",but:"Cinq minutes pour dérouiller le dos, les hanches et les épaules au réveil.",
     steps:[["Chat-vache, doux","À quatre pattes, arrondis puis creuse le dos lentement, sans forcer, au rythme de la respiration.","r",[3,3,8]],
       ["Rotations thoraciques","À quatre pattes, une main derrière la tête : ouvre le coude vers le plafond. Alterne les côtés.","t",[60]],
       ["Hanches 90/90","Assis au sol, jambes pliées à 90°. Bascule les genoux d'un côté puis de l'autre.","t",[60]],
       ["Cercles d'épaules","Bras tendus, grands cercles lents vers l'arrière puis vers l'avant.","t",[45]],
       ["Squat profond tenu","Pieds largeur d'épaules, descends tout en bas, coudes poussent les genoux, dos long.","t",[45]]]},
-  profond:{n:"Muscles profonds",ico:"🎯",min:12,col:"#EC3B4F",but:"Les stabilisateurs qui protègent tes articulations : transverse, multifides, moyen fessier, coiffe des rotateurs, cou.",
+  profond:{n:"Muscles profonds",ico:ic("target"),min:12,col:"#EC3B4F",but:"Les stabilisateurs qui protègent tes articulations : transverse, multifides, moyen fessier, coiffe des rotateurs, cou.",
     steps:[["Dead bug lent","Allongé, bras au ciel, genoux à 90°. Descends un bras et la jambe opposée en expirant, bas du dos collé au sol.","t",[45]],
       ["Bird dog avec pause","À quatre pattes, tends un bras et la jambe opposée, tiens 3 s, change. Le bassin ne bouge pas.","t",[45]],
       ["Pallof press à l'élastique (gauche)","Élastique accroché sur le côté, à hauteur de poitrine. Pousse les mains devant toi et résiste à la rotation.","t",[30]],["Pallof press à l'élastique (droite)","Même chose de l'autre côté.","t",[30]],
@@ -2845,15 +2883,15 @@ function modePanel(){return `<section class="panel"><h2>Mode d'entraînement</h2
    ÉVEIL · profil (sexe, âge, objectif) et lecture à voix haute
    ========================================================= */
 const GOALS={
-  force:{n:"Devenir plus fort",ico:"⚡",d:"Soulever plus lourd, gagner en force et en performance",plan:4,
+  force:{n:"Devenir plus fort",ico:ic("bolt"),d:"Soulever plus lourd, gagner en force et en performance",plan:4,
     fiches:["La force : le muscle","La force nerveuse","Les fibres","Les 3 leviers"],tip:"Priorité aux gros exercices, séries courtes et lourdes, repos complets. Note tes records en fin de cycle."},
-  muscle:{n:"Prendre du muscle",ico:"💪",d:"Un physique plus musclé et plus dessiné",plan:6,
+  muscle:{n:"Prendre du muscle",ico:ic("arm"),d:"Un physique plus musclé et plus dessiné",plan:6,
     fiches:["L'hypertrophie","Les 3 leviers","Comment un muscle se construit","Le glycogène"],tip:"Séries proches de l'échec, 10 à 20 séries par muscle et par semaine, et assez de protéines chaque jour."},
-  seche:{n:"Perdre du gras",ico:"🔥",d:"Affiner la silhouette en gardant son muscle",plan:4,
+  seche:{n:"Perdre du gras",ico:ic("flame"),d:"Affiner la silhouette en gardant son muscle",plan:4,
     fiches:["Atteindre tes objectifs","Les 3 leviers","Le glycogène","Pourquoi ça chute"],tip:"Garde des charges lourdes pour conserver le muscle, vise les protéines du jour, et suis ta mesure chaque semaine."},
-  tonus:{n:"Me tonifier en douceur",ico:"🌿",d:"Renforcement progressif, sans charges lourdes",plan:3,simple:true,
+  tonus:{n:"Me tonifier en douceur",ico:ic("leaf"),d:"Renforcement progressif, sans charges lourdes",plan:3,simple:true,
     fiches:["S'entraîner avec des élastiques","Comment un muscle se construit","Les muscles profonds","S'étirer"],tip:"Régularité avant tout : 3 séances par semaine, des élastiques ou des charges légères, et une routine Corps profond."},
-  sante:{n:"Santé et bien-être",ico:"🧘",d:"Mobilité, posture, dos solide, respiration",plan:3,simple:true,
+  sante:{n:"Santé et bien-être",ico:ic("lotus"),d:"Mobilité, posture, dos solide, respiration",plan:3,simple:true,
     fiches:["Les muscles profonds","Respiration, périnée et vacuum","S'étirer","Les 3 leviers"],tip:"Une routine Corps profond chaque jour, la mobilité du matin, et 2 à 3 séances de renforcement par semaine."}
 };
 const SEXES=[["h","Homme"],["f","Femme"],["n","Je préfère ne pas dire"]];
@@ -3409,11 +3447,11 @@ function showSummary(i){const d=S.week.days[i];if(!d||!d.type||d.type==="repos")
   let nx=null;for(let k=1;k<=7;k++){const j=i+k;if(j>6)break;const t=S.week.days[j].type||S.plan[j];if(t&&t!=="repos"){nx=[j,t];break;}}
   const o=document.createElement("div");o.id="summ";o.className="defiov fin";setTimeout(()=>o.classList.remove("fin"),300);
   o.innerHTML=`<div class="camtop"><button onclick="document.getElementById('summ').remove()" aria-label="Fermer">✕</button><span>Résumé</span><span></span></div>
-    <div class="smain"><div class="sic">🏆</div><h1>Séance terminée</h1><p class="mute">${sessTitle(d.type)} · ${done}/${it.length} exercices</p>
+    <div class="smain"><div class="sic">${ic("trophy")}</div><h1>Séance terminée</h1><p class="mute">${sessTitle(d.type)} · ${done}/${it.length} exercices</p>
     <div class="sgrid"><div><b>${sets}</b><small>séries</small></div><div><b>${reps}</b><small>répétitions</small></div><div><b>${ton>=1000?(Math.round(ton/100)/10)+" t":Math.round(ton)+" kg"}</b><small>soulevés</small></div><div><b>+${xp}</b><small>XP</small></div></div>
     ${recs.length?`<div class="sline gold">🏅 Record${recs.length>1?"s":""} : ${recs.map(esc).join(", ")}</div>`:""}${gh?`<div class="sline">👻 Fantôme battu sur ${gh} exercice${gh>1?"s":""}</div>`:""}
-    <div class="sline">${nx?`📅 Prochaine séance : <b>${JLONG[nx[0]]} · ${sessTitle(nx[1])}</b>`:"📅 Plus de séance prévue cette semaine : profite du repos."}</div>
-    ${backupDue()?`<button class="sline bkline" onclick="exportData()">💾 Pense à sauvegarder ta progression : <b>toucher ici</b></button>`:""}
+    <div class="sline">${nx?`${ic("calendar","il")} Prochaine séance : <b>${JLONG[nx[0]]} · ${sessTitle(nx[1])}</b>`:"📅 Plus de séance prévue cette semaine : profite du repos."}</div>
+    ${backupDue()?`<button class="sline bkline" onclick="exportData()">${ic("shield","il")} Pense à sauvegarder ta progression : <b>toucher ici</b></button>`:""}
     <button class="cta" onclick="document.getElementById('summ').remove()">Terminer</button></div>`;
   document.body.appendChild(o);soundLevel&&soundLevel();}
 /* ---------- Essentiel / Complet : on découvre petit à petit ---------- */
@@ -3446,7 +3484,7 @@ function helpTip(k){const g=GLOSS[k];if(!g)return;let o=document.getElementById(
 function remPanel(){const h=S.remH||"18:30",days=S.plan.map((t,i)=>t&&t!=="repos"?JLONG[i].slice(0,3):null).filter(Boolean);
   return `<section class="panel"><h2>Rappels</h2><p class="mute" style="font-size:13.5px;margin:0 0 10px">Ajoute tes jours d'entraînement (${days.join(", ")||"aucun jour prévu"}) dans l'agenda de ton téléphone, avec une alerte. Tu pourras les modifier ou les supprimer dans l'agenda.</p>
     <div class="row2" style="margin:0 0 10px"><label for="remh">Heure de la séance</label><input id="remh" type="time" value="${h}" onchange="S.remH=this.value;save()"></div>
-    <button class="cta" ${days.length?"":"disabled"} onclick="remExport()">📅 Ajouter à mon agenda</button></section>`;}
+    <button class="cta" ${days.length?"":"disabled"} onclick="remExport()">${ic("calendar","il")} Ajouter à mon agenda</button></section>`;}
 function remExport(){const h=(document.getElementById("remh")||{}).value||S.remH||"18:30";S.remH=h;save();const [hh,mm]=h.split(":").map(Number),p=n=>String(n).padStart(2,"0");
   const BD=["MO","TU","WE","TH","FR","SA","SU"],now=new Date();let ev="";
   S.plan.forEach((t,i)=>{if(!t||t==="repos")return;const d=new Date(now);d.setHours(hh,mm,0,0);const diff=(i-((d.getDay()+6)%7)+7)%7;d.setDate(d.getDate()+diff);if(d<now)d.setDate(d.getDate()+7);
@@ -3485,9 +3523,9 @@ function tabHint(){if(!S.onboarded)return "";S.hints=S.hints||{};if(S.hints[TAB]
 
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
-  let h=todayCard()+backupCard()+(featOn("statut")?fold("statut","🗡️","Fenêtre de statut",statusSub(),homeCard()):"");
+  let h=todayCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
   h+=coach();
-  h+=fold("meteo",meteoToday()?METEO_TXT[meteoColor(meteoToday())][0]:"☀️","Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
+  h+=fold("meteo",ic(meteoToday()?{vert:"sun",orange:"cloudsun",rouge:"storm"}[meteoColor(meteoToday())]||"sun":"sun"),"Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
   if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="PG='corps';go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:var(--al)">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span>${!x.type&&S.plan[i]&&S.plan[i]!=="repos"?`<i class="pdot" style="background:${COLORS[S.plan[i]]}"></i>`:""}</button>`).join("")}</div>`;
@@ -3510,10 +3548,10 @@ function viewSemaine(){
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
   const g=S.saga||{ch:0};
-  h+=`<div class="folds">`+(featOn("saga")?fold("saga","📜","Saga",`Chapitre ${g.ch+1}/${SAGA.length} · ${SAGA[g.ch][0]}${S.week.boss?" · boss vaincu ✓":""}`,sagaPanel()):"")
-    +(featOn("defis")?fold("defis","⚔️","Défis",(S.duels||[]).length?`${(S.duels||[]).length} défi${(S.duels||[]).length>1?"s":""} · lance-en un`:"Défie un ami par lien",defiPanel()):"")
-    +fold("recup","🌙","Récupération du jour","Sommeil, protéines, hydratation",recoveryPanel())
-    +fold("routines","🧘","Corps profond","Respiration, périnée, gainage, étirements",routinesPanel())+`</div>`;
+  h+=`<div class="folds">`+(featOn("saga")?fold("saga",ic("scroll"),"Saga",`Chapitre ${g.ch+1}/${SAGA.length} · ${SAGA[g.ch][0]}${S.week.boss?" · boss vaincu ✓":""}`,sagaPanel()):"")
+    +(featOn("defis")?fold("defis",ic("duel"),"Défis",(S.duels||[]).length?`${(S.duels||[]).length} défi${(S.duels||[]).length>1?"s":""} · lance-en un`:"Défie un ami par lien",defiPanel()):"")
+    +fold("recup",ic("moon"),"Récupération du jour","Sommeil, protéines, hydratation",recoveryPanel())
+    +fold("routines",ic("lotus"),"Corps profond","Respiration, périnée, gainage, étirements",routinesPanel())+`</div>`;
   return h;
 }
 
@@ -3541,15 +3579,15 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
       <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
-    +fold("ptotem","🐺","Ton totem",`${TOT().n} · ${TOT().an.toLowerCase()}`,`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`)
-    +`<button class="cta tutob" onclick="tutoOpen()">📖 Guide illustré de l'appli</button>`
-    +(featOn("formes")?fold("pformes","✨","Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
-    +fold("pprofil","👤","Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
-    +fold("pmode","🏋️","Poids ou élastiques",S.mode==="elastiques"?"Mode élastiques":"Mode poids",modePanel())
-    +fold("pequip","🧰","Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
-    +fold("paff","👁️","Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
-    +fold("prem","🔔","Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
-    +fold("pdata","💾","Mes données","Sauvegarde et restauration",dataPanel())
+    +fold("ptotem",ic("claw"),"Ton totem",`${TOT().n} · ${TOT().an.toLowerCase()}`,`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`)
+    +`<button class="cta tutob" onclick="tutoOpen()">${ic("scroll","il")} Guide illustré de l'appli</button>`
+    +(featOn("formes")?fold("pformes",ic("spark"),"Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
+    +fold("pprofil",ic("user"),"Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
+    +fold("pmode",ic("dumbbell"),"Poids ou élastiques",S.mode==="elastiques"?"Mode élastiques":"Mode poids",modePanel())
+    +fold("pequip",ic("rack"),"Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
+    +fold("paff",ic("eye"),"Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
+    +fold("prem",ic("bell"),"Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
+    +fold("pdata",ic("shield"),"Mes données","Sauvegarde et restauration",dataPanel())
     +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel();}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
@@ -3670,7 +3708,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-08";
+const APP_VERSION="2026-12-04-09";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
