@@ -729,6 +729,12 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .mvhead{display:flex;align-items:center;gap:10px;margin:0 0 8px}.mvhead b{flex:1}
 .mvfig{display:flex;justify-content:center;margin:0 0 10px}.mvfig .kdemo{width:200px;max-width:70%}.mvfig .bmapw{max-width:240px}
 .mvcues{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.5}
+.eqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eqc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--steel,#8E8796);opacity:.6;font:700 12.5px/1.2 system-ui;text-align:center;min-height:92px;justify-content:center}
+.eqc .ic{width:34px;height:34px;stroke-width:1.6}
+.eqc.on{opacity:1;color:var(--bone);background:rgba(var(--ar),.14);box-shadow:inset 0 0 0 1.5px rgba(var(--ar),.7)}.eqc.on .ic{color:var(--al)}
+.eqc i{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;color:var(--a)}
+.eqc:not(.on) span{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -753,6 +759,13 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 <script>
 /* ---------- icônes maison (remplacent les émojis) ---------- */
 const ICP={
+ pullbar:'<path d="M3 5h18M6 5v3M18 5v3"/><path class="f" d="M9 8h6v3H9z"/><path d="M9 8c0 3 1 5 3 6 2-1 3-3 3-6M12 14v7"/>',
+ barbell:'<path d="M2 12h20"/><path class="f" d="M5 7h2.5v10H5zM16.5 7H19v10h-2.5z"/><path d="M5 7h2.5v10H5zM16.5 7H19v10h-2.5zM3 9.5v5M21 9.5v5"/>',
+ dipbars:'<path d="M5 20V9h5M19 20V9h-5M5 14h5M19 14h-5"/><path class="f" d="M4 8h7v2H4zM13 8h7v2h-7z"/>',
+ pulley:'<path d="M4 3h16M12 3v3"/><circle class="f" cx="12" cy="8.5" r="2.5"/><circle cx="12" cy="8.5" r="2.5"/><path d="M12 11v6M8.5 17h7M4 21h16M6 21V3M18 21V3"/>',
+ band:'<path class="f" d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7-8-3-8-7z"/><path d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7-8-3-8-7zM7 12c0-2.5 2-4.5 5-4.5s5 2 5 4.5-2 4.5-5 4.5-5-2-5-4.5z"/>',
+ belt:'<path class="f" d="M3 9h18v6H3z"/><path d="M3 9h18v6H3zM10 9v6M14 9v6M12 15v3"/><rect x="9.5" y="18" width="5" height="3" rx="1"/>',
+ bench:'<path class="f" d="M3 9h18v3H3z"/><path d="M3 9h18v3H3zM6 12v7M18 12v7M4 19h4M16 19h4M14 9l4-5"/>',
  sword:'<path class="f" d="M14.5 3.5H20.5V9.5L10 20 4 14z"/><path d="M14.5 3.5H20.5V9.5L10 20 4 14zM6.5 11.5l6 6M3 21l3-3M13 8l3 3"/>',
  scroll:'<path class="f" d="M7 4h11a2 2 0 012 2v12a2 2 0 01-2 2H7z"/><path d="M7 4h11a2 2 0 012 2v12a2 2 0 01-2 2H6M7 4a3 3 0 00-3 3v2h3M7 4v14a2 2 0 11-2-2h2M11 9h5M11 13h5"/>',
  duel:'<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M9.5 15.5l-3 3M14.5 15.5l3 3M5 17l2 2M19 17l-2 2M7 14l3 3M17 14l-3 3"/>',
@@ -1019,7 +1032,7 @@ const NIVS=[[1,"Débutant","Séances courtes, 2 à 3 séries"],[2,"Intermédiair
 function nivSets(e,i){if(NIV()!==1||e.bw)return e;const m=i===0?3:2;return e.s>m?Object.assign({},e,{s:m}):e;}
 function setNiv(n){S.niv=n;save();render();toast("Niveau : "+NIVS[n-1][1]+". Tes séances s'adaptent.");}
 function avbFinisher(type){if(type!=="force"&&type!=="hyper")return [];const l=curGL().avb[(S.grp.avb||{ph:1}).ph].avb,odd=parseInt((S.week&&S.week.start||"0").slice(8,10),10)%2;
-  const pair=type==="force"?l.slice(0,2):l.slice(2,4);const e=pair[odd%pair.length]||pair[0];return e?[nivSets(e,1)]:[];}
+  const pair=(type==="force"?l.slice(0,2):l.slice(2,4)).filter(x=>!exBlock(x));const pool=pair.length?pair:l.filter(x=>!exBlock(x));const e=pool[odd%Math.max(1,pool.length)];return e?[nivSets(e,1)]:[];}
 function grpList(type){const t=GT[type];if(!t)return [];const multi=t.g.length>1,cap=multi?(NIV()===1?2:3):4+(NIV()===1?-1:NIV()===3?1:0);
   return t.g.flatMap(g=>{const ph=(S.grp[g]||{ph:1}).ph,ss=curGL()[g][ph];let l=resolveList(ss[g==="pecs"?type:g]||[]);
     if(g==="bras"&&l.length===4)l=[l[0],l[2],l[1],l[3]];return l.slice(0,cap).map(nivSets);});}
@@ -1136,7 +1149,8 @@ const curGL=()=>bandMode()?GLB:GL;
 const DOS_PRIO={force:["tvn","rb","fp","ru","tvl","po"],hyper:["tvnh","ruh","oi","th","tpe"]};
 function dosEx(t){if(!EXOS[t])return undefined;const n=NIV(),cap=n===1?2:n===3?4:3;
   if(bandMode()&&EXOSB[t])return EXOSB[t].slice(0,cap+(n===1?0:0)).map(nivSets);
-  const warm=EXOS[t].find(e=>e.bw&&/scapulaire/i.test(e.n));const main=DOS_PRIO[t].map(id=>EXOS[t].find(e=>e.id===id)).filter(Boolean).slice(0,cap);
+  const warm=hasBar()?EXOS[t].find(e=>e.bw&&/scapulaire/i.test(e.n)):null;let main=DOS_PRIO[t].map(id=>EXOS[t].find(e=>e.id===id)).filter(e=>e&&!exBlock(e));
+  if(main.length<cap&&EXOSB[t])EXOSB[t].forEach(e=>{if(main.length<cap+2&&!exBlock(e)&&!main.some(m=>m.n===e.n))main.push(e);});main=main.slice(0,cap);
   return [...(warm?[warm.s>2?Object.assign({},warm,{s:2}):warm]:[]),...main.map(nivSets)];}
 
 const ALLEX=[...Object.values(GXB),...Object.values(GX),...EXOS.force,...EXOS.hyper,...Object.values(P2X),...Object.values(P3X)];
@@ -2648,9 +2662,9 @@ async function shareMonth(){
    matériel et mode blessure, sommeil et protéines, titres, boss légendaire, guide
    ========================================================= */
 /* ---------- matériel et zones sensibles ---------- */
-const EQUIP=[["traction","Barre de traction"],["barre","Barre et disques"],["rack","Rack avec sécurités"],["dips","Barres à dips"],["poulie","Banc de tirage à poulie"],["elastiques","Élastiques"],["lest","Ceinture de lest"]];
+const EQUIP=[["halteres","Haltères"],["banc","Banc de musculation"],["traction","Barre de traction"],["barre","Barre et disques"],["rack","Rack avec sécurités"],["dips","Barres à dips"],["poulie","Banc de tirage à poulie"],["elastiques","Élastiques"],["lest","Ceinture de lest"]];
 const ZONES=[["epaule","Épaule"],["coude","Coude"],["poignet","Poignet"],["dos","Bas du dos"],["genou","Genou"]];
-const EQ_REQ={g_dcb:["barre","rack"],g_dcbp:["barre","rack"],g_sq:["barre","rack"],g_dl:["barre"],g_rdl:["barre"],g_ohp:["barre","rack"],g_shb:["barre"],g_cb:["barre"],g_crev:["barre"],g_cgb:["barre","rack"],g_skb:["barre"],
+const EQ_REQ={rb:["halteres","banc"],oi:["halteres","banc"],g_dcb:["barre","rack"],g_dcbp:["barre","rack"],g_sq:["barre","rack"],g_dl:["barre"],g_rdl:["barre"],g_ohp:["barre","rack"],g_shb:["barre"],g_cb:["barre"],g_crev:["barre"],g_cgb:["barre","rack"],g_skb:["barre"],
   g_dips:["dips"],g_dipa:["dips","elastiques"],g_dipl:["dips","lest"],g_cpb:["poulie"],g_tpc:["poulie"],g_eel:["elastiques"],g_ell:["elastiques"],g_oie:["elastiques"],g_kbe:["elastiques"],g_lce:["elastiques"],g_hang:["traction"],g_thang:["traction"],g_hang1:["traction"]};
 const ZN={g_dcb:["epaule"],g_dcbp:["epaule"],g_dips:["epaule","coude"],g_dipa:["epaule","coude"],g_dipl:["epaule","coude"],g_sq:["genou","dos"],g_dl:["dos"],g_rdl:["dos"],g_ohp:["epaule","dos"],g_dmh:["epaule"],g_arn:["epaule"],
   g_skb:["coude"],g_cb:["coude","poignet"],g_cgb:["coude"],g_etn:["coude"],g_tpc:["coude"],g_bss:["genou"],g_fen:["genou"],g_step:["genou"],g_gob:["genou"],g_gobt:["genou"],g_wcf:["poignet"],g_wce:["poignet"],g_crev:["poignet","coude"],g_hang1:["coude","epaule"]};
@@ -2658,14 +2672,19 @@ const SUBS={g_dch:["g_dih","g_pompd"],g_dih:["g_dch","g_ehi"],g_dcb:["g_dch"],g_
   g_dl:["g_rdl","g_ht"],g_rdl:["g_ht","g_pbi"],g_ohp:["g_dmh","g_el"],g_dmh:["g_el"],g_arn:["g_el"],g_skb:["g_kbe","g_ps"],g_cgb:["g_kbe","g_ps"],g_etn:["g_kbe","g_ps"],g_tpc:["g_kbe","g_ps"],g_cb:["g_cm"],g_crev:["g_cm"],g_cpb:["g_cm"],
   g_hang1:["g_hang"],g_wcf:["g_fhold"],g_wce:["g_fhold"],g_eel:["g_eh"],g_ell:["g_el"],g_oie:["g_yr"],g_kbe:["g_ps"],g_lce:["g_pbi"],g_shb:["g_shr"],g_thang:["g_fhold"],g_hang:["g_fhold"]};
 const SUBVIA={};
+function eqReq(e){if(!e)return [];if(EQ_REQ[e.id])return EQ_REQ[e.id];const n=e.n||"",r=[];
+  if(/haltère/i.test(n)||/kg \/ (main|bras)/.test(e.unit||""))r.push("halteres");if(/\bbanc\b/i.test(n))r.push("banc");
+  if(/poulie|tirage vertical|tirage horizontal/i.test(n)&&!/élastique/i.test(n))r.push("poulie");if(/élastique/i.test(n)||/élastique/.test(e.unit||""))r.push("elastiques");
+  if(/^tractions?\b|suspension|traction à un bras|négatives/i.test(n))r.push("traction");if(/\blest/i.test(n))r.push("lest");return r;}
 const exById=id=>ALLEX.find(x=>x.id===id);
 function exBlock(e){
-  const miss=(EQ_REQ[e.id]||[]).filter(k=>S.equip[k]===false).map(k=>EQUIP.find(x=>x[0]===k)[1].toLowerCase());
+  const miss=eqReq(e).filter(k=>S.equip[k]===false).map(k=>EQUIP.find(x=>x[0]===k)[1].toLowerCase());
   const hurt=(ZN[e.id]||[]).filter(z=>S.inj[z]).map(z=>ZONES.find(x=>x[0]===z)[1].toLowerCase());
   return miss.length?`pas de ${miss[0]}`:hurt.length?`${hurt[0]} sensible`:null;
 }
 function resolveList(l){const out=[],seen=new Set();l.forEach(e=>{let r=resolveEx(e);
   if(seen.has(r.id)){r=null;for(const id of (SUBS[e.id]||[])){const x=exById(id);if(x&&!seen.has(x.id)&&!exBlock(x)&&!l.includes(x)){if(!x.g){x.g=e.g;x.ph=x.ph||e.ph;x.unused=false;x.adj=true;}SUBVIA[x.id]={from:e.n,why:exBlock(e)};r=x;break;}}}
+  if(r&&SUBVIA[r.id]&&SUBVIA[r.id].warn&&/^pas de/.test(SUBVIA[r.id].warn))r=null;
   if(r){seen.add(r.id);out.push(r);}});return out;}
 function resolveEx(e,depth){
   if(!e||!e.g)return e;const why=exBlock(e);if(!why)return e;
@@ -2678,9 +2697,13 @@ function subNote(e){const v=SUBVIA[e.id];if(!v)return "";
     :`<div class="last sub">⇄ Remplace « ${v.from} » (${v.why})</div>`;}
 function setEquip(k){S.equip[k]=S.equip[k]===false;save();render();}
 function setInj(z){S.inj[z]=!S.inj[z];save();render();}
+const EQIC={halteres:"dumbbell",banc:"bench",traction:"pullbar",barre:"barbell",rack:"rack",dips:"dipbars",poulie:"pulley",elastiques:"band",lest:"belt"};
+function equipGrid(fn){return `<div class="eqgrid">${EQUIP.map(([k,l])=>{const on=S.equip[k]!==false;return `<button class="eqc${on?" on":""}" aria-pressed="${on}" onclick="${fn}('${k}')">${ic(EQIC[k]||"dumbbell")}<span>${l}</span><i>${on?"✓":""}</i></button>`;}).join("")}</div>`;}
+function equipCount(){return ALLEX.filter(e=>!e.p2&&!e.p3&&!exBlock(e)).length;}
+function obEquip(k){S.equip[k]=S.equip[k]===false;obRender();}
 function equipPanel(){
-  return `<section class="panel"><h2>Mon matériel</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Décoche ce que tu n'as pas : l'app remplace automatiquement les exercices concernés. Haltères et banc sont supposés présents.</p>
-    <div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="setEquip('${k}')">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>
+  return `<section class="panel"><h2>Mon matériel</h2><p class="mute" style="margin:2px 0 10px;font-size:13px">Touche ce que tu n'as pas pour l'éteindre : l'app ne te proposera plus les exercices qui en ont besoin et les remplace par des alternatives.</p>
+    ${equipGrid("setEquip")}<p class="mute" style="font-size:12.5px;margin:8px 0 0">${equipCount()} exercices possibles avec ton matériel.</p>
     <div class="row2"><span>Poids de ta barre</span><div class="stepper"><button onclick="S.bar=Math.max(5,(S.bar||20)-2.5);save();render()">−</button><div class="w">${fmtW(S.bar||20)}<small>kg</small></div><button onclick="S.bar=(S.bar||20)+2.5;save();render()">+</button></div></div></section>
     <section class="panel"><h2>Mode blessure</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Une zone qui tire ? Active-la : les exercices qui la chargent sont remplacés par des versions qui l'épargnent, jusqu'à ce que tu la désactives. Si la douleur dure, consulte un professionnel.</p>
     <div class="tgl">${ZONES.map(([z,l])=>`<button class="${S.inj[z]?"on hurt":""}" onclick="setInj('${z}')">${S.inj[z]?"⚠ ":""}${l}</button>`).join("")}</div></section>`;
@@ -2784,7 +2807,7 @@ function obRender(){
     `<h1>Ton totem</h1><p>Homme ou femme, choisis librement le héros ou l'héroïne qui te plaît. Son animal et ses couleurs teintent toute l'app. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(totOrder(OB.sexe),OB.totem,"obTot")}`,
     `<h1>Tes objectifs</h1><p>Ce que tu veux obtenir. Plusieurs choix possibles : l'app mettra en avant ce qui compte pour toi.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goals.includes(k)?"on":""}" aria-pressed="${OB.goals.includes(k)}" onclick="OB.goals=OB.goals.includes('${k}')?OB.goals.filter(x=>x!=='${k}'):[...OB.goals,'${k}'];obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
-    `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
+    `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis touche ce que tu <b>n'as pas</b> pour l'éteindre : l'app ne te proposera que des exercices faisables chez toi.</p>${equipGrid("obEquip")}`,
     `<h1>Ton niveau</h1><p>Pour régler les charges de départ et la longueur de tes séances. Tu pourras le changer dans Profil.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
     `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${GL.length?` Pour ${GL.length>1?"tes objectifs":"« "+G.n+" »"}, on te conseille ${goalsPlan(OB.goals)}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
     `<h1>Ton parcours</h1>${GL.length?`<div class="goalc" style="margin-bottom:12px">${GL.map(g=>`<b>${g.ico} ${g.n}</b><span>${g.tip}</span>`).join("")}</div>`:""}${ageNote()?`<p style="color:#FFB070;font-size:14px">${ageNote()}</p>`:""}
@@ -3843,7 +3866,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-23";
+const APP_VERSION="2026-12-04-24";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
