@@ -714,6 +714,14 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .ftop>button{width:44px;height:44px;flex:none}
 .musmini{flex:none;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.musmini.ext{box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.85),0 0 12px rgba(242,193,78,.35)}
 body.focusing #musbtn{display:none!important}
+.timer .tmid{min-width:0}.timer #tmL{font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.focusing .timer{bottom:calc(env(safe-area-inset-bottom) + 100px);width:calc(100% - 36px);max-width:440px;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:16px 16px 14px;border-radius:26px;background:rgba(24,21,30,.96);border:1px solid rgba(var(--ar),.45);box-shadow:0 16px 50px rgba(0,0,0,.65),0 0 40px rgba(var(--ar),.18)}
+body.focusing .timer svg{width:104px;height:104px}
+body.focusing .timer .tmid{flex:1;min-width:150px}
+body.focusing .timer .t{font-size:52px;line-height:1}
+body.focusing .timer #tmL{font-size:14.5px;max-width:none;white-space:normal;margin-top:4px;color:var(--bone)}
+body.focusing .timer button{font-size:15px;padding:0 18px;min-height:44px;background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+body.focusing .timer button[onclick^="toggleSound"]{order:5}
 </style>
 </head>
 <body>
@@ -1165,8 +1173,8 @@ function tapSet(k){
   if(navigator.vibrate)navigator.vibrate(12);
   const c=cluster(d.type);
   if(d.done[k]){soundSet();
-    if(doneCount(d)===c[0]){stopTimer();render();burst("Séance validée",`${c[0]*c[1]} reps au compteur. Le loup se réveille.`,d.type,IMG.eveil,true);return;}
-    startTimer(REST_S[d.type]);
+    if(doneCount(d)===c[0]){stopTimer();TLAB="Repos avant l'exercice suivant";startTimer(90);render();burst("Séance validée",`${c[0]*c[1]} reps au compteur. Le loup se réveille.`,d.type,IMG.eveil,true);return;}
+    TLAB="Repos";startTimer(REST_S[d.type]);
   }
   render();
 }
@@ -1177,7 +1185,7 @@ function cycleSet(id,k){
   const v=a[k];
   if(v==null){a[k]=e.r[1];soundSet();}else if(v>e.r[0])a[k]=Math.max(e.r[0],v-(e.rs||1));else if(v===e.r[0])a[k]=0;else a[k]=null;
   save();if(navigator.vibrate)navigator.vibrate(8);checkRecord(e,d);
-  if(a[k]===e.r[1]&&k<e.s-1)startTimer(GT[d.type]?GT[d.type].rest:d.type==="force"?120:75);
+  if(v==null&&a[k]!=null&&a[k]>0)restAfter(e,d,k);
   render();
 }
 function stepW(id,dir){const e=ALLEX.find(x=>x.id===id);S.w[id]=e.lv?Math.max(0,Math.min(e.lv.length-1,S.w[id]+dir)):Math.max(0,Math.round((S.w[id]+dir*(e.inc>=2.5?2.5:e.inc>=1.25?1.25:1))*100)/100);S.wset[id]=true;const dd=S.week.days[SEL];if(dd.ex&&dd.ex[id]){dd.w=dd.w||{};dd.w[id]=S.w[id];}BUMP=id;save();render();setTimeout(()=>{BUMP=null;},450);}
@@ -1231,6 +1239,12 @@ function runRestore(){let r=null;try{r=JSON.parse(localStorage.getItem("eveil-ru
     else if(left>-15*60e3){toast("⏱️ Ton repos est terminé : c'est reparti !");if(soundOn())setTimeout(()=>{audioUnlock();soundGo();},200);}}
   runSave();}
 let UPD_WAIT=false;
+let TLAB="Repos";
+function restSec(d){return GT[d.type]?GT[d.type].rest:d.type==="force"?120:75;}
+function restAfter(e,d,k){const a=(d.ex||{})[e.id]||[],last=a.slice(0,e.s).filter(x=>x!=null).length>=e.s;
+  if(last){const it=focusItems(d),j=it.findIndex(x=>x.e&&x.e.id===e.id),nx=it[j+1];TLAB=nx?"Prochain : "+(nx.k==="mcg"?"McGill Big 3":nx.e?nx.e.n:"suite"):"Repos";startTimer(Math.max(90,restSec(d)));}
+  else{TLAB="Repos";startTimer(restSec(d));}}
+function timerAdd(x){if(!timerEnd)return;timerEnd+=x*1000;timerTotal+=x;lastSec=null;if(!timerId){timerId=setInterval(tickTimer,200);}tickTimer();runSave();}
 function startTimer(sec){sec+=meteoRest();if(musMode()==="theme"&&!MUSwant)musicPlay();lastSec=null;timerTotal=sec;timerEnd=Date.now()+sec*1000;clearInterval(timerId);timerId=setInterval(tickTimer,200);tickTimer();runSave();}
 function stopTimer(){clearInterval(timerId);timerId=null;timerEnd=0;setTimeout(runSave,0);document.getElementById("timer").classList.remove("show");}
 
@@ -1322,10 +1336,10 @@ function tickTimer(){
     el.innerHTML=`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#232029" stroke-width="5"/>
     <circle id="tmRing" cx="24" cy="24" r="20" fill="none" stroke="${TC.a}" stroke-width="5" stroke-linecap="round"
     stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 24 24)"/></svg>
-    <div><div class="t" id="tmT"></div><div class="mute" style="font-size:12px" id="tmL"></div></div>
-    <button onclick="toggleSound(event)" aria-label="${soundOn()?"Couper le son":"Activer le son"}" style="padding:6px 9px">${soundOn()?"🔊":"🔇"}</button><button onclick="stopTimer()">Passer</button>`;}
+    <div class="tmid"><div class="t" id="tmT"></div><div class="mute" id="tmL"></div></div>
+    <button onclick="toggleSound(event)" aria-label="${soundOn()?"Couper le son":"Activer le son"}" style="padding:6px 9px">${soundOn()?"🔊":"🔇"}</button><button class="tadd" onclick="timerAdd(15)" aria-label="Ajouter 15 secondes">+15 s</button><button onclick="stopTimer()">Passer</button>`;}
   const rg=document.getElementById("tmRing");rg.setAttribute("stroke",left<4?"#3FA796":TC.a);rg.setAttribute("stroke-dashoffset",C*(1-p));
-  document.getElementById("tmT").textContent=Math.ceil(left)+"s";document.getElementById("tmL").textContent=left>0?"Repos":"C'est reparti";
+  document.getElementById("tmT").textContent=Math.ceil(left)+"s";document.getElementById("tmL").textContent=left>0?TLAB:"C'est reparti";
   el.classList.add("show");
   const sec=Math.ceil(left);
   if(timerId&&sec!==lastSec){if(sec>0&&sec<=3&&lastSec!=null)soundTick();lastSec=sec;}
@@ -3269,7 +3283,7 @@ function setRepsNext(n){const c=curItem();if(!c)return false;const {d,it}=c;
   if(it.k==="mcg"){const m=d.mcg||[];const k=[0,1,2].find(i=>!m[i]);if(k==null)return false;toggleMcg(k);return MCGILL[k]+" fait";}
   const e=it.e;d.ex=d.ex||{};const a=d.ex[e.id]=d.ex[e.id]||[];const k=Array.from({length:e.s},(_,i)=>i).find(i=>a[i]==null);if(k==null)return false;
   d.w=d.w||{};d.w[e.id]=S.w[e.id];const v=n==null?e.r[1]:Math.max(0,Math.min(99,n));a[k]=v;soundSet();save();checkRecord(e,d);
-  if(k<e.s-1&&v>0)startTimer(GT[d.type]?GT[d.type].rest:d.type==="force"?120:75);render();return `Série ${k+1} : ${v} ${e.ru||"reps"}`;}
+  if(v>0)restAfter(e,d,k);render();return `Série ${k+1} : ${v} ${e.ru||"reps"}`;}
 
 /* ---------- coach mains libres (voix) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3798,7 +3812,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-19";
+const APP_VERSION="2026-12-04-20";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
