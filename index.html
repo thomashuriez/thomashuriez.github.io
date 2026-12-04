@@ -1273,6 +1273,14 @@ function runRestore(){let r=null;try{r=JSON.parse(localStorage.getItem("eveil-ru
     else if(left>-15*60e3){toast("⏱️ Ton repos est terminé : c'est reparti !");if(soundOn())setTimeout(()=>{audioUnlock();soundGo();},200);}}
   runSave();}
 let UPD_WAIT=false;
+/* ---------- écran toujours allumé tant que l'appli est ouverte ---------- */
+let WAKE=null;
+async function wakeOn(){if(S&&S.awake===false){wakeOff();return;}if(document.visibilityState!=="visible"||!("wakeLock" in navigator)||WAKE)return;
+  try{WAKE=await navigator.wakeLock.request("screen");WAKE.addEventListener("release",()=>{WAKE=null;});}catch(e){WAKE=null;}}
+function wakeOff(){try{if(WAKE)WAKE.release();}catch(e){}WAKE=null;}
+function setAwake(v){S.awake=v;save();if(v)wakeOn();else wakeOff();render();toast(v?"L'écran reste allumé tant qu'Éveil est ouvert.":"L'écran peut de nouveau se mettre en veille.");}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(wakeOn,300);});
+["touchend","click"].forEach(ev=>document.addEventListener(ev,()=>{if(!WAKE)wakeOn();},{passive:true}));
 let TLAB="Repos";
 function restSec(d){return GT[d.type]?GT[d.type].rest:d.type==="force"?120:75;}
 function restAfter(e,d,k){const a=(d.ex||{})[e.id]||[],last=a.slice(0,e.s).filter(x=>x!=null).length>=e.s;
@@ -3073,6 +3081,7 @@ function profilePanel(){
     <p class="mute" style="margin:14px 0 0;font-size:13px">Tes objectifs : plusieurs choix possibles.</p><div class="obch" style="margin-top:8px">${Object.entries(GOALS).map(([k,G])=>`<button class="${goalKeys(P).includes(k)?"on":""}" aria-pressed="${goalKeys(P).includes(k)}" onclick="toggleGoal('${k}')"><b>${G.ico} ${G.n}</b><span>${G.d}</span></button>`).join("")}</div>
     <p class="mute" style="margin:14px 0 6px;font-size:13px">Ton niveau : il règle le nombre d'exercices et de séries.</p><div class="tgl">${NIVS.map(([n,l])=>`<button class="${NIV()===n?"on":""}" aria-pressed="${NIV()===n}" onclick="setNiv(${n})">${l}</button>`).join("")}</div>
     <p class="mute" style="font-size:12.5px;margin:6px 0 0">${NIVS[NIV()-1][2]}.</p>
+    <div class="row2"><span>Écran toujours allumé<br><small class="mute">${"wakeLock" in navigator?"Le téléphone ne se met pas en veille tant qu'Éveil est ouvert":"Non pris en charge par ce téléphone : mets iOS à jour"}</small></span><button class="painbtn ${S.awake!==false?"on":""}" style="${S.awake!==false?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="setAwake(${S.awake===false})">${S.awake!==false?"Activé":"Désactivé"}</button></div>
     <div class="row2"><span>Tractions : version simple<br><small class="mute">Cache les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
     <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
       <p class="mute">Sexe, âge, objectif, nom du héros, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
@@ -3892,14 +3901,14 @@ async function lkKey(k){
     else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
 }
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
-function boot(){setTimeout(musBtn,0);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
+function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
 addEventListener("hashchange",()=>{if(unlocked())defiHash();});
 applyTotem(S.totem||"kael");document.body.classList.toggle("big",!!S.big);
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-26";
+const APP_VERSION="2026-12-04-27";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
