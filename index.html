@@ -702,6 +702,13 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .stages.land .stage img{object-position:56% 18%}
 .celebrate img.big{width:min(350px,88vw);max-width:none;aspect-ratio:1.6/1;object-fit:cover;object-position:50% 12%}.tot .celebrate img.big{aspect-ratio:2.4/1;object-position:50% 50%}
 .stages.land.tall .stage img{object-position:50% 20%}
+.dbar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:14px;background:#F2C14E;color:#0D0B10;font:700 13.5px/1.25 system-ui;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.dbar span{flex:1}.dbar button{min-height:36px;padding:0 12px;border-radius:10px;background:#0D0B10;color:#F2C14E;font-weight:800}
+.panel.dpanel{box-shadow:inset 0 0 0 1px rgba(242,193,78,.5)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dgrid button{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;padding:0;background:var(--ink3)}
+.dgrid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.dgrid span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font:700 11px/1.15 system-ui;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dlist .link{width:auto;min-height:40px;padding:0 14px;border-radius:12px;background:var(--ink3)}
+.dlink{display:block;margin:18px auto 0;width:auto;opacity:.45;font-size:13px}
 </style>
 </head>
 <body>
@@ -731,7 +738,7 @@ const ICP={
  duel:'<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M9.5 15.5l-3 3M14.5 15.5l3 3M5 17l2 2M19 17l-2 2M7 14l3 3M17 14l-3 3"/>',
  moon:'<path class="f" d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5zM17 3.5v3M15.5 5h3"/>',
  lotus:'<path class="f" d="M12 5c2.2 2.2 2.8 6.5 0 10-2.8-3.5-2.2-7.8 0-10z"/><path d="M12 5c2.2 2.2 2.8 6.5 0 10-2.8-3.5-2.2-7.8 0-10zM12 15c-3.5 0-7-1.5-8-5 3 0 5.5 1 6.6 3M12 15c3.5 0 7-1.5 8-5-3 0-5.5 1-6.6 3M5 19h14"/>',
- claw:'<path d="M6 3c3 4 3 9 0 18M11 3c3 4 3 9 0 18M16 3c3 4 3 9 0 18"/>',
+ claw:'<path class="f" d="M7 3.5l1.6.4L5.2 20.5 4 19zM12.2 3l1.6.5-3.6 18-1.3-1.6zM17.5 3.5l1.5.6-4 15.7-1.2-1.4z"/><path d="M8.6 3.9L5.2 20.5M13.8 3.5l-3.6 18M19 4.1l-4 15.7"/>',
  spark:'<path class="f" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2zM19 18l.8 2.2L22 21l-2.2.8L19 24"/>',
  user:'<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
  dumbbell:'<path class="f" d="M5 7h3v10H5zM16 7h3v10h-3z"/><path d="M5 7h3v10H5zM16 7h3v10h-3zM2 10v4M22 10v4M8 12h8"/>',
@@ -1109,13 +1116,15 @@ let TAB="semaine", SEL=(new Date().getDay()+6)%7, timerEnd=0, timerTotal=0, time
 function monday(d=new Date()){const x=new Date(d);const n=(x.getDay()+6)%7;x.setDate(x.getDate()-n);x.setHours(0,0,0,0);
   return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
 function emptyWeek(){return {start:monday(),days:Array.from({length:7},()=>({type:null,done:[],pain:false}))};}
+const APERCU=(()=>{try{return localStorage.getItem("eveil-apercu")==="1"&&!!localStorage.getItem("tractions-apercu");}catch(e){return false;}})();
+const SKEY=APERCU?"tractions-apercu":"tractions";
 function load(){
-  let s=null;try{s=JSON.parse(localStorage.getItem("tractions")||"null");}catch(e){}
+  let s=null;try{s=JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
   s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras","avb"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.equip=s.equip||{};s.inj=s.inj||{};s.daily=s.daily||{};s.titles=s.titles||[];s.bar=s.bar||20;s.trophies=s.trophies||[];s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
-function save(){try{localStorage.setItem("tractions",JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 let S=load();
 
 const cluster=(t,l)=>PALIERS[t]?PALIERS[t][Math.min(l??S.paliers[t],PALIERS[t].length-1)]:null;
@@ -1339,6 +1348,7 @@ function setTotem(id,quiet){if(!TOTEMS[id])return;const T=TOTEMS[id];S.hero=S.he
   S.titles=(S.titles||[]).map(n=>tis.includes(n)?T.ti:tgs.includes(n)?T.tg:n);
   S.totem=id;applyTotem(id);save();if(!quiet)render();}
 function totemGrid(list,cur,fn){return `<div class="tgrid">${list.map(k=>{const T=TOTEMS[k];return `<button class="tcard${cur===k?" on":""}" style="--tc:${T.a}" aria-pressed="${cur===k}" onclick="${fn}('${k}')"><span class="tim"><img src="assets/t/card-${k}.webp" alt="" loading="lazy"></span><b>${T.n}</b><small>${T.an}</small><i>${T.v}</i></button>`;}).join("")}</div>`;}
+const totOrder=sx=>sx==="f"?[...TOTK.filter(k=>TOTEMS[k].sx==="f"),...TOTK.filter(k=>TOTEMS[k].sx!=="f")]:TOTK;
 const totList=sx=>sx==="h"?TOTK.filter(k=>TOTEMS[k].sx==="h"):sx==="f"?TOTK.filter(k=>TOTEMS[k].sx==="f"):TOTK;
 const KSPRITE={back:"assets/back.jpg",front:"assets/front.jpg"};
 const KVIEW={force:"front",hyper:"back",leger:"front"};
@@ -2692,7 +2702,7 @@ function obRender(){
     `<div class="obtot">${TOTK.map(k=>`<img src="assets/t/card-${k}.webp" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 8 héros. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
       <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
-    `<h1>Ton totem</h1><p>Ton héros, son animal et ses couleurs : toute l'app prend sa teinte. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(OB.allT?TOTK:totList(OB.sexe),OB.totem,"obTot")}${OB.sexe!=="n"?`<button class="link tmore" onclick="OB.allT=!OB.allT;obRender()">${OB.allT?"Voir seulement les totems "+(OB.sexe==="f"?"femmes":"hommes"):"Voir les 8 totems"}</button>`:""}`,
+    `<h1>Ton totem</h1><p>Homme ou femme, choisis librement le héros ou l'héroïne qui te plaît. Son animal et ses couleurs teintent toute l'app. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(totOrder(OB.sexe),OB.totem,"obTot")}`,
     `<h1>Tes objectifs</h1><p>Ce que tu veux obtenir. Plusieurs choix possibles : l'app mettra en avant ce qui compte pour toi.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goals.includes(k)?"on":""}" aria-pressed="${OB.goals.includes(k)}" onclick="OB.goals=OB.goals.includes('${k}')?OB.goals.filter(x=>x!=='${k}'):[...OB.goals,'${k}'];obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
     `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis décoche ce que tu n'as pas : les exercices s'adaptent.</p><div class="tgl">${EQUIP.map(([k,l])=>`<button class="${S.equip[k]!==false?"on":""}" onclick="S.equip['${k}']=S.equip['${k}']===false;obRender()">${S.equip[k]!==false?"✓ ":""}${l}</button>`).join("")}</div>`,
@@ -3529,6 +3539,37 @@ function tutoClose(){TU=null;S.tutoSeen=true;save();const o=document.getElementB
 function tabHint(){if(!S.onboarded)return "";S.hints=S.hints||{};if(S.hints[TAB]||!TUTO.some(x=>x.tab===TAB))return "";
   return `<div class="thint"><span>👋 Première fois ici ?</span><button onclick="S.hints[TAB]=1;save();tutoOpen(TAB)">Voir en images</button><button class="x" aria-label="Masquer" onclick="S.hints[TAB]=1;save();render()">✕</button></div>`;}
 
+/* ---------- mode aperçu (réservé, avec code) : tout débloqué, sur une copie ---------- */
+const DEMO_H="b2c983c42b5bd8c19fdc50f11b721dc6ce799c128abf102e5e8f9d5c7543a572";
+function demoAsk(){let o=document.getElementById("hlp");if(o)o.remove();o=document.createElement("div");o.id="hlp";o.className="hlp";
+  o.innerHTML=`<div class="hbox" role="dialog" aria-label="Mode aperçu"><b>Mode aperçu</b><p>Tout est débloqué sur une copie : tes vraies données ne bougent pas.</p>
+   <input id="dmc" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Code" style="width:100%;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:14px;margin:0 0 12px">
+   <button class="cta" onclick="demoTry()">Entrer</button></div>`;o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);setTimeout(()=>document.getElementById("dmc").focus(),100);}
+async function demoTry(){const c=(document.getElementById("dmc")||{}).value||"";const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("eveil-apercu:"+c));
+  const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h!==DEMO_H){toast("Code incorrect.");return;}demoStart();}
+function demoState(){const D=JSON.parse(JSON.stringify(S)),day=864e5,now=Date.now(),iso=t=>new Date(t).toISOString().slice(0,10);
+  D.onboarded=true;D.ui="complet";D.tutoSeen=true;D.hints={semaine:1,progres:1,mouvements:1,comprendre:1,profil:1};D.lastExport=iso(now);D.featSeen=Object.keys(FEAT);
+  D.history=Array.from({length:26},(_,k)=>({start:monday(new Date(now-(26-k)*7*day)),reps:40+k*4,by:{force:20+k*2,hyper:14+k,leger:6+k},pain:false}));
+  D.trained=[];for(let k=1;k<=26*7;k++)if(k%7!==2&&k%7!==5&&k%7!==0)D.trained.push(iso(now-k*day));
+  D.gxp={};Object.keys(GROUPS).forEach(g=>D.gxp[g]=4200);
+  D.paliers={force:PALIERS.force.length-1,hyper:PALIERS.hyper.length-1,leger:PALIERS.leger.length-1};
+  D.badges=[];["force","hyper","leger"].forEach(t=>{for(let i=1;i<PALIERS[t].length;i++)D.badges.push({date:monday(new Date(now-(24-i*4)*7*day)),type:t,from:PALIERS[t][i-1].join("×"),to:PALIERS[t][i].join("×")});});
+  D.celebrate=[];D.trophies=Array.from({length:8},(_,k)=>({date:monday(new Date(now-(20-k*2)*7*day)),name:["Golem de pierre","Spectre du col","Ours des glaces","Hydre des marais","Chimère","Titan d'airain","Wyverne","Roi-Liche"][k],rare:k>=6}));
+  D.titles=TITLES.map(t=>t[0]);D.formsGot=FORMS.map(f=>f.k);D.saga={ch:SAGA.length-1,lost:0,era:2,b:SAGA.map((_,k)=>"Boss "+(k+1))};
+  D.log=D.log||{};ALLEX.forEach(e=>{if(e.bw||e.lv)return;const w0=e.w||10,inc=e.inc||2.5;D.log[e.id]=Array.from({length:8},(_,k)=>({date:iso(now-(56-k*7)*day),w:w0+k*inc,sets:Array(e.s||3).fill((e.r||[8])[0]+(k%3))}));D.w[e.id]=w0+8*inc;});
+  D.rank=RANKS.length-1;D.lastLvl=99;return D;}
+function demoStart(){try{localStorage.setItem("tractions-apercu",JSON.stringify(demoState()));localStorage.setItem("eveil-apercu","1");}catch(e){toast("Impossible d'ouvrir l'aperçu.");return;}location.reload();}
+function demoStop(){try{localStorage.removeItem("eveil-apercu");localStorage.removeItem("tractions-apercu");}catch(e){}location.reload();}
+function demoBar(){return APERCU?`<div class="dbar"><span>Mode aperçu · tes vraies données sont à l'abri</span><button onclick="demoStop()">Quitter</button></div>`:"";}
+function demoPanel(){if(!APERCU)return "";const T=TOT(),at=["force","hyper","leger","dos"],q=x=>String(x).replace(/'/g,"\\'");
+  return `<section class="panel dpanel"><h2>Galerie des célébrations</h2><p class="mute" style="font-size:13.5px;margin:0 0 10px">Rejoue chaque moment fort avec ${T.n}. Change de totem juste en dessous pour voir les autres.</p>
+   <div class="dgrid">${RANKS.map((r,i)=>`<button onclick="burst('Stade ${i+1} : ${q(r[1])}','Ton aura monte d\\'un cran.','force',IMG['aura${i+1}'])"><img src="${IMG["aura"+(i+1)]}" alt=""><span>${r[1]}</span></button>`).join("")}
+   ${at.map(k=>`<button onclick="burst(ATTACK['${k}'][1],'Palier franchi','${k}',IMG[ATTACK['${k}'][0]])"><img src="${IMG[ATTACK[k][0]]}" alt=""><span>${ATTACK[k][1]}</span></button>`).join("")}</div>
+   <div class="dlist"><button class="link" onclick="manga('NIVEAU 12',HN()+' s\\'éveille encore')">Niveau</button><button class="link" onclick="manga('NOUVEAU TITRE','${q(TITLES[TITLES.length-1][0])}')">Titre</button>
+   <button class="link" onclick="manga('NOUVELLE FORME',HN()+' · Forme céleste')">Forme</button><button class="link" onclick="showSummaryDemo()">Résumé de séance</button><button class="link" onclick="tutoOpen()">Guide</button><button class="link" onclick="go('semaine');setTimeout(()=>{SEL=tIdx();openFocus();},300)">Mode séance</button></div>
+   <button class="cta alt" style="margin-top:12px" onclick="demoStop()">Quitter l'aperçu</button></section>`;}
+function showSummaryDemo(){const i=tIdx(),d=S.week.days[i];d.type=d.type&&d.type!=="repos"?d.type:"force";d.done=d.done||[];d.ex=d.ex||{};const c=cluster(d.type);if(c)d.done=Array(c[0]).fill(true);focusItems(d).forEach(x=>{if(x.e)d.ex[x.e.id]=Array(x.e.s).fill(x.e.r[0]);});d.rec={tl:1};save();showSummary(i);}
+
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
   let h=todayCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
@@ -3587,6 +3628,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
       <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
+    +demoPanel()
     +fold("ptotem",ic("claw"),"Ton totem",`${TOT().n} · ${TOT().an.toLowerCase()}`,`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`)
     +`<button class="cta tutob" onclick="tutoOpen()">${ic("scroll","il")} Guide illustré de l'appli</button>`
     +(featOn("formes")?fold("pformes",ic("spark"),"Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
@@ -3596,7 +3638,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
     +fold("paff",ic("eye"),"Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
     +fold("prem",ic("bell"),"Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
     +fold("pdata",ic("shield"),"Mes données","Sauvegarde et restauration",dataPanel())
-    +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel();}
+    +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel()+(APERCU?"":`<button class="link dlink" onclick="demoAsk()">Mode aperçu</button>`);}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
   const next=RANKS[ri+1];
@@ -3670,7 +3712,7 @@ function render(){
   setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
   const vin=render.lastTab!==TAB;render.lastTab=TAB;
-  document.getElementById("app").innerHTML=`<div class="view${vin?" vin":""}">${tabHint()}${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();formsCheck();featCheck();
+  document.getElementById("app").innerHTML=`${demoBar()}<div class="view${vin?" vin":""}">${tabHint()}${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();formsCheck();featCheck();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"],["profil","Profil"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
@@ -3717,7 +3759,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-13";
+const APP_VERSION="2026-12-04-14";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
