@@ -612,6 +612,19 @@ html,body{touch-action:manipulation}
 #filmcv{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#000}.filmv{width:100%;max-height:64vh;border-radius:16px;background:#000}
 .fprog{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.fprog i{display:block;height:100%;width:0;background:var(--a)}
 .storybtn.alt{background:var(--ink3,#232029);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(var(--ar),.5);margin-top:-4px}
+.fold{margin:0 0 10px;border-radius:18px;background:var(--ink2,#17141B);box-shadow:inset 0 0 0 1px var(--line)}
+.fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;min-height:58px}
+.fold>summary::-webkit-details-marker{display:none}
+.fico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(var(--ar),.14);flex:none}
+.ftx{flex:1;min-width:0;display:flex;flex-direction:column}.ftx b{font-size:15.5px}.ftx small{color:var(--steel);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchev{font-size:22px;color:var(--steel);transition:transform .2s;flex:none}.fold[open]>summary .fchev{transform:rotate(90deg)}
+.fold[open]>summary{border-bottom:1px solid var(--line)}
+.fold>.fbody{padding:4px 12px 12px}
+.fold>.fbody>section.panel,.fold>.fbody>section.sys{margin:0;background:none;box-shadow:none;border:0;padding:8px 2px 0}
+.fold>.fbody>section.panel::before,.fold>.fbody>section.sys::before{display:none}
+.fold>.fbody>section>h2:first-child,.fold>.fbody>section.sys>.sys-h{display:none}
+.fold>.fbody>section.meteo>.mhead h2{display:block}
+.folds{margin-top:14px}
 </style>
 </head>
 <body>
@@ -2994,10 +3007,10 @@ const METEO_TXT={vert:["☀️","Jour vert","Tout est au vert : séance normale,
   orange:["⛅","Jour orange","Garde 2 à 3 reps en réserve et fais une série de moins par exercice si ça tire. Repos rallongé de 30 s."],
   rouge:["🌧️","Jour rouge","Priorité à la récupération : séance légère ou mobilité. Si tu t'entraînes quand même, reste loin de l'échec. Repos rallongé de 45 s."]};
 function meteoSet(k,v){MDRAFT[k]=v;render();}
-function meteoSave(){if(METEO_Q.some(([k])=>!MDRAFT[k]))return;S.meteo=Object.assign({date:todayISO()},MDRAFT);MDRAFT={};S.meteoLog=(S.meteoLog||[]).filter(x=>x.date!==S.meteo.date);S.meteoLog.push(S.meteo);if(S.meteoLog.length>120)S.meteoLog.shift();save();render();}
+function meteoSave(){if(METEO_Q.some(([k])=>!MDRAFT[k]))return;S.meteo=Object.assign({date:todayISO()},MDRAFT);MDRAFT={};S.fold=S.fold||{};S.fold.meteo=false;S.meteoLog=(S.meteoLog||[]).filter(x=>x.date!==S.meteo.date);S.meteoLog.push(S.meteo);if(S.meteoLog.length>120)S.meteoLog.shift();save();render();}
 function meteoEdit(){const m=meteoToday();if(m)MDRAFT={s:m.s,c:m.c,e:m.e};S.meteo=null;save();render();}
 function meteoPanel(){const m=meteoToday();
-  if(!m)return `<section class="panel meteo"><h2>Météo du corps</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">3 questions, 5 secondes : l'appli adapte ta journée.</p>
+  if(!m)return `<section class="panel meteo"><h2>Météo du corps</h2>
     ${METEO_Q.map(([k,l,o])=>`<div class="mq"><span>${l}</span><div>${o.map((t,i)=>`<button class="${MDRAFT[k]===i+1?"on":""}" aria-pressed="${MDRAFT[k]===i+1}" onclick="meteoSet('${k}',${i+1})">${t}</button>`).join("")}</div></div>`).join("")}
     <button class="cta" style="margin-top:10px" ${METEO_Q.every(([k])=>MDRAFT[k])?"":"disabled"} onclick="meteoSave()">Voir ma météo</button></section>`;
   const c=meteoColor(m),[ico,t,txt]=METEO_TXT[c],d=S.week.days[SEL];
@@ -3289,11 +3302,18 @@ async function filmShare(){if(!FILM||!FILM.blob)return;const f=new File([FILM.bl
   toast("Partage impossible ici : utilise « Enregistrer ».");}
 function filmClose(){if(FILM){FILM.run=false;if(FILM.url)setTimeout(()=>URL.revokeObjectURL(FILM.url),1000);}FILM=null;const o=document.getElementById("film");if(o)o.remove();}
 
+/* ---------- volets repliables : la page reste courte, on ouvre ce qu'on veut ---------- */
+function fold(k,ico,title,sub,html,def){S.fold=S.fold||{};const open=S.fold[k]!=null?S.fold[k]:!!def;
+  return `<details class="fold" data-k="${k}" ${open?"open":""} ontoggle="foldT(this)"><summary><span class="fico">${ico}</span><span class="ftx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><span class="fchev">›</span></summary><div class="fbody">${html}</div></details>`;}
+function foldT(el){S.fold=S.fold||{};const k=el.dataset.k;if(S.fold[k]===el.open)return;S.fold[k]=el.open;save();}
+function statusSub(){const xp=totXP(),L=lvl(xp),[a,b]=lvlRange(L),st=weekStreak(),hp=bossHP(),left=Math.max(0,hp-bossDone());
+  return `Niv. ${L} · ${Math.round((xp-a)/(b-a)*100)} % · ${left?`${bossName()} : ${Math.round(left/hp*100)} % PV`:"boss vaincu ✓"}${st?` · 🔥 ${st}`:""}`;}
+function meteoSub(){const m=meteoToday();if(!m)return "5 secondes pour adapter ta journée";const c=meteoColor(m);return METEO_TXT[c][0]+" "+METEO_TXT[c][1];}
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
-  let h=homeCard();
+  let h=fold("statut","🗡️","Fenêtre de statut",statusSub(),homeCard());
   h+=coach();
-  h+=meteoPanel();
+  h+=fold("meteo",meteoToday()?METEO_TXT[meteoColor(meteoToday())][0]:"☀️","Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
   if(photoDue())h+=`<button class="note" style="display:block;width:100%;text-align:left;color:inherit" onclick="PG='corps';go('progres');setTimeout(()=>{const p=document.getElementById('photos');if(p)p.scrollIntoView({behavior:'smooth'});},80)">📷 ${S.photos.length?"C'est le jour de ta photo de progression.":"Prends ta photo de départ pour suivre tes résultats."} <b style="color:var(--al)">Y aller →</b></button>`;
   h+=`<div class="days">${S.week.days.map((x,i)=>`<button class="day ${i===SEL?"sel":""} ${i===todayIdx?"today":""}" onclick="selDay(${i})" aria-label="${JOURS[i]}">${dayRing(x)}<span>${JOURS[i]}</span>${!x.type&&S.plan[i]&&S.plan[i]!=="repos"?`<i class="pdot" style="background:${COLORS[S.plan[i]]}"></i>`:""}</button>`).join("")}</div>`;
@@ -3315,7 +3335,11 @@ function viewSemaine(){
     h+=planIdle(d);
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
-  h+=sagaPanel()+defiPanel()+recoveryPanel()+routinesPanel();
+  const g=S.saga||{ch:0};
+  h+=`<div class="folds">`+fold("saga","📜","Saga",`Chapitre ${g.ch+1}/${SAGA.length} · ${SAGA[g.ch][0]}${S.week.boss?" · boss vaincu ✓":""}`,sagaPanel())
+    +fold("defis","⚔️","Défis",(S.duels||[]).length?`${(S.duels||[]).length} défi${(S.duels||[]).length>1?"s":""} · lance-en un`:"Défie un ami par lien",defiPanel())
+    +fold("recup","🌙","Récupération du jour","Sommeil, protéines, hydratation",recoveryPanel())
+    +fold("routines","🧘","Corps profond","Respiration, périnée, gainage, étirements",routinesPanel())+`</div>`;
   return h;
 }
 
@@ -3343,8 +3367,12 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
       <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
-    +`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:-4px 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`+formsPanel()
-    +profilePanel()+modePanel()+equipPanel()+dataPanel()
+    +fold("ptotem","🐺","Ton totem",`${TOT().n} · ${TOT().an.toLowerCase()}`,`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`)
+    +fold("pformes","✨","Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel())
+    +fold("pprofil","👤","Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
+    +fold("pmode","🏋️","Poids ou élastiques",S.mode==="elastiques"?"Mode élastiques":"Mode poids",modePanel())
+    +fold("pequip","🧰","Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
+    +fold("pdata","💾","Mes données","Sauvegarde et restauration",dataPanel())
     +`<button class="painbtn" style="width:100%;padding:12px;margin-bottom:14px" onclick="relock()">🔒 Verrouiller l'app sur cet appareil</button>`+fbPanel();}
 function viewProgres0(){
   const all=[...S.history.map(x=>x.reps),total()],life=lifetime(),ri=rankOf(life);
@@ -3465,7 +3493,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-03";
+const APP_VERSION="2026-12-04-05";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
