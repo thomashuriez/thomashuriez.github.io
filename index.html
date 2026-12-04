@@ -741,6 +741,10 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .xsrow span{flex:1;display:flex;flex-direction:column;gap:2px}.xsrow b{font-size:15px;color:var(--bone)}.xsrow small{font-size:12.5px;color:var(--steel,#8E8796)}
 .xsrow i{font-style:normal;font-weight:800;font-size:18px;color:var(--a);width:28px;text-align:center}
 .xskeep{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--bone)}.xskeep input{width:20px;height:20px;accent-color:var(--a)}
+.fhd{display:flex;gap:12px;align-items:flex-start}.fhl{flex:1;min-width:0}
+.fmini{position:relative;flex:none;padding:0;background:none;border-radius:16px;margin-top:2px}.fmini .kdemo{width:104px;height:128px}
+.fmini.fmap{width:96px;height:118px;border-radius:16px;background:var(--ink2);overflow:hidden}.fmini.fmap svg{width:100%;height:100%}
+.fzoom{position:absolute;top:5px;left:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(13,11,16,.75);color:var(--bone)}
 </style>
 </head>
 <body>
@@ -1748,6 +1752,10 @@ function moveSheet(){if(!FOC)return;const d=S.week.days[SEL],cur=focusItems(d)[F
   o.onclick=e=>{if(e.target===o)moveClose();};document.body.appendChild(o);
   const g=o.querySelector(".kdemo");if(g&&!reduce){MVS.g=g;const step=ts=>{if(!MVS||!MVS.g||!MVS.g.isConnected)return;const t=ts/1000;if(MVS.demo)drawDemo(MVS.g,MVS.demo,t);else if(MVS.pull)drawPull(MVS.g,MVS.pull,t);MVS.raf=requestAnimationFrame(step);};MVS.raf=requestAnimationFrame(step);}
   else if(g){if(MVS.demo)drawDemo(g,MVS.demo,null);else if(MVS.pull)drawPull(g,MVS.pull,null);}}
+/* mini-animation du mouvement directement sur l'écran de l'exercice */
+function fMini(kind,k,col){const box=kind==="pull"?pullBox("fmini_fig",k):demoBox(k,col,"fmini");return `<button class="fmini" id="fmini" data-${kind}="${k}" onclick="moveSheet()" aria-label="Voir le mouvement en grand">${box}<span class="fzoom">⤢</span></button>`;}
+(function fminiLoop(ts){const w=document.getElementById("fmini");if(w&&FOC){const g=w.querySelector(".kdemo"),t=reduce?null:(ts||0)/1000;
+  if(g&&(t!=null||!w.dataset.drawn)){try{if(w.dataset.demo)drawDemo(g,w.dataset.demo,t);else if(w.dataset.pull)drawPull(g,w.dataset.pull,t);w.dataset.drawn=1;}catch(e){}}}requestAnimationFrame(fminiLoop);})();
 function moveClose(){if(MVS&&MVS.raf)cancelAnimationFrame(MVS.raf);MVS=null;const o=document.getElementById("mvsheet");if(o)o.remove();}
 function pullBox(id,type){
   return `<div class="kdemo big" id="${id}" style="--kc:${COLORS[type]}"><svg class="exs" viewBox="0 0 120 150" role="img" aria-label="Démonstration : traction ${LABELS[type]}"></svg><div class="kf frame"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
@@ -2508,14 +2516,14 @@ function renderFocus(){
   const it=focusItems(d);if(FOC.i>=it.length)FOC.i=it.length-1;const cur=it[FOC.i],col=COLORS[d.type]||"#E0263A";
   let body="";
   if(cur.k==="cluster"){const c=cluster(d.type);
-    body=`<div class="fsub">Tractions en séries courtes ${hq("courtes")}</div><h1>${LABELS[d.type]} · ${c[0]} × ${c[1]}</h1>
+    body=`<div class="fhd"><div class="fhl"><div class="fsub">Tractions en séries courtes ${hq("courtes")}</div><h1>${LABELS[d.type]} · ${c[0]} × ${c[1]}</h1></div>${fMini("pull",d.type,COLORS[d.type])}</div>
       <div class="fsets">${Array.from({length:c[0]},(_,k)=>`<button class="${d.done[k]?"ok":""}" style="${d.done[k]?`background:${col};box-shadow:0 0 20px ${col}88`:""}" onclick="tapSet(${k})">${d.done[k]?"✓":k+1}</button>`).join("")}</div>
       <p class="mute">${c[1]} reps par série · repos ${REST_S[d.type]} s</p><button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><div class="extempo">${tempoBar(d.type)}</div>`;
   }else if(cur.k==="mcg"){const m=d.mcg||[];
     body=`<div class="fsub">Fin de séance</div><h1>McGill Big 3</h1><p class="mute">Gainage pour protéger le bas du dos, sans le charger.</p>
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
-    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1><div class="frow">${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}<button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><button class="mvbtn alt" onclick="exSwap('${e.id}')">⇄ Changer</button></div>
+    body=`<div class="fhd"><div class="fhl"><div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1></div>${e.demo&&DEMO[e.demo]?fMini("demo",e.demo,gc):e.mus?`<button class="fmini fmap" onclick="moveSheet()" aria-label="Voir le mouvement">${bodyMap(e.mus,gc)}</button>`:""}</div><div class="frow">${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}<button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><button class="mvbtn alt" onclick="exSwap('${e.id}')">⇄ Changer</button></div>
       <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}</div>${uniNote(e)}${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
@@ -3908,7 +3916,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-27";
+const APP_VERSION="2026-12-04-28";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
