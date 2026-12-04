@@ -735,6 +735,12 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .eqc.on{opacity:1;color:var(--bone);background:rgba(var(--ar),.14);box-shadow:inset 0 0 0 1.5px rgba(var(--ar),.7)}.eqc.on .ic{color:var(--al)}
 .eqc i{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;color:var(--a)}
 .eqc:not(.on) span{text-decoration:line-through}
+.mvbtn.alt{background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#exsheet{z-index:2100}.xsg button.on{background:var(--a);color:#0D0B10;box-shadow:0 4px 14px rgba(var(--ar),.4)}.xsg{margin:0 0 10px;flex-wrap:wrap}.xslist{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+.xsrow{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--ink3);min-height:54px}
+.xsrow span{flex:1;display:flex;flex-direction:column;gap:2px}.xsrow b{font-size:15px;color:var(--bone)}.xsrow small{font-size:12.5px;color:var(--steel,#8E8796)}
+.xsrow i{font-style:normal;font-weight:800;font-size:18px;color:var(--a);width:28px;text-align:center}
+.xskeep{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--bone)}.xskeep input{width:20px;height:20px;accent-color:var(--a)}
 </style>
 </head>
 <body>
@@ -960,6 +966,8 @@ const GX={
     cues:["Avant-bras posés sur le banc, paumes vers le haut","Laisse rouler l'haltère jusqu'au bout des doigts","Remonte en fléchissant le poignet"],note:"Les fléchisseurs : la force qui ferme la main."},
   wce:{id:"g_wce",n:"Extension poignets haltères, lente",s:3,r:[12,15],w:4,inc:1,unit:"kg / main",mus:["forearms"],tempo:[[1,0,1],[1,1,1],[4,1,0]],tlab:["Montée","Haut","Descente 4 s"],
     cues:["Avant-bras sur le banc, paumes vers le bas","Monte le dos de la main vers toi","Descends en 4 s : c'est la partie qui renforce le tendon"],note:"Équilibre les fléchisseurs et protège l'extérieur du coude. Charge légère."},
+  wroll:{id:"g_wroll",g:"avb",ph:1,n:"Rouleau à poignets (wrist roller)",s:3,r:[2,3],ru:"montées",w:5,inc:1.25,unit:"kg (disque)",mus:["forearms"],
+    cues:["Bras tendus devant toi, à hauteur d'épaules","Enroule la corde en tournant les poignets jusqu'à ce que le poids touche le bâton","Déroule lentement pour le redescendre, sans le lâcher"],note:"Un bâton, une corde et un disque suffisent. Une montée + une descente = 1 rep. Monte et descends en contrôle."},
   wrot:{id:"g_wrot",n:"Rotations de poignet à l'haltère",s:3,r:[10,12],ru:"reps / côté",w:5,inc:1,unit:"kg",mus:["forearms"],
     cues:["Haltère tenu par une extrémité, comme un marteau","Tourne lentement paume en haut, puis paume en bas","Coude collé au corps, à 90°"],note:"Pronation et supination : stabilité du coude et du poignet."},
   thang:{id:"g_thang",n:"Suspension serviette",s:3,r:[20,40],rs:5,ru:"s",w:0,inc:0,bw:true,mus:["forearms","lats"],
@@ -2451,12 +2459,37 @@ function flameCal(){
 /* ---------- onglets de Progrès ---------- */
 function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
 /* ---------- mode séance plein écran ---------- */
+/* ---------- changer / ajouter un exercice ---------- */
+function sessList(d){const t=d.type;const base=resolveList([...(dosEx(t)||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)]);
+  const sw=Object.assign({},(S.swaps||{})[t]||{},d.swap||{}),out=[],seen=new Set();
+  base.forEach(e=>{const to=sw[e.id];if(to==="__none")return;const x=to?exById(to)||e:e;if(!seen.has(x.id)){seen.add(x.id);out.push(x);}});
+  [...((S.adds||{})[t]||[]),...(d.add||[])].forEach(id=>{const to=sw[id];if(to==="__none")return;const x=exById(to||id);if(x&&!seen.has(x.id)){seen.add(x.id);out.push(x);}});return out;}
 function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"cluster"});
-  const l=[...(dosEx(d.type)||(GT[d.type]?grpList(d.type):[])),...p2List(d.type),...avbFinisher(d.type)];l.forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
+  sessList(d).forEach(e=>it.push({k:"ex",e}));it.push({k:"mcg"});return it;}
+const EXG={dos:"Dos",pecs:"Pectoraux",jambes:"Jambes",epaules:"Épaules",bras:"Bras",avb:"Avant-bras"};
+function exGrp(x){if(x.g)return x.g;if(EXOS.force.includes(x)||EXOS.hyper.includes(x)||Object.values(GXB).includes(x))return "dos";return null;}
+function exPool(g,d){const used=new Set(sessList(d).map(e=>e.id)),names=new Set();
+  const el=x=>/élastique/i.test(x.n)&&S.mode!=="elastiques"?1:0;return ALLEX.filter(x=>{if(x.p2||x.p3||exGrp(x)!==g||used.has(x.id)||names.has(x.n)||exBlock(x))return false;names.add(x.n);return true;}).sort((a,b)=>el(a)-el(b));}
+let XS=null;
+function exSwap(id){if(!FOC)return;const d=S.week.days[SEL],from=id?exById(id):null;XS={from:id||null,g:from?exGrp(from)||"dos":(GT[d.type]?GT[d.type].g[0]:"dos"),keep:false};exSheet();}
+function exSheet(){const d=S.week.days[SEL],from=XS.from?exById(XS.from):null,pool=exPool(XS.g,d);
+  let o=document.getElementById("exsheet");if(!o){o=document.createElement("div");o.id="exsheet";o.className="hlp";o.onclick=e=>{if(e.target===o)exSheetClose();};document.body.appendChild(o);}
+  o.innerHTML=`<div class="hbox mvbox" role="dialog"><div class="mvhead"><b>${from?"Remplacer « "+esc(from.n)+" »":"Ajouter un exercice"}</b><button class="musx" onclick="exSheetClose()" aria-label="Fermer">✕</button></div>
+    <div class="gchips xsg">${Object.entries(EXG).map(([k,l])=>`<button class="${XS.g===k?"on":""}" onclick="XS.g='${k}';exSheet()">${l}</button>`).join("")}</div>
+    <div class="xslist">${pool.length?pool.map(x=>`<button class="xsrow" onclick="exPick('${x.id}')"><span><b>${esc(x.n)}</b><small>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+"-"+x.r[1]} ${x.ru||"reps"}${uniRx(x)}</small></span><i>${from?"⇄":"+"}</i></button>`).join(""):`<p class="mute">Aucun autre exercice de ce groupe n'est faisable avec ton matériel.</p>`}</div>
+    <label class="xskeep"><input type="checkbox" ${XS.keep?"checked":""} onchange="XS.keep=this.checked"> Garder ce changement pour les prochaines séances ${esc(sessTitle(d.type))}</label>
+    ${from?`<button class="link" style="margin-top:8px;color:#E8344A" onclick="exPick('__none')">Retirer cet exercice de la séance</button>`:""}</div>`;}
+function exSheetClose(){XS=null;const o=document.getElementById("exsheet");if(o)o.remove();}
+function exPick(to){const d=S.week.days[SEL],t=d.type,from=XS.from,keep=XS.keep;
+  if(from){if(keep){S.swaps=S.swaps||{};S.swaps[t]=S.swaps[t]||{};S.swaps[t][from]=to;}else{d.swap=d.swap||{};d.swap[from]=to;}}
+  else{if(keep){S.adds=S.adds||{};(S.adds[t]=S.adds[t]||[]).push(to);}else (d.add=d.add||[]).push(to);}
+  save();exSheetClose();const it=focusItems(d),j=it.findIndex(x=>x.e&&x.e.id===to);if(j>=0)FOC.i=j;else if(FOC.i>=it.length)FOC.i=it.length-1;renderFocus();runSave();
+  const x=exById(to);toast(to==="__none"?"Exercice retiré de la séance":(from?"Exercice remplacé : ":"Exercice ajouté : ")+(x?x.n:"")+(keep?" (gardé pour la suite)":""));}
+function exResetAll(){if(!confirm("Revenir aux exercices prévus par l'app pour toutes les séances ?"))return;delete S.swaps;delete S.adds;S.week.days.forEach(d=>{delete d.swap;delete d.add;});save();render();toast("Exercices d'origine rétablis");}
 function itemDone(d,it){if(it.k==="cluster"){const c=cluster(d.type);return doneCount(d)>=c[0];}if(it.k==="mcg")return (d.mcg||[]).filter(Boolean).length===3;
   const a=(d.ex||{})[it.e.id];return !!a&&a.slice(0,it.e.s).filter(x=>x!=null).length===it.e.s;}
 function openFocus(){const d=S.week.days[SEL];if(!d.type||d.type==="repos")return;const it=focusItems(d);let i=it.findIndex(x=>!itemDone(d,x));FOC={i:i<0?0:i,fresh:true};document.body.classList.add("focusing");renderFocus();FOC.fresh=false;runSave();}
-function closeFocus(){moveClose();FOC=null;FOCPEND=false;setTimeout(()=>{runSave();if(UPD_WAIT)checkUpdate();},0);if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
+function closeFocus(){exSheetClose();moveClose();FOC=null;FOCPEND=false;setTimeout(()=>{runSave();if(UPD_WAIT)checkUpdate();},0);if(VOX)voxToggle(false);stopTTS();document.getElementById("focus").innerHTML="";document.body.classList.remove("focusing");render();}
 function focusGo(n){const it=focusItems(S.week.days[SEL]);if(n>=it.length){const si=SEL;closeFocus();showSummary(si);return;}FOC.i=Math.max(0,n);renderFocus();runSave();}
 let TOUCH=0,FOCPEND=false;
 document.addEventListener("touchstart",()=>{TOUCH=Date.now();},{passive:true,capture:true});
@@ -2474,14 +2507,14 @@ function renderFocus(){
     body=`<div class="fsub">Fin de séance</div><h1>McGill Big 3</h1><p class="mute">Gainage pour protéger le bas du dos, sans le charger.</p>
       <div class="fmcg">${MCGILL.map((x,i)=>`<button class="${m[i]?"on":""}" onclick="toggleMcg(${i})">${m[i]?"✓ ":""}${x}</button>`).join("")}</div>`;
   }else{const e=cur.e,a=(d.ex||{})[e.id]||[],gc=e.g?GROUPS[e.g].col:col;
-    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1><div class="frow">${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}<button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button></div>
+    body=`<div class="fsub" style="color:${gc}">${sessTitle(d.type)}</div><h1>${e.n}</h1><div class="frow">${(TTSRC["F"+e.id]=()=>e.n+". "+(e.cues||[]).join(". ")+". "+(e.note||""),ttsBtn("F"+e.id,"Consignes"))}<button class="mvbtn" onclick="moveSheet()">▶ Voir le mouvement</button><button class="mvbtn alt" onclick="exSwap('${e.id}')">⇄ Changer</button></div>
       <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}</div>${uniNote(e)}${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
       ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
   el.innerHTML=`<div class="focus${FOC.fresh?" fin":""}" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
     <div class="fdots">${it.map((x,i)=>`<i class="${itemDone(d,x)?"ok":""} ${i===FOC.i?"cur":""}" onclick="focusGo(${i})"></i>`).join("")}</div><span>${FOC.i+1}/${it.length}</span>${musMini()}</div>
-    <div class="ftools"><button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
+    <div class="ftools"><button onclick="exSwap()">＋ Exercice</button><button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
     <div class="fbody">${isPullItem(cur)?`<button class="fcam" onclick="camOpen()">📷 Compter mes tractions à la caméra</button>`:""}${body}</div>
     <div class="fbot"><button class="painbtn" ${FOC.i===0?"disabled":""} onclick="focusGo(${FOC.i-1})">◀ Précédent</button><button class="cta" style="margin:0" onclick="focusGo(${FOC.i+1})">${FOC.i===it.length-1?"Terminer ✓":"Suivant ▶"}</button></div></div>`;
 }
@@ -2532,7 +2565,7 @@ let BOSS_LAST=null;
 function weekIdx(){return Math.floor(new Date(S.week.start+"T12:00:00").getTime()/(7*864e5));}
 function bossName(){if(isLegend())return "Le Seigneur de l'Abîme";return BOSSES[((weekIdx()%BOSSES.length)+BOSSES.length)%BOSSES.length];}
 function plannedSets(t){if(!t||t==="repos")return 0;const c=cluster(t);let n=c&&hasBar()?c[0]:0;
-  [...(dosEx(t)||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)].forEach(e=>n+=e.s);return n;}
+  sessList({type:t}).forEach(e=>n+=e.s);return n;}
 function bossHP(){let tot=0;S.week.days.forEach((d,i)=>{tot+=plannedSets(d.type||S.plan[i]);});return Math.max(30,Math.round(tot*(isLegend()?1.4:1)));}
 function bossDone(){const w=weekSets();return Object.values(w).reduce((a,b)=>a+b,0);}
 function bossSVG(dead){
@@ -2703,7 +2736,7 @@ function equipCount(){return ALLEX.filter(e=>!e.p2&&!e.p3&&!exBlock(e)).length;}
 function obEquip(k){S.equip[k]=S.equip[k]===false;obRender();}
 function equipPanel(){
   return `<section class="panel"><h2>Mon matériel</h2><p class="mute" style="margin:2px 0 10px;font-size:13px">Touche ce que tu n'as pas pour l'éteindre : l'app ne te proposera plus les exercices qui en ont besoin et les remplace par des alternatives.</p>
-    ${equipGrid("setEquip")}<p class="mute" style="font-size:12.5px;margin:8px 0 0">${equipCount()} exercices possibles avec ton matériel.</p>
+    ${equipGrid("setEquip")}<p class="mute" style="font-size:12.5px;margin:8px 0 0">${equipCount()} exercices possibles avec ton matériel.</p>${(S.swaps&&Object.keys(S.swaps).length)||(S.adds&&Object.keys(S.adds).length)?`<button class="link" style="margin-top:8px" onclick="exResetAll()">↺ Revenir aux exercices prévus (annule tes changements gardés)</button>`:""}
     <div class="row2"><span>Poids de ta barre</span><div class="stepper"><button onclick="S.bar=Math.max(5,(S.bar||20)-2.5);save();render()">−</button><div class="w">${fmtW(S.bar||20)}<small>kg</small></div><button onclick="S.bar=(S.bar||20)+2.5;save();render()">+</button></div></div></section>
     <section class="panel"><h2>Mode blessure</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Une zone qui tire ? Active-la : les exercices qui la chargent sont remplacés par des versions qui l'épargnent, jusqu'à ce que tu la désactives. Si la douleur dure, consulte un professionnel.</p>
     <div class="tgl">${ZONES.map(([z,l])=>`<button class="${S.inj[z]?"on hurt":""}" onclick="setInj('${z}')">${S.inj[z]?"⚠ ":""}${l}</button>`).join("")}</div></section>`;
@@ -3185,7 +3218,7 @@ function closeBurst(){musicSwell(false);document.getElementById("overlay").inner
    ========================================================= */
 
 function exSection(d){
-  const list0=dosEx(d.type)||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const p2l=p2List(d.type),fin=avbFinisher(d.type),list=resolveList([...list0,...p2l,...fin]);
+  const list0=dosEx(d.type)||(GT[d.type]?grpList(d.type):null);if(!list0)return "";const list=sessList(d);
   const col=COLORS[d.type],onInk="#0D0B10";
   const doneEx=list.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length;
   let h=`<div class="exhead"><h2>${sessTitle(d.type)}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
@@ -3866,7 +3899,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-24";
+const APP_VERSION="2026-12-04-25";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
