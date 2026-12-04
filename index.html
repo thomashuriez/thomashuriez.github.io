@@ -545,10 +545,10 @@ html,body{touch-action:manipulation}
 .tmore{display:block;margin:12px auto 0;font-size:14px}
 .obtot{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-radius:18px;overflow:hidden;margin-bottom:6px;box-shadow:0 0 30px rgba(var(--ar),.3)}
 .obtot img{width:100%;aspect-ratio:.5;object-fit:cover;display:block}
-.tot .stage:not(.locked) img.sg0{filter:saturate(.45) brightness(.7)}
-.tot .stage:not(.locked) img.sg1{filter:saturate(.7) brightness(.85)}
-.tot .stage:not(.locked) img.sg3{filter:saturate(1.25) contrast(1.05)}
-.tot .stage:not(.locked) img.sg4{filter:saturate(1.45) brightness(1.08) contrast(1.08)}
+.stages:not(.land) .stage:not(.locked) img.sg0{filter:saturate(.45) brightness(.7)}
+.stages:not(.land) .stage:not(.locked) img.sg1{filter:saturate(.7) brightness(.85)}
+.stages:not(.land) .stage:not(.locked) img.sg3{filter:saturate(1.25) contrast(1.05)}
+.stages:not(.land) .stage:not(.locked) img.sg4{filter:saturate(1.45) brightness(1.08) contrast(1.08)}
 #rotate{display:none}
 @media (orientation:landscape) and (max-height:560px){
   #rotate{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0D0B10;color:#F1EBDD;text-align:center;padding:20px}
@@ -695,6 +695,11 @@ button:active:not(:disabled),.fold>summary:active,label.painbtn:active{transform
 .sic{display:grid;place-items:center;margin:14px auto 0;width:96px;height:96px;border-radius:50%;color:#F2C14E;background:radial-gradient(circle,rgba(242,193,78,.25),transparent 70%)}.sic .ic{width:64px;height:64px;stroke-width:1.4}
 .rcard .ic,.obch .ic,.goalc .ic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
 .rtb .fsub .ic,.exhead h2 .ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em}
+.auraban{position:relative;margin:12px 0 0;border-radius:16px;overflow:hidden;aspect-ratio:2/1;box-shadow:0 0 0 1px rgba(var(--ar),.5),0 10px 30px rgba(var(--ar),.25)}
+.auraban img{width:100%;height:100%;object-fit:cover;animation:auraPulse 5s ease-in-out infinite}
+.auraban span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font:700 14px/1.2 system-ui;color:var(--bone);background:linear-gradient(transparent,rgba(0,0,0,.8))}
+@keyframes auraPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.12) saturate(1.1)}}
+.stages.land .stage img{object-position:56% 18%}
 </style>
 </head>
 <body>
@@ -1567,7 +1572,7 @@ const DEMO={
       return s;
     }}
 };
-["darius","ryu","voran","elya","soren","mira","lyra"].forEach(t=>{const T=TOTEMS[t];T.alt=Object.assign({},T.alt);["serieux","determine","confiant","colere","souffrance"].forEach(e=>T.alt[e]=`assets/t/x/${t}-${e}.webp`);});
+["darius","ryu","voran","elya","soren","mira","lyra"].forEach(t=>{const T=TOTEMS[t];T.alt=Object.assign({},T.alt);["serieux","determine","confiant","colere","souffrance"].forEach(e=>T.alt[e]=`assets/t/x/${t}-${e}.webp`);[1,2,3,4,5].forEach(n=>T.alt["aura"+n]=`assets/t/x/${t}-aura${n}.webp`);T.auraLand=true;});
 function easeSeg(segs,t){
   const tot=segs.reduce((a,s)=>a+s[0],0);let x=t%tot;
   for(const [d,a,b] of segs){if(x<=d){const k=d?x/d:1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [a+(b-a)*e,b>a?0:b<a?2:a===1?1:3];}x-=d;}
@@ -3600,7 +3605,8 @@ function viewProgres0(){
   if(PG==="bilan")h+=flameCal();
   if(PG==="bilan")h+=`<section class="panel"><h2>Aura : ${RANKS[ri][1]}</h2>
     <p class="mute" style="margin:0;font-size:14px">${next?`Encore ${next[0]-life} reps pour atteindre le stade ${ri+2} : ${next[1]}.`:"Fusion totale atteinte. "+TOT().an+" ne fait plus qu'un avec toi."}</p>
-    <div class="stages">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
+    ${TOT().auraLand?`<div class="auraban"><img src="${IMG["aura"+(ri+1)]}" alt="${RANKS[ri][1]}"><span>Stade ${ri+1}/5 · ${RANKS[ri][1]}</span></div>`:""}
+    <div class="stages${TOT().auraLand?" land":""}">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
     <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Volume</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
@@ -3709,7 +3715,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-04-10";
+const APP_VERSION="2026-12-04-11";
 async function checkUpdate(){
   if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
