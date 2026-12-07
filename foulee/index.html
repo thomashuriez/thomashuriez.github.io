@@ -273,7 +273,7 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
 .livegrid b{display:block;font:800 1.6rem "Barlow Condensed",sans-serif}
 .livegrid small{font-size:.74rem;color:#cfe0f7}
 .livemap{height:290px;border-radius:var(--r);overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow);background:var(--soft)}
-.recbtns{display:flex;gap:8px;margin-bottom:12px}.recbtns .btn{flex:1;padding:16px;font-size:1.1rem;border-radius:16px}
+.recbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.recbtns .btn{flex:1;padding:16px;font-size:1.1rem;border-radius:16px}
 .onair{display:inline-flex;align-items:center;gap:6px;background:var(--live);color:#fff;font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 10px;letter-spacing:.5px}
 .onair::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 .linkbox{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px;font-size:.85rem;word-break:break-all;margin:10px 0}
@@ -403,6 +403,12 @@ details.fold[open] summary::after{content:"–"}
 .gear .i{width:22px;height:22px}
 .hero .top>div:last-child{display:flex;align-items:center}
 .sheet.tall{max-height:94vh}
+.gpswarn{margin:-4px 0 12px;padding:12px 14px;border-radius:16px;background:rgba(255,165,107,.12);box-shadow:inset 0 0 0 1.5px rgba(255,165,107,.45);font-size:.9rem;line-height:1.4}
+.gpswarn b{display:block;color:#FFC46B;margin-bottom:2px}
+#pocket{position:fixed;inset:0;z-index:95;background:#000;color:#3a4152;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;user-select:none;-webkit-user-select:none;touch-action:none}
+#pocket .d{font:800 5rem/1 "Barlow Condensed",sans-serif;color:#2f3545}#pocket .t{font:700 1.6rem/1 "Barlow Condensed",sans-serif}
+#pocket .h{position:absolute;bottom:calc(40px + var(--safe-b));font-size:.9rem}
+#pocket .ring{width:64px;height:64px;border-radius:50%;border:3px solid #22262f;margin-top:18px;background:conic-gradient(#F4C430 calc(var(--p,0)*1%),transparent 0)}
 .gear.av{background:linear-gradient(135deg,#FFD866,var(--bib));color:var(--bib-ink);font:800 1.15rem/1 "Barlow Condensed",sans-serif;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .pfh{display:flex;gap:14px;align-items:center;margin:4px 0 14px}
 .pfh .big{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#FFD866,var(--bib));color:var(--bib-ink);font:800 2rem/1 "Barlow Condensed",sans-serif}
@@ -857,6 +863,8 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
   <div class="livemap" id="liveMap"></div>
   <div class="recbtns" id="recBtns"></div>
   <p class="hint" id="gpsInfo" style="margin:-4px 2px 12px"></p>
+  <div class="gpswarn" id="gpsWarn" hidden></div>
+  <div id="pocket" hidden><div class="d" id="pkD">0,00</div><div class="t" id="pkT">0:00</div><div class="ring" id="pkR"></div><div class="h">Maintiens le doigt 2 secondes pour revenir</div></div>
   <div class="card" id="coachCard">
     <h3 class="t"><svg class="i" aria-hidden="true"><use href="#i-voice"/></svg> Coach vocal</h3>
     <label class="switch">Annonce à chaque kilomètre<input type="checkbox" id="coachKm"></label>
@@ -2016,7 +2024,7 @@ $("#planCal").onclick=e=>{const b=e.target.closest("[data-cd]");if(!b)return;con
 let heatMap=null;
 async function renderHeat(){const box=$("#heatCard"),S=state.sessions.filter(s=>s.trace);
   if(!S.length){box.innerHTML=`<p class="hint" style="margin:0;text-align:center">Tes sorties enregistrées en Direct ou importées de Garmin apparaîtront ici, superposées. Les rues que tu cours le plus brilleront.</p>`;return}
-  const T=[];for(const s of S){const t=await idb.get("traces",s.id).catch(()=>null);if(t&&t.pts?.length>1)T.push(t.pts.map(p=>[p[0],p[1]]))}
+  const T=[];for(const s of S){const t=await idb.get("traces",s.id).catch(()=>null);if(t&&t.pts?.length>1)traceSegs(t.pts).forEach(g=>g.length>1&&T.push(g))}
   const km=S.reduce((t,s)=>t+(+s.km||0),0);
   box.innerHTML=`<div class="rstat"><b>${T.length}</b><span>sorties tracées · ${Math.round(km)} km</span></div><div class="heat" id="heatMap"></div>`;
   try{await loadLeaflet()}catch(e){return}if(heatMap){heatMap.remove();heatMap=null}heatMap=L.map("heatMap",{zoomControl:false});
@@ -2104,6 +2112,23 @@ $("#pfWipe").onclick=()=>pfAsk("Tout effacer, vraiment ? Courses, séances, phot
     try{localStorage.removeItem("foulee");localStorage.removeItem("foulee-db")}catch(e){}
     try{await new Promise(r=>{const q=indexedDB.deleteDatabase("foulee");q.onsuccess=q.onerror=q.onblocked=()=>r()})}catch(e){}
     location.reload()}));
+
+
+// ================= Coupures GPS (iPhone) et mode poche =================
+function traceSegs(P){const out=[[]];(P||[]).forEach(p=>{if(p[3]&&out[out.length-1].length)out.push([]);out[out.length-1].push([p[0],p[1]])});return out}
+const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function gapAlert(){if(navigator.vibrate)navigator.vibrate([200,100,200]);say("Attention, le GPS a été coupé. Garde l'écran allumé.",true);renderGpsWarn()}
+document.addEventListener("visibilitychange",()=>{if(LV.st!=="run")return;if(document.visibilityState==="hidden")LV.hidAt=Date.now();else if(LV.hidAt&&Date.now()-LV.hidAt>20000){LV.hidAway=(LV.hidAway||0)+(Date.now()-LV.hidAt)/1000;renderGpsWarn()}});
+function renderGpsWarn(){const w=$("#gpsWarn");if(!w)return;const g=Math.max(LV.gap||0,LV.hidAway||0);
+  if((LV.st==="run"||LV.st==="pause"||LV.st==="end")&&g>20){w.hidden=false;w.innerHTML=`<b>⚠️ GPS coupé pendant ${secToDur(Math.round(g))}</b>L'écran s'est verrouillé ou l'appli est passée en arrière-plan : ${IS_IOS?"l'iPhone arrête alors le GPS des applis web":"le téléphone a mis le GPS en pause"}. Cette partie n'est pas comptée (ni tracée en ligne droite) : distance et allure sont incomplètes. Garde l'écran allumé, avec le mode poche.`;return}
+  if(LV.st==="idle"&&IS_IOS){w.hidden=false;w.innerHTML=`<b>Sur iPhone : ne verrouille pas l'écran</b>iOS coupe le GPS des applis web dès que l'écran s'éteint. Pendant la sortie, touche « Mode poche » : écran noir pour la batterie, GPS toujours actif. Pour un tracé parfait, enregistre avec ta montre et importe le fichier GPX dans Entraînement.`;return}
+  w.hidden=true}
+let pkTimer=null,pkHold=null;
+function pocket(on){const P=$("#pocket");if(!P)return;if(on===!P.hidden)return;P.hidden=!on;document.body.style.overflow=on?"hidden":"";
+  clearInterval(pkTimer);if(on){wake(true);const up=()=>{$("#pkD").textContent=(LV.dist/1000).toFixed(2).replace(".",",");$("#pkT").textContent=secToClock(lvElapsed())};up();pkTimer=setInterval(up,1000);say("Mode poche. Garde le téléphone allumé dans ta poche.",true)}}
+(function(){const P=$("#pocket");if(!P)return;document.body.appendChild(P);let t0=0;const stop=()=>{clearInterval(pkHold);pkHold=null;P.style.setProperty("--p",0)};
+  P.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();clearInterval(pkHold);pkHold=setInterval(()=>{const k=Math.min(100,(performance.now()-t0)/20);$("#pkR").style.setProperty("--p",k);if(k>=100){stop();pocket(false)}},50)});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>P.addEventListener(ev,()=>{stop();$("#pkR").style.setProperty("--p",0)}))})();
 
 // ---------- Passeport ----------
 const finished=()=>state.races.filter(r=>dayDiff(r.date)<0);
@@ -2284,15 +2309,16 @@ $("#surpriseSheet").onclick=e=>{const t=e.target.closest("button,a");if(!t)retur
   handleCardClick(e)};
 
 // ---------- Direct ----------
-const LV={st:"idle",pts:[],dist:0,elapsed:0,t0:0,last:null,watch:null,wake:null,lastPub:0,map:null,line:null,dot:null,nowPace:null};
+const LV={st:"idle",pts:[],segs:[[]],gap:0,dist:0,elapsed:0,t0:0,last:null,watch:null,wake:null,lastPub:0,map:null,line:null,dot:null,nowPace:null};
 const lvElapsed=()=>LV.elapsed+(LV.st==="run"?(Date.now()-LV.t0)/1000:0);
 function lvRender(){
   $("#lvDist").innerHTML=(LV.dist/1000).toFixed(2).replace(".",",")+"<small>km</small>";
   const el=lvElapsed();renderPacerLive();$("#lvTime").textContent=secToClock(el);$("#lvPace").textContent=LV.dist>50?secToPace(el/(LV.dist/1000)):"–";$("#lvNow").textContent=LV.nowPace?secToPace(LV.nowPace):"–";
-  const B={idle:`<button class="btn go" data-lv="start">${ic("play")} Démarrer une sortie</button>`,run:`<button class="btn ghost" data-lv="pause">${ic("pause")} Pause</button><button class="btn live" data-lv="stop">${ic("stop")} Terminer</button>`,
+  const B={idle:`<button class="btn go" data-lv="start">${ic("play")} Démarrer une sortie</button>`,run:`<button class="btn ghost" data-lv="pause">${ic("pause")} Pause</button><button class="btn live" data-lv="stop">${ic("stop")} Terminer</button><button class="btn ghost" data-lv="pocket" style="flex-basis:100%;font-size:.95rem;padding:12px">Mode poche (écran noir, GPS actif)</button>`,
     pause:`<button class="btn go" data-lv="resume">${ic("play")} Reprendre</button><button class="btn live" data-lv="stop">${ic("stop")} Terminer</button>`,
     end:`<button class="btn" data-lv="save">${ic("save")} Enregistrer au journal</button><button class="btn ghost" data-lv="discard">Effacer</button>`}[LV.st];
   if($("#recBtns").dataset.st!==LV.st){$("#recBtns").innerHTML=B;$("#recBtns").dataset.st=LV.st}
+  renderGpsWarn();
   const on=(LV.st==="run"||LV.st==="pause");$("#onairTag").hidden=!(on&&state.liveShare);$("#tabLiveDot").hidden=!on;
 }
 async function lvMap(){
@@ -2305,7 +2331,7 @@ async function wake(on){try{if(on&&"wakeLock"in navigator){LV.wake=await navigat
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&LV.st==="run")wake(true)});
 function lvStart(){
   if(!navigator.geolocation){toast("GPS indisponible sur cet appareil");return}
-  Object.assign(LV,{st:"run",pts:[],dist:0,elapsed:0,t0:Date.now(),last:null,lastPub:0,nowPace:null});if(LV.line)LV.line.setLatLngs([]);
+  Object.assign(LV,{st:"run",pts:[],segs:[[]],gap:0,dist:0,elapsed:0,t0:Date.now(),last:null,lastPub:0,nowPace:null});if(LV.line)LV.line.setLatLngs([]);
   $("#gpsInfo").textContent="Recherche du signal GPS…";
   LV.watch=navigator.geolocation.watchPosition(lvPos,err=>{$("#gpsInfo").textContent=err.code===1?"Autorise la localisation pour Foulée dans les réglages du téléphone.":"Signal GPS faible…"},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   wake(true);lvMap().then(()=>{drawGuide();ghostDraw()});coachStart();metroRun(true);GH.pts=null;GH.marker&&GH.marker.remove();GH.marker=null;GH.diff=null;LV.ghostPicked=false;clearInterval(LV.tick);LV.tick=setInterval(()=>{if(LV.st==="run"||LV.st==="pause"){lvRender();coachTick();ghostTick()}},1000);lvRender();renderCoach();
@@ -2318,9 +2344,11 @@ function lvPos(p){
   if(c.accuracy>40){$("#gpsInfo").textContent=`Précision GPS : ${Math.round(c.accuracy)} m (on attend mieux)`;return}
   $("#gpsInfo").textContent=`GPS ✓ précision ${Math.round(c.accuracy)} m`;
   if(LV.st!=="run"){LV.last=null;return}
+  if(LV.resumeSeg&&LV.st==="run"){pt[3]=1;LV.resumeSeg=0}
+  if(LV.last&&(pt[2]-LV.last[2])/1000>20){LV.gap+=(pt[2]-LV.last[2])/1000;pt[3]=1;LV.last=null;gapAlert()}
   if(LV.last){const d=hav(LV.last,pt),dt=(pt[2]-LV.last[2])/1000;if(d<3)return;if(dt>0&&d/dt>12)return;LV.dist+=d;
     const back=LV.pts.filter(q=>pt[2]-q[2]<=30000);if(back.length>1){let dd=0;for(let i=1;i<back.length;i++)dd+=hav(back[i-1],back[i]);dd+=hav(back[back.length-1],pt);const tt=(pt[2]-back[0][2])/1000;LV.nowPace=dd>20?tt/(dd/1000):null}}
-  LV.pts.push(pt);LV.last=pt;if(LV.line){LV.line.addLatLng(pt);LV.map.panTo(pt,{animate:true})}
+  LV.pts.push(pt);LV.last=pt;if(pt[3]&&LV.segs[LV.segs.length-1].length)LV.segs.push([]);LV.segs[LV.segs.length-1].push([pt[0],pt[1]]);if(LV.line){LV.line.setLatLngs(LV.segs);LV.map.panTo([pt[0],pt[1]],{animate:true})}
   if(!LV.ghostPicked){LV.ghostPicked=true;pickGhost([pt[0],pt[1]])}
   coachKm();lvRender();lvPublish(LV.pts.length===1);
 }
@@ -2346,18 +2374,19 @@ const lvLink=()=>new URL("live.html#"+state.liveTopic,location.href).href;
 function renderLiveShare(){$("#liveShare").checked=!!state.liveShare;$("#liveName").value=state.liveName||"";$("#liveLinkBox").hidden=!state.liveShare;if(state.liveTopic)$("#liveLink").textContent=lvLink()}
 $("#recBtns").onclick=async e=>{const b=e.target.closest("[data-lv]");if(!b)return;const a=b.dataset.lv;
   if(a==="start")lvStart();
+  if(a==="pocket"){pocket(true);return}
   if(a==="pause"){metroRun(false);LV.elapsed=lvElapsed();LV.st="pause";LV.last=null;lvPublish(true);lvRender();say("Pause.",true)}
-  if(a==="resume"){LV.t0=Date.now();LV.st="run";metroRun(true);lvPublish(true);lvRender();say("On repart !",true)}
+  if(a==="resume"){LV.t0=Date.now();LV.st="run";LV.resumeSeg=1;metroRun(true);lvPublish(true);lvRender();say("On repart !",true)}
   if(a==="stop"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmer ?";setTimeout(()=>{if(b.isConnected){b.dataset.armed="";b.innerHTML=ic("stop")+" Terminer"}},3000);return}
-    LV.elapsed=lvElapsed();LV.st="end";navigator.geolocation.clearWatch(LV.watch);clearInterval(LV.tick);wake(false);lvPublish(true,"end");cheersOn(false);metroRun(false);lvRender();renderPhase(null);toast("Bravo, belle sortie !");say(`Sortie terminée. ${(LV.dist/1000).toFixed(2).replace("."," virgule ")} kilomètres en ${spokenDur(LV.elapsed)}. Bravo !`,true)}
+    pocket(false);LV.elapsed=lvElapsed();LV.st="end";navigator.geolocation.clearWatch(LV.watch);clearInterval(LV.tick);wake(false);lvPublish(true,"end");cheersOn(false);metroRun(false);lvRender();renderPhase(null);toast("Bravo, belle sortie !");say(`Sortie terminée. ${(LV.dist/1000).toFixed(2).replace("."," virgule ")} kilomètres en ${spokenDur(LV.elapsed)}. Bravo !`,true)}
   if(a==="save"){if(LV.dist<100){toast("Sortie trop courte pour être enregistrée");return}
     const id=uid(),km=Math.round(LV.dist/10)/100,sec=Math.round(LV.elapsed);
     state.sessions.push({id,date:iso(new Date()),type:state.coach.mode==="iv"?"Fractionné":"Footing",km,time:secToClock(sec),sec,trace:true,shoe:defShoe()||undefined});
-    try{const t0=LV.pts[0]?.[2]||0;await idb.put("traces",{id,pts:LV.pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round((p[2]-t0)/1000)])})}catch(err){}
-    save();lvReset();renderSessions();renderPred();renderBib();renderPassport();showTab("train");toast("Sortie enregistrée dans ton journal")}
+    try{const t0=LV.pts[0]?.[2]||0;await idb.put("traces",{id,pts:LV.pts.map(p=>{const q=[+p[0].toFixed(5),+p[1].toFixed(5),Math.round((p[2]-t0)/1000)];if(p[3])q.push(1);return q})})}catch(err){}
+    const hadGap=LV.gap>20;save();lvReset();renderSessions();renderPred();renderBib();renderPassport();showTab("train");toast(hadGap?"Enregistrée, mais distance incomplète : corrige-la dans le journal ou importe le GPX de ta montre":"Sortie enregistrée dans ton journal")}
   if(a==="discard"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}lvReset()}
 };
-function lvReset(){Object.assign(LV,{st:"idle",pts:[],dist:0,elapsed:0,last:null,nowPace:null});GH.pts=null;if(GH.marker){GH.marker.remove();GH.marker=null}if(GH.line){GH.line.remove();GH.line=null}$("#lvGhost").hidden=true;CO.phases=[];if(LV.line)LV.line.setLatLngs([]);clearInterval(LV.tick);$("#gpsInfo").textContent="";lvRender();renderPhase(null);renderCoach()}
+function lvReset(){pocket(false);Object.assign(LV,{st:"idle",pts:[],segs:[[]],gap:0,dist:0,elapsed:0,last:null,nowPace:null});if(LV.line)LV.line.setLatLngs([]);GH.pts=null;if(GH.marker){GH.marker.remove();GH.marker=null}if(GH.line){GH.line.remove();GH.line=null}$("#lvGhost").hidden=true;CO.phases=[];if(LV.line)LV.line.setLatLngs([]);clearInterval(LV.tick);$("#gpsInfo").textContent="";lvRender();renderPhase(null);renderCoach()}
 $("#liveShare").onchange=e=>{state.liveShare=e.target.checked;if(state.liveShare&&!state.liveTopic)state.liveTopic="foulee-"+uid()+uid()+uid();save();renderLiveShare();lvRender();if(LV.st==="run"||LV.st==="pause"){cheersOn(state.liveShare);if(state.liveShare){state.didLive=true;save();lvPublish(true)}}};
 $("#liveName").onchange=e=>{state.liveName=e.target.value.trim();save()};
 $("#liveNew").onclick=()=>{state.liveTopic="foulee-"+uid()+uid()+uid();save();renderLiveShare();toast("Nouveau lien créé : l'ancien ne marche plus")};
@@ -2366,7 +2395,7 @@ $("#liveSend").onclick=async()=>{const t=`Suis ma course en direct sur Foulée`;
 async function openTrace(id){
   const tr=await idb.get("traces",id).catch(()=>null),s=state.sessions.find(x=>x.id===id);if(!tr||!tr.pts?.length){toast("Tracé introuvable");return}
   const v=$("#viewer");v.innerHTML=`<div class="vtop"><button data-vclose>${ic("x")} Fermer</button><button data-poster="${id}">${ic("image")} Créer l'affiche</button></div><div class="vmap" id="traceMap"></div><div class="cap">${esc(s?s.type+" · "+kmShort(s.km)+" · "+fmt(s.date):"")}</div>`;v.hidden=false;
-  try{await loadLeaflet()}catch(e){return}const m=L.map("traceMap",{zoomControl:false});tiles().addTo(m);const pl=L.polyline(tr.pts,{color:"#e0244a",weight:5}).addTo(m);m.fitBounds(pl.getBounds().pad(.1));
+  try{await loadLeaflet()}catch(e){return}const m=L.map("traceMap",{zoomControl:false});tiles().addTo(m);const pl=L.polyline(traceSegs(tr.pts),{color:"#e0244a",weight:5}).addTo(m);m.fitBounds(pl.getBounds().pad(.1));
 }
 
 
