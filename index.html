@@ -4113,7 +4113,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-06-1";
+const APP_VERSION="2026-12-07-1";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
@@ -4125,6 +4125,83 @@ checkUpdate();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate();});
 document.addEventListener("gesturestart",e=>e.preventDefault());
+</script>
+<script>window.IH_CONF={"name": "Éveil", "icon": "apple-touch-icon.png?v=kael2", "accent": "#EC3B4F", "accentInk": "#ffffff", "bg": "#18151D", "ink": "#F5F1F2", "muted": "#A99FA8", "key": "eveil", "warn": "Déjà commencé ? « Sauvegarder mes données », puis restaure dans l'appli installée."};</script>
+<script>
+/* Aide à l'installation sur l'écran d'accueil (iPhone et Android) — commune aux appli de Thomas */
+(function(){
+var C=window.IH_CONF||{};var NAME=C.name||document.title,SHORT=C.short||NAME,ICON=C.icon||"",ACC=C.accent||"#F4C430",ACC_INK=C.accentInk||"#1a1408",BG=C.bg||"#0E1729",INK=C.ink||"#F2F5FA",MUTE=C.muted||"#9AA6B8",KEY=(C.key||"app")+"-install-help",WARN=C.warn||"";
+var ua=navigator.userAgent||"",iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+var inApp=/FBAN|FBAV|Instagram|Line\/|Snapchat|GSA\/|LinkedInApp|MicroMessenger|Twitter/.test(ua);
+var samsung=/SamsungBrowser/.test(ua),ffA=android&&/Firefox/.test(ua);
+var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;var b=document.getElementById("ihNow");if(b)b.hidden=false});
+function standalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch(e){return false}}
+function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var css="#ih{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,6,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ihf .25s ease;font-family:inherit}"+
+"@keyframes ihf{from{opacity:0}}@keyframes ihu{from{transform:translateY(40px);opacity:.3}}"+
+"#ih .ihs{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:"+BG+";color:"+INK+";border-radius:26px 26px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:ihu .35s cubic-bezier(.2,.9,.3,1)}"+
+"@media(min-width:620px){#ih{align-items:center}#ih .ihs{border-radius:26px}}"+
+"#ih .ihh{display:flex;gap:14px;align-items:center;margin-bottom:6px}#ih .ihh img{width:62px;height:62px;border-radius:15px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}"+
+"#ih h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}#ih .ihp{margin:8px 0 14px;color:"+MUTE+";font-size:15px;line-height:1.45}"+
+"#ih .iht{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;margin-bottom:14px}"+
+"#ih .iht button{border:0;border-radius:11px;padding:10px 4px;font:inherit;font-size:15px;font-weight:700;color:"+MUTE+";background:none;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}"+
+"#ih .iht button[aria-selected=true]{background:rgba(255,255,255,.12);color:"+INK+"}#ih .iht svg{width:18px;height:18px}"+
+"#ih ol{list-style:none;margin:0;padding:0;counter-reset:s}#ih li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15.5px;line-height:1.4}#ih li:last-child{border:0}"+
+"#ih li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:"+ACC+";color:"+ACC_INK+"}"+
+"#ih li small{display:block;color:"+MUTE+";font-size:13.5px;margin-top:3px}"+
+"#ih .ico{display:inline-grid;place-items:center;vertical-align:-6px;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.12);margin:0 2px}#ih .ico svg{width:17px;height:17px}"+
+"#ih .ihw{margin:12px 0 0;padding:11px 13px;border-radius:14px;background:rgba(255,180,60,.12);box-shadow:inset 0 0 0 1px rgba(255,180,60,.4);font-size:14px;line-height:1.4}#ih .ihw b{display:block;color:#FFC46B;font-size:13px;margin-bottom:2px}"+
+"#ih .ihb{display:flex;gap:10px;margin-top:16px}#ih .ihb button{flex:1;border:0;border-radius:15px;min-height:52px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}"+
+"#ih .go{background:"+ACC+";color:"+ACC_INK+"}#ih .gh{background:rgba(255,255,255,.1);color:"+INK+"}#ih .now{width:100%;margin:0 0 12px;border:0;border-radius:15px;min-height:54px;font:inherit;font-size:17px;font-weight:800;background:"+ACC+";color:"+ACC_INK+";cursor:pointer}"+
+"#ih .ihn{display:block;margin:12px auto 0;background:none;border:0;color:"+MUTE+";font:inherit;font-size:14px;text-decoration:underline;min-height:40px;cursor:pointer}";
+var SH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>',
+PL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+HDOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+BURG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+APL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+AND='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 9.3l1.6-2.8a.4.4 0 0 0-.7-.4l-1.6 2.8A9.6 9.6 0 0 0 12 8a9.6 9.6 0 0 0-4.8.9L5.6 6.1a.4.4 0 0 0-.7.4l1.6 2.8A8.6 8.6 0 0 0 2 16.5h20a8.6 8.6 0 0 0-4.5-7.2zM7.5 13.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>';
+var ic=function(s){return '<span class="ico">'+s+'</span>'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function apple(){var h="";
+ if(inApp)h+='<div class="ihw" style="margin:0 0 10px"><b>Ouvre d\'abord dans Safari</b>Tu as ouvert le lien depuis une autre appli (Gmail, Messenger, Instagram…). Touche '+ic(HDOTS)+' ou '+ic(SH)+' puis « Ouvrir dans Safari », et reviens ici.</div>';
+ h+='<ol><li><span>Touche le bouton Partager '+ic(SH)+'<small>En bas de l\'écran dans Safari (en haut sur iPad). Si tu ne le vois pas, touche d\'abord '+ic(HDOTS)+' en bas à droite.</small></span></li>'+
+ '<li><span>Fais défiler et touche « Sur l\'écran d\'accueil » '+ic(PL)+'<small>Il est parfois caché sous « Plus » en bas de la liste.</small></span></li>'+
+ '<li><span>Laisse « Ouvrir comme app web » activé, puis touche « Ajouter »<small>Ouvre ensuite '+esc(SHORT)+' depuis sa nouvelle icône : plein écran, comme une vraie appli.</small></span></li></ol>';
+ return h}
+function droid(){var h='<button class="now" id="ihNow"'+(deferred?'':' hidden')+'>Installer '+esc(SHORT)+' maintenant</button>';
+ if(samsung)h+='<ol><li><span>Touche le menu '+ic(BURG)+'<small>En bas à droite de Samsung Internet.</small></span></li><li><span>Touche « Ajouter la page à », puis « Écran d\'accueil »</span></li><li><span>Confirme avec « Ajouter », puis ouvre '+esc(SHORT)+' depuis sa nouvelle icône</span></li></ol>';
+ else h+='<ol><li><span>Touche le menu '+ic(DOTS)+'<small>En haut à droite de Chrome'+(ffA?' (en bas à droite dans Firefox)':'')+'.</small></span></li>'+
+ '<li><span>Touche « Ajouter à l\'écran d\'accueil »<small>Selon ton téléphone, ça s\'appelle aussi « Installer l\'appli » ou « Installer ».</small></span></li>'+
+ '<li><span>Choisis « Installer », puis confirme<small>Ouvre ensuite '+esc(SHORT)+' depuis sa nouvelle icône : plein écran, comme une vraie appli.</small></span></li></ol>';
+ return h}
+var tab=iOS?"a":android?"d":"a";
+function body(){return tab==="a"?apple()+'<div class="ihw"><b>Avant de commencer</b>L\'appli installée ne reprend pas ce que tu as saisi dans Safari : installe-la d\'abord, puis remplis tes infos depuis l\'icône.'+(WARN?' '+WARN:'')+'</div>':droid()}
+function draw(){var r=document.getElementById("ih");if(!r)return;
+ r.querySelector(".ihbd").innerHTML=body();
+ r.querySelectorAll(".iht button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.iht===tab)});
+ var n=document.getElementById("ihNow");if(n)n.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(c){if(c&&c.outcome==="accepted"){set({done:1});close()}deferred=null;n.hidden=true})}}
+function close(){var r=document.getElementById("ih");if(r)r.remove();document.removeEventListener("keydown",esck);if(typeof C.onClose==="function")try{C.onClose()}catch(e){}}
+function esck(e){if(e.key==="Escape")later()}
+function later(){set({later:Date.now()});close()}
+function show(force){if(document.getElementById("ih"))return;
+ if(!document.getElementById("ihcss")){var st=document.createElement("style");st.id="ihcss";st.textContent=css;document.head.appendChild(st)}
+ var r=document.createElement("div");r.id="ih";r.setAttribute("role","dialog");r.setAttribute("aria-modal","true");r.setAttribute("aria-labelledby","ihT");
+ r.innerHTML='<div class="ihs"><div class="ihh">'+(ICON?'<img src="'+esc(ICON)+'" alt="">':'')+'<h2 id="ihT">Installe '+esc(NAME)+' sur ton téléphone</h2></div>'+
+ '<p class="ihp">Une icône sur ton écran d\'accueil et l\'appli en plein écran, en 20 secondes.</p>'+
+ '<div class="iht" role="tablist"><button role="tab" data-iht="a">'+APL+' iPhone · iPad</button><button role="tab" data-iht="d">'+AND+' Android</button></div><div class="ihbd"></div>'+
+ '<div class="ihb"><button class="gh" id="ihLater">Plus tard</button><button class="go" id="ihDone">C\'est fait</button></div>'+(force?'':'<button class="ihn" id="ihNever">Ne plus me le proposer</button>')+'</div>';
+ document.body.appendChild(r);draw();
+ r.addEventListener("click",function(e){e.stopPropagation();var t=e.target;if(t===r){later();return}var b=t.closest&&t.closest("[data-iht]");if(b){tab=b.dataset.iht;draw();return}
+  if(t.closest&&t.closest("#ihLater"))later();if(t.closest&&t.closest("#ihDone")){set({done:1});close()}if(t.closest&&t.closest("#ihNever")){set({never:1});close()}});
+ document.addEventListener("keydown",esck);var d=document.getElementById("ihDone");try{d&&d.focus({preventScroll:true})}catch(e){}r.querySelector(".ihs").scrollTop=0}
+window.showInstallHelp=function(){show(true)};
+window.installHelpWillShow=function(){if(standalone())return false;var s=get();if(s.never||s.done)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true};
+function boot(){if(window.installHelpWillShow())setTimeout(function(){show(false)},C.delay==null?700:C.delay)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
 </script>
 </body>
 </html>
