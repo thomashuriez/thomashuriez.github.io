@@ -1101,7 +1101,11 @@ function statusOf(e){
   return{k:"check",c:"var(--muted)",t:"Inscriptions : voir le site"};
 }
 function zoneOk(e,z=F.zone){switch(z){case"2h":{const t=trip(e);return!!t&&t.h<=2}case"near":return e.cc==="FR"&&NEAR.has(e.dep);case"fr":return e.cc==="FR";case"eu":return EUROPE.has(e.cc);case"world":return!EUROPE.has(e.cc);default:return true}}
-function matchQ(e){const q=norm(F.q).trim();if(!q)return true;const hay=norm([e.n,e.c,regionName(e.cc),e.dep&&"dep "+e.dep,(e.s||[]).map(s=>SPORT[s]?.l).join(" ")].join(" "));return q.split(/\s+/).every(w=>hay.includes(w))}
+const qClean=t=>norm(t).replace(/['’`]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function fuzzyHas(q,text){const W=qClean(q).split(" ").filter(Boolean);if(!W.length)return true;const h=qClean(text),hj=h.replace(/ /g,""),T=h.split(" ");
+  return W.every(w=>h.includes(w)||hj.includes(w)||(w.length>=5&&T.some(t=>t.length>=4&&lev(w,t.slice(0,w.length+2))<=(w.length>=8?2:1))))}
+function matchQ(e){if(!norm(F.q).trim())return true;return fuzzyHas(F.q,[e.n,e.c,regionName(e.cc),e.dep&&"dep "+e.dep,(e.s||[]).map(s=>SPORT[s]?.l).join(" "),e.note||""].join(" "))}
 function filtered(){
   const g=(DG[F.sport]||DG.all).find(x=>x[0]===F.dist)||DG.all[0];
   let L=upcomingDB().filter(e=>(F.sport==="all"||e.s.includes(F.sport))&&zoneOk(e)&&e.km.some(g[2])&&matchQ(e)
@@ -1928,7 +1932,7 @@ function onbRender(){const o=$("#onb"),dots=`<div class="dots">${Array.from({len
     <label class="lbl" for="obShoe">Modèle</label><input id="obShoe" placeholder="Ex. Nike Pegasus 51" value="${esc(OB.shoe)}">
     <label class="lbl" for="obShoeKm" style="margin-top:12px">Km déjà parcourus</label><input id="obShoeKm" type="number" inputmode="decimal" placeholder="0" value="${esc(OB.shoeKm)}">`;
   o.innerHTML=`${dots}<div class="body">${body}</div><div class="foot">${OB.i>0?`<button class="btn ghost" id="obBack">Retour</button>`:`<button class="btn ghost" id="obSkip">Plus tard</button>`}<button class="btn y" id="obNext">${OB.i===OB_STEPS-1?"C'est parti !":"Suivant"}</button></div>`;
-  const q=$("#obQ");if(q){const draw=()=>{const t=norm(q.value).trim(),W=t.split(/[\s\-–]+/).filter(Boolean),L_=upcomingDB().filter(e=>{const h=norm(e.n+" "+e.c+" "+(e.note||""));return W.every(w=>h.includes(w))}).slice(0,20);
+  const q=$("#obQ");if(q){const draw=()=>{const t=q.value,L_=upcomingDB().filter(e=>fuzzyHas(t,e.n+" "+e.c+" "+(e.note||""))).slice(0,20);
     $("#obRes").innerHTML=L_.map(e=>`<button data-or="${e.id}" aria-pressed="${OB.race===e.id}"><b>${esc(e.n)}</b><br><small>${flag(e.cc)} ${esc(e.c)} · ${fmt(e.d,{day:"numeric",month:"short",year:"numeric"})} · ${e.km.map(kmShort).join(", ")}</small></button>`).join("")||`<p class="hint">Rien trouvé : tu pourras l'ajouter à la main.</p>`};q.oninput=draw;draw()}
 }
 $("#onb").onclick=async e=>{const t=e.target;
