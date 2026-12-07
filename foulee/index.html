@@ -1928,7 +1928,7 @@ function onbRender(){const o=$("#onb"),dots=`<div class="dots">${Array.from({len
     <label class="lbl" for="obShoe">Modèle</label><input id="obShoe" placeholder="Ex. Nike Pegasus 51" value="${esc(OB.shoe)}">
     <label class="lbl" for="obShoeKm" style="margin-top:12px">Km déjà parcourus</label><input id="obShoeKm" type="number" inputmode="decimal" placeholder="0" value="${esc(OB.shoeKm)}">`;
   o.innerHTML=`${dots}<div class="body">${body}</div><div class="foot">${OB.i>0?`<button class="btn ghost" id="obBack">Retour</button>`:`<button class="btn ghost" id="obSkip">Plus tard</button>`}<button class="btn y" id="obNext">${OB.i===OB_STEPS-1?"C'est parti !":"Suivant"}</button></div>`;
-  const q=$("#obQ");if(q){const draw=()=>{const t=norm(q.value).trim(),L_=upcomingDB().filter(e=>!t||norm(e.n+" "+e.c).includes(t)).slice(0,20);
+  const q=$("#obQ");if(q){const draw=()=>{const t=norm(q.value).trim(),W=t.split(/[\s\-–]+/).filter(Boolean),L_=upcomingDB().filter(e=>{const h=norm(e.n+" "+e.c+" "+(e.note||""));return W.every(w=>h.includes(w))}).slice(0,20);
     $("#obRes").innerHTML=L_.map(e=>`<button data-or="${e.id}" aria-pressed="${OB.race===e.id}"><b>${esc(e.n)}</b><br><small>${flag(e.cc)} ${esc(e.c)} · ${fmt(e.d,{day:"numeric",month:"short",year:"numeric"})} · ${e.km.map(kmShort).join(", ")}</small></button>`).join("")||`<p class="hint">Rien trouvé : tu pourras l'ajouter à la main.</p>`};q.oninput=draw;draw()}
 }
 $("#onb").onclick=async e=>{const t=e.target;
