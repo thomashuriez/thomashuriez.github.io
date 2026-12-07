@@ -403,6 +403,22 @@ details.fold[open] summary::after{content:"–"}
 .gear .i{width:22px;height:22px}
 .hero .top>div:last-child{display:flex;align-items:center}
 .sheet.tall{max-height:94vh}
+.gear.av{background:linear-gradient(135deg,#FFD866,var(--bib));color:var(--bib-ink);font:800 1.15rem/1 "Barlow Condensed",sans-serif;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.pfh{display:flex;gap:14px;align-items:center;margin:4px 0 14px}
+.pfh .big{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#FFD866,var(--bib));color:var(--bib-ink);font:800 2rem/1 "Barlow Condensed",sans-serif}
+.pfh b{display:block;font:800 1.7rem/1.05 "Barlow Condensed",sans-serif}.pfh small{color:var(--muted)}
+.pfs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pfs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.pfs b{display:block;font:800 1.5rem/1 "Barlow Condensed",sans-serif}.pfs span{font-size:.72rem;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgrid label{font-size:.78rem;font-weight:600;color:var(--muted)}.pgrid input{margin-top:4px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.05);border-radius:12px;padding:4px;margin-top:4px}
+.seg3 button{border:0;border-radius:9px;padding:9px 4px;background:none;color:var(--muted);font-weight:700;font-size:.85rem}
+.seg3 button[aria-pressed=true]{background:rgba(255,255,255,.12);color:var(--ink)}
+.zones{display:grid;gap:5px;margin-top:10px}
+.zones div{display:grid;grid-template-columns:30px 1fr 12.2em;gap:8px;align-items:center;font-size:.82rem}
+.zones i{height:10px;border-radius:6px;background:var(--z)}.zones b{font-weight:800}.zones span{color:var(--muted)}
+.danger{color:#FF8A80}.btn.danger{background:rgba(255,90,80,.14);color:#FF8A80}
 .onb{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 70% at 80% 0%,#2b4f9a 0%,transparent 60%),#050A14;display:flex;flex-direction:column;padding:calc(20px + var(--safe-t)) 22px calc(22px + var(--safe-b));overflow:auto}
 .onb .dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
 .onb .dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.2)}.onb .dots i.on{width:24px;background:var(--bib)}
@@ -680,7 +696,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
         <path d="M-20 300 C 80 120,260 60,440 70"/><path d="M-20 260 C 80 90,260 30,440 38"/>
         <path d="M-20 340 C 90 160,260 100,440 104"/><path d="M-20 380 C 100 200,260 140,440 140"/>
         <path d="M-20 220 C 80 60,260 0,440 6"/></g></svg>
-    <div class="top"><div class="logo"><img src="icon-192.png?v=2" alt=""><h1>Foulée</h1></div><div><div class="today" id="today"></div><button class="gear" id="openSettings" aria-label="Réglages"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div></div>
+    <div class="top"><div class="logo"><img src="icon-192.png?v=2" alt=""><h1>Foulée</h1></div><div><div class="today" id="today"></div><button class="gear av" id="openSettings" aria-label="Mon profil">?</button></div></div>
     <div id="bib" class="bib"></div>
   </div>
   <div id="closingSoon"></div>
@@ -954,7 +970,29 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 </div>
 <div class="sheet tall" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
   <div class="grab"></div><button class="sx" data-close aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <h3 id="setTitle">Réglages</h3>
+  <h3 id="setTitle" style="position:absolute;left:-9999px">Mon profil</h3>
+  <div class="pfh"><span class="big" id="pfAv">?</span><div><b id="pfName">Mon profil</b><small id="pfSince"></small></div></div>
+  <div class="pfs" id="pfStats"></div>
+  <div class="card">
+    <span class="lbl">Moi</span>
+    <div class="pgrid">
+      <label>Prénom<input id="pfFirst" maxlength="24" autocomplete="given-name"></label>
+      <label>Année de naissance<input id="pfBorn" type="number" inputmode="numeric" min="1930" max="2020" placeholder="1981"></label>
+      <label>Poids (kg)<input id="pfKg" type="number" inputmode="decimal" min="30" max="200" placeholder="facultatif"></label>
+      <label>Allure footing<input id="pfPace" inputmode="numeric" placeholder="5:45"></label>
+    </div>
+    <label style="display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--muted)">Je suis<div class="seg3" id="pfSex"><button data-sx="h">Un homme</button><button data-sx="f">Une femme</button><button data-sx="">Ne pas dire</button></div></label>
+    <p class="hint" id="pfAge" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <span class="lbl">Mon cœur</span>
+    <div class="pgrid">
+      <label>FC max (bpm)<input id="pfMax" type="number" inputmode="numeric" min="120" max="230" placeholder="auto"></label>
+      <label>FC au repos<input id="pfRest" type="number" inputmode="numeric" min="30" max="100" placeholder="facultatif"></label>
+    </div>
+    <div class="zones" id="pfZones"></div>
+    <p class="hint" id="pfZHint" style="margin:8px 0 0"></p>
+  </div>
   <div class="card">
     <span class="lbl"><svg class="i " aria-hidden="true"><use href="#i-pin"/></svg> Mon point de départ (carte et temps de trajet)</span>
     <div style="display:flex;gap:8px"><input id="homeQ" placeholder="Ta ville" style="flex:1;min-width:0"><button class="btn sm" id="homeFind">OK</button></div>
@@ -989,6 +1027,14 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
     </div>
   </div>
   <div class="card"><button class="btn ghost block" id="replayOnb">Revoir l'accueil guidé</button></div>
+  <div class="card">
+    <span class="lbl danger">Réinitialiser</span>
+    <p class="hint" style="margin:0 0 10px"><b>Mon profil</b> : efface prénom, âge, allure, cœur, objectifs et point de départ, puis relance l'accueil guidé. Tes courses, séances et photos restent.</p>
+    <button class="btn danger block" id="pfReset">Réinitialiser mon profil</button>
+    <p class="hint" style="margin:14px 0 10px"><b>Tout effacer</b> : remet Foulée à zéro comme au premier jour (courses, séances, photos, tracés). Fais d'abord une sauvegarde si tu veux pouvoir revenir en arrière.</p>
+    <button class="btn danger block" id="pfWipe">Tout effacer</button>
+    <div id="pfConfirm" class="hint" style="margin-top:10px" hidden></div>
+  </div>
 </div>
 <div class="onb" id="onb" hidden></div>
 <div class="sheet" id="surpriseSheet" role="dialog" aria-modal="true" aria-labelledby="suTitle">
@@ -1049,7 +1095,7 @@ const STATUS=[["all","Toutes"],["open","Ouvertes"],["soon","Bientôt"],["lottery
 const MAJORS=[["tokyo","Tokyo","TYO"],["boston","Boston","BOS"],["londres","Londres","LON"],["berlin","Berlin","BER"],["chicago","Chicago","CHI"],["new-york","New York","NYC"]];
 
 // ---------- Stockage ----------
-const DEFAULT={goals:{km:20,sess:3,month:80},shoes:[],races:[],sessions:[],favs:[],refPace:"5:45",home:null,planDays:[1,3,5,6],liveName:"",liveTopic:"",liveShare:false};
+const DEFAULT={goals:{km:20,sess:3,month:80},shoes:[],races:[],sessions:[],favs:[],refPace:"5:45",home:null,planDays:[1,3,5,6],liveName:"",liveTopic:"",liveShare:false,profile:{born:"",sex:"",kg:"",fcmax:"",fcrest:""}};
 let state=structuredClone(DEFAULT);
 try{const v=localStorage.getItem("foulee");if(v)state={...DEFAULT,...JSON.parse(v)}}catch(e){}
 const save=()=>{try{localStorage.setItem("foulee",JSON.stringify(state))}catch(e){toast("Mémoire pleine : fais une sauvegarde")}};
@@ -1908,7 +1954,7 @@ function joinFromHash(){const m=location.hash.match(/^#defi=([A-Za-z0-9_-]+)\.(.
 
 
 // ================= Réglages =================
-function openSettings(focus){renderHome();renderGoals();renderNotif();openSheet("#settingsSheet");if(focus)setTimeout(()=>{const el=document.getElementById(focus);el&&el.focus()},300)}
+function openSettings(focus){renderHome();renderGoals();renderNotif();renderProfile();$("#pfConfirm").hidden=true;openSheet("#settingsSheet");if(focus)setTimeout(()=>{const el=document.getElementById(focus);el&&el.focus()},300)}
 $("#openSettings").onclick=()=>openSettings();$("#openGoals").onclick=()=>openSettings("goalKm");
 document.addEventListener("click",e=>{if(e.target.closest("[data-settings]")){e.preventDefault();showTab("mine");openSettings("homeQ")}});
 $("#replayOnb").onclick=()=>{closeSheets();onbStart()};
@@ -1920,7 +1966,8 @@ function onbStart(){OB.i=0;OB.name=state.liveName||"";$("#onb").hidden=false;doc
 function onbEnd(){$("#onb").hidden=true;document.body.style.overflow="";state.onboarded=true;save();renderAll()}
 function onbRender(){const o=$("#onb"),dots=`<div class="dots">${Array.from({length:OB_STEPS},(_,k)=>`<i class="${k===OB.i?"on":""}"></i>`).join("")}</div>`;let body="";
   if(OB.i===0)body=`<img class="logo" src="icon-192.png?v=2" alt=""><h2>Bienvenue sur Foulée</h2><p>Ton calendrier de courses, ton coach et ton carnet d'entraînement, réunis. On règle l'essentiel en 1 minute.</p>
-    <label class="lbl" for="obName">Ton prénom</label><input id="obName" value="${esc(OB.name)}" placeholder="Thomas">`;
+    <label class="lbl" for="obName">Ton prénom</label><input id="obName" value="${esc(OB.name)}" placeholder="Thomas">
+    <label class="lbl" for="obBorn" style="margin-top:14px">Ton année de naissance <small style="color:var(--muted);font-weight:600">(facultatif, pour tes zones cardiaques)</small></label><input id="obBorn" type="number" inputmode="numeric" min="1930" max="2020" placeholder="1981" value="${esc(state.profile?.born||"")}">`;
   if(OB.i===1)body=`<h2>D'où pars-tu ?</h2><p>Pour les temps de trajet, la météo et les parcours autour de chez toi.</p>
     <div style="display:flex;gap:8px"><input id="obCity" placeholder="Ta ville" value="${esc(state.home?.name&&state.home.name!=="Ma position"?state.home.name:"")}" style="flex:1"><button class="btn sm" id="obCityOk">OK</button></div>
     <button class="btn ghost block" id="obGeo" style="margin-top:10px">${ic("pin")} Utiliser ma position</button><p class="hint" id="obCityInfo">${state.home?"✓ "+esc(state.home.name):""}</p>`;
@@ -1944,7 +1991,7 @@ $("#onb").onclick=async e=>{const t=e.target;
     if(!j[0]){toast("Ville introuvable");return}state.home={name:v,lat:+j[0].lat,lon:+j[0].lon};save();$("#obCityInfo").textContent="✓ "+v}catch(err){toast("Recherche impossible hors connexion")}return}
   if(t.closest("#obGeo")){navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#obCityInfo").textContent="✓ Position enregistrée"},()=>toast("Localisation refusée"),{timeout:15000});return}
   if(t.closest("#obNext")){
-    if(OB.i===0){OB.name=$("#obName").value.trim();if(OB.name){state.liveName=OB.name;save()}}
+    if(OB.i===0){OB.name=$("#obName").value.trim();if(OB.name){state.liveName=OB.name}const by=+$("#obBorn").value;if(by>=1930&&by<=2020){state.profile.born=by}save()}
     if(OB.i===2){const v=$("#obPace").value.replace("'",":").trim();if(!paceToSec(v)){toast("Format attendu : 5:45");return}OB.pace=v;state.refPace=v;save()}
     if(OB.i===3&&OB.race&&!state.races.some(r=>r.ref===OB.race)){const ev=DB.races.find(x=>x.id===OB.race);if(ev){const k=ev.km.find(x=>x>=5&&x<=21.1)||ev.km[0];state.races.push({id:uid(),ref:ev.id,cc:ev.cc,name:ev.km.length>1?`${ev.n} · ${kmShort(k)}`:ev.n,date:ev.d,dist:k,place:ev.c,goal:""});save()}}
     if(OB.i===4){OB.shoe=$("#obShoe").value.trim();OB.shoeKm=$("#obShoeKm").value;if(OB.shoe&&!state.shoes.some(x=>x.name===OB.shoe)){state.shoes.forEach(x=>x.def=false);state.shoes.push({id:uid(),name:OB.shoe,start:+OB.shoeKm||0,limit:700,active:true,def:true});save()}
@@ -2021,6 +2068,42 @@ async function notifySchedule(){const N=state.notify;if(!N.on||!N.topic)return;c
     const p=planFor(T.r,Math.ceil((parseD(T.r.date)-d)/864e5/7)),s=p.s[i];if(s)jobs.push([`s-${iso(d)}`,at(iso(d),7,30),"Séance du jour : "+s[0],s[1],["running"]])}}
   for(const[key,t,title,msg,tags]of jobs){if(N.sent[key]||t<=now||t>lim)continue;try{await ntSend(title,msg,t,tags);N.sent[key]=1}catch(e){}}
   for(const k of Object.keys(N.sent))if(Object.keys(N.sent).length>200)delete N.sent[k];save()}
+
+
+// ================= Profil =================
+if(!state.profile)state.profile={born:"",sex:"",kg:"",fcmax:"",fcrest:""};
+const pfAge=()=>{const b=+state.profile.born;return b>1900?new Date().getFullYear()-b:null};
+const pfMaxHR=()=>+state.profile.fcmax||(pfAge()?Math.round(208-0.7*pfAge()):null);
+function renderProfile(){const P=state.profile,n=state.liveName||"",ini=(n.trim()[0]||"?").toUpperCase();
+  $("#openSettings").textContent=ini;$("#pfAv").textContent=ini;$("#pfName").textContent=n||"Mon profil";
+  const S=state.sessions,first=S.reduce((m,x)=>!m||x.date<m?x.date:m,""),km=S.reduce((t,x)=>t+(+x.km||0),0),done=state.races.filter(r=>dayDiff(r.date)<0).length;
+  $("#pfSince").textContent=first?"Coureur depuis "+fmt(first,{month:"long",year:"numeric"}):"Bienvenue dans Foulée";
+  $("#pfStats").innerHTML=`<div><b>${Math.round(km).toLocaleString("fr-FR")}</b><span>km notés</span></div><div><b>${S.length}</b><span>séances</span></div><div><b>${done}</b><span>course${done>1?"s":""} finie${done>1?"s":""}</span></div>`;
+  if(document.activeElement?.id!=="pfFirst")$("#pfFirst").value=n;if(document.activeElement?.id!=="pfBorn")$("#pfBorn").value=P.born||"";if(document.activeElement?.id!=="pfKg")$("#pfKg").value=P.kg||"";
+  if(document.activeElement?.id!=="pfPace")$("#pfPace").value=state.refPace||"";if(document.activeElement?.id!=="pfMax")$("#pfMax").value=P.fcmax||"";if(document.activeElement?.id!=="pfRest")$("#pfRest").value=P.fcrest||"";
+  $$("#pfSex [data-sx]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sx===(P.sex||"")));
+  const a=pfAge();$("#pfAge").textContent=a?`${a} ans${P.kg?" · "+String(P.kg).replace(".",",")+" kg":""}. Ces infos restent sur ton téléphone.`:"Ces infos restent sur ton téléphone.";
+  const mx=pfMaxHR(),rest=+P.fcrest;
+  if(!mx){$("#pfZones").innerHTML="";$("#pfZHint").textContent="Indique ton année de naissance (ou ta FC max) pour voir tes zones cardiaques.";return}
+  const Z=[["Z1","Récup",.5,.6,"#7FB8FF"],["Z2","Endurance",.6,.7,"#7CE0A3"],["Z3","Tempo",.7,.8,"#F4C430"],["Z4","Seuil",.8,.9,"#FFA56B"],["Z5","VMA",.9,1,"#FF6B6B"]];
+  const bpm=f=>Math.round(rest?rest+(mx-rest)*f:mx*f);
+  $("#pfZones").innerHTML=Z.map(([z,l,lo,hi,c])=>`<div style="--z:${c}"><b>${z}</b><i></i><span>${bpm(lo)}–${bpm(hi)} bpm · ${l}</span></div>`).join("");
+  $("#pfZHint").textContent=`FC max ${P.fcmax?"saisie":"estimée"} : ${mx} bpm${rest?" · zones calculées avec ta FC de repos (Karvonen)":""}. Tes footings se courent surtout en Z2. Si ta Garmin connaît ta vraie FC max, saisis-la : c'est plus juste que l'estimation.`}
+const pfNum=(id,k,lo,hi)=>$("#"+id).onchange=e=>{const v=e.target.value.trim().replace(",",".");if(v===""||(+v>=lo&&+v<=hi)){state.profile[k]=v===""?"":+v;save();renderProfile()}else{toast("Valeur hors limites");renderProfile()}};
+pfNum("pfBorn","born",1930,2020);pfNum("pfKg","kg",30,200);pfNum("pfMax","fcmax",120,230);pfNum("pfRest","fcrest",30,100);
+$("#pfFirst").onchange=e=>{state.liveName=e.target.value.trim();save();renderProfile()};
+$("#pfPace").onchange=e=>{const v=e.target.value.replace("'",":").trim();if(paceToSec(v)){state.refPace=v;save();renderAll()}else{toast("Format attendu : 5:45");renderProfile()}};
+$("#pfSex").onclick=e=>{const b=e.target.closest("[data-sx]");if(!b)return;state.profile.sex=b.dataset.sx;save();renderProfile()};
+function pfAsk(msg,yes,fn){const c=$("#pfConfirm");c.hidden=false;c.innerHTML=`<b>${msg}</b><div class="actions" style="margin-top:8px"><button class="btn ghost sm" id="pfNo">Annuler</button><button class="btn danger sm" id="pfYes">${yes}</button></div>`;
+  $("#pfNo").onclick=()=>{c.hidden=true};$("#pfYes").onclick=fn;c.scrollIntoView({block:"nearest",behavior:"smooth"})}
+$("#pfReset").onclick=()=>pfAsk("Réinitialiser ton profil ? Tes courses et séances restent.","Oui, réinitialiser",()=>{
+  Object.assign(state,{liveName:"",refPace:DEFAULT.refPace,home:null,goals:structuredClone(DEFAULT.goals),profile:{born:"",sex:"",kg:"",fcmax:"",fcrest:""},onboarded:false});
+  save();$("#pfConfirm").hidden=true;$("#homeQ").value="";closeSheets();renderAll();onbStart();toast("Profil réinitialisé")});
+$("#pfWipe").onclick=()=>pfAsk("Tout effacer, vraiment ? Courses, séances, photos et tracés disparaîtront de ce téléphone.","Oui, tout effacer",()=>
+  pfAsk("Dernière confirmation : c'est définitif.","Effacer définitivement",async()=>{
+    try{localStorage.removeItem("foulee");localStorage.removeItem("foulee-db")}catch(e){}
+    try{await new Promise(r=>{const q=indexedDB.deleteDatabase("foulee");q.onsuccess=q.onerror=q.onblocked=()=>r()})}catch(e){}
+    location.reload()}));
 
 // ---------- Passeport ----------
 const finished=()=>state.races.filter(r=>dayDiff(r.date)<0);
@@ -2346,7 +2429,7 @@ $("#homeQ").onkeydown=e=>{if(e.key==="Enter")$("#homeFind").click()};
 $("#homeGeo").onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#homeQ").value="";renderHome();renderCatalog();renderFavs();toast("Point de départ enregistré")},()=>toast("Localisation refusée"),{timeout:15000});
 
 // ---------- Rendu & navigation ----------
-function renderAll(){if(typeof renderCoach==="function")renderCoach();renderPlanCal();renderYear();renderGoals();renderPacer();renderJourJ();renderToday();renderPrep();renderRG();renderGuideSel();renderGhostSel();renderMetro();renderVoyage();renderChallenges();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
+function renderAll(){if(typeof renderCoach==="function")renderCoach();renderPlanCal();renderYear();renderProfile();renderGoals();renderPacer();renderJourJ();renderToday();renderPrep();renderRG();renderGuideSel();renderGhostSel();renderMetro();renderVoyage();renderChallenges();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
 function showTab(id){$$("nav.tabbar button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===id));$$("section.panel").forEach(p=>p.classList.toggle("on",p.id===id));window.scrollTo({top:0});
   try{history.replaceState(null,"","#"+id)}catch(e){}requestAnimationFrame(()=>animateIn(id));if(id==="pass")renderHeat();if(id==="live")lvMap();if(id==="explore"&&F.view==="map")renderCatalog();if(id==="pass")renderPassport()}
 $$("nav.tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
