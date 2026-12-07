@@ -59,7 +59,7 @@ const $=s=>document.querySelector(s);
 const clock=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
 const pace=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const map=L.map("map",{zoomControl:false}).setView([48.86,2.35],12);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'© OpenStreetMap · © CARTO'}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const line=L.polyline([],{color:"#e0244a",weight:5}).addTo(map);let dot=null,last=null,first=true;const seen=new Set();
 function apply(m){
   if(!m||m.v!==1)return;last=m;$("#name").textContent=(m.n||"Coureur")+(m.st==="end"?" a terminé ! 🎉":m.st==="pause"?" fait une pause":" court");

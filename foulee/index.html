@@ -148,6 +148,7 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
 .leaflet-popup-content h4{margin:0 0 2px;font:800 1.1rem "Barlow Condensed",sans-serif}
 .leaflet-popup-content .row{margin-top:8px}
 .leaflet-popup-content .btn.ghost{background:#eef1f6;color:#132033}
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .homepin{background:var(--bib);border:3px solid #17130a;border-radius:50%;width:18px;height:18px}
 .surprise-btn{width:100%;margin-bottom:12px;background:linear-gradient(120deg,#6a4fb3,#2B63B0);color:#fff;border:none;border-radius:14px;padding:13px;font-weight:700;font-size:1rem;box-shadow:var(--shadow)}
 
@@ -616,7 +617,7 @@ const activeCount=()=>[F.country,F.month,F.status!=="all",F.sort!=="date",F.conf
 let leafletP=null;
 function loadLeaflet(){return leafletP||(leafletP=new Promise((res,rej)=>{if(window.L)return res();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=res;s.onerror=()=>{leafletP=null;rej()};document.head.appendChild(s)}))}
 const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
-const tiles=()=>L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark()?"dark_all":"rastertiles/voyager"}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:"abcd",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/">CARTO</a>'});
+const tiles=()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:dark()?"tiles-dark":"",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
 let exMap=null,exLayer=null;
 async function drawExploreMap(list){
   try{await loadLeaflet()}catch(e){$("#map").innerHTML=`<div class="empty">Carte indisponible hors connexion.</div>`;return}
