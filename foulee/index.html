@@ -2536,7 +2536,7 @@ var ua=navigator.userAgent||"",iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.tes
 var inApp=/FBAN|FBAV|Instagram|Line\/|Snapchat|GSA\/|LinkedInApp|MicroMessenger|Twitter/.test(ua);
 var samsung=/SamsungBrowser/.test(ua),ffA=android&&/Firefox/.test(ua);
 var deferred=null;
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;var b=document.getElementById("ihNow");if(b)b.hidden=false});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(document.getElementById("ih"))draw()});
 function standalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch(e){return false}}
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
@@ -2572,18 +2572,18 @@ function apple(){var h="";
  '<li><span>Fais défiler et touche « Sur l\'écran d\'accueil » '+ic(PL)+'<small>Il est parfois caché sous « Plus » en bas de la liste.</small></span></li>'+
  '<li><span>Laisse « Ouvrir comme app web » activé, puis touche « Ajouter »<small>Ouvre ensuite '+esc(SHORT)+' depuis sa nouvelle icône : plein écran, comme une vraie appli.</small></span></li></ol>';
  return h}
-function droid(){var h='<button class="now" id="ihNow"'+(deferred?'':' hidden')+'>Installer '+esc(SHORT)+' maintenant</button>';
+function droid(){var h=deferred?'<button class="now" id="ihNow">Installer '+esc(SHORT)+' maintenant</button><p class="ihp" style="margin:-4px 0 6px;text-align:center">Un geste, et l\'icône arrive sur ton écran d\'accueil.</p><details><summary style="color:'+MUTE+';font-size:14px;min-height:40px;cursor:pointer">Ça ne marche pas ? Installer à la main</summary>':'';
  if(samsung)h+='<ol><li><span>Touche le menu '+ic(BURG)+'<small>En bas à droite de Samsung Internet.</small></span></li><li><span>Touche « Ajouter la page à », puis « Écran d\'accueil »</span></li><li><span>Confirme avec « Ajouter », puis ouvre '+esc(SHORT)+' depuis sa nouvelle icône</span></li></ol>';
  else h+='<ol><li><span>Touche le menu '+ic(DOTS)+'<small>En haut à droite de Chrome'+(ffA?' (en bas à droite dans Firefox)':'')+'.</small></span></li>'+
  '<li><span>Touche « Ajouter à l\'écran d\'accueil »<small>Selon ton téléphone, ça s\'appelle aussi « Installer l\'appli » ou « Installer ».</small></span></li>'+
  '<li><span>Choisis « Installer », puis confirme<small>Ouvre ensuite '+esc(SHORT)+' depuis sa nouvelle icône : plein écran, comme une vraie appli.</small></span></li></ol>';
- return h}
+ if(deferred)h+='</details>';return h}
 var tab=iOS?"a":android?"d":"a";
 function body(){return tab==="a"?apple()+'<div class="ihw"><b>Avant de commencer</b>L\'appli installée ne reprend pas ce que tu as saisi dans Safari : installe-la d\'abord, puis remplis tes infos depuis l\'icône.'+(WARN?' '+WARN:'')+'</div>':droid()}
 function draw(){var r=document.getElementById("ih");if(!r)return;
  r.querySelector(".ihbd").innerHTML=body();
  r.querySelectorAll(".iht button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.iht===tab)});
- var n=document.getElementById("ihNow");if(n)n.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(c){if(c&&c.outcome==="accepted"){set({done:1});close()}deferred=null;n.hidden=true})}}
+ var n=document.getElementById("ihNow");if(n)n.onclick=function(){if(!promptNow())n.hidden=true}}
 function close(){var r=document.getElementById("ih");if(r)r.remove();document.removeEventListener("keydown",esck);if(typeof C.onClose==="function")try{C.onClose()}catch(e){}}
 function esck(e){if(e.key==="Escape")later()}
 function later(){set({later:Date.now()});close()}
@@ -2598,7 +2598,10 @@ function show(force){if(document.getElementById("ih"))return;
  r.addEventListener("click",function(e){e.stopPropagation();var t=e.target;if(t===r){later();return}var b=t.closest&&t.closest("[data-iht]");if(b){tab=b.dataset.iht;draw();return}
   if(t.closest&&t.closest("#ihLater"))later();if(t.closest&&t.closest("#ihDone")){set({done:1});close()}if(t.closest&&t.closest("#ihNever")){set({never:1});close()}});
  document.addEventListener("keydown",esck);var d=document.getElementById("ihDone");try{d&&d.focus({preventScroll:true})}catch(e){}r.querySelector(".ihs").scrollTop=0}
-window.showInstallHelp=function(){show(true)};
+function promptNow(){var d=deferred;if(!d)return false;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==="accepted"){set({done:1});close()}}).catch(function(){});return true}
+window.addEventListener("appinstalled",function(){set({done:1});close()});
+window.installAvailable=function(){return !!deferred};
+window.showInstallHelp=function(){if(!promptNow())show(true)};
 window.installHelpWillShow=function(){if(standalone())return false;var s=get();if(s.never||s.done)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true};
 function boot(){if(window.installHelpWillShow())setTimeout(function(){show(false)},C.delay==null?700:C.delay)}
 window.installHelpBoot=boot;
