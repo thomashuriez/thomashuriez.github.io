@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Foulée">
+<meta name="theme-color" content="#123A6E">
+<title>Foulée · courses, trails & marches</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#123A6E;--navy-2:#1E4D8F;--blue:#2B63B0;--bib:#F4C430;--bib-ink:#17130a;
+  --bg:#EEF1F6;--card:#fff;--ink:#132033;--muted:#5f6f85;--line:#dde3ec;--soft:#f4f6fa;
+  --route:#2B63B0;--trail:#2F7D4F;--marche:#B85420;
+  --open:#178a4a;--soon:#b87503;--closed:#8693a5;--full:#c0392b;--lottery:#6a4fb3;
+  --c-foot:#2B63B0;--c-frac:#d2452f;--c-seuil:#e08a0b;--c-long:#178a4a;--c-race:#6a4fb3;
+  --shadow:0 1px 2px rgba(19,32,51,.05),0 8px 24px rgba(19,32,51,.07);
+  --r:16px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a111d;--card:#131e31;--ink:#e8eef6;--muted:#97a6ba;--line:#22324a;--soft:#1a2740;
+  --route:#5b8fd9;--trail:#4fae76;--marche:#e0814b;--closed:#6c7a8e;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(100px + var(--safe-b))}
+[hidden]{display:none!important}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;margin:0 -16px 18px;padding:calc(14px + var(--safe-t)) 18px 30px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,#2b63b0 0%,transparent 60%),linear-gradient(160deg,#16437f,#0d2a52)}
+.hero svg.lanes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .top{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--bib);color:var(--bib-ink);display:grid;place-items:center;font:800 italic 1.35rem "Barlow Condensed",sans-serif;font-style:italic}
+.logo h1{margin:0;font-size:1.9rem;font-weight:800;font-style:italic;line-height:1}
+.hero .today{font-size:.85rem;color:#cfe0f7;text-align:right;line-height:1.3}
+.bib{position:relative;max-width:420px;margin:0 auto;background:var(--bib);color:var(--bib-ink);border-radius:10px;padding:20px 22px 22px;transform:rotate(-1.5deg);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.bib::after{content:"";position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.025) 6px 7px);pointer-events:none}
+.bib .hole{position:absolute;width:11px;height:11px;border-radius:50%;background:#0f3463;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.h1{top:10px;left:10px}.h2{top:10px;right:10px}.h3{bottom:10px;left:10px}.h4{bottom:10px;right:10px}
+.bib .strip{display:flex;justify-content:space-between;font-weight:700;font-size:.78rem;letter-spacing:.6px;border-bottom:2px solid var(--bib-ink);padding:0 12px 6px;margin-bottom:6px}
+.bib .num{text-align:center;font:800 clamp(4.2rem,24vw,7.4rem)/.92 "Barlow Condensed",sans-serif;letter-spacing:-2px}
+.bib .unit{text-align:center;font-weight:700;font-size:.95rem}
+.bib .race{text-align:center;font:700 1.5rem/1.15 "Barlow Condensed",sans-serif;margin-top:10px}
+.bib .meta{text-align:center;font-size:.92rem;margin-top:2px}
+.bib.noone .num{font-size:2.2rem;letter-spacing:0;line-height:1.1;padding:12px 0 4px}
+.bib .cta{display:block;margin:12px auto 0;background:var(--bib-ink);color:var(--bib);border:none;border-radius:999px;padding:10px 18px;font-weight:700}
+
+/* ---------- Tab bar ---------- */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--safe-b))}
+nav.tabbar .in{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:520px;margin:0 auto}
+nav.tabbar button{border:none;background:none;color:var(--muted);padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;font-size:.76rem}
+nav.tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabbar button[aria-selected=true]{color:var(--blue);background:var(--soft)}
+section.panel{display:none}section.panel.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.sec{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 12px;gap:10px}
+.sec h2{margin:0;font-size:1.7rem;font-weight:800}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3.t{margin:0 0 12px;font-size:1.3rem}
+.hint{color:var(--muted);font-size:.88rem;margin:8px 2px 0}
+.field{margin-bottom:12px}
+.field>label,.lbl{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;font-size:16px;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus{border-color:var(--blue);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:none;border-radius:12px;padding:12px 16px;font-weight:700;font-size:1rem;background:var(--navy-2);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.block{width:100%}.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.add{background:var(--bib);color:var(--bib-ink);border-radius:999px;padding:9px 16px;font-size:.95rem}
+.btn.sm{padding:8px 12px;font-size:.88rem;border-radius:10px}
+.actions{display:flex;gap:8px;margin-top:6px}.actions .btn{flex:1}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips.wrapc{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+
+/* ---------- Explorer ---------- */
+.searchbar{position:sticky;top:0;z-index:30;margin:0 -16px 10px;padding:calc(10px + var(--safe-t)) 16px 10px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sb{display:flex;gap:8px}
+.sb .inp{position:relative;flex:1}
+.sb .inp svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.sb input{padding-left:40px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);border-color:transparent}
+.fbtn{position:relative;border:none;background:var(--card);border-radius:14px;width:48px;box-shadow:var(--shadow);display:grid;place-items:center}
+.fbtn svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.fbtn b{position:absolute;top:-4px;right:-4px;background:var(--full);color:#fff;font-size:.7rem;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--shadow);margin-bottom:12px}
+.seg button{border:none;background:none;border-radius:10px;padding:8px 2px;font-weight:700;font-size:.9rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+.seg button span{font-size:1.15rem;line-height:1.1}
+.seg button[aria-pressed=true]{background:var(--sc,var(--ink));color:var(--sct,#fff)}
+.count{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--muted);margin:2px 2px 6px;font-size:.9rem}
+.count button{border:none;background:none;color:var(--blue);font-weight:700;padding:0}
+.month{position:sticky;top:calc(70px + var(--safe-t));z-index:5;font:800 1.15rem "Barlow Condensed",sans-serif;text-transform:capitalize;color:var(--muted);padding:12px 2px 6px;background:linear-gradient(var(--bg) 70%,transparent)}
+.ev{position:relative;background:var(--card);border-radius:var(--r);padding:14px 14px 12px 14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:13px;overflow:hidden}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc)}
+.ev .cal{flex:0 0 54px;text-align:center;border-radius:12px;overflow:hidden;background:var(--soft);align-self:flex-start}
+.ev .cal .m{background:var(--sc);color:#fff;font-size:.7rem;font-weight:800;padding:3px 0;text-transform:uppercase;letter-spacing:.5px}
+.ev .cal .d{font:800 1.65rem/1.15 "Barlow Condensed",sans-serif}
+.ev .cal .y{font-size:.68rem;color:var(--muted);padding-bottom:4px;font-weight:600}
+.ev .cal.est .d::before{content:"~";font-size:1rem;vertical-align:top;color:var(--muted)}
+.ev .b{flex:1;min-width:0}
+.ev .hd{display:flex;gap:8px;align-items:flex-start}
+.ev h3{margin:0;font-size:1.22rem;line-height:1.12;flex:1}
+.fav{border:none;background:none;padding:2px;margin:-4px -4px 0 0;font-size:1.35rem;line-height:1;color:var(--muted)}
+.fav[aria-pressed=true]{color:#e0465a}
+.where{color:var(--muted);font-size:.88rem;margin:3px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.pill{background:var(--soft);border-radius:7px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.pill.sp{background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc)}
+.pill.est{background:none;border:1px dashed var(--line);color:var(--muted);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--bc) 13%,transparent);color:var(--bc)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.note{font-size:.88rem;margin:7px 0 9px;color:var(--ink);opacity:.9}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn.sm[disabled]{opacity:.75}
+.foot{color:var(--muted);font-size:.84rem;text-align:center;padding:12px 8px 4px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.morebtn{display:block;width:100%;margin:6px 0 14px}
+
+/* ---------- Sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,12,24,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:22px 22px 0 0;max-height:88vh;overflow:auto;padding:10px 18px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);max-width:720px;margin:0 auto}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 12px;font-size:1.45rem}
+.sheet .grp{margin-bottom:16px}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-weight:600}
+.switch input{width:48px;height:28px;border-radius:99px;background:var(--line);border:none;padding:0;position:relative;flex:0 0 48px;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--open)}.switch input:checked::after{left:23px}
+
+/* ---------- Mes courses ---------- */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:27px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.timeline li{position:relative;display:flex;gap:14px;padding:8px 0}
+.timeline .dt{position:relative;z-index:1;flex:0 0 56px;height:56px;border-radius:14px;background:var(--card);border:2px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.timeline .dt b{font:800 1.6rem "Barlow Condensed",sans-serif}
+.timeline .dt small{font-size:.7rem;font-weight:700;color:var(--muted)}
+.timeline li.next .dt{background:var(--bib);border-color:var(--bib);color:var(--bib-ink)}
+.timeline li.next .dt small{color:var(--bib-ink)}
+.timeline:has(.card)::before{display:none}
+.timeline li.past{opacity:.5}
+.rc{flex:1;min-width:0;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);text-align:left;border:none;width:100%}
+.rc .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rc h3{margin:0;font-size:1.22rem;line-height:1.15}
+.rc .jx{font:800 1.1rem "Barlow Condensed",sans-serif;color:var(--blue);white-space:nowrap}
+.rc .pills{margin:8px 0 0}
+.favlist .ev{padding:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:linear-gradient(160deg,#16437f,#0d2a52);color:#fff;border-radius:14px;padding:10px 6px;text-align:center}
+.stats b{display:block;font:800 1.8rem/1.1 "Barlow Condensed",sans-serif}
+.stats small{font-size:.74rem;color:#cfe0f7}
+.phasebar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 4px}
+.phasebar span{height:6px;border-radius:3px;background:var(--line)}.phasebar span.on{background:var(--blue)}
+.phaselbl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.72rem;color:var(--muted);margin-bottom:12px}
+.phasename{font:800 1.5rem "Barlow Condensed",sans-serif;margin:0}
+.sess{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--soft);margin-bottom:8px;border-left:5px solid var(--c)}
+.sess .k{font:800 1.1rem "Barlow Condensed",sans-serif;min-width:96px}
+.paces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 14px}
+.paces div{background:var(--soft);border-radius:10px;padding:8px 4px;text-align:center}
+.paces b{display:block;font:800 1.3rem "Barlow Condensed",sans-serif}
+.paces small{font-size:.72rem;color:var(--muted)}
+.typechips{display:flex;flex-wrap:wrap;gap:6px}
+.typechips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:600;font-size:.88rem}
+.typechips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.log{list-style:none;margin:10px 0 0;padding:0}
+.log li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.log .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:0 0 10px}
+.log .g{flex:1}.log .g small{display:block;color:var(--muted)}
+.log .x{border:none;background:none;color:var(--muted);font-size:1.3rem;padding:4px 8px}
+.toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:80;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.alert{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--open) 12%,var(--card));border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
+.alert b{font-weight:700}
+@media (max-width:400px){.two{grid-template-columns:1fr}.sess{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bib{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= MES COURSES ================= -->
+<section class="panel on" id="mine">
+  <div class="hero">
+    <svg class="lanes" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2">
+        <path d="M-20 300 C 80 120,260 60,440 70"/><path d="M-20 260 C 80 90,260 30,440 38"/>
+        <path d="M-20 340 C 90 160,260 100,440 104"/><path d="M-20 380 C 100 200,260 140,440 140"/>
+        <path d="M-20 220 C 80 60,260 0,440 6"/></g></svg>
+    <div class="top"><div class="logo"><i>F</i><h1>Foulée</h1></div><div class="today" id="today"></div></div>
+    <div id="bib" class="bib"></div>
+  </div>
+
+  <div id="closingSoon"></div>
+
+  <div class="sec"><h2>Mes courses</h2><button class="btn add" id="openForm">+ Ajouter</button></div>
+  <div class="card" id="formCard" hidden>
+    <h3 class="t" id="formTitle">Nouvelle course</h3>
+    <div class="field"><label for="rName">Nom</label><input id="rName" placeholder="Ex. 10 km de Mantes-la-Jolie"></div>
+    <div class="two">
+      <div class="field"><label for="rDate">Date</label><input id="rDate" type="date"></div>
+      <div class="field"><label for="rDist">Distance (km)</label><input id="rDist" type="number" inputmode="decimal" step="0.1" min="0" placeholder="21.1"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="rPlace">Lieu</label><input id="rPlace" placeholder="Ville"></div>
+      <div class="field"><label for="rGoal">Objectif</label><input id="rGoal" placeholder="Ex. 1h55"></div>
+    </div>
+    <div class="actions"><button class="btn ghost" id="delRace" hidden>Supprimer</button><button class="btn ghost" id="cancelEdit">Annuler</button><button class="btn" id="saveRace">Ajouter</button></div>
+  </div>
+  <ul class="timeline" id="raceList"></ul>
+
+  <div class="sec" style="margin-top:22px"><h2>Mes envies</h2></div>
+  <div id="favList" class="favlist"></div>
+
+  <div class="sec" style="margin-top:22px"><h2>Réglages</h2></div>
+  <div class="card">
+    <p style="margin:0 0 10px"><b>Sur l'écran d'accueil :</b> dans Safari, touche Partager puis « Sur l'écran d'accueil » (Chrome Android : menu ⋮ puis « Installer l'appli »).</p>
+    <p class="hint" style="margin:0 0 12px">Tes courses et séances restent sur ton téléphone. Fais une sauvegarde de temps en temps.</p>
+    <div class="actions"><button class="btn ghost" id="exportBtn">Sauvegarder</button><button class="btn ghost" id="importBtn">Restaurer</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</section>
+
+<!-- ================= EXPLORER ================= -->
+<section class="panel" id="explore">
+  <div class="searchbar">
+    <div class="sb">
+      <div class="inp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Ville, pays ou nom de course" autocomplete="off" aria-label="Rechercher une course"></div>
+      <button class="fbtn" id="openFilters" aria-label="Plus de filtres"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><b id="fcount" hidden></b></button>
+    </div>
+  </div>
+  <div class="seg" id="sport" role="group" aria-label="Activité">
+    <button aria-pressed="true" data-s="all" style="--sct:var(--bg)"><span>✦</span>Tout</button>
+    <button aria-pressed="false" data-s="route" style="--sc:var(--route)"><span>🏃</span>Route</button>
+    <button aria-pressed="false" data-s="trail" style="--sc:var(--trail)"><span>⛰️</span>Trail</button>
+    <button aria-pressed="false" data-s="marche" style="--sc:var(--marche)"><span>🚶</span>Marche</button>
+  </div>
+  <div class="chips" id="zones" role="group" aria-label="Zone"></div>
+  <div class="chips" id="dists" role="group" aria-label="Distance"></div>
+  <div class="count"><span id="count"></span><button id="resetAll" hidden>Tout effacer</button></div>
+  <div id="catalog"></div>
+  <p class="foot" id="dbInfo"></p>
+</section>
+
+<!-- ================= ENTRAÎNEMENT ================= -->
+<section class="panel" id="train">
+  <div style="height:calc(12px + var(--safe-t))"></div>
+  <div class="sec"><h2>Entraînement</h2></div>
+  <div class="card">
+    <div class="two">
+      <div class="field"><label for="planRace">Je prépare</label><select id="planRace"></select></div>
+      <div class="field"><label for="refPace">Allure en sortie normale</label><input id="refPace" inputmode="numeric" placeholder="5:45"></div>
+    </div>
+    <div id="plan"></div>
+  </div>
+  <div class="sec"><h2>Journal</h2></div>
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <h3 class="t">Ajouter une séance</h3>
+    <div class="field"><span class="lbl">Type</span><div class="typechips" id="sTypes"></div></div>
+    <div class="field"><span class="lbl">Distance</span><div class="chips wrapc" id="sDists"></div>
+      <input id="sKm" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ou la distance exacte en km" style="margin-top:8px" aria-label="Distance en km"></div>
+    <div class="two">
+      <div class="field"><label for="sDate">Date</label><input id="sDate" type="date"></div>
+      <div class="field"><label for="sTime">Durée</label><input id="sTime" placeholder="46:00 ou 1:05:30"></div>
+    </div>
+    <button class="btn block" id="saveSession">Enregistrer la séance</button>
+    <ul class="log" id="sessionList"></ul>
+  </div>
+</section>
+</div>
+
+<nav class="tabbar" role="tablist">
+  <div class="in">
+    <button role="tab" aria-selected="true" data-tab="mine"><svg viewBox="0 0 24 24"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>Mes courses</button>
+    <button role="tab" aria-selected="false" data-tab="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</button>
+    <button role="tab" aria-selected="false" data-tab="train"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v5"/><path d="M6 12l3-4 4 1 3 3 3 1"/></svg>Entraînement</button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+  <div class="grab"></div>
+  <h3 id="fsTitle">Filtres</h3>
+  <div class="grp"><label class="lbl" for="fCountry">Pays</label><select id="fCountry"></select></div>
+  <div class="grp"><label class="lbl" for="fMonth">Mois</label><select id="fMonth"></select></div>
+  <div class="grp"><span class="lbl">Inscriptions</span><div class="chips wrapc" id="fStatus"></div></div>
+  <div class="grp"><label class="lbl" for="fSort">Trier par</label>
+    <select id="fSort"><option value="date">Date</option><option value="dist-asc">Distance croissante</option><option value="dist-desc">Distance décroissante</option></select></div>
+  <label class="switch">Seulement les dates confirmées<input type="checkbox" id="fConf"></label>
+  <div class="actions" style="margin-top:14px"><button class="btn ghost" id="fReset">Réinitialiser</button><button class="btn" id="fApply">Voir les courses</button></div>
+</div>
+<div class="sheet" id="distSheet" role="dialog" aria-modal="true" aria-labelledby="dsTitle">
+  <div class="grab"></div>
+  <h3 id="dsTitle">Quelle distance ?</h3>
+  <p class="hint" id="dsName" style="margin:-6px 0 12px"></p>
+  <div class="chips wrapc" id="dsChoices"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+// ================= Outils =================
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parseD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayDiff=s=>Math.round((parseD(s)-today())/864e5);
+const fmt=(s,o={day:"numeric",month:"long",year:"numeric"})=>parseD(s).toLocaleDateString("fr-FR",o);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kmTxt=k=>(+k===42.2?"Marathon":+k===21.1?"Semi":String(k).replace(".",",")+" km");
+const kmShort=k=>String(k).replace(".",",")+" km";
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):"🌍";
+let regionName;try{const dn=new Intl.DisplayNames(["fr"],{type:"region"});regionName=cc=>{try{return dn.of(cc)}catch(e){return cc}}}catch(e){regionName=cc=>cc}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1900)}
+
+const SPORT={route:{l:"Route",c:"var(--route)",i:"🏃"},trail:{l:"Trail",c:"var(--trail)",i:"⛰️"},marche:{l:"Marche",c:"var(--marche)",i:"🚶"}};
+const EUROPE=new Set("FR BE CH LU DE NL ES PT IT GB IE AT DK SE NO FI PL CZ SK HU SI HR GR RO BG EE LV LT IS MT CY MC AD".split(" "));
+const NEAR=new Set(["75","77","78","91","92","93","94","95","27","28","60"]);
+const ZONES=[["all","Partout"],["near","📍 Près de chez moi"],["fr","🇫🇷 France"],["eu","🇪🇺 Europe"],["world","🌍 Hors Europe"]];
+const DGROUPS={
+  all:[["all","Toutes distances",()=>true],["s","≤ 10 km",k=>k<=10],["m","11 – 20 km",k=>k>10&&k<21],["semi","Semi",k=>k>=21&&k<22],["mara","Marathon",k=>k>=42&&k<43],["ultra","Ultra",k=>k>43]],
+  route:[["all","Toutes distances",()=>true],["s","≤ 10 km",k=>k<=10],["m","11 – 20 km",k=>k>10&&k<21],["semi","Semi",k=>k>=21&&k<22],["mara","Marathon",k=>k>=42&&k<43],["ultra","Ultra",k=>k>43]],
+  trail:[["all","Toutes distances",()=>true],["s","Court < 30 km",k=>k<30],["m","30 – 60 km",k=>k>=30&&k<60],["l","60 – 100 km",k=>k>=60&&k<100],["ultra","100 km et +",k=>k>=100]],
+  marche:[["all","Toutes distances",()=>true],["s","< 15 km",k=>k<15],["m","15 – 40 km",k=>k>=15&&k<40],["l","40 km et +",k=>k>=40]]
+};
+const STATUS=[["all","Toutes"],["open","Ouvertes"],["soon","Bientôt"],["lottery","Tirage au sort"],["full","Complet"]];
+
+// ================= État =================
+const DEFAULT={races:[],sessions:[],favs:[],refPace:"5:45"};
+let state=structuredClone(DEFAULT);
+try{const v=localStorage.getItem("foulee");if(v)state={...DEFAULT,...JSON.parse(v)}}catch(e){}
+const save=()=>{try{localStorage.setItem("foulee",JSON.stringify(state))}catch(e){}};
+let DB={races:[],updated:null};
+const F={q:"",sport:"all",zone:"all",dist:"all",country:"",month:"",status:"all",sort:"date",conf:false};
+let shown=60, editingId=null, sType="Footing", pendingAdd=null;
+
+// ================= Données des courses =================
+async function loadDB(){
+  try{const c=localStorage.getItem("foulee-db");if(c){DB=JSON.parse(c);renderAll()}}catch(e){}
+  try{
+    const r=await fetch("races.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;const j=await r.json();DB=j;
+    try{localStorage.setItem("foulee-db",JSON.stringify(j))}catch(e){}
+    buildFilterOptions();renderAll();
+  }catch(e){if(!DB.races.length)$("#catalog").innerHTML=`<div class="card empty">Impossible de charger le calendrier. Vérifie ta connexion.</div>`}
+}
+const endOf=e=>e.d2||e.d;
+const upcomingDB=()=>DB.races.filter(e=>dayDiff(endOf(e))>=0);
+function statusOf(e){
+  if(e.o&&e.x){const a=dayDiff(e.o),z=dayDiff(e.x);
+    if(a>0)return{k:"soon",c:"var(--soon)",t:"Ouvre le "+fmt(e.o,{day:"numeric",month:"long"})};
+    if(z>=0)return{k:"open",c:"var(--open)",t:"Ouvertes · "+(z===0?"dernier jour":z<=10?"plus que "+z+" j":"jusqu'au "+fmt(e.x,{day:"numeric",month:"long"}))};
+    if(e.st==="lottery")return{k:"lottery",c:"var(--lottery)",t:"Tirage au sort passé"};
+    if(e.st!=="open")return{k:"closed",c:"var(--closed)",t:"Inscriptions fermées"};}
+  if(e.st==="full")return{k:"full",c:"var(--full)",t:"Complet"};
+  if(e.st==="lottery")return{k:"lottery",c:"var(--lottery)",t:"Tirage au sort"};
+  if(e.st==="closed")return{k:"closed",c:"var(--closed)",t:"Sur qualification"};
+  if(e.st==="open")return{k:"open",c:"var(--open)",t:"Inscriptions ouvertes"};
+  return{k:"check",c:"var(--muted)",t:"Inscriptions : voir le site"};
+}
+function zoneOk(e){switch(F.zone){case"near":return e.cc==="FR"&&NEAR.has(e.dep);case"fr":return e.cc==="FR";case"eu":return EUROPE.has(e.cc);case"world":return!EUROPE.has(e.cc);default:return true}}
+function matchQ(e){const q=norm(F.q).trim();if(!q)return true;const hay=norm([e.n,e.c,regionName(e.cc),e.dep&&"dep "+e.dep,(e.s||[]).map(s=>SPORT[s]?.l).join(" ")].join(" "));return q.split(/\s+/).every(w=>hay.includes(w))}
+function filtered(){
+  const g=(DGROUPS[F.sport]||DGROUPS.all).find(x=>x[0]===F.dist)||DGROUPS.all[0];
+  let L=upcomingDB().filter(e=>(F.sport==="all"||e.s.includes(F.sport))&&zoneOk(e)&&e.km.some(g[2])&&matchQ(e)
+    &&(!F.country||e.cc===F.country)&&(!F.month||e.d.slice(0,7)===F.month)&&(!F.conf||e.v)
+    &&(F.status==="all"||statusOf(e).k===F.status));
+  const mx=e=>Math.max(...e.km),mn=e=>Math.min(...e.km);
+  L.sort(F.sort==="dist-asc"?(a,b)=>mn(a)-mn(b):F.sort==="dist-desc"?(a,b)=>mx(b)-mx(a):(a,b)=>a.d.localeCompare(b.d));
+  return L;
+}
+function cardHTML(e,compact){
+  const sp=e.s[0],st=statusOf(e),fav=state.favs.includes(e.id),mine=state.races.some(r=>r.ref===e.id),d=parseD(e.d);
+  const range=e.d2?`du ${fmt(e.d,{day:"numeric",month:"short"})} au ${fmt(e.d2,{day:"numeric",month:"short"})}`:fmt(e.d,{weekday:"long",day:"numeric",month:"long"});
+  return `<article class="ev" style="--sc:${SPORT[sp].c}">
+    <div class="cal ${e.v?"":"est"}"><div class="m">${fmt(e.d,{month:"short"}).replace(".","")}</div><div class="d">${d.getDate()}</div><div class="y">${d.getFullYear()}</div></div>
+    <div class="b"><div class="hd"><h3>${esc(e.n)}</h3><button class="fav" data-fav="${e.id}" aria-pressed="${fav}" aria-label="${fav?"Retirer de mes envies":"Ajouter à mes envies"}">${fav?"♥":"♡"}</button></div>
+      <div class="where">${flag(e.cc)} ${esc(e.c)}${e.cc!=="FR"?" · "+esc(regionName(e.cc)):""} · ${range}</div>
+      <div class="pills">${e.s.map(s=>`<span class="pill sp" style="--sc:${SPORT[s].c}">${SPORT[s].i} ${SPORT[s].l}</span>`).join("")}${e.km.map(k=>`<span class="pill">${kmShort(k)}</span>`).join("")}${e.dp?`<span class="pill">${e.dp.toLocaleString("fr-FR")} m D+</span>`:""}${e.v?"":`<span class="pill est">Date estimée</span>`}</div>
+      <span class="badge" style="--bc:${st.c}">${st.t}</span>
+      ${!compact&&e.note?`<p class="note">${esc(e.note)}</p>`:`<div style="height:9px"></div>`}
+      <div class="row"><button class="btn sm ${mine?"ghost":""}" data-add="${e.id}" ${mine?"disabled":""}>${mine?"✓ Dans mes courses":"+ Mes courses"}</button>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(e.url||"https://www.google.com/search?q="+encodeURIComponent(e.n+" "+e.d.slice(0,4)+" inscription site officiel"))}">Site officiel ↗</a></div></div></article>`;
+}
+function renderCatalog(){
+  const L=filtered(),n=L.length;
+  $("#count").textContent=n+(n>1?" courses":" course")+(F.sport!=="all"?" · "+SPORT[F.sport].l.toLowerCase():"");
+  const active=activeCount();$("#fcount").hidden=!active;$("#fcount").textContent=active;
+  $("#resetAll").hidden=!(active||F.q||F.zone!=="all"||F.dist!=="all"||F.sport!=="all");
+  if(!n){$("#catalog").innerHTML=`<div class="card empty">Aucune course ne correspond.<br><br><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent((F.q||"course à pied")+" "+(F.sport==="trail"?"trail":F.sport==="marche"?"marche":"course")+" calendrier "+new Date().getFullYear())}">Chercher « ${esc(F.q||"une course")} » sur le web ↗</a></div>`;return}
+  let html="",lastM="";
+  L.slice(0,shown).forEach(e=>{const m=e.d.slice(0,7);if(F.sort==="date"&&m!==lastM){lastM=m;html+=`<div class="month">${fmt(e.d,{month:"long",year:"numeric"})}</div>`}html+=cardHTML(e)});
+  if(n>shown)html+=`<button class="btn ghost morebtn" id="more">Voir ${Math.min(60,n-shown)} courses de plus</button>`;
+  $("#catalog").innerHTML=html;
+}
+function renderChips(){
+  $("#zones").innerHTML=ZONES.map(([k,l])=>`<button class="chip" data-z="${k}" aria-pressed="${F.zone===k}">${l}</button>`).join("");
+  $("#dists").innerHTML=(DGROUPS[F.sport]||DGROUPS.all).map(([k,l])=>`<button class="chip" data-g="${k}" aria-pressed="${F.dist===k}">${l}</button>`).join("");
+  $$("#sport button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===F.sport));
+}
+function buildFilterOptions(){
+  const L=upcomingDB(),cc=[...new Set(L.map(e=>e.cc))].sort((a,b)=>regionName(a).localeCompare(regionName(b),"fr"));
+  $("#fCountry").innerHTML=`<option value="">Tous les pays (${cc.length})</option>`+cc.map(c=>`<option value="${c}">${flag(c)} ${esc(regionName(c))}</option>`).join("");
+  const ms=[...new Set(L.map(e=>e.d.slice(0,7)))].sort();
+  $("#fMonth").innerHTML=`<option value="">Tous les mois</option>`+ms.map(m=>`<option value="${m}">${fmt(m+"-01",{month:"long",year:"numeric"})}</option>`).join("");
+  $("#fStatus").innerHTML=STATUS.map(([k,l])=>`<button class="chip" data-st="${k}" aria-pressed="${F.status===k}">${l}</button>`).join("");
+  $("#fCountry").value=F.country;$("#fMonth").value=F.month;
+  const nv=DB.races.filter(e=>e.v).length;
+  $("#dbInfo").innerHTML=DB.updated?`${DB.races.length} courses dans la base · ${nv} dates confirmées<br>Mise à jour automatique chaque jour · dernière : ${fmt(DB.updated)}<br><span style="opacity:.8">« ~ » = date estimée d'après l'édition précédente. Vérifie toujours sur le site officiel.</span>`:"";
+}
+const activeCount=()=>[F.country,F.month,F.status!=="all",F.sort!=="date",F.conf].filter(Boolean).length;
+
+// ================= Mes courses =================
+const upcoming=()=>state.races.filter(r=>r.date&&dayDiff(r.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+function renderBib(){
+  const n=upcoming()[0],b=$("#bib"),holes=`<i class="hole h1"></i><i class="hole h2"></i><i class="hole h3"></i><i class="hole h4"></i>`;
+  if(!n){b.className="bib noone";b.innerHTML=`${holes}<div class="strip"><span>FOULÉE</span><span>${new Date().getFullYear()}</span></div><div class="num">Quelle sera ta prochaine course ?</div><button class="cta" data-go="explore">Explorer le calendrier</button>`;return}
+  const j=dayDiff(n.date);b.className="bib";
+  b.innerHTML=`${holes}<div class="strip"><span>PROCHAINE COURSE</span><span>${n.dist?kmShort(n.dist):""}</span></div>
+    <div class="num">${j===0?"GO":"J-"+j}</div><div class="unit">${j===0?"c'est aujourd'hui, profite !":j===1?"demain, dors bien":j<=7?"jours, c'est la dernière ligne droite":"jours avant le départ"}</div>
+    <div class="race">${esc(n.name)}</div><div class="meta">${fmt(n.date,{weekday:"long",day:"numeric",month:"long"})}${n.place?" · "+esc(n.place):""}${n.goal?" · objectif "+esc(n.goal):""}</div>`;
+}
+function renderRaces(){
+  const list=$("#raceList"),all=[...state.races].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),nextId=upcoming()[0]?.id;
+  if(!all.length){list.innerHTML=`<li style="display:block"><div class="card empty">Aucune course pour l'instant.<br>Ajoute-la à la main ou pioche dans <a href="#" data-go="explore">Explorer</a>.</div></li>`;return}
+  list.innerHTML=all.map(r=>{const j=dayDiff(r.date),past=j<0,d=parseD(r.date);
+    return `<li class="${past?"past":""} ${r.id===nextId?"next":""}"><div class="dt"><b>${d.getDate()}</b><small>${fmt(r.date,{month:"short"})} ${String(d.getFullYear()).slice(2)}</small></div>
+      <button class="rc" data-edit="${r.id}"><div class="hd"><h3>${esc(r.name)}</h3><span class="jx">${past?"Terminée":j===0?"Jour J":"J-"+j}</span></div>
+      <div class="pills">${r.dist?`<span class="pill">${kmShort(r.dist)}</span>`:""}${r.place?`<span class="pill">${esc(r.place)}</span>`:""}${r.goal?`<span class="pill">🎯 ${esc(r.goal)}</span>`:""}</div></button></li>`}).join("");
+}
+function renderFavs(){
+  const L=DB.races.filter(e=>state.favs.includes(e.id)&&dayDiff(endOf(e))>=0).sort((a,b)=>a.d.localeCompare(b.d));
+  $("#favList").innerHTML=L.length?L.map(e=>cardHTML(e,true)).join(""):`<div class="card empty">Touche ♡ sur une course dans Explorer pour la garder ici et surveiller son ouverture.</div>`;
+}
+function renderClosing(){
+  const L=DB.races.filter(e=>{if(!(e.o&&e.x))return false;const z=dayDiff(e.x),a=dayDiff(e.o);return(state.favs.includes(e.id)&&a<=14&&z>=0)})
+    .sort((a,b)=>a.x.localeCompare(b.x));
+  $("#closingSoon").innerHTML=L.slice(0,3).map(e=>{const a=dayDiff(e.o),z=dayDiff(e.x);
+    return `<div class="alert">🔔 <div><b>${esc(e.n)}</b> : ${a>0?"inscriptions dans "+a+" j":"inscriptions ouvertes, "+(z===0?"dernier jour":"encore "+z+" j")}</div></div>`}).join("");
+}
+
+// ================= Entraînement (repris de l'ancienne version) =================
+const SESS_DISTS=[5,8,10,12,15,21.1];
+const TYPES=[["Footing","--c-foot"],["Fractionné","--c-frac"],["Seuil / tempo","--c-seuil"],["Sortie longue","--c-long"],["Course","--c-race"]];
+const typeVar=t=>(TYPES.find(x=>x[0]===t)||TYPES[0])[1];
+const paceToSec=p=>{const m=String(p||"").trim().match(/^(\d{1,2})[:'](\d{2})$/);return m?+m[1]*60+ +m[2]:null};
+const secToPace=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const durToSec=t=>{const p=String(t||"").trim().split(":").map(Number);if(!p.length||p.some(isNaN))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:null};
+function renderPlanSelect(){const sel=$("#planRace"),up=upcoming(),cur=sel.value;
+  sel.innerHTML=up.length?up.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join(""):`<option value="">Aucune course à venir</option>`;if(up.some(r=>r.id===cur))sel.value=cur}
+function renderPlan(){
+  const ref=paceToSec(state.refPace),r=state.races.find(x=>x.id===$("#planRace").value),box=$("#plan");
+  if(!ref){box.innerHTML=`<p class="hint">Indique ton allure au format 5:45.</p>`;return}
+  if(!r){box.innerHTML=`<p class="hint">Ajoute une course à venir pour obtenir ta semaine type.</p>`;return}
+  if(!r.dist){box.innerHTML=`<p class="hint">Ajoute une distance à « ${esc(r.name)} » (touche la course dans Mes courses).</p>`;return}
+  const w=Math.ceil(dayDiff(r.date)/7),d=+r.dist;
+  const P={ef:secToPace(ref+30),long:secToPace(ref+20),tempo:secToPace(ref-25),frac:secToPace(ref-55),race:secToPace(ref+(d<=10?-35:d<=21.1?-15:d<=42.2?5:40))};
+  const Lg=d<=10?[10,12]:d<=21.1?[14,18]:d<=42.2?[22,30]:[25,35];let idx,name,txt,s;
+  if(w>8){idx=0;name="Foncier";txt=`${w} semaines devant toi : on construit l'endurance, surtout en aisance.`;
+    s=[["Footing","45 min tranquille à "+P.ef+"/km","--c-foot"],["Fractionné","10 × 1 min vite à "+P.frac+"/km, 1 min de trot","--c-frac"],["Footing","40 min à "+P.ef+"/km + 5 accélérations","--c-foot"],["Sortie longue",Lg[0]+" km à "+P.long+"/km","--c-long"]]}
+  else if(w>2){idx=1;name="Spécifique";txt=`${w} semaines : on travaille l'allure visée, ${P.race}/km.`;
+    s=[["Footing","45 min à "+P.ef+"/km","--c-foot"],["Seuil","3 × 10 min à "+P.tempo+"/km, 2 min de récup","--c-seuil"],["Fractionné","6 × 3 min à "+P.frac+"/km, 1 min 30 de récup","--c-frac"],["Sortie longue",Lg[1]+" km dont "+Math.round(Lg[1]/3)+" km à "+P.race+"/km","--c-long"]]}
+  else if(w>0){idx=2;name="Affûtage";txt="Moins de volume, on garde du rythme.";
+    s=[["Footing","35 min à "+P.ef+"/km","--c-foot"],["Rappel","4 × 5 min à "+P.race+"/km","--c-seuil"],["Sortie","60 % de ta sortie longue à "+P.long+"/km","--c-long"]]}
+  else{idx=3;name="Semaine de course";txt="Repos, hydratation et un petit réveil musculaire.";
+    s=[["J-3","25 min à "+P.ef+"/km + 3 × 1 min à "+P.race+"/km","--c-foot"],["J-1","Repos ou 15 min très tranquille","--c-foot"],["Jour J","Pars à "+P.race+"/km sans t'emballer","--c-race"]]}
+  box.innerHTML=`<div class="phasebar">${[0,1,2,3].map(i=>`<span class="${i<=idx?"on":""}"></span>`).join("")}</div>
+    <div class="phaselbl"><span>Foncier</span><span>Spécifique</span><span>Affûtage</span><span>Course</span></div>
+    <p class="phasename">${name}</p><p class="hint" style="margin:2px 0 12px">${txt}</p>
+    <div class="paces"><div><b>${P.ef}</b><small>Footing</small></div><div><b>${P.tempo}</b><small>Seuil</small></div><div><b>${P.frac}</b><small>Fractionné</small></div><div><b>${P.race}</b><small>Allure course</small></div></div>
+    ${s.map(x=>`<div class="sess" style="--c:var(${x[2]})"><span class="k">${x[0]}</span><span>${x[1]}</span></div>`).join("")}
+    <p class="hint">Allures en min/km depuis ta sortie normale (${esc(state.refPace)}/km). Garde un jour facile entre deux séances dures.</p>`;
+}
+function renderSessionForm(){
+  $("#sTypes").innerHTML=TYPES.map(([t,v])=>`<button type="button" style="--c:var(${v})" data-t="${t}" aria-pressed="${sType===t}">${t}</button>`).join("");
+  const k=+$("#sKm").value;$("#sDists").innerHTML=SESS_DISTS.map(v=>`<button type="button" class="chip" data-k="${v}" aria-pressed="${k===v}">${v===21.1?"Semi":kmShort(v)}</button>`).join("");
+}
+function renderSessions(){
+  const ss=[...state.sessions].sort((a,b)=>b.date.localeCompare(a.date)),from=new Date(today()-6*864e5);
+  const wk=ss.filter(s=>parseD(s.date)>=from),kmW=wk.reduce((t,s)=>t+(+s.km||0),0);
+  const wp=ss.filter(s=>s.sec&&s.km).slice(0,5),avg=wp.length?wp.reduce((t,s)=>t+s.sec/s.km,0)/wp.length:null;
+  $("#stats").innerHTML=`<div><b>${kmW.toFixed(1).replace(".",",")}</b><small>km sur 7 jours</small></div><div><b>${wk.length}</b><small>séances sur 7 jours</small></div><div><b>${avg?secToPace(avg):"–"}</b><small>allure moyenne</small></div>`;
+  $("#sessionList").innerHTML=ss.length?ss.slice(0,20).map(s=>`<li style="--c:var(${typeVar(s.type)})"><span class="dot"></span><div class="g"><b>${esc(s.type)} · ${kmShort(s.km)}</b><small>${fmt(s.date,{weekday:"short",day:"numeric",month:"short"})}${s.sec?" · "+esc(s.time)+" · "+secToPace(s.sec/s.km)+"/km":""}</small></div><button class="x" data-sdel="${s.id}" aria-label="Supprimer">×</button></li>`).join(""):`<li class="empty" style="display:block;border:none">Enregistre ta première séance.</li>`;
+}
+
+function renderAll(){renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderSessionForm();renderSessions();$("#refPace").value=state.refPace||""}
+
+// ================= Actions =================
+function showTab(id){$$("nav.tabbar button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===id));$$("section.panel").forEach(p=>p.classList.toggle("on",p.id===id));window.scrollTo({top:0});try{history.replaceState(null,"","#"+id)}catch(e){}}
+$$("nav.tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();showTab(g.dataset.go)}});
+
+function openSheet(id){$("#scrim").classList.add("on");$(id).classList.add("on")}
+function closeSheets(){$("#scrim").classList.remove("on");$$(".sheet").forEach(s=>s.classList.remove("on"))}
+$("#scrim").onclick=closeSheets;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheets()});
+
+// Explorer
+let qT;$("#q").oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value;shown=60;renderCatalog()},120)};
+$("#q").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+$("#sport").onclick=e=>{const b=e.target.closest("button");if(!b)return;F.sport=b.dataset.s;F.dist="all";shown=60;renderChips();renderCatalog()};
+$("#zones").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;F.zone=b.dataset.z;shown=60;renderChips();renderCatalog()};
+$("#dists").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;F.dist=b.dataset.g;shown=60;renderChips();renderCatalog()};
+$("#openFilters").onclick=()=>{$("#fSort").value=F.sort;$("#fConf").checked=F.conf;openSheet("#filterSheet")};
+$("#fStatus").onclick=e=>{const b=e.target.closest("[data-st]");if(!b)return;F.status=b.dataset.st;$$("#fStatus .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.st===F.status))};
+$("#fApply").onclick=()=>{F.country=$("#fCountry").value;F.month=$("#fMonth").value;F.sort=$("#fSort").value;F.conf=$("#fConf").checked;shown=60;closeSheets();renderCatalog();window.scrollTo({top:0})};
+function resetFilters(all){Object.assign(F,{country:"",month:"",status:"all",sort:"date",conf:false});if(all)Object.assign(F,{q:"",zone:"all",dist:"all",sport:"all"});$("#q").value=F.q;buildFilterOptions();renderChips();shown=60;renderCatalog()}
+$("#fReset").onclick=()=>{resetFilters(false);closeSheets()};
+$("#resetAll").onclick=()=>resetFilters(true);
+
+function handleCardClick(e){
+  const more=e.target.closest("#more");if(more){shown+=60;renderCatalog();return}
+  const f=e.target.closest("[data-fav]");
+  if(f){const id=f.dataset.fav,i=state.favs.indexOf(id);if(i>=0){state.favs.splice(i,1);toast("Retirée de tes envies")}else{state.favs.push(id);toast("♥ Ajoutée à tes envies")}save();renderCatalog();renderFavs();renderClosing();return}
+  const a=e.target.closest("[data-add]");
+  if(a){const ev=DB.races.find(x=>x.id===a.dataset.add);if(!ev)return;
+    if(ev.km.length>1){pendingAdd=ev;$("#dsName").textContent=ev.n;$("#dsChoices").innerHTML=ev.km.map(k=>`<button class="chip" data-k="${k}">${kmTxt(k)}${kmTxt(k)!==kmShort(k)?" · "+kmShort(k):""}</button>`).join("");openSheet("#distSheet")}
+    else addFromDB(ev,ev.km[0])}
+}
+$("#catalog").onclick=handleCardClick;$("#favList").onclick=handleCardClick;
+$("#dsChoices").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||!pendingAdd)return;addFromDB(pendingAdd,+b.dataset.k);pendingAdd=null;closeSheets()};
+function addFromDB(ev,k){
+  const name=ev.km.length>1?`${ev.n} · ${kmShort(k)}`:ev.n;
+  state.races.push({id:uid(),ref:ev.id,name,date:ev.d,dist:k,place:ev.c,goal:""});save();renderAll();toast("🏁 Ajoutée à tes courses");
+}
+
+// Formulaire course
+function openForm(r){editingId=r?r.id:null;$("#formCard").hidden=false;
+  $("#rName").value=r?.name||"";$("#rDate").value=r?.date||"";$("#rPlace").value=r?.place||"";$("#rGoal").value=r?.goal||"";$("#rDist").value=r?.dist??"";
+  $("#formTitle").textContent=r?"Modifier la course":"Nouvelle course";$("#saveRace").textContent=r?"Enregistrer":"Ajouter";$("#delRace").hidden=!r;
+  $("#formCard").scrollIntoView({behavior:"smooth",block:"center"})}
+const closeForm=()=>{editingId=null;$("#formCard").hidden=true};
+$("#openForm").onclick=()=>openForm(null);
+$("#cancelEdit").onclick=closeForm;
+$("#bib").onclick=e=>{const g=e.target.dataset.go;if(g)showTab(g)};
+$("#raceList").onclick=e=>{const b=e.target.closest("[data-edit]");if(b)openForm(state.races.find(r=>r.id===b.dataset.edit))};
+$("#saveRace").onclick=()=>{
+  const r={name:$("#rName").value.trim(),date:$("#rDate").value,dist:$("#rDist").value?+$("#rDist").value:null,place:$("#rPlace").value.trim(),goal:$("#rGoal").value.trim()};
+  if(!r.name||!r.date){toast("Indique au moins le nom et la date");return}
+  if(editingId){Object.assign(state.races.find(x=>x.id===editingId),r);toast("Course modifiée")}else{state.races.push({id:uid(),...r});toast("🏁 Course ajoutée")}
+  closeForm();save();renderAll()};
+$("#delRace").onclick=e=>{const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmer ?";setTimeout(()=>{b.dataset.armed="";b.textContent="Supprimer"},3000);return}
+  state.races=state.races.filter(x=>x.id!==editingId);b.dataset.armed="";b.textContent="Supprimer";closeForm();save();renderAll();toast("Course supprimée")};
+
+// Sauvegarde
+$("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="foulee-sauvegarde-"+iso(new Date())+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Sauvegarde téléchargée")};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.races))throw 0;state={...DEFAULT,...j};save();renderAll();toast("Données restaurées")}catch(err){toast("Fichier non reconnu")}e.target.value=""};
+
+// Entraînement
+$("#refPace").onchange=e=>{const v=e.target.value.replace("'",":");if(!paceToSec(v)){toast("Format attendu : 5:45");return}state.refPace=v;save();renderPlan()};
+$("#planRace").onchange=renderPlan;
+$("#sTypes").onclick=e=>{const b=e.target.closest("button");if(!b)return;sType=b.dataset.t;renderSessionForm()};
+$("#sDists").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#sKm").value=b.dataset.k;renderSessionForm()};
+$("#sKm").oninput=renderSessionForm;
+$("#saveSession").onclick=()=>{const km=+$("#sKm").value,date=$("#sDate").value,time=$("#sTime").value.trim(),sec=durToSec(time);
+  if(!date||!km){toast("Indique la date et la distance");return}if(time&&!sec){toast("Durée au format 46:00 ou 1:05:30");return}
+  state.sessions.push({id:uid(),date,type:sType,km,time,sec});$("#sKm").value="";$("#sTime").value="";save();renderSessionForm();renderSessions();toast("💪 Séance enregistrée")};
+$("#sessionList").onclick=e=>{const id=e.target.dataset.sdel;if(!id)return;state.sessions=state.sessions.filter(s=>s.id!==id);save();renderSessions()};
+
+// ================= Démarrage =================
+$("#today").innerHTML=new Date().toLocaleDateString("fr-FR",{weekday:"long"})+"<br>"+new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+$("#sDate").value=iso(today());
+const h=location.hash.slice(1);if(["mine","explore","train"].includes(h))showTab(h);
+renderAll();loadDB();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
+</script>
+</body>
+</html>
