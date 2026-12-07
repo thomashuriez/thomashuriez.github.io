@@ -2518,7 +2518,8 @@ function show(force){if(document.getElementById("ih"))return;
 window.showInstallHelp=function(){show(true)};
 window.installHelpWillShow=function(){if(standalone())return false;var s=get();if(s.never||s.done)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true};
 function boot(){if(window.installHelpWillShow())setTimeout(function(){show(false)},C.delay==null?700:C.delay)}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+window.installHelpBoot=boot;
+if(!C.defer){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();}
 })();
 </script>
 </body>
