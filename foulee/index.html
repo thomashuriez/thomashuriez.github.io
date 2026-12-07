@@ -263,6 +263,34 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
 .stars div .e{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;margin-bottom:4px;font:800 .85rem "Barlow Condensed",sans-serif;background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
 .stars div.on{color:var(--ink)}
 .stars div.on .e{background:radial-gradient(circle at 30% 25%,#ffe58a,#e0a800 75%);color:#3d2c00;box-shadow:0 4px 12px rgba(224,168,0,.45)}
+/* ---------- Forme, graphiques, chaussures ---------- */
+.week{display:flex;gap:16px;align-items:center}
+.week svg.rings{width:132px;height:132px;flex:none}
+.week .leg{flex:1;min-width:0;display:grid;gap:8px}
+.week .leg>div{display:flex;align-items:center;gap:10px}
+.week .leg i{width:10px;height:10px;border-radius:50%;flex:none}
+.week .leg b{font:800 1.35rem/1 "Barlow Condensed",sans-serif}
+.week .leg small{display:block;color:var(--muted);font-size:.76rem;line-height:1.2}
+.chart{width:100%;height:auto;display:block;margin-top:6px}
+.chart text{font:600 10px Barlow,sans-serif;fill:var(--muted)}
+.chart .val{font:800 11px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.ctabs{display:flex;gap:6px}
+.ctabs button{border:none;background:var(--soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.ctabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.coachnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:.9rem}
+.coachnote.warn{background:color-mix(in srgb,var(--soon) 16%,var(--card))}
+.coachnote .i{margin-top:2px;color:var(--blue)}.coachnote.warn .i{color:var(--soon)}
+.shoe{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.shoe:first-child{border-top:none}
+.shoe .sh{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);flex:none}
+.shoe .g{flex:1;min-width:0}
+.shoe .g b{display:block}
+.shoe .bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 3px}
+.shoe .bar i{display:block;height:100%;border-radius:9px;background:var(--sc,var(--open))}
+.shoe .g small{color:var(--muted);font-size:.8rem}
+.shoe .mini{border:none;background:none;color:var(--muted);padding:6px;font-size:.8rem;font-weight:700}
+.shoe.off{opacity:.55}
+.star{color:var(--bib)}
 /* ---------- Fiche course ---------- */
 .fiche{position:fixed;inset:0;z-index:65;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:ficheIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes ficheIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -361,6 +389,9 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
 <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21a6.5 6.5 0 006.5-6.5c0-4.5-4-6.5-4-10.5-2.5 1.5-4 4-3.5 7-1.5-1-2-2.5-2-4C6.5 9 5.5 11.5 5.5 14.5A6.5 6.5 0 0012 21z"/></symbol>
 <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></symbol>
+<symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 15.5V9.5l3.5-.5L9 12l3.5-1 2.5 2.5 4.5 1A2.5 2.5 0 0121 17v1H4a1 1 0 01-1-1z"/><path d="M3 18.5h18M9 12l-1 2M12.5 11l-1 2.3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
 </defs></svg>
 <div class="wrap">
@@ -376,6 +407,14 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
     <div id="bib" class="bib"></div>
   </div>
   <div id="closingSoon"></div>
+  <div class="sec"><h2>Ma forme</h2><button class="btn ghost sm" data-go="mine" data-focus="goalKm" style="padding:6px 10px">Objectifs</button></div>
+  <div class="card" id="formCardWeek">
+    <div class="week" id="weekRings"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px"><b style="font:800 1.15rem 'Barlow Condensed',sans-serif">12 dernières semaines</b>
+      <div class="ctabs" id="chartTabs"><button data-c="km" aria-pressed="true">Km</button><button data-c="pace" aria-pressed="false">Allure</button></div></div>
+    <div id="chartBox"></div>
+    <div id="coachNote"></div>
+  </div>
   <div class="sec"><h2>Mes courses</h2><button class="btn add" id="openForm">+ Ajouter</button></div>
   <div class="card" id="formCard" hidden>
     <h3 class="t" id="formTitle">Nouvelle course</h3>
@@ -406,6 +445,14 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
     <div style="display:flex;gap:8px"><input id="homeQ" placeholder="Ta ville" style="flex:1;min-width:0"><button class="btn sm" id="homeFind">OK</button></div>
     <div class="actions"><button class="btn ghost sm" id="homeGeo">Utiliser ma position actuelle</button></div>
     <p class="hint" id="homeInfo"></p>
+  </div>
+  <div class="card">
+    <span class="lbl"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Mes objectifs</span>
+    <div class="ivgrid">
+      <label>Km / semaine<input id="goalKm" type="number" inputmode="numeric" min="1" max="300"></label>
+      <label>Séances / sem.<input id="goalSess" type="number" inputmode="numeric" min="1" max="14"></label>
+      <label>Km / mois<input id="goalMonth" type="number" inputmode="numeric" min="1" max="1000"></label>
+    </div>
   </div>
   <div class="card">
     <p style="margin:0 0 10px"><b>Sur l'écran d'accueil :</b> dans Safari, touche Partager puis « Sur l'écran d'accueil ».</p>
@@ -463,6 +510,28 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
   <div class="sec"><h2>Journal</h2></div>
   <div class="stats" id="stats"></div>
   <div class="card">
+    <h3 class="t"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Importer depuis Garmin</h3>
+    <p style="margin:0 0 10px">Ajoute tes sorties avec leur distance, leur temps, leur dénivelé et leur tracé, sans rien ressaisir.</p>
+    <label class="btn block" for="gpxIn" style="cursor:pointer"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Choisir des fichiers GPX</label>
+    <input type="file" id="gpxIn" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden>
+    <details style="margin-top:10px"><summary class="hint" style="cursor:pointer;margin:0">Comment récupérer le fichier GPX ?</summary>
+      <ol class="hint" style="padding-left:20px;margin:8px 0 0">
+        <li>Dans Safari, va sur connect.garmin.com et connecte-toi.</li>
+        <li>Ouvre ton activité, touche l'engrenage ⚙ en haut à droite puis « Exporter au format GPX ».</li>
+        <li>Reviens ici et choisis le fichier dans « Téléchargements ». Tu peux en sélectionner plusieurs d'un coup.</li>
+      </ol></details>
+  </div>
+  <div class="sec"><h2>Mes chaussures</h2><button class="btn add" id="addShoeBtn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Paire</button></div>
+  <div class="card" id="shoeForm" hidden>
+    <div class="field"><label for="shName">Modèle</label><input id="shName" placeholder="Ex. Nike Pegasus 51"></div>
+    <div class="two">
+      <div class="field"><label for="shStart">Km déjà parcourus</label><input id="shStart" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      <div class="field"><label for="shLimit">Alerte à (km)</label><input id="shLimit" type="number" inputmode="numeric" min="100" placeholder="700"></div>
+    </div>
+    <div class="actions"><button class="btn ghost" id="shCancel">Annuler</button><button class="btn" id="shSave">Ajouter</button></div>
+  </div>
+  <div class="card" id="shoeList"></div>
+  <div class="card">
     <h3 class="t">Ajouter une séance</h3>
     <div class="field"><span class="lbl">Type</span><div class="typechips" id="sTypes"></div></div>
     <div class="field"><span class="lbl">Distance</span><div class="chips wrapc" id="sDists"></div>
@@ -472,6 +541,7 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
       <div class="field"><label for="sTime">Durée</label><input id="sTime" placeholder="46:00 ou 1:05:30"></div>
     </div>
     <div class="field"><label class="btn ghost block" for="sPhoto" id="sPhotoLbl" style="cursor:pointer"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> Ajouter une photo (facultatif)</label><input type="file" id="sPhoto" accept="image/*" hidden></div>
+    <div class="field" id="sShoeField" hidden><label for="sShoe">Chaussures</label><select id="sShoe"></select></div>
     <button class="btn block" id="saveSession">Enregistrer la séance</button>
     <ul class="log" id="sessionList"></ul>
   </div>
@@ -632,7 +702,7 @@ const STATUS=[["all","Toutes"],["open","Ouvertes"],["soon","Bientôt"],["lottery
 const MAJORS=[["tokyo","Tokyo","TYO"],["boston","Boston","BOS"],["londres","Londres","LON"],["berlin","Berlin","BER"],["chicago","Chicago","CHI"],["new-york","New York","NYC"]];
 
 // ---------- Stockage ----------
-const DEFAULT={races:[],sessions:[],favs:[],refPace:"5:45",home:null,planDays:[1,3,5,6],liveName:"",liveTopic:"",liveShare:false};
+const DEFAULT={goals:{km:20,sess:3,month:80},shoes:[],races:[],sessions:[],favs:[],refPace:"5:45",home:null,planDays:[1,3,5,6],liveName:"",liveTopic:"",liveShare:false};
 let state=structuredClone(DEFAULT);
 try{const v=localStorage.getItem("foulee");if(v)state={...DEFAULT,...JSON.parse(v)}}catch(e){}
 const save=()=>{try{localStorage.setItem("foulee",JSON.stringify(state))}catch(e){toast("Mémoire pleine : fais une sauvegarde")}};
@@ -892,16 +962,106 @@ function renderSessionForm(){
   const k=+$("#sKm").value;$("#sDists").innerHTML=SESS_DISTS.map(v=>`<button type="button" class="chip" data-k="${v}" aria-pressed="${k===v}">${v===21.1?"Semi":kmShort(v)}</button>`).join("");
   $("#sPhotoLbl").innerHTML=sessPhoto?ic("check")+" Photo prête":ic("camera")+" Ajouter une photo (facultatif)";
 }
-function renderSessions(){
+function renderSessions(){setTimeout(()=>{renderProgress();renderShoes()},0);
   const ss=[...state.sessions].sort((a,b)=>b.date.localeCompare(a.date)),from=new Date(today()-6*864e5);
   const wk=ss.filter(s=>parseD(s.date)>=from),kmW=wk.reduce((t,s)=>t+(+s.km||0),0);
   const wp=ss.filter(s=>s.sec&&s.km).slice(0,5),avg=wp.length?wp.reduce((t,s)=>t+s.sec/s.km,0)/wp.length:null;
   $("#stats").innerHTML=`<div><b>${kmW.toFixed(1).replace(".",",")}</b><small>km sur 7 jours</small></div><div><b>${wk.length}</b><small>séances sur 7 jours</small></div><div><b>${avg?secToPace(avg):"–"}</b><small>allure moyenne</small></div>`;
   $("#sessionList").innerHTML=ss.length?ss.slice(0,25).map(s=>{const ph=photosOf(s.id)[0];
-    return `<li style="--c:var(${typeVar(s.type)})"><span class="dot"></span><div class="g"><b>${esc(s.type)} · ${kmShort(s.km)}</b><small>${fmt(s.date,{weekday:"short",day:"numeric",month:"short"})}${s.sec?" · "+esc(s.time)+" · "+secToPace(s.sec/s.km)+"/km":""}</small></div>
+    return `<li style="--c:var(${typeVar(s.type)})"><span class="dot"></span><div class="g"><b>${esc(s.type)} · ${kmShort(s.km)}</b><small>${fmt(s.date,{weekday:"short",day:"numeric",month:"short"})}${s.sec?" · "+esc(s.time)+" · "+secToPace(s.sec/s.km)+"/km":""}${s.dp?" · "+s.dp+" m D+":""}${s.src==="gpx"?" · Garmin":""}</small></div>
     ${s.trace?`<button class="ic" data-trace="${s.id}" aria-label="Voir le tracé">${ic("map")}</button>`:""}${ph?`<button class="ic" data-photo="${ph.id}"><img src="${photoURL(ph)}" alt="Photo"></button>`:""}
     <button class="x" data-sdel="${s.id}" aria-label="Supprimer">×</button></li>`}).join(""):`<li class="empty" style="display:block;border:none">Enregistre ta première séance.</li>`;
 }
+
+
+// ---------- Ma forme : anneaux, graphiques, conseils ----------
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+function weeks(n=12){const m0=monday(today()),W=[];for(let i=n-1;i>=0;i--){const a=new Date(m0.getFullYear(),m0.getMonth(),m0.getDate()-7*i),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7);
+  const ss=state.sessions.filter(s=>{const d=parseD(s.date);return d>=a&&d<b});const km=ss.reduce((t,s)=>t+(+s.km||0),0),ps=ss.filter(s=>s.sec&&s.km),pk=ps.reduce((t,s)=>t+ +s.km,0);
+  W.push({a,km,n:ss.length,pace:pk?ps.reduce((t,s)=>t+s.sec,0)/pk:null})}return W}
+let chartMode="km";
+function ring(r,pct,col,w=11){const C=2*Math.PI*r,p=Math.max(0,Math.min(1,pct));return `<circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${w}"/>
+  ${p<=0?"":`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)" style="transition:stroke-dasharray .8s ease"/>`}`}
+function renderProgress(){
+  const g=state.goals,W=weeks(12),cur=W[W.length-1],t=today(),m0=new Date(t.getFullYear(),t.getMonth(),1);
+  const kmM=state.sessions.filter(s=>parseD(s.date)>=m0).reduce((a,s)=>a+(+s.km||0),0);
+  const R=[["km de la semaine",cur.km,g.km,"#2B63B0",v=>v.toFixed(1).replace(".",",")],["séances cette semaine",cur.n,g.sess,"#178a4a",v=>v],["km ce mois-ci",kmM,g.month,"#e0a800",v=>Math.round(v)]];
+  $("#weekRings").innerHTML=`<svg class="rings" viewBox="0 0 132 132" aria-hidden="true">${ring(58,R[0][1]/R[0][2],R[0][3])}${ring(44,R[1][1]/R[1][2],R[1][3])}${ring(30,R[2][1]/R[2][2],R[2][3])}</svg>
+    <div class="leg">${R.map(([l,v,goal,c,f])=>`<div><i style="background:${c}"></i><div><b>${f(v)}<span style="font-size:.85rem;color:var(--muted)"> / ${goal}</span></b><small>${l}${v>=goal?" · objectif atteint !":""}</small></div></div>`).join("")}</div>`;
+  // graphique
+  const w=340,h=150,pl=4,pb=22,pt=16,bw=(w-pl*2)/W.length;let svg="";const lbl=(i,x0)=>(W.length-1-i)%3?"":`<text x="${i===W.length-1?w-2:x0}" y="${h-6}" text-anchor="${i===W.length-1?"end":"middle"}">${i===W.length-1?"cette sem.":W[i].a.getDate()+"/"+(W[i].a.getMonth()+1)}</text>`;
+  if(chartMode==="km"){const mx=Math.max(g.km,...W.map(x=>x.km),1);const y=v=>h-pb-(h-pb-pt)*v/mx;
+    svg+=`<line x1="0" x2="${w}" y1="${y(g.km)}" y2="${y(g.km)}" stroke="var(--blue)" stroke-dasharray="4 4" stroke-opacity=".6"/>`;
+    W.forEach((x,i)=>{const bx=pl+i*bw+bw*.18,bh=h-pb-y(x.km),last=i===W.length-1;
+      svg+=`<rect x="${bx}" y="${y(x.km)}" width="${bw*.64}" height="${Math.max(bh,x.km?2:0)}" rx="4" fill="${last?"var(--bib)":x.km>=g.km?"var(--blue)":"color-mix(in srgb,var(--blue) 45%,transparent)"}"/>`;
+      if(x.km)svg+=`<text class="val" x="${bx+bw*.32}" y="${y(x.km)-4}" text-anchor="middle">${Math.round(x.km)}</text>`;
+      svg+=lbl(i,bx+bw*.32)})}
+  else{const P=W.map((x,i)=>[i,x.pace]).filter(p=>p[1]);if(P.length<2){svg=`<text x="${w/2}" y="${h/2}" text-anchor="middle" style="font-size:12px">Enregistre des séances chronométrées sur au moins 2 semaines.</text>`}
+    else{const vs=P.map(p=>p[1]),lo=Math.min(...vs)-10,hi=Math.max(...vs)+10,y=v=>pt+(h-pb-pt)*(v-lo)/(hi-lo),x=i=>pl+i*bw+bw/2;
+      const d=P.map((p,k)=>(k?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+      svg+=`<path d="${d} L ${x(P[P.length-1][0])} ${h-pb} L ${x(P[0][0])} ${h-pb} Z" fill="var(--open)" fill-opacity=".1"/><path d="${d}" fill="none" stroke="var(--open)" stroke-width="2.5" stroke-linejoin="round"/>`;
+      P.forEach(p=>{svg+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3.5" fill="var(--card)" stroke="var(--open)" stroke-width="2"/><text class="val" x="${x(p[0])}" y="${y(p[1])-8}" text-anchor="middle">${secToPace(p[1])}</text>`});
+      W.forEach((wk,i)=>{svg+=lbl(i,x(i))})}}
+  $("#chartBox").innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${chartMode==="km"?"Kilomètres par semaine":"Allure moyenne par semaine"}">${svg}</svg><p class="hint" style="margin:2px 0 0">${chartMode==="km"?"Pointillés : ton objectif de "+g.km+" km par semaine. En jaune : la semaine en cours.":"Allure moyenne de tes séances chronométrées, plus haut = plus rapide."}</p>`;
+  $$("#chartTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===chartMode));
+  // conseils : surcharge, progression, chaussures
+  const notes=[],prev=W.slice(-5,-1),avg4=prev.reduce((a,x)=>a+x.km,0)/4;
+  if(avg4>=5&&cur.km>avg4*1.3&&cur.km-avg4>4)notes.push(["warn","warn",`Attention : ${Math.round(cur.km)} km cette semaine, c'est ${Math.round((cur.km/avg4-1)*100)} % de plus que ta moyenne (${Math.round(avg4)} km). Au-delà de +30 %, le risque de blessure grimpe : garde les prochaines sorties tranquilles.`]);
+  const ps=W.filter(x=>x.pace);if(ps.length>=4){const a=ps.slice(0,2).reduce((t,x)=>t+x.pace,0)/2,b=ps.slice(-2).reduce((t,x)=>t+x.pace,0)/2,d=Math.round(a-b);
+    if(d>=3)notes.push(["","trend",`Tu as gagné ${d} s/km sur ton allure moyenne en quelques semaines. Continue comme ça !`])}
+  shoeStats().filter(x=>x.active&&x.km>=x.limit*.85).forEach(x=>notes.push(["warn","shoe",`Tes ${esc(x.name)} affichent ${Math.round(x.km)} km : ${x.km>=x.limit?"il est temps de les remplacer":"pense à prévoir la prochaine paire"}, l'amorti fatigue.`]));
+  $("#coachNote").innerHTML=notes.map(([c,i,t])=>`<div class="coachnote ${c}">${ic(i)}<div>${t}</div></div>`).join("");
+}
+$("#chartTabs").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;chartMode=b.dataset.c;renderProgress()};
+function renderGoals(){$("#goalKm").value=state.goals.km;$("#goalSess").value=state.goals.sess;$("#goalMonth").value=state.goals.month}
+[["goalKm","km"],["goalSess","sess"],["goalMonth","month"]].forEach(([id,k])=>$("#"+id).onchange=e=>{const v=Math.round(+e.target.value);if(v>0){state.goals[k]=v;save();renderProgress()}else renderGoals()});
+
+// ---------- Chaussures ----------
+function shoeStats(){return state.shoes.map(x=>({...x,km:(+x.start||0)+state.sessions.filter(s=>s.shoe===x.id).reduce((t,s)=>t+(+s.km||0),0),runs:state.sessions.filter(s=>s.shoe===x.id).length}))}
+const defShoe=()=>(state.shoes.find(x=>x.def&&x.active)||state.shoes.find(x=>x.active)||{}).id||"";
+function renderShoes(){
+  const L=shoeStats().sort((a,b)=>(b.active-a.active)||(b.def?1:0)-(a.def?1:0));
+  $("#shoeList").innerHTML=L.length?L.map(x=>{const p=Math.min(1,x.km/x.limit),c=p>=1?"var(--full)":p>=.85?"var(--soon)":"var(--open)";
+    return `<div class="shoe ${x.active?"":"off"}" style="--sc:${c}"><span class="sh">${ic("shoe","lg")}</span><div class="g"><b>${esc(x.name)} ${x.def&&x.active?`<span class="star">${ic("star")}</span>`:""}</b>
+      <div class="bar"><i style="width:${(p*100).toFixed(0)}%"></i></div><small>${Math.round(x.km)} / ${x.limit} km · ${x.runs} sortie${x.runs>1?"s":""}${x.active?"":" · à la retraite"}</small></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end">${x.active&&!x.def?`<button class="mini" data-shdef="${x.id}">Par défaut</button>`:""}<button class="mini" data-shoff="${x.id}">${x.active?"Retraite":"Réactiver"}</button></div></div>`}).join("")
+    :`<p class="hint" style="margin:0;text-align:center">Ajoute ta paire actuelle : chaque séance ajoutera ses km, et l'appli te prévient quand l'amorti commence à fatiguer (en général entre 600 et 800 km).</p>`;
+  const act=state.shoes.filter(x=>x.active);$("#sShoeField").hidden=!act.length;
+  const cur=$("#sShoe").value||defShoe();$("#sShoe").innerHTML=act.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")+`<option value="">Aucune</option>`;$("#sShoe").value=act.some(x=>x.id===cur)?cur:defShoe();
+}
+$("#addShoeBtn").onclick=()=>{$("#shoeForm").hidden=false;$("#shName").value="";$("#shStart").value="";$("#shLimit").value="";$("#shName").focus()};
+$("#shCancel").onclick=()=>$("#shoeForm").hidden=true;
+$("#shSave").onclick=()=>{const name=$("#shName").value.trim();if(!name){toast("Indique le modèle");return}
+  const first=!state.shoes.some(x=>x.active);state.shoes.forEach(x=>{if(first)x.def=false});
+  state.shoes.push({id:uid(),name,start:+$("#shStart").value||0,limit:+$("#shLimit").value||700,active:true,def:first});
+  if(first){let n=0;state.sessions.forEach(s=>{if(!s.shoe&&dayDiff(s.date)>-30){s.shoe=state.shoes[state.shoes.length-1].id;n++}});if(n)toast(`Paire ajoutée, avec tes ${n} séances du dernier mois`);else toast("Paire ajoutée")}else toast("Paire ajoutée");
+  $("#shoeForm").hidden=true;save();renderShoes();renderProgress()};
+$("#shoeList").onclick=e=>{const d=e.target.closest("[data-shdef]"),o=e.target.closest("[data-shoff]");
+  if(d){state.shoes.forEach(x=>x.def=x.id===d.dataset.shdef);save();renderShoes();toast("Paire par défaut changée")}
+  if(o){const x=state.shoes.find(y=>y.id===o.dataset.shoff);x.active=!x.active;if(!x.active&&x.def){x.def=false;const n=state.shoes.find(y=>y.active);if(n)n.def=true}save();renderShoes();renderProgress()}};
+
+// ---------- Import GPX (Garmin) ----------
+function parseGPX(txt){
+  const doc=new DOMParser().parseFromString(txt,"application/xml");if(doc.querySelector("parsererror"))throw new Error("xml");
+  const pts=[...doc.getElementsByTagNameNS("*","trkpt")].map(p=>{const t=p.getElementsByTagNameNS("*","time")[0],e=p.getElementsByTagNameNS("*","ele")[0];
+    return[+p.getAttribute("lat"),+p.getAttribute("lon"),t?Date.parse(t.textContent):NaN,e?+e.textContent:NaN]}).filter(p=>isFinite(p[0])&&isFinite(p[1]));
+  if(pts.length<2)throw new Error("vide");
+  let dist=0,moving=0,up=0,lastEle=null;
+  for(let i=1;i<pts.length;i++){const d=hav(pts[i-1],pts[i]),dt=(pts[i][2]-pts[i-1][2])/1000;dist+=d;if(isFinite(dt)&&dt>0&&dt<=30&&d/dt>.5)moving+=dt}
+  for(const p of pts){if(!isFinite(p[3]))continue;if(lastEle===null){lastEle=p[3];continue}const de=p[3]-lastEle;if(de>2){up+=de;lastEle=p[3]}else if(de<-2)lastEle=p[3]}
+  const name=(doc.getElementsByTagNameNS("*","name")[0]||{}).textContent||"",typ=(doc.getElementsByTagNameNS("*","type")[0]||{}).textContent||"";
+  const t0=pts.find(p=>isFinite(p[2]));const date=t0?iso(new Date(t0[2])):iso(new Date());
+  const elapsed=t0?(pts[pts.length-1][2]-t0[2])/1000:0;const sec=Math.round(moving>60?moving:elapsed);
+  return{date,km:Math.round(dist/10)/100,sec,up:Math.round(up),name,typ,pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])}
+}
+$("#gpxIn").onchange=async e=>{const files=[...e.target.files];e.target.value="";let ok=0,dup=0,bad=0;
+  for(const f of files){try{const g=parseGPX(await f.text());if(g.km<.2){bad++;continue}
+    if(state.sessions.some(s=>s.date===g.date&&Math.abs((+s.km||0)-g.km)<.15)){dup++;continue}
+    const n=norm(g.name+" "+g.typ);const type=/fraction|interval|vma|piste|track/.test(n)?"Fractionné":/tempo|seuil|threshold/.test(n)?"Seuil / tempo":/\brace\b|competition|compet\b/.test(n)?"Course":g.km>=15?"Sortie longue":"Footing";
+    const id=uid();state.sessions.push({id,date:g.date,type,km:g.km,time:g.sec?secToClock(g.sec):"",sec:g.sec||null,trace:true,dp:g.up||undefined,shoe:defShoe()||undefined,src:"gpx"});
+    try{await idb.put("traces",{id,pts:g.pts})}catch(err){}ok++}catch(err){bad++}}
+  save();renderSessions();renderPred();renderBib();renderPassport();
+  toast(ok?`${ok} sortie${ok>1?"s":""} importée${ok>1?"s":""}${dup?` · ${dup} déjà présente${dup>1?"s":""}`:""}`:dup?"Ces sorties sont déjà dans ton journal":"Fichier non reconnu : choisis un export GPX")};
 
 // ---------- Passeport ----------
 const finished=()=>state.races.filter(r=>dayDiff(r.date)<0);
@@ -1148,7 +1308,7 @@ $("#recBtns").onclick=async e=>{const b=e.target.closest("[data-lv]");if(!b)retu
     LV.elapsed=lvElapsed();LV.st="end";navigator.geolocation.clearWatch(LV.watch);clearInterval(LV.tick);wake(false);lvPublish(true,"end");cheersOn(false);lvRender();renderPhase(null);toast("Bravo, belle sortie !");say(`Sortie terminée. ${(LV.dist/1000).toFixed(2).replace("."," virgule ")} kilomètres en ${spokenDur(LV.elapsed)}. Bravo !`,true)}
   if(a==="save"){if(LV.dist<100){toast("Sortie trop courte pour être enregistrée");return}
     const id=uid(),km=Math.round(LV.dist/10)/100,sec=Math.round(LV.elapsed);
-    state.sessions.push({id,date:iso(new Date()),type:state.coach.mode==="iv"?"Fractionné":"Footing",km,time:secToClock(sec),sec,trace:true});
+    state.sessions.push({id,date:iso(new Date()),type:state.coach.mode==="iv"?"Fractionné":"Footing",km,time:secToClock(sec),sec,trace:true,shoe:defShoe()||undefined});
     try{await idb.put("traces",{id,pts:LV.pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])})}catch(err){}
     save();lvReset();renderSessions();renderPred();renderBib();renderPassport();showTab("train");toast("Sortie enregistrée dans ton journal")}
   if(a==="discard"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}lvReset()}
@@ -1224,7 +1384,7 @@ $("#homeQ").onkeydown=e=>{if(e.key==="Enter")$("#homeFind").click()};
 $("#homeGeo").onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#homeQ").value="";renderHome();renderCatalog();renderFavs();toast("Point de départ enregistré")},()=>toast("Localisation refusée"),{timeout:15000});
 
 // ---------- Rendu & navigation ----------
-function renderAll(){if(typeof renderCoach==="function")renderCoach();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
+function renderAll(){if(typeof renderCoach==="function")renderCoach();renderGoals();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
 function showTab(id){$$("nav.tabbar button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===id));$$("section.panel").forEach(p=>p.classList.toggle("on",p.id===id));window.scrollTo({top:0});
   try{history.replaceState(null,"","#"+id)}catch(e){}if(id==="live")lvMap();if(id==="explore"&&F.view==="map")renderCatalog();if(id==="pass")renderPassport()}
 $$("nav.tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -1304,7 +1464,7 @@ $("#sKm").oninput=renderSessionForm;
 $("#sPhoto").onchange=e=>{sessPhoto=e.target.files[0]||null;renderSessionForm()};
 $("#saveSession").onclick=async()=>{const km=+$("#sKm").value,date=$("#sDate").value,time=$("#sTime").value.trim(),sec=durToSec(time);
   if(!date||!km){toast("Indique la date et la distance");return}if(time&&!sec){toast("Durée au format 46:00 ou 1:05:30");return}
-  const id=uid();state.sessions.push({id,date,type:sType,km,time,sec});$("#sKm").value="";$("#sTime").value="";save();
+  const id=uid();state.sessions.push({id,date,type:sType,km,time,sec,shoe:$("#sShoe").value||undefined});$("#sKm").value="";$("#sTime").value="";save();
   if(sessPhoto){const f=sessPhoto;sessPhoto=null;$("#sPhoto").value="";await addPhotos([f],id,date)}
   renderSessionForm();renderSessions();renderPred();renderBib();renderPassport();toast("Séance enregistrée")};
 $("#sessionList").onclick=e=>{const b=e.target.closest("[data-sdel]");if(!b)return;const id=b.dataset.sdel;state.sessions=state.sessions.filter(s=>s.id!==id);idb.del("traces",id).catch(()=>{});save();renderSessions();renderPred();renderPassport()};
