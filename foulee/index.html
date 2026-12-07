@@ -360,6 +360,44 @@ details.fold[open] summary::after{content:"–"}
 .recap small{color:var(--muted);font-size:.76rem}
 .livemap,.mapbox,.fmap,.vmap{position:relative;isolation:isolate;z-index:0}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+/* ---------- Parcours, fantôme, Jour J, voyage, défis ---------- */
+.rmap{height:300px;border-radius:18px;overflow:hidden;margin:12px 0;position:relative;isolation:isolate;z-index:0;background:var(--soft)}
+.rstat{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.rstat b{font:800 3rem/.9 "Barlow Condensed",sans-serif}
+.rstat span{color:var(--muted);font-size:.9rem}
+.saved{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.saved:first-child{border-top:none}
+.saved .g{flex:1;min-width:0}.saved b{display:block}.saved small{color:var(--muted)}
+.ghostbar{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(180,155,255,.16);font-weight:700}
+.ghostbar b{font:800 1.4rem "Barlow Condensed",sans-serif;color:#cdbcff}
+.jj{border-radius:26px;padding:22px;margin-bottom:14px;background:linear-gradient(140deg,#F4C430,#ff8a3c);color:#17130a;box-shadow:0 18px 40px rgba(244,196,48,.25)}
+.jj .k{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.jj .cd{font:800 3.6rem/.95 "Barlow Condensed",sans-serif;letter-spacing:-.02em;margin-top:6px}
+.jj .hours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
+.jj .hours div{background:rgba(255,255,255,.35);border-radius:14px;padding:8px 2px;text-align:center;font-size:.78rem;font-weight:600}
+.jj .hours div.on{background:#17130a;color:#F4C430}
+.jj .hours b{display:block;font:800 1.3rem "Barlow Condensed",sans-serif}
+.jj .adj{background:rgba(23,19,10,.1);border-radius:14px;padding:10px 12px;font-size:.92rem;margin-bottom:12px}
+.jj .btn{background:#17130a;color:#F4C430}.jj .btn.ghost{background:rgba(23,19,10,.12);color:#17130a}
+.jj .splits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;font-size:.88rem;margin:8px 0 12px}
+.jj .splits span b{font-family:"Barlow Condensed",sans-serif;font-size:1.05rem}
+.warm{margin-top:10px;background:#17130a;color:#fff;border-radius:16px;padding:14px;text-align:center}
+.warm b{display:block;font:800 2.6rem/1 "Barlow Condensed",sans-serif;color:#F4C430}
+.voy{background:linear-gradient(150deg,#16304f,#0b1426)}
+.voy .rmap{height:220px}
+.voy .bigkm{font:800 3.2rem/.9 "Barlow Condensed",sans-serif}
+.stops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stops span{padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.06);color:var(--muted)}
+.stops span.ok{background:rgba(244,196,48,.16);color:var(--bib)}
+.postcard{margin-top:12px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#ff8a3c,#c2185b);color:#fff;position:relative;overflow:hidden}
+.postcard b{display:block;font:800 1.7rem/1 "Barlow Condensed",sans-serif}
+.lb{list-style:none;margin:10px 0 0;padding:0}
+.lb li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.lb li:first-child{border-top:none}
+.lb .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 1rem "Barlow Condensed",sans-serif;background:rgba(255,255,255,.08)}
+.lb li:nth-child(1) .rk{background:#F4C430;color:#17130a}.lb li:nth-child(2) .rk{background:#c9d3e2;color:#17130a}.lb li:nth-child(3) .rk{background:#d98c4e;color:#17130a}
+.lb li.me{color:var(--bib)}
+.lb .g{flex:1}.lb b.km{font:800 1.4rem "Barlow Condensed",sans-serif}
 /* ---------- Fiche course ---------- */
 .fiche{position:fixed;inset:0;z-index:65;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:ficheIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes ficheIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -590,6 +628,11 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 <symbol id="i-gel" viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v10a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-3z"/><path d="M9 6h6M10 13h4"/></symbol>
 <symbol id="i-list2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0114 0v11l-2.3-1.6L14.3 21 12 19.4 9.7 21l-2.4-1.6z"/><circle cx="9.5" cy="10.5" r="1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/></symbol>
+<symbol id="i-routegen" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h6a3.5 3.5 0 000-7h-5a3.5 3.5 0 010-7h6"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M10 17h4"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-9"/><path d="M7 15h10"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
 </defs></svg>
 <div class="wrap">
@@ -606,6 +649,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
     <div id="bib" class="bib"></div>
   </div>
   <div id="closingSoon"></div>
+  <div id="jourJ"></div>
   <div id="todayCard"></div>
   <div id="prepCard"></div>
   <div class="sec"><h2>Ma forme</h2><button class="btn ghost sm" data-go="mine" data-focus="goalKm" style="padding:6px 10px">Objectifs</button></div>
@@ -629,6 +673,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
       <div class="field"><label for="rPlace">Lieu</label><input id="rPlace" placeholder="Ville"></div>
       <div class="field"><label for="rGoal">Objectif</label><input id="rGoal" placeholder="Ex. 1h55"></div>
     </div>
+    <div class="field"><label for="rTime">Heure de départ</label><input id="rTime" type="time" placeholder="09:30"></div>
     <div class="field" id="resultField"><label for="rResult"><svg class="i " aria-hidden="true"><use href="#i-flag"/></svg> Mon temps final</label><input id="rResult" placeholder="Ex. 1:54:12"></div>
     <div id="formPhotos" hidden>
       <span class="lbl"><svg class="i " aria-hidden="true"><use href="#i-camera"/></svg> Photos de la course</span>
@@ -695,6 +740,19 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 
 <section class="panel" id="train">
   <div class="topgap"></div>
+  <div class="sec"><h2>Créer un parcours</h2></div>
+  <div class="card" id="routeCard">
+    <p style="margin:0 0 12px">Un tracé précis sur les vraies rues et chemins, au départ de ta porte, qui revient au même endroit.</p>
+    <span class="lbl">Distance</span>
+    <div class="chips wrapc" id="rgDist"></div>
+    <div class="seg s2" id="rgType" style="margin:12px 0;background:var(--soft)"><button aria-pressed="true" data-t="loop" style="--sct:var(--bg)">Boucle</button><button aria-pressed="false" data-t="oab" style="--sct:var(--bg)">Aller-retour</button></div>
+    <span class="lbl">Départ</span>
+    <div class="chips wrapc" id="rgStart"></div>
+    <p class="hint" id="rgStartInfo" style="margin:6px 0 0"></p>
+    <button class="btn block" id="rgGo" style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="#i-routegen"/></svg> Créer mon parcours</button>
+    <div id="rgResult" hidden></div>
+  </div>
+  <div class="card" id="savedRoutes" hidden></div>
   <div class="sec"><h2>Mes chronos prévus</h2></div>
   <div class="card" id="predCard"></div>
   <div class="sec"><h2>Mon plan</h2></div>
@@ -758,6 +816,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
     <div class="big" id="lvDist">0,00<small>km</small></div>
     <div class="phase" id="lvPhase"><div class="pr"><span class="pl" id="lvPhL"></span><span class="pt" id="lvPhT"></span></div><div class="pb"><i id="lvPhB"></i></div></div>
     <div class="pacer" id="lvPacer" hidden></div>
+    <div class="ghostbar" id="lvGhost" hidden></div>
     <div class="livegrid">
       <div><b id="lvTime">0:00</b><small>durée</small></div>
       <div><b id="lvPace">–</b><small>allure moy.</small></div>
@@ -788,6 +847,10 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
       </div>
       <p class="hint">Bips 3, 2, 1 avant chaque changement, et une voix qui te dit quand accélérer et quand récupérer. Le chrono s'arrête quand tu mets en pause.</p>
     </div>
+    <div class="field" style="margin-top:12px"><label for="ghostSel"><svg class="i" aria-hidden="true"><use href="#i-ghost"/></svg> Coureur fantôme</label><select id="ghostSel"></select></div>
+    <div class="field"><label for="guideSel"><svg class="i" aria-hidden="true"><use href="#i-routegen"/></svg> Parcours à suivre</label><select id="guideSel"></select></div>
+    <label class="switch">Métronome de cadence<input type="checkbox" id="metroOn"></label>
+    <div id="metroBox" hidden><div class="chips wrapc" id="metroSpm"></div><p class="hint">Un petit clic à chaque pas. Entre 170 et 180 pas par minute, ta foulée est plus légère et moins traumatisante.</p></div>
     <label class="switch" style="margin-top:8px">Lièvre virtuel<input type="checkbox" id="pacerOn"></label>
     <div id="pacerBox" hidden>
       <div class="chips wrapc" id="pacerRaces" style="margin-bottom:10px"></div>
@@ -820,6 +883,15 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 <section class="panel" id="pass">
   <div class="topgap"></div>
   <div class="passhead" id="passHead"></div>
+  <div class="sec"><h2>Mon voyage</h2></div>
+  <div id="voyCard"></div>
+  <div class="sec"><h2>Défis entre amis</h2><button class="btn add" id="newChBtn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Défi</button></div>
+  <div class="card" id="chForm" hidden>
+    <div class="field"><label for="chTitle">Nom du défi</label><input id="chTitle" value="Le plus de km"></div>
+    <span class="lbl">Durée</span><div class="chips wrapc" id="chDur"><button class="chip" data-d="7" aria-pressed="true">7 jours</button><button class="chip" data-d="14" aria-pressed="false">14 jours</button><button class="chip" data-d="30" aria-pressed="false">30 jours</button></div>
+    <div class="actions" style="margin-top:12px"><button class="btn ghost" id="chCancel">Annuler</button><button class="btn" id="chCreate">Créer et inviter</button></div>
+  </div>
+  <div id="chList"></div>
   <div class="sec"><h2>Récap du mois</h2><select id="recapMonth" style="width:auto;padding:8px 34px 8px 12px;font-size:.9rem"></select></div>
   <div class="card" id="recapCard"></div>
   <div class="sec"><h2>Six Stars</h2></div>
@@ -946,7 +1018,7 @@ let shown=60,editingId=null,sType="Footing",pendingAdd=null,sessPhoto=null;
 async function loadDB(){
   try{const c=localStorage.getItem("foulee-db");if(c){DB=JSON.parse(c);buildFilterOptions();renderAll()}}catch(e){}
   try{const r=await fetch("races.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();DB=j;
-    try{localStorage.setItem("foulee-db",JSON.stringify(j))}catch(e){}buildFilterOptions();renderAll();if(!loadDB.done){loadDB.done=true;const t=(location.hash.slice(1)||"mine");setTimeout(()=>animateIn(["mine","train","pass"].includes(t)?t:"mine"),60)}
+    try{localStorage.setItem("foulee-db",JSON.stringify(j))}catch(e){}buildFilterOptions();renderAll();if(!loadDB.done){loadDB.done=true;joinFromHash();setTimeout(chSync,1500);const t=(location.hash.slice(1)||"mine");setTimeout(()=>animateIn(["mine","train","pass"].includes(t)?t:"mine"),60)}
     const m=location.hash.match(/^#c=(.+)$/);if(m&&$("#fiche").hidden)openFiche(decodeURIComponent(m[1]),true)}
   catch(e){if(!DB.races.length)$("#catalog").innerHTML=`<div class="card empty">Impossible de charger le calendrier. Vérifie ta connexion.</div>`}
 }
@@ -1214,7 +1286,7 @@ function renderSessionForm(){
   const k=+$("#sKm").value;$("#sDists").innerHTML=SESS_DISTS.map(v=>`<button type="button" class="chip" data-k="${v}" aria-pressed="${k===v}">${v===21.1?"Semi":kmShort(v)}</button>`).join("");
   $("#sPhotoLbl").innerHTML=sessPhoto?ic("check")+" Photo prête":ic("camera")+" Ajouter une photo (facultatif)";
 }
-function renderSessions(){setTimeout(()=>{renderProgress();renderShoes();renderToday();renderRecap()},0);
+function renderSessions(){setTimeout(()=>{renderProgress();renderShoes();renderToday();renderRecap();renderGhostSel();renderVoyage()},0);
   const ss=[...state.sessions].sort((a,b)=>b.date.localeCompare(a.date)),from=new Date(today()-6*864e5);
   const wk=ss.filter(s=>parseD(s.date)>=from),kmW=wk.reduce((t,s)=>t+(+s.km||0),0);
   const wp=ss.filter(s=>s.sec&&s.km).slice(0,5),avg=wp.length?wp.reduce((t,s)=>t+s.sec/s.km,0)/wp.length:null;
@@ -1264,6 +1336,11 @@ function renderProgress(){
   if(avg4>=5&&cur.km>avg4*1.3&&cur.km-avg4>4)notes.push(["warn","warn",`Attention : ${Math.round(cur.km)} km cette semaine, c'est ${Math.round((cur.km/avg4-1)*100)} % de plus que ta moyenne (${Math.round(avg4)} km). Au-delà de +30 %, le risque de blessure grimpe : garde les prochaines sorties tranquilles.`]);
   const ps=W.filter(x=>x.pace);if(ps.length>=4){const a=ps.slice(0,2).reduce((t,x)=>t+x.pace,0)/2,b=ps.slice(-2).reduce((t,x)=>t+x.pace,0)/2,d=Math.round(a-b);
     if(d>=3)notes.push(["","trend",`Tu as gagné ${d} s/km sur ton allure moyenne en quelques semaines. Continue comme ça !`])}
+  {const easy=state.sessions.filter(s=>s.sec&&s.km>=4&&/Footing|Sortie longue/.test(s.type)).sort((a,b)=>b.date.localeCompare(a.date));
+    const rec=easy.filter(s=>dayDiff(s.date)>=-10),base=easy.filter(s=>dayDiff(s.date)<-10&&dayDiff(s.date)>=-42),pa=a=>a.reduce((t,s)=>t+s.sec,0)/a.reduce((t,s)=>t+ +s.km,0);
+    const hard=state.sessions.filter(s=>dayDiff(s.date)>=-5&&/Fractionné|Seuil|Course/.test(s.type)).length;
+    if(rec.length>=3&&base.length>=3){const d=pa(rec)-pa(base);if(d>=0.04*pa(base))notes.push(["warn","warn",`Signe de fatigue : tes footings sont ${Math.round(d)} s/km plus lents que d'habitude depuis 10 jours, à effort égal. Une semaine allégée (−30 % de volume, pas de fractionné) t'aidera à repartir plus fort.`])}
+    if(hard>=3)notes.push(["warn","warn",`${hard} séances intenses en 5 jours : place au moins un jour de repos ou de footing très lent avant la prochaine.`])}
   shoeStats().filter(x=>x.active&&x.km>=x.limit*.85).forEach(x=>notes.push(["warn","shoe",`Tes ${esc(x.name)} affichent ${Math.round(x.km)} km : ${x.km>=x.limit?"il est temps de les remplacer":"pense à prévoir la prochaine paire"}, l'amorti fatigue.`]));
   celebrateWeek(cur,g.km);
   $("#coachNote").innerHTML=notes.map(([c,i,t])=>`<div class="coachnote ${c}">${ic(i)}<div>${t}</div></div>`).join("");
@@ -1319,7 +1396,7 @@ function parseGPX(txt){
   const name=(doc.getElementsByTagNameNS("*","name")[0]||{}).textContent||"",typ=(doc.getElementsByTagNameNS("*","type")[0]||{}).textContent||"";
   const t0=pts.find(p=>isFinite(p[2]));const date=t0?iso(new Date(t0[2])):iso(new Date());
   const elapsed=t0?(pts[pts.length-1][2]-t0[2])/1000:0;const sec=Math.round(moving>60?moving:elapsed);
-  return{date,km:Math.round(dist/10)/100,sec,up:Math.round(up),name,typ,pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])}
+  const tz=t0?t0[2]:NaN;return{date,km:Math.round(dist/10)/100,sec,up:Math.round(up),name,typ,pts:pts.map(p=>isFinite(p[2])&&isFinite(tz)?[+p[0].toFixed(5),+p[1].toFixed(5),Math.round((p[2]-tz)/1000)]:[+p[0].toFixed(5),+p[1].toFixed(5)])}
 }
 $("#gpxIn").onchange=async e=>{const files=[...e.target.files];e.target.value="";let ok=0,dup=0,bad=0;
   for(const f of files){try{const g=parseGPX(await f.text());if(g.km<.2){bad++;continue}
@@ -1419,6 +1496,8 @@ function renderPrep(){
     ${nu?`<details class="fold"><summary>Ravitaillement</summary><p class="hint" style="margin:6px 0">D'après ${nu.src} : ${secToDur(nu.T)}.</p>${nu.L.map(x=>x.startsWith("<div")?x:`<p style="margin:6px 0">${x}</p>`).join("")}</details>`:""}
     <div class="actions" style="margin-top:12px">${r.goal&&r.dist?`<button class="btn ghost" data-band="${r.id}">${ic("clock")} Bracelet d'allure</button>`:""}${r.ref?`<button class="btn ghost" data-open="${r.ref}">Fiche</button>`:""}</div></div>`;
   if(ll&&j<=15)fillWeather($("#prepWx"),ll,r.date);
+  if(ll&&j<=15&&r.goal&&r.dist)weatherFor(ll,r.date).then(w=>{const t=w.min+(w.max-w.min)*.4,G=durToSec(r.goal)/r.dist,a=weatherAdj(G,t,w.wind);if(a.pct>.004&&$("#prepWx"))$("#prepWx").insertAdjacentHTML("beforeend",`<p style="margin:6px 0 0;font-size:.9rem"><b style="color:var(--bib)">Allure conseillée : ${secToPace(a.pace)}/km</b> au lieu de ${secToPace(G)} vu la météo prévue.</p>`)}).catch(()=>{});
+  const pv=box.querySelector(".prep .actions");if(pv&&j>0)pv.insertAdjacentHTML("beforeend",`<button class="btn ghost" id="jjPreview">Aperçu Jour J</button>`);const jb=$("#jjPreview");if(jb)jb.onclick=()=>{JJ.force=true;renderJourJ();window.scrollTo({top:0,behavior:"smooth"})};
 }
 $("#prepCard").onclick=e=>{const li=e.target.closest("[data-ck]");if(li){const r=upcoming()[0];const i=+li.dataset.ck,set=new Set(r.check||[]);set.has(i)?set.delete(i):set.add(i);r.check=[...set];save();
     const items=checkItems(r);renderPrep();$("#prepCard details.fold").open=true;if(set.size===items.length){confetti();toast("Tout est prêt, bonne course !")}return}
@@ -1565,6 +1644,205 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-poster]");
 document.addEventListener("click",async e=>{if(!posterState||$("#viewer").hidden)return;
   if(e.target.closest("[data-pstyle]")){openPoster(posterState.id,(posterState.si+1)%POSTER_STYLES.length);return}
   if(e.target.closest("[data-pshare]")){const blob=await new Promise(r=>posterState.c.toBlob(r,"image/jpeg",.92));deliverFile(new File([blob],"affiche-foulee.jpg",{type:"image/jpeg"}),"Affiche enregistrée")}});
+
+
+// ================= Générateur de parcours =================
+const RG={dist:5,type:"loop",start:"gps",pos:null,res:null,map:null,layer:null,provider:null,seed:0};
+const destPt=(p,brg,m)=>{const R=6371e3,d=m/R,b=brg*Math.PI/180,la=p[0]*Math.PI/180,lo=p[1]*Math.PI/180;
+  const la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(b)),lo2=lo+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2));return[la2*180/Math.PI,lo2*180/Math.PI]};
+const pathLen=P=>{let d=0;for(let i=1;i<P.length;i++)d+=hav(P[i-1],P[i]);return d};
+function decode6(str){let i=0,la=0,lo=0,out=[];while(i<str.length){for(const k of[0,1]){let r=0,sh=0,b;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);const v=r&1?~(r>>1):r>>1;if(k===0)la+=v;else lo+=v}out.push([la/1e6,lo/1e6])}return out}
+const PROVIDERS={
+  osrm:async W=>{const j=await(await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${W.map(p=>p[1].toFixed(6)+","+p[0].toFixed(6)).join(";")}?overview=full&geometries=geojson`)).json();
+    if(j.code!=="Ok")throw 0;return j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])},
+  valhalla:async W=>{const q={locations:W.map(p=>({lat:p[0],lon:p[1]})),costing:"pedestrian"};const j=await(await fetch("https://valhalla1.openstreetmap.de/route?json="+encodeURIComponent(JSON.stringify(q)))).json();
+    if(!j.trip)throw 0;return j.trip.legs.flatMap(l=>decode6(l.shape))},
+  brouter:async W=>{const j=await(await fetch(`https://brouter.de/brouter?lonlats=${W.map(p=>p[1].toFixed(6)+","+p[0].toFixed(6)).join("|")}&profile=hiking-mountain&alternativeidx=0&format=geojson`)).json();
+    return j.features[0].geometry.coordinates.map(c=>[c[1],c[0]])}};
+async function routeVia(W){const order=RG.provider?[RG.provider,...Object.keys(PROVIDERS).filter(k=>k!==RG.provider)]:Object.keys(PROVIDERS);
+  for(const k of order){try{const P=await PROVIDERS[k](W);if(P.length>1){RG.provider=k;return P}}catch(e){}}throw new Error("route")}
+async function makeRoute(start,D,type,seed){
+  const th=(seed*137.5)%360;let r=type==="loop"?D/(2*Math.PI*1.25):D/2/1.25,best=null;
+  for(let it=0;it<4;it++){let W;
+    if(type==="loop"){const C=destPt(start,th,r);W=[start,...[90,180,270].map(a=>destPt(C,(th+180+a)%360,r)),start]}
+    else W=[start,destPt(start,th,r)];
+    let P=await routeVia(W);if(type!=="loop")P=P.concat(P.slice(0,-1).reverse());
+    const d=pathLen(P);if(!best||Math.abs(d-D)<Math.abs(best.d-D))best={P,d};
+    if(Math.abs(d-D)/D<.06)break;r*=Math.max(.5,Math.min(1.8,D/d))}
+  return best}
+function renderRG(){
+  $("#rgDist").innerHTML=[3,5,8,10,12,15,21.1].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${RG.dist===k}">${k===21.1?"Semi":k+" km"}</button>`).join("");
+  $$("#rgType button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===RG.type));
+  $("#rgStart").innerHTML=`<button class="chip" data-st="gps" aria-pressed="${RG.start==="gps"}">${ic("pin")} Ma position (porte)</button>${state.home?`<button class="chip" data-st="home" aria-pressed="${RG.start==="home"}">${esc(state.home.name)}</button>`:""}<button class="chip" data-st="map" aria-pressed="${RG.start==="map"}">Choisir sur la carte</button>`;
+  $("#rgStartInfo").textContent=RG.start==="gps"?"Lance-le devant chez toi : le départ sera exactement ta position.":RG.start==="map"?"Touche la carte du résultat pour déplacer le départ, puis recrée le parcours.":"Départ au centre de ta ville de référence.";
+  renderSavedRoutes();
+}
+$("#rgDist").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;RG.dist=+b.dataset.k;renderRG()};
+$("#rgType").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;RG.type=b.dataset.t;renderRG()};
+$("#rgStart").onclick=e=>{const b=e.target.closest("[data-st]");if(!b)return;RG.start=b.dataset.st;renderRG();if(RG.start==="map"&&!RG.res)showRgMap(null)};
+const getPos=()=>new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>res([p.coords.latitude,p.coords.longitude]),rej,{enableHighAccuracy:true,timeout:15000}):rej());
+async function showRgMap(P){$("#rgResult").hidden=false;if(!$("#rgMap"))$("#rgResult").innerHTML=`<div class="rmap" id="rgMap"></div><div id="rgInfo"></div>`;
+  await loadLeaflet();if(!RG.map){RG.map=L.map("rgMap",{zoomControl:false});tiles().addTo(RG.map);RG.layer=L.layerGroup().addTo(RG.map);
+    RG.map.on("click",ev=>{if(RG.start!=="map")return;RG.pos=[ev.latlng.lat,ev.latlng.lng];RG.layer.clearLayers();L.circleMarker(RG.pos,{radius:9,color:"#fff",weight:3,fillColor:"#7CE0A3",fillOpacity:1}).addTo(RG.layer);toast("Départ choisi : touche « Créer mon parcours »")})}
+  setTimeout(()=>RG.map.invalidateSize(),60);RG.layer.clearLayers();
+  if(P){const pl=L.polyline(P,{color:"#F4C430",weight:6,opacity:.95}).addTo(RG.layer);L.circleMarker(P[0],{radius:9,color:"#fff",weight:3,fillColor:"#7CE0A3",fillOpacity:1}).addTo(RG.layer);
+    for(let k=1;k<RG.res.d/1000;k++){let acc=0;for(let i=1;i<P.length;i++){acc+=hav(P[i-1],P[i]);if(acc>=k*1000){L.marker(P[i],{icon:L.divIcon({className:"",html:`<div style="background:#050A14;color:#F4C430;border:2px solid #F4C430;border-radius:999px;font:800 11px Inter,sans-serif;padding:1px 5px">${k}</div>`,iconSize:[22,16]})}).addTo(RG.layer);break}}}
+    RG.map.fitBounds(pl.getBounds().pad(.12))}
+  else{const c=RG.pos||(state.home?[state.home.lat,state.home.lon]:[48.997,1.63]);RG.map.setView(c,14)}}
+$("#rgGo").onclick=async()=>{const b=$("#rgGo");b.disabled=true;b.innerHTML=ic("routegen")+" Calcul du parcours…";
+  try{let st;if(RG.start==="gps"){try{st=await getPos()}catch(e){toast("Position indisponible : départ de ta ville de référence");st=state.home?[state.home.lat,state.home.lon]:null}}
+    else if(RG.start==="map")st=RG.pos||(state.home?[state.home.lat,state.home.lon]:null);else st=state.home?[state.home.lat,state.home.lon]:null;
+    if(!st){toast("Indique ton point de départ");return}RG.pos=st;RG.seed++;
+    const D=RG.dist*1000,res=await makeRoute(st,D,RG.type,RG.seed+Math.floor(Math.random()*7));RG.res={...res,start:st,type:RG.type};
+    await showRgMap(res.P);const pace=paceToSec(state.refPace)||345;
+    $("#rgInfo").innerHTML=`<div class="rstat"><b>${(res.d/1000).toFixed(2).replace(".",",")} km</b><span>${RG.type==="loop"?"boucle":"aller-retour"} · environ ${secToDur(res.d/1000*(pace+30))} en footing</span></div>
+      <div class="actions" style="margin-top:12px"><button class="btn ghost" id="rgAgain">${ic("dice")} Autre parcours</button><button class="btn ghost" id="rgSave">${ic("save")} Enregistrer</button></div>
+      <div class="actions"><button class="btn" id="rgRun">${ic("play")} Courir ce parcours</button><button class="btn ghost" id="rgGpx">${ic("download")} GPX (Garmin)</button></div>
+      <p class="hint">Tracé calculé sur les rues et chemins accessibles à pied (données OpenStreetMap). Reste attentif à la circulation et aux traversées.</p>`;
+    $("#rgAgain").onclick=()=>$("#rgGo").click();
+    $("#rgSave").onclick=()=>{const nm=`${RG.type==="loop"?"Boucle":"Aller-retour"} ${(res.d/1000).toFixed(1).replace(".",",")} km`;state.routes=(state.routes||[]);state.routes.unshift({id:uid(),name:nm,d:Math.round(res.d),pts:res.P.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),date:iso(new Date())});save();renderSavedRoutes();renderGuideSel();toast("Parcours enregistré")};
+    $("#rgRun").onclick=()=>{LV.guide=res.P;state.guideSel="__tmp";renderGuideSel();showTab("live");drawGuide();toast("Parcours affiché : touche Démarrer")};
+    $("#rgGpx").onclick=()=>gpxExport(res.P,`foulee-${RG.type==="loop"?"boucle":"aller-retour"}-${(res.d/1000).toFixed(1)}km`);
+  }catch(e){toast("Calcul impossible pour l'instant, réessaie dans un moment")}
+  finally{b.disabled=false;b.innerHTML=ic("routegen")+" Créer mon parcours"}};
+function gpxExport(P,name){const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Foulée" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(name)}</name><trkseg>${P.map(p=>`<trkpt lat="${(+p[0]).toFixed(6)}" lon="${(+p[1]).toFixed(6)}"/>`).join("")}</trkseg></trk></gpx>`;
+  deliverFile(new File([x],name+".gpx",{type:"application/gpx+xml"}),"Fichier GPX enregistré : importe-le dans Garmin Connect (Parcours)")}
+function renderSavedRoutes(){const L_=state.routes||[],box=$("#savedRoutes");box.hidden=!L_.length;if(!L_.length)return;
+  box.innerHTML=`<h3 class="t">${ic("routegen")} Mes parcours</h3>`+L_.map(r=>`<div class="saved"><div class="g"><b>${esc(r.name)}</b><small>${fmt(r.date,{day:"numeric",month:"short"})}</small></div><button class="btn sm ghost" data-rrun="${r.id}">Courir</button><button class="btn sm ghost" data-rgpx="${r.id}" aria-label="Exporter GPX">${ic("download")}</button><button class="x" data-rdel="${r.id}" aria-label="Supprimer" style="border:none;background:none;color:var(--muted);font-size:1.3rem">×</button></div>`).join("")}
+$("#savedRoutes").onclick=e=>{const g=id=>(state.routes||[]).find(r=>r.id===id);let b;
+  if(b=e.target.closest("[data-rrun]")){state.guideSel=b.dataset.rrun;save();renderGuideSel();showTab("live");drawGuide();toast("Parcours affiché : touche Démarrer")}
+  else if(b=e.target.closest("[data-rgpx]")){const r=g(b.dataset.rgpx);gpxExport(r.pts,r.name)}
+  else if(b=e.target.closest("[data-rdel]")){state.routes=state.routes.filter(r=>r.id!==b.dataset.rdel);save();renderSavedRoutes();renderGuideSel()}};
+function renderGuideSel(){const L_=state.routes||[];$("#guideSel").innerHTML=`<option value="">Aucun</option>${LV.guide&&state.guideSel==="__tmp"?`<option value="__tmp">Parcours qui vient d'être créé</option>`:""}`+L_.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("");$("#guideSel").value=state.guideSel||""}
+$("#guideSel").onchange=e=>{state.guideSel=e.target.value;if(state.guideSel!=="__tmp")LV.guide=null;save();drawGuide()};
+function guidePts(){if(state.guideSel==="__tmp")return LV.guide;const r=(state.routes||[]).find(x=>x.id===state.guideSel);return r?r.pts:null}
+async function drawGuide(){await lvMap();if(!LV.map)return;if(LV.guideLine){LV.guideLine.remove();LV.guideLine=null}const P=guidePts();if(!P)return;
+  LV.guideLine=L.polyline(P,{color:"#F4C430",weight:5,opacity:.55,dashArray:"8 8"}).addTo(LV.map);LV.map.fitBounds(LV.guideLine.getBounds().pad(.1))}
+
+// ================= Coureur fantôme =================
+const GH={pts:null,cum:null,marker:null,line:null,id:null};
+async function ghostCandidates(){const out=[];for(const s of state.sessions.filter(x=>x.trace).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30)){out.push(s)}return out}
+async function renderGhostSel(){const C=await ghostCandidates();$("#ghostSel").innerHTML=`<option value="">Aucun</option><option value="auto">Automatique : ma meilleure sortie au même départ</option>`+C.map(s=>`<option value="${s.id}">${esc(s.type)} · ${kmShort(s.km)} · ${fmt(s.date,{day:"numeric",month:"short"})}${s.sec?" · "+secToPace(s.sec/s.km)+"/km":""}</option>`).join("");$("#ghostSel").value=state.ghost||""}
+$("#ghostSel").onchange=e=>{state.ghost=e.target.value;save()};
+async function loadGhost(id){const tr=await idb.get("traces",id).catch(()=>null);if(!tr||!tr.pts||tr.pts.length<5||tr.pts[0].length<3)return false;
+  GH.pts=tr.pts;GH.cum=[0];for(let i=1;i<tr.pts.length;i++)GH.cum.push(GH.cum[i-1]+hav(tr.pts[i-1],tr.pts[i]));GH.id=id;return true}
+async function pickGhost(here){GH.pts=null;const sel=state.ghost;if(!sel)return;
+  if(sel!=="auto"){if(!(await loadGhost(sel)))toast("Ce tracé n'a pas d'horaires : choisis une sortie plus récente");else ghostDraw();return}
+  let best=null;for(const s of state.sessions.filter(x=>x.trace&&x.sec&&x.km)){const tr=await idb.get("traces",s.id).catch(()=>null);if(!tr||!tr.pts?.length||tr.pts[0].length<3)continue;
+    if(hav(here,tr.pts[0])<250&&(!best||s.sec/s.km<best.sec/best.km))best=s}
+  if(best&&await loadGhost(best.id)){ghostDraw();toast(`Fantôme : ta sortie du ${fmt(best.date,{day:"numeric",month:"long"})}`)}}
+function ghostDraw(){if(!LV.map||!GH.pts)return;if(GH.line)GH.line.remove();GH.line=L.polyline(GH.pts.map(p=>[p[0],p[1]]),{color:"#B49BFF",weight:3,opacity:.5,dashArray:"4 8"}).addTo(LV.map)}
+function ghostAt(t){const P=GH.pts;if(!P)return null;if(t>=P[P.length-1][2])return{d:GH.cum[GH.cum.length-1],p:P[P.length-1],done:true};let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][2]<=t)lo=m;else hi=m}
+  const a=P[lo],b=P[hi],k=b[2]>a[2]?(t-a[2])/(b[2]-a[2]):0;return{d:GH.cum[lo]+(GH.cum[hi]-GH.cum[lo])*k,p:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}}
+function ghostTick(){const box=$("#lvGhost");if(!GH.pts||!(LV.st==="run"||LV.st==="pause")){box.hidden=true;return}const g=ghostAt(lvElapsed());if(!g)return;box.hidden=false;
+  if(LV.map){if(!GH.marker)GH.marker=L.circleMarker(g.p,{radius:8,color:"#fff",weight:2,fillColor:"#B49BFF",fillOpacity:.9}).addTo(LV.map);GH.marker.setLatLng(g.p)}
+  const diff=LV.dist-g.d;box.innerHTML=`<span>${ic("ghost")} ${g.done?"Ton fantôme est arrivé":diff>=0?"Devant ton fantôme":"Derrière ton fantôme"}</span><b>${diff>=0?"+":"−"}${Math.abs(Math.round(diff))} m</b>`;GH.diff=diff}
+const ghostSay=()=>{if(!GH.pts||GH.diff==null)return"";const m=Math.abs(Math.round(GH.diff/10)*10);return m<10?" À égalité avec ton fantôme.":` ${m} mètres ${GH.diff>0?"d'avance sur":"de retard sur"} ton fantôme.`};
+
+// ================= Métronome de cadence =================
+if(state.metro==null)state.metro={on:false,spm:172};
+let metroTimer=null;
+function metroRun(on){clearInterval(metroTimer);metroTimer=null;if(!on||!state.metro.on)return;const iv=60000/state.metro.spm;metroTimer=setInterval(()=>{if(LV.st==="run")beep(1700,.025)},iv)}
+function renderMetro(){$("#metroOn").checked=!!state.metro.on;$("#metroBox").hidden=!state.metro.on;$("#metroSpm").innerHTML=[165,170,175,180].map(v=>`<button class="chip" data-spm="${v}" aria-pressed="${state.metro.spm===v}">${v} pas/min</button>`).join("")}
+$("#metroOn").onchange=e=>{state.metro.on=e.target.checked;save();renderMetro();if(LV.st==="run")metroRun(true);else if(state.metro.on){beep(1700,.025);setTimeout(()=>beep(1700,.025),60000/state.metro.spm)}};
+$("#metroSpm").onclick=e=>{const b=e.target.closest("[data-spm]");if(!b)return;state.metro.spm=+b.dataset.spm;save();renderMetro();if(LV.st==="run")metroRun(true)};
+
+// ================= Allure ajustée à la météo =================
+function weatherAdj(pace,t,wind){const pct=Math.max(0,t-14)*.004+(wind>=20?.01:0)+(wind>=35?.01:0)+(t<0?.01:0);return{pace:pace*(1+pct),pct}}
+
+// ================= Mode Jour J =================
+const JJ={force:false,warm:null};
+function raceStart(r){const[h,m]=(r.time||"09:30").split(":").map(Number);const d=parseD(r.date);d.setHours(h||9,m||0,0,0);return d}
+async function hourlyFor(ll,date){const k="foulee-hr-"+ll.join(",")+date;try{const c=JSON.parse(localStorage.getItem(k)||"null");if(c&&Date.now()-c.t<3600e3)return c.d}catch(e){}
+  const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code&timezone=auto&start_date=${date}&end_date=${date}`)).json();
+  const d=j.hourly;try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}
+function renderJourJ(){
+  const r=upcoming()[0],box=$("#jourJ");if(!r||!(dayDiff(r.date)===0||JJ.force)){box.innerHTML="";return}
+  const st=raceStart(r),ms=st-Date.now(),G=durToSec(r.goal),D=+r.dist,ll=llOf(r)||(state.home?[state.home.lat,state.home.lon]:null);
+  const cd=ms>0?(ms>=3600e3?Math.floor(ms/3600e3)+" h "+String(Math.floor(ms%3600e3/60e3)).padStart(2,"0"):Math.ceil(ms/60e3)+" min"):"C'est parti !";
+  const step=D>25?5:D>12?2:1,sp=[];if(G&&D)for(let k=step;k<D;k+=step)sp.push([k,G*k/D]);if(G&&D)sp.push([D,G]);
+  box.innerHTML=`<div class="jj"><div class="k">${JJ.force&&dayDiff(r.date)!==0?"Aperçu · ":""}Jour J · ${esc(r.name)}</div>
+    <div class="cd">${ms>0?"Départ dans "+cd:cd}</div><div style="font-weight:600;margin-top:4px">Départ à ${String(st.getHours()).padStart(2,"0")}h${String(st.getMinutes()).padStart(2,"0")}${r.dist?" · "+kmShort(r.dist):""}${G?" · objectif "+secToDur(G):""}</div>
+    <div class="hours" id="jjHours"><div>Météo…</div></div><div class="adj" id="jjAdj" ${G&&D?"":"hidden"}></div>
+    ${sp.length?`<details class="fold" style="border-color:rgba(23,19,10,.15)"><summary>Plan de course · temps de passage</summary><div class="splits">${sp.map(([k,t])=>`<span>${k===D?"Arrivée":"km "+k} <b>${secToClock(t)}</b></span>`).join("")}</div></details>`:""}
+    <div id="jjWarm"></div>
+    <div class="actions" style="margin-top:12px"><button class="btn ghost" id="jjWarmBtn">${ic("clock")} Échauffement guidé</button><button class="btn ghost" id="jjFans">${ic("live")} Prévenir mes supporters</button></div>
+    <div class="actions"><button class="btn" id="jjGo">${ic("play")} Lancer la course en Direct</button></div>
+    ${JJ.force?`<button class="btn ghost block" id="jjClose" style="margin-top:8px">Fermer l'aperçu</button>`:""}</div>`;
+  if(ll)hourlyFor(ll,r.date).then(h=>{const H=st.getHours(),idx=[H-2,H-1,H,H+1,H+2].filter(i=>i>=0&&i<24);
+    $("#jjHours").innerHTML=idx.map(i=>`<div class="${i===H?"on":""}">${i}h<b>${Math.round(h.temperature_2m[i])}°</b>${Math.round(h.precipitation_probability[i]??0)} %</div>`).join("");
+    if(G&&D){const t=h.temperature_2m[H],w=h.wind_speed_10m[H],a=weatherAdj(G/D,t,w);$("#jjAdj").innerHTML=a.pct>.004?`<b>Allure conseillée : ${secToPace(a.pace)}/km</b> au lieu de ${secToPace(G/D)} (${Math.round(t)}°, vent ${Math.round(w)} km/h). Avec ces conditions, viser ${secToDur(a.pace*D)} est déjà une belle course.`:`<b>Conditions idéales</b> (${Math.round(t)}°) : garde ton allure de ${secToPace(G/D)}/km.`}}).catch(()=>{$("#jjHours").innerHTML=`<div>Météo indisponible</div>`});
+  $("#jjWarmBtn").onclick=warmup;
+  $("#jjFans").onclick=()=>{if(!state.liveShare){state.liveShare=true;if(!state.liveTopic)state.liveTopic="foulee-"+uid()+uid()+uid();save();renderLiveShare()}$("#liveSend").click()};
+  $("#jjGo").onclick=()=>{state.coach.mode="free";if(G&&D)state.pacer={on:true,km:D,goal:r.goal};save();renderCoach();renderPacer();showTab("live");toast("Lièvre réglé sur ton objectif : touche Démarrer")};
+  const c=$("#jjClose");if(c)c.onclick=()=>{JJ.force=false;renderJourJ()};
+}
+const WARM=[["Footing très tranquille",480],["Gammes : talons-fesses, montées de genoux, pas chassés",240],["Accélération progressive 1",20],["Récupère en marchant",40],["Accélération progressive 2",20],["Récupère en marchant",40],["Accélération progressive 3",20],["Rejoins le sas, respire calmement",60]];
+function warmup(){if(JJ.warm){clearInterval(JJ.warm.t);JJ.warm=null;$("#jjWarm").innerHTML="";return}let i=0,left=WARM[0][1];say(WARM[0][0]+". "+spokenDur(left),true);beep(880,.12,2);
+  const draw=()=>{$("#jjWarm").innerHTML=`<div class="warm"><small>Étape ${i+1}/${WARM.length}</small><b>${secToClock(left)}</b>${esc(WARM[i][0])}</div>`};draw();
+  JJ.warm={t:setInterval(()=>{left--;if(left<=3&&left>0)beep(880,.08);if(left<=0){i++;if(i>=WARM.length){clearInterval(JJ.warm.t);JJ.warm=null;say("Échauffement terminé. Tu es prêt, bonne course !",true);beep(1046,.18,3);$("#jjWarm").innerHTML=`<div class="warm"><b>Prêt !</b>Bonne course</div>`;return}left=WARM[i][1];say(WARM[i][0]+".",true);beep(1320,.3)}draw()},1000)}}
+setInterval(()=>{if(!$("#jourJ").innerHTML||JJ.warm)return;renderJourJ()},30000);
+
+// ================= Voyage virtuel =================
+const JOURNEYS=[{id:"rome",n:"Rosny → Rome",c:[["Rosny-sur-Seine",48.997,1.63],["Paris",48.857,2.352],["Dijon",47.322,5.041],["Lyon",45.764,4.836],["Chamonix",45.924,6.869],["Turin",45.070,7.687],["Gênes",44.406,8.946],["Florence",43.770,11.256],["Rome",41.903,12.496]]},
+  {id:"tdf",n:"Tour de France des marathons",c:[["Paris",48.857,2.352],["Rouen",49.443,1.099],["Nantes",47.218,-1.554],["La Rochelle",46.160,-1.151],["Bordeaux",44.838,-0.579],["Toulouse",43.605,1.444],["Marseille",43.296,5.370],["Nice",43.710,7.262],["Annecy",45.899,6.129],["Lyon",45.764,4.836],["Metz",49.120,6.176],["Reims",49.258,4.032],["Paris",48.857,2.352]]},
+  {id:"compo",n:"Chemin de Compostelle",c:[["Le Puy-en-Velay",45.043,3.885],["Conques",44.599,2.398],["Cahors",44.448,1.441],["Moissac",44.105,1.085],["Saint-Jean-Pied-de-Port",43.163,-1.237],["Pampelune",42.812,-1.645],["Burgos",42.343,-3.697],["León",42.598,-5.567],["Saint-Jacques-de-Compostelle",42.878,-8.544]]},
+  {id:"majors",n:"Londres → Berlin",c:[["Londres",51.507,-0.128],["Douvres",51.128,1.308],["Calais",50.951,1.858],["Bruges",51.209,3.224],["Amsterdam",52.370,4.895],["Hambourg",53.551,9.994],["Berlin",52.520,13.405]]}];
+const legKm=(a,b)=>hav([a[1],a[2]],[b[1],b[2]])/1000*1.2;
+function voyState(){const v=state.voyage;if(!v)return null;const J=JOURNEYS.find(x=>x.id===v.id);if(!J)return null;
+  const km=state.sessions.filter(s=>s.date>=v.start).reduce((t,s)=>t+(+s.km||0),0),cum=[0];for(let i=1;i<J.c.length;i++)cum.push(cum[i-1]+legKm(J.c[i-1],J.c[i]));
+  const tot=cum[cum.length-1];let i=0;while(i<cum.length-1&&km>=cum[i+1])i++;const done=km>=tot,k=done?1:(km-cum[i])/(cum[i+1]-cum[i]);
+  const a=J.c[i],b=J.c[Math.min(i+1,J.c.length-1)],pos=[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];return{J,km,cum,tot,i,pos,done,next:b,toNext:done?0:cum[i+1]-km}}
+let voyMap=null;
+function renderVoyage(){const box=$("#voyCard"),V=voyState();
+  if(!V){box.innerHTML=`<div class="card voy"><p style="margin:0 0 12px">Chaque km que tu cours te fait avancer sur un vrai trajet, ville après ville. Choisis ton aventure :</p><div class="chips wrapc">${JOURNEYS.map(j=>`<button class="chip" data-voy="${j.id}">${esc(j.n)}</button>`).join("")}</div></div>`;return}
+  const pct=Math.min(100,V.km/V.tot*100);
+  box.innerHTML=`<div class="card voy"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font:800 1.3rem 'Barlow Condensed',sans-serif">${esc(V.J.n)}</b><span class="hint" style="margin:0">${Math.round(pct)} %</span></div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><span class="bigkm">${Math.round(V.km)}</span><span class="hint" style="margin:0">/ ${Math.round(V.tot)} km</span></div>
+    <p style="margin:6px 0 0">${V.done?`Tu es arrivé à <b>${esc(V.J.c[V.J.c.length-1][0])}</b> ! Bravo, choisis ta prochaine aventure.`:`Prochaine étape : <b>${esc(V.next[0])}</b>, encore ${Math.ceil(V.toNext)} km.`}</p>
+    <div class="rmap" id="voyMap"></div>
+    <div class="stops">${V.J.c.map((c,i)=>`<span class="${i<=V.i||V.done?"ok":""}">${esc(c[0])}</span>`).join("")}</div>
+    ${V.i>0||V.done?`<div class="postcard"><small>Carte postale</small><b>Bonjour de ${esc(V.J.c[V.done?V.J.c.length-1:V.i][0])} !</b><small>${Math.round(V.km)} km courus depuis le départ</small></div>`:""}
+    <div class="actions" style="margin-top:12px">${V.done?JOURNEYS.filter(j=>j.id!==V.J.id).map(j=>`<button class="btn ghost sm" data-voy="${j.id}">${esc(j.n)}</button>`).join(""):`<button class="btn ghost sm" data-voyend>Changer de voyage</button>`}</div></div>`;
+  loadLeaflet().then(()=>{if(voyMap){voyMap.remove();voyMap=null}if(!$("#voyMap"))return;voyMap=L.map("voyMap",{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false});tiles().addTo(voyMap);
+    const all=V.J.c.map(c=>[c[1],c[2]]),line=L.polyline(all,{color:"#8EA0BC",weight:3,opacity:.6,dashArray:"5 7"}).addTo(voyMap);
+    L.polyline([...all.slice(0,V.i+1),V.pos],{color:"#F4C430",weight:5}).addTo(voyMap);
+    all.forEach((p,i)=>L.circleMarker(p,{radius:4,color:i<=V.i?"#F4C430":"#8EA0BC",weight:2,fillColor:"#050A14",fillOpacity:1}).addTo(voyMap));
+    L.circleMarker(V.pos,{radius:8,color:"#fff",weight:3,fillColor:"#FF3D5A",fillOpacity:1}).addTo(voyMap);voyMap.fitBounds(line.getBounds().pad(.1))}).catch(()=>{});
+  const reached=V.done?V.J.c.length:V.i+1;if(state.voyage.reached!=null&&reached>state.voyage.reached){setTimeout(()=>{confetti();toast(V.done?"Voyage terminé, bravo !":"Tu arrives à "+V.J.c[V.i][0]+" !")},400)}
+  if(state.voyage.reached!==reached){state.voyage.reached=reached;save()}}
+$("#voyCard").onclick=e=>{const b=e.target.closest("[data-voy]");if(b){state.voyage={id:b.dataset.voy,start:iso(new Date()),reached:1};save();renderVoyage();toast("C'est parti ! Tes prochains km comptent pour ce voyage");return}
+  if(e.target.closest("[data-voyend]")){state.voyage=null;save();renderVoyage()}};
+
+// ================= Défis entre amis =================
+if(!state.devId)state.devId=uid()+uid();if(!state.challenges)state.challenges=[];
+const chKm=c=>state.sessions.filter(s=>s.date>=c.s&&s.date<=c.e).reduce((t,s)=>t+(+s.km||0),0);
+const chLink=c=>{const m=btoa(unescape(encodeURIComponent(JSON.stringify({t:c.t,s:c.s,e:c.e}))));return new URL("#defi="+c.topic+"."+m,location.href).href};
+async function chPush(c){if(!state.liveName)return;const msg={v:1,id:state.devId,n:state.liveName,km:Math.round(chKm(c)*10)/10,ts:Date.now()};c.board=c.board||{};c.board[state.devId]=msg;
+  try{await fetch("https://ntfy.sh/"+c.topic,{method:"POST",body:JSON.stringify(msg)})}catch(e){}}
+async function chPull(c){try{const t=await(await fetch(`https://ntfy.sh/${c.topic}/json?poll=1&since=12h`)).text();c.board=c.board||{};
+  t.split("\n").filter(Boolean).forEach(l=>{try{const o=JSON.parse(l);if(o.event!=="message")return;const m=JSON.parse(o.message);if(m.v!==1||!m.id)return;if(!c.board[m.id]||c.board[m.id].ts<m.ts)c.board[m.id]={id:m.id,n:String(m.n).slice(0,24),km:+m.km||0,ts:m.ts}}catch(e){}})}catch(e){}}
+async function chSync(){const act=state.challenges.filter(c=>dayDiff(c.e)>=-3);for(const c of act){await chPull(c);if(dayDiff(c.e)>=0)await chPush(c)}save();renderChallenges()}
+function renderChallenges(){const L_=state.challenges.slice().reverse();
+  $("#chList").innerHTML=(!state.liveName&&L_.length?`<div class="card"><label class="lbl" for="chName">Ton prénom pour les classements</label><div style="display:flex;gap:8px"><input id="chName" placeholder="Thomas" style="flex:1"><button class="btn sm" id="chNameOk">OK</button></div></div>`:"")+
+  (L_.length?L_.map(c=>{const me=state.devId,B=Object.values(Object.assign({},c.board||{},state.liveName?{[me]:{id:me,n:state.liveName,km:Math.round(chKm(c)*10)/10}}:{})).sort((a,b)=>b.km-a.km),left=dayDiff(c.e);
+    return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font:800 1.35rem 'Barlow Condensed',sans-serif">${ic("trophy")} ${esc(c.t)}</b><span class="hint" style="margin:0">${left>0?"encore "+left+" j":left===0?"dernier jour":"terminé"}</span></div>
+      <small class="hint">du ${fmt(c.s,{day:"numeric",month:"short"})} au ${fmt(c.e,{day:"numeric",month:"short"})}</small>
+      <ul class="lb">${B.map((x,i)=>`<li class="${x.id===me?"me":""}"><span class="rk">${i+1}</span><span class="g">${esc(x.n)}${x.id===me?" (toi)":""}</span><b class="km">${String(x.km).replace(".",",")} km</b></li>`).join("")||`<li><span class="g hint">Invite tes amis pour lancer le classement.</span></li>`}</ul>
+      <div class="actions" style="margin-top:10px"><button class="btn sm" data-chinv="${c.topic}">${ic("share")} Inviter</button><button class="btn sm ghost" data-chsync>Actualiser</button><button class="btn sm ghost" data-chdel="${c.topic}">Quitter</button></div></div>`}).join("")
+  :`<div class="card"><p class="hint" style="margin:0;text-align:center">Lance un défi (par exemple « le plus de km en 7 jours ») et partage le lien : tes amis le rejoignent depuis leur propre Foulée et le classement se met à jour tout seul.</p></div>`);
+  const ok=$("#chNameOk");if(ok)ok.onclick=()=>{const v=$("#chName").value.trim();if(!v)return;state.liveName=v;save();renderLiveShare();chSync()}}
+$("#newChBtn").onclick=()=>{$("#chForm").hidden=false};$("#chCancel").onclick=()=>{$("#chForm").hidden=true};
+$("#chDur").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;$$("#chDur .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("#chCreate").onclick=async()=>{const d=+($("#chDur [aria-pressed=true]")?.dataset.d||7),s=iso(new Date()),e=iso(new Date(Date.now()+(d-1)*864e5));
+  const c={topic:"foulee-defi-"+uid()+uid()+uid(),t:$("#chTitle").value.trim()||"Le plus de km",s,e,board:{}};state.challenges.push(c);save();$("#chForm").hidden=true;renderChallenges();chSync();shareCh(c)};
+async function shareCh(c){const url=chLink(c),t=`Défi Foulée : « ${c.t} » jusqu'au ${fmt(c.e,{day:"numeric",month:"long"})}. Rejoins-moi !`;
+  try{if(navigator.share){await navigator.share({title:"Défi Foulée",text:t,url});return}}catch(e){if(e.name==="AbortError")return}try{await navigator.clipboard.writeText(t+" "+url);toast("Lien copié")}catch(e){}}
+$("#chList").onclick=e=>{let b;if(b=e.target.closest("[data-chinv]"))shareCh(state.challenges.find(c=>c.topic===b.dataset.chinv));else if(e.target.closest("[data-chsync]"))chSync().then(()=>toast("Classement à jour"));
+  else if(b=e.target.closest("[data-chdel]")){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}state.challenges=state.challenges.filter(c=>c.topic!==b.dataset.chdel);save();renderChallenges()}};
+function joinFromHash(){const m=location.hash.match(/^#defi=([A-Za-z0-9_-]+)\.(.+)$/);if(!m)return;try{const meta=JSON.parse(decodeURIComponent(escape(atob(m[2]))));
+  if(!state.challenges.some(c=>c.topic===m[1])){state.challenges.push({topic:m[1],t:String(meta.t).slice(0,60),s:meta.s,e:meta.e,board:{}});save();toast("Tu as rejoint le défi « "+meta.t+" »")}
+  history.replaceState(null,"","#pass");showTab("pass");chSync()}catch(e){toast("Lien de défi invalide")}}
 
 // ---------- Passeport ----------
 const finished=()=>state.races.filter(r=>dayDiff(r.date)<0);
@@ -1769,7 +2047,7 @@ function lvStart(){
   Object.assign(LV,{st:"run",pts:[],dist:0,elapsed:0,t0:Date.now(),last:null,lastPub:0,nowPace:null});if(LV.line)LV.line.setLatLngs([]);
   $("#gpsInfo").textContent="Recherche du signal GPS…";
   LV.watch=navigator.geolocation.watchPosition(lvPos,err=>{$("#gpsInfo").textContent=err.code===1?"Autorise la localisation pour Foulée dans les réglages du téléphone.":"Signal GPS faible…"},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
-  wake(true);lvMap();coachStart();clearInterval(LV.tick);LV.tick=setInterval(()=>{if(LV.st==="run"||LV.st==="pause"){lvRender();coachTick()}},1000);lvRender();renderCoach();
+  wake(true);lvMap().then(()=>{drawGuide();ghostDraw()});coachStart();metroRun(true);GH.pts=null;GH.marker&&GH.marker.remove();GH.marker=null;GH.diff=null;LV.ghostPicked=false;clearInterval(LV.tick);LV.tick=setInterval(()=>{if(LV.st==="run"||LV.st==="pause"){lvRender();coachTick();ghostTick()}},1000);lvRender();renderCoach();
   if(state.liveShare){state.didLive=true;save();lvPublish(true)}
   cheersOn(true);
 }
@@ -1782,6 +2060,7 @@ function lvPos(p){
   if(LV.last){const d=hav(LV.last,pt),dt=(pt[2]-LV.last[2])/1000;if(d<3)return;if(dt>0&&d/dt>12)return;LV.dist+=d;
     const back=LV.pts.filter(q=>pt[2]-q[2]<=30000);if(back.length>1){let dd=0;for(let i=1;i<back.length;i++)dd+=hav(back[i-1],back[i]);dd+=hav(back[back.length-1],pt);const tt=(pt[2]-back[0][2])/1000;LV.nowPace=dd>20?tt/(dd/1000):null}}
   LV.pts.push(pt);LV.last=pt;if(LV.line){LV.line.addLatLng(pt);LV.map.panTo(pt,{animate:true})}
+  if(!LV.ghostPicked){LV.ghostPicked=true;pickGhost([pt[0],pt[1]])}
   coachKm();lvRender();lvPublish(LV.pts.length===1);
 }
 let cheerES=null;
@@ -1806,18 +2085,18 @@ const lvLink=()=>new URL("live.html#"+state.liveTopic,location.href).href;
 function renderLiveShare(){$("#liveShare").checked=!!state.liveShare;$("#liveName").value=state.liveName||"";$("#liveLinkBox").hidden=!state.liveShare;if(state.liveTopic)$("#liveLink").textContent=lvLink()}
 $("#recBtns").onclick=async e=>{const b=e.target.closest("[data-lv]");if(!b)return;const a=b.dataset.lv;
   if(a==="start")lvStart();
-  if(a==="pause"){LV.elapsed=lvElapsed();LV.st="pause";LV.last=null;lvPublish(true);lvRender();say("Pause.",true)}
-  if(a==="resume"){LV.t0=Date.now();LV.st="run";lvPublish(true);lvRender();say("On repart !",true)}
+  if(a==="pause"){metroRun(false);LV.elapsed=lvElapsed();LV.st="pause";LV.last=null;lvPublish(true);lvRender();say("Pause.",true)}
+  if(a==="resume"){LV.t0=Date.now();LV.st="run";metroRun(true);lvPublish(true);lvRender();say("On repart !",true)}
   if(a==="stop"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmer ?";setTimeout(()=>{if(b.isConnected){b.dataset.armed="";b.innerHTML=ic("stop")+" Terminer"}},3000);return}
-    LV.elapsed=lvElapsed();LV.st="end";navigator.geolocation.clearWatch(LV.watch);clearInterval(LV.tick);wake(false);lvPublish(true,"end");cheersOn(false);lvRender();renderPhase(null);toast("Bravo, belle sortie !");say(`Sortie terminée. ${(LV.dist/1000).toFixed(2).replace("."," virgule ")} kilomètres en ${spokenDur(LV.elapsed)}. Bravo !`,true)}
+    LV.elapsed=lvElapsed();LV.st="end";navigator.geolocation.clearWatch(LV.watch);clearInterval(LV.tick);wake(false);lvPublish(true,"end");cheersOn(false);metroRun(false);lvRender();renderPhase(null);toast("Bravo, belle sortie !");say(`Sortie terminée. ${(LV.dist/1000).toFixed(2).replace("."," virgule ")} kilomètres en ${spokenDur(LV.elapsed)}. Bravo !`,true)}
   if(a==="save"){if(LV.dist<100){toast("Sortie trop courte pour être enregistrée");return}
     const id=uid(),km=Math.round(LV.dist/10)/100,sec=Math.round(LV.elapsed);
     state.sessions.push({id,date:iso(new Date()),type:state.coach.mode==="iv"?"Fractionné":"Footing",km,time:secToClock(sec),sec,trace:true,shoe:defShoe()||undefined});
-    try{await idb.put("traces",{id,pts:LV.pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])})}catch(err){}
+    try{const t0=LV.pts[0]?.[2]||0;await idb.put("traces",{id,pts:LV.pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round((p[2]-t0)/1000)])})}catch(err){}
     save();lvReset();renderSessions();renderPred();renderBib();renderPassport();showTab("train");toast("Sortie enregistrée dans ton journal")}
   if(a==="discard"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}lvReset()}
 };
-function lvReset(){Object.assign(LV,{st:"idle",pts:[],dist:0,elapsed:0,last:null,nowPace:null});CO.phases=[];if(LV.line)LV.line.setLatLngs([]);clearInterval(LV.tick);$("#gpsInfo").textContent="";lvRender();renderPhase(null);renderCoach()}
+function lvReset(){Object.assign(LV,{st:"idle",pts:[],dist:0,elapsed:0,last:null,nowPace:null});GH.pts=null;if(GH.marker){GH.marker.remove();GH.marker=null}if(GH.line){GH.line.remove();GH.line=null}$("#lvGhost").hidden=true;CO.phases=[];if(LV.line)LV.line.setLatLngs([]);clearInterval(LV.tick);$("#gpsInfo").textContent="";lvRender();renderPhase(null);renderCoach()}
 $("#liveShare").onchange=e=>{state.liveShare=e.target.checked;if(state.liveShare&&!state.liveTopic)state.liveTopic="foulee-"+uid()+uid()+uid();save();renderLiveShare();lvRender();if(LV.st==="run"||LV.st==="pause"){cheersOn(state.liveShare);if(state.liveShare){state.didLive=true;save();lvPublish(true)}}};
 $("#liveName").onchange=e=>{state.liveName=e.target.value.trim();save()};
 $("#liveNew").onclick=()=>{state.liveTopic="foulee-"+uid()+uid()+uid();save();renderLiveShare();toast("Nouveau lien créé : l'ancien ne marche plus")};
@@ -1869,10 +2148,10 @@ function renderPhase(ph,rem){const box=$("#lvPhase");
   if(state.coach.mode!=="iv"||!(LV.st==="run"||LV.st==="pause")||!CO.phases.length){box.className="phase";return}
   if(!ph){box.className="phase on done";$("#lvPhL").textContent="Séance terminée";$("#lvPhT").textContent="Bravo !";$("#lvPhB").style.width="100%";return}
   box.className="phase on "+ph.k;$("#lvPhL").textContent=ph.l;$("#lvPhT").textContent=secToClock(Math.max(0,rem));$("#lvPhB").style.width=Math.min(100,100-rem/ph.d*100)+"%"}
-function coachKm(){if(!state.coach.km&&!pacerOK())return;const el=lvElapsed();
+function coachKm(){if(!state.coach.km&&!pacerOK()&&!GH.pts)return;const el=lvElapsed();
   while(LV.dist>=CO.kmNext*1000){const split=el-CO.lastKmT;CO.lastKmT=el;const k=CO.kmNext++;beep(988,.09,2);
     const d=pacerDiff();let pz="";if(d){const a=Math.round(d.diff);pz=Math.abs(a)<5?" Pile dans les temps.":a<0?` ${spokenDur(-a)} d'avance sur ton objectif.`:` ${spokenDur(a)} de retard sur ton objectif.`}
-    say(state.coach.km?`Kilomètre ${k}. Allure ${spokenPace(split)}. Temps total ${spokenDur(el)}.${pz}`:`Kilomètre ${k}.${pz}`)}}
+    say(state.coach.km?`Kilomètre ${k}. Allure ${spokenPace(split)}. Temps total ${spokenDur(el)}.${pz}${ghostSay()}`:`Kilomètre ${k}.${pz}${ghostSay()}`)}}
 $("#coachKm").onchange=e=>{state.coach.km=e.target.checked;save()};
 $("#coachMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;state.coach.mode=b.dataset.m;save();renderCoach()};
 $("#ivPresets").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;Object.assign(state.coach,IV_PRESETS[+b.dataset.p][1]);save();renderCoach()};
@@ -1889,7 +2168,7 @@ $("#homeQ").onkeydown=e=>{if(e.key==="Enter")$("#homeFind").click()};
 $("#homeGeo").onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#homeQ").value="";renderHome();renderCatalog();renderFavs();toast("Point de départ enregistré")},()=>toast("Localisation refusée"),{timeout:15000});
 
 // ---------- Rendu & navigation ----------
-function renderAll(){if(typeof renderCoach==="function")renderCoach();renderGoals();renderPacer();renderToday();renderPrep();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
+function renderAll(){if(typeof renderCoach==="function")renderCoach();renderGoals();renderPacer();renderJourJ();renderToday();renderPrep();renderRG();renderGuideSel();renderGhostSel();renderMetro();renderVoyage();renderChallenges();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
 function showTab(id){$$("nav.tabbar button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===id));$$("section.panel").forEach(p=>p.classList.toggle("on",p.id===id));window.scrollTo({top:0});
   try{history.replaceState(null,"","#"+id)}catch(e){}requestAnimationFrame(()=>animateIn(id));if(id==="live")lvMap();if(id==="explore"&&F.view==="map")renderCatalog();if(id==="pass")renderPassport()}
 $$("nav.tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -1936,7 +2215,7 @@ $("#dsChoices").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||!pending
 function addFromDB(ev,k){const name=ev.km.length>1?`${ev.n} · ${kmShort(k)}`:ev.n;state.races.push({id:uid(),ref:ev.id,cc:ev.cc,name,date:ev.d,dist:k,place:ev.c,goal:""});save();renderAll();toast("Ajoutée à tes courses")}
 
 function openForm(r){editingId=r?r.id:null;$("#formCard").hidden=false;
-  $("#rName").value=r?.name||"";$("#rDate").value=r?.date||"";$("#rPlace").value=r?.place||"";$("#rGoal").value=r?.goal||"";$("#rDist").value=r?.dist??"";$("#rResult").value=r?.result||"";
+  $("#rName").value=r?.name||"";$("#rDate").value=r?.date||"";$("#rPlace").value=r?.place||"";$("#rGoal").value=r?.goal||"";$("#rDist").value=r?.dist??"";$("#rResult").value=r?.result||"";$("#rTime").value=r?.time||"";
   $("#formTitle").textContent=r?"Ma course":"Nouvelle course";$("#saveRace").textContent=r?"Enregistrer":"Ajouter";$("#delRace").hidden=!r;$("#formPhotos").hidden=!r;
   $("#resultField").hidden=!(r&&dayDiff(r.date)<=0);if(r)renderRacePhotos();
   $("#openRefFiche").hidden=!(r&&r.ref&&DB.races.some(x=>x.id===r.ref));$("#openRefFiche").dataset.ref=r?.ref||"";
@@ -1947,7 +2226,7 @@ $("#cancelEdit").onclick=closeForm;
 $("#raceList").onclick=e=>{const b=e.target.closest("[data-edit]");if(b)openForm(state.races.find(r=>r.id===b.dataset.edit))};
 $("#rDate").onchange=e=>{$("#resultField").hidden=!(editingId&&e.target.value&&dayDiff(e.target.value)<=0)};
 $("#saveRace").onclick=()=>{
-  const r={name:$("#rName").value.trim(),date:$("#rDate").value,dist:$("#rDist").value?+$("#rDist").value:null,place:$("#rPlace").value.trim(),goal:$("#rGoal").value.trim(),result:$("#rResult").value.trim()};
+  const r={name:$("#rName").value.trim(),date:$("#rDate").value,dist:$("#rDist").value?+$("#rDist").value:null,place:$("#rPlace").value.trim(),goal:$("#rGoal").value.trim(),result:$("#rResult").value.trim(),time:$("#rTime").value};
   if(!r.name||!r.date){toast("Indique au moins le nom et la date");return}
   if(r.result&&!durToSec(r.result)){toast("Temps au format 1:54:12 ou 52:30");return}
   if(editingId){const o=state.races.find(x=>x.id===editingId);const newRes=r.result&&r.result!==o.result;Object.assign(o,r);toast(newRes?"Bravo pour ta course !":"Course modifiée");if(newRes)confetti()}else{state.races.push({id:uid(),...r});toast("🏁 Course ajoutée")}
@@ -1983,7 +2262,7 @@ $("#sDate").value=iso(today());
 renderAll();
 loadPhotos().then(()=>{photosReady=true;renderPhotosEverywhere()});
 loadDB();
-const h=location.hash.slice(1);if(["mine","explore","train","live","pass"].includes(h))showTab(h);
+const h=location.hash.slice(1);if(["mine","explore","train","live","pass"].includes(h))showTab(h);if(/^defi=/.test(h)&&!DB.races.length)joinFromHash();
 window.addEventListener("beforeunload",e=>{if(LV.st==="run"||LV.st==="pause"){e.preventDefault();e.returnValue=""}});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
