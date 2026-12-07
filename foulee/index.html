@@ -398,6 +398,40 @@ details.fold[open] summary::after{content:"–"}
 .lb li:nth-child(1) .rk{background:#F4C430;color:#17130a}.lb li:nth-child(2) .rk{background:#c9d3e2;color:#17130a}.lb li:nth-child(3) .rk{background:#d98c4e;color:#17130a}
 .lb li.me{color:var(--bib)}
 .lb .g{flex:1}.lb b.km{font:800 1.4rem "Barlow Condensed",sans-serif}
+/* ---------- Onboarding, réglages, carte, calendrier ---------- */
+.gear{position:relative;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;margin-left:10px;flex:none}
+.gear .i{width:22px;height:22px}
+.hero .top>div:last-child{display:flex;align-items:center}
+.sheet.tall{max-height:94vh}
+.onb{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 70% at 80% 0%,#2b4f9a 0%,transparent 60%),#050A14;display:flex;flex-direction:column;padding:calc(20px + var(--safe-t)) 22px calc(22px + var(--safe-b));overflow:auto}
+.onb .dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.onb .dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.2)}.onb .dots i.on{width:24px;background:var(--bib)}
+.onb h2{font:800 3rem/.95 "Barlow Condensed",sans-serif;margin:10px 0 10px;letter-spacing:-.01em}
+.onb p{color:var(--muted);margin:0 0 18px;font-size:1rem}
+.onb .body{flex:1}
+.onb .foot{display:flex;gap:10px;margin-top:20px}
+.onb .foot .btn{flex:1;height:56px;font-size:1.05rem}
+.onb .btn.y{background:var(--bib);color:var(--bib-ink)}
+.onb .res{max-height:240px;overflow:auto;margin-top:10px}
+.onb .res button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;color:var(--ink)}
+.onb .res button[aria-pressed=true]{border-color:var(--bib);background:rgba(244,196,48,.1)}
+.onb .res small{color:var(--muted)}
+.onb .logo{width:84px;height:84px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.heat{height:340px;border-radius:18px;overflow:hidden;margin-top:10px;position:relative;isolation:isolate;z-index:0;background:#0b1220}
+.heat .leaflet-overlay-pane{mix-blend-mode:screen}
+.calw{border-top:1px solid var(--line);padding:10px 0}
+.calw:first-child{border-top:none}
+.calw .h{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.calw .h b{color:var(--ink);font-weight:700}
+.calw .d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calw .d button{border:none;border-radius:10px;padding:6px 0 5px;background:rgba(255,255,255,.04);color:var(--muted);font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px}
+.calw .d button b{font-size:.85rem;color:var(--ink)}
+.calw .d button i{width:8px;height:8px;border-radius:50%;background:var(--c,transparent)}
+.calw .d button.ok{background:rgba(124,224,163,.14)}.calw .d button.ok i{background:var(--open)}
+.calw .d button.td{outline:2px solid var(--bib);outline-offset:-2px}
+.calw .d button.race{background:var(--bib);color:var(--bib-ink)}.calw .d button.race b{color:var(--bib-ink)}
+.calw .d button.past:not(.ok){opacity:.45}
+.yr{background:linear-gradient(150deg,#3a1d6e,#0e1729)}
 /* ---------- Fiche course ---------- */
 .fiche{position:fixed;inset:0;z-index:65;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:ficheIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes ficheIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -633,6 +667,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M10 17h4"/></symbol>
 <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-9"/><path d="M7 15h10"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
 </defs></svg>
 <div class="wrap">
@@ -645,14 +680,14 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
         <path d="M-20 300 C 80 120,260 60,440 70"/><path d="M-20 260 C 80 90,260 30,440 38"/>
         <path d="M-20 340 C 90 160,260 100,440 104"/><path d="M-20 380 C 100 200,260 140,440 140"/>
         <path d="M-20 220 C 80 60,260 0,440 6"/></g></svg>
-    <div class="top"><div class="logo"><img src="icon-192.png?v=2" alt=""><h1>Foulée</h1></div><div class="today" id="today"></div></div>
+    <div class="top"><div class="logo"><img src="icon-192.png?v=2" alt=""><h1>Foulée</h1></div><div><div class="today" id="today"></div><button class="gear" id="openSettings" aria-label="Réglages"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div></div>
     <div id="bib" class="bib"></div>
   </div>
   <div id="closingSoon"></div>
   <div id="jourJ"></div>
   <div id="todayCard"></div>
   <div id="prepCard"></div>
-  <div class="sec"><h2>Ma forme</h2><button class="btn ghost sm" data-go="mine" data-focus="goalKm" style="padding:6px 10px">Objectifs</button></div>
+  <div class="sec"><h2>Ma forme</h2><button class="btn ghost sm" id="openGoals" style="padding:6px 10px">Objectifs</button></div>
   <div class="card" id="formCardWeek" style="background:linear-gradient(160deg,#101d36,#0b1426)">
     <div class="week" id="weekRings"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px"><b style="font:800 1.15rem 'Barlow Condensed',sans-serif">12 dernières semaines</b>
@@ -686,27 +721,6 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
   <ul class="timeline" id="raceList"></ul>
   <div class="sec" style="margin-top:22px"><h2>Mes envies</h2></div>
   <div id="favList"></div>
-  <div class="sec" style="margin-top:22px"><h2>Réglages</h2></div>
-  <div class="card">
-    <span class="lbl"><svg class="i " aria-hidden="true"><use href="#i-pin"/></svg> Mon point de départ (carte et temps de trajet)</span>
-    <div style="display:flex;gap:8px"><input id="homeQ" placeholder="Ta ville" style="flex:1;min-width:0"><button class="btn sm" id="homeFind">OK</button></div>
-    <div class="actions"><button class="btn ghost sm" id="homeGeo">Utiliser ma position actuelle</button></div>
-    <p class="hint" id="homeInfo"></p>
-  </div>
-  <div class="card">
-    <span class="lbl"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Mes objectifs</span>
-    <div class="ivgrid">
-      <label>Km / semaine<input id="goalKm" type="number" inputmode="numeric" min="1" max="300"></label>
-      <label>Séances / sem.<input id="goalSess" type="number" inputmode="numeric" min="1" max="14"></label>
-      <label>Km / mois<input id="goalMonth" type="number" inputmode="numeric" min="1" max="1000"></label>
-    </div>
-  </div>
-  <div class="card">
-    <p style="margin:0 0 10px"><b>Sur l'écran d'accueil :</b> dans Safari, touche Partager puis « Sur l'écran d'accueil ».</p>
-    <p class="hint" style="margin:0 0 12px">Tes courses, séances et photos restent sur ton téléphone. La sauvegarde contient tout sauf les photos et les tracés GPS.</p>
-    <div class="actions"><button class="btn ghost" id="exportBtn">Sauvegarder</button><button class="btn ghost" id="importBtn">Restaurer</button></div>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
-  </div>
 </section>
 
 <section class="panel" id="explore">
@@ -762,6 +776,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
       <div class="field"><label for="refPace">Allure en sortie normale</label><input id="refPace" inputmode="numeric" placeholder="5:45"></div>
     </div>
     <div id="plan"></div>
+    <details class="fold" id="calFold"><summary>Mon calendrier jusqu'au jour J</summary><div id="planCal"></div><div id="calDetail" class="hint" style="margin-top:8px"></div></details>
     <div id="icsBox">
       <span class="lbl" style="margin-top:6px">Mes jours d'entraînement (4 max)</span>
       <div class="days" id="planDays"></div>
@@ -892,6 +907,10 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
     <div class="actions" style="margin-top:12px"><button class="btn ghost" id="chCancel">Annuler</button><button class="btn" id="chCreate">Créer et inviter</button></div>
   </div>
   <div id="chList"></div>
+  <div class="sec"><h2 id="yrTitle">Mon année</h2></div>
+  <div class="card yr" id="yearCard"></div>
+  <div class="sec"><h2>Ma carte des sorties</h2></div>
+  <div class="card" id="heatCard"></div>
   <div class="sec"><h2>Récap du mois</h2><select id="recapMonth" style="width:auto;padding:8px 34px 8px 12px;font-size:.9rem"></select></div>
   <div class="card" id="recapCard"></div>
   <div class="sec"><h2>Six Stars</h2></div>
@@ -933,6 +952,45 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
   <p class="hint" id="dsName" style="margin:-6px 0 12px"></p>
   <div class="chips wrapc" id="dsChoices"></div>
 </div>
+<div class="sheet tall" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="grab"></div><button class="sx" data-close aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <h3 id="setTitle">Réglages</h3>
+  <div class="card">
+    <span class="lbl"><svg class="i " aria-hidden="true"><use href="#i-pin"/></svg> Mon point de départ (carte et temps de trajet)</span>
+    <div style="display:flex;gap:8px"><input id="homeQ" placeholder="Ta ville" style="flex:1;min-width:0"><button class="btn sm" id="homeFind">OK</button></div>
+    <div class="actions"><button class="btn ghost sm" id="homeGeo">Utiliser ma position actuelle</button></div>
+    <p class="hint" id="homeInfo"></p>
+  </div>
+  <div class="card">
+    <span class="lbl"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Mes objectifs</span>
+    <div class="ivgrid">
+      <label>Km / semaine<input id="goalKm" type="number" inputmode="numeric" min="1" max="300"></label>
+      <label>Séances / sem.<input id="goalSess" type="number" inputmode="numeric" min="1" max="14"></label>
+      <label>Km / mois<input id="goalMonth" type="number" inputmode="numeric" min="1" max="1000"></label>
+    </div>
+  </div>
+  <div class="card">
+    <p style="margin:0 0 10px"><b>Sur l'écran d'accueil :</b> dans Safari, touche Partager puis « Sur l'écran d'accueil ».</p>
+    <p class="hint" style="margin:0 0 12px">Tes courses, séances et photos restent sur ton téléphone. La sauvegarde contient tout sauf les photos et les tracés GPS.</p>
+    <div class="actions"><button class="btn ghost" id="exportBtn">Sauvegarder</button><button class="btn ghost" id="importBtn">Restaurer</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+  <div class="card">
+    <span class="lbl"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg> Notifications sur ton téléphone</span>
+    <label class="switch">Recevoir des rappels<input type="checkbox" id="ntOn"></label>
+    <div id="ntBox" hidden>
+      <ol class="hint" style="padding-left:20px;margin:4px 0 10px">
+        <li>Installe l'appli gratuite <b>ntfy</b> (App Store ou Google Play).</li>
+        <li>Dans ntfy, touche <b>+</b> et abonne-toi à ce nom : <b id="ntTopic" style="color:var(--bib);word-break:break-all"></b></li>
+        <li>Touche « Envoyer un test » pour vérifier.</li>
+      </ol>
+      <div class="actions"><button class="btn sm ghost" id="ntCopy">Copier le nom</button><button class="btn sm" id="ntTest">Envoyer un test</button></div>
+      <p class="hint">Rappels prévus : ouverture des inscriptions de tes envies, séance du lendemain (7h30), veille et semaine de course. Ils sont programmés à chaque ouverture de l'appli, jusqu'à 3 jours à l'avance : ouvre Foulée au moins tous les 3 jours.</p>
+    </div>
+  </div>
+  <div class="card"><button class="btn ghost block" id="replayOnb">Revoir l'accueil guidé</button></div>
+</div>
+<div class="onb" id="onb" hidden></div>
 <div class="sheet" id="surpriseSheet" role="dialog" aria-modal="true" aria-labelledby="suTitle">
   <div class="grab"></div><button class="sx" data-close aria-label="Fermer"><svg class="i " aria-hidden="true"><use href="#i-x"/></svg></button>
   <h3 id="suTitle"><svg class="i " aria-hidden="true"><use href="#i-dice"/></svg> Course surprise</h3>
@@ -1018,7 +1076,7 @@ let shown=60,editingId=null,sType="Footing",pendingAdd=null,sessPhoto=null;
 async function loadDB(){
   try{const c=localStorage.getItem("foulee-db");if(c){DB=JSON.parse(c);buildFilterOptions();renderAll()}}catch(e){}
   try{const r=await fetch("races.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();DB=j;
-    try{localStorage.setItem("foulee-db",JSON.stringify(j))}catch(e){}buildFilterOptions();renderAll();if(!loadDB.done){loadDB.done=true;joinFromHash();setTimeout(chSync,1500);const t=(location.hash.slice(1)||"mine");setTimeout(()=>animateIn(["mine","train","pass"].includes(t)?t:"mine"),60)}
+    try{localStorage.setItem("foulee-db",JSON.stringify(j))}catch(e){}buildFilterOptions();renderAll();if(!loadDB.done){loadDB.done=true;joinFromHash();setTimeout(chSync,1500);setTimeout(notifySchedule,2500);if(!state.onboarded&&!/^#(defi|c)=/.test(location.hash)){if(state.races.length||state.sessions.length){state.onboarded=true;save()}else onbStart()}const t=(location.hash.slice(1)||"mine");setTimeout(()=>animateIn(["mine","train","pass"].includes(t)?t:"mine"),60)}
     const m=location.hash.match(/^#c=(.+)$/);if(m&&$("#fiche").hidden)openFiche(decodeURIComponent(m[1]),true)}
   catch(e){if(!DB.races.length)$("#catalog").innerHTML=`<div class="card empty">Impossible de charger le calendrier. Vérifie ta connexion.</div>`}
 }
@@ -1072,7 +1130,7 @@ function renderCatalog(){
   $("#count").textContent=n+(n>1?" courses":" course")+(F.sport!=="all"?" · "+SPORT[F.sport].l.toLowerCase():"");
   const active=activeCount();$("#fcount").hidden=!active;$("#fcount").textContent=active;
   $("#resetAll").hidden=!(active||F.q||F.zone!=="all"||F.dist!=="all"||F.sport!=="all"||F.list);
-  if(F.zone==="2h"&&!state.home){$("#mapWrap").hidden=true;$("#catalog").innerHTML=`<div class="card empty">Indique d'abord ton point de départ pour calculer les temps de trajet.<br><br><button class="btn sm" data-go="mine" data-focus="homeQ">Régler mon point de départ</button></div>`;return}
+  if(F.zone==="2h"&&!state.home){$("#mapWrap").hidden=true;$("#catalog").innerHTML=`<div class="card empty">Indique d'abord ton point de départ pour calculer les temps de trajet.<br><br><button class="btn sm" data-settings>Régler mon point de départ</button></div>`;return}
   $("#mapWrap").hidden=F.view!=="map";
   if(F.view==="map"){$("#catalog").innerHTML="";drawExploreMap(L);return}
   $("#xcount").textContent=DB.races.length?`${upcomingDB().length} courses · ${new Set(upcomingDB().map(e=>e.cc)).size} pays`:"";
@@ -1286,7 +1344,7 @@ function renderSessionForm(){
   const k=+$("#sKm").value;$("#sDists").innerHTML=SESS_DISTS.map(v=>`<button type="button" class="chip" data-k="${v}" aria-pressed="${k===v}">${v===21.1?"Semi":kmShort(v)}</button>`).join("");
   $("#sPhotoLbl").innerHTML=sessPhoto?ic("check")+" Photo prête":ic("camera")+" Ajouter une photo (facultatif)";
 }
-function renderSessions(){setTimeout(()=>{renderProgress();renderShoes();renderToday();renderRecap();renderGhostSel();renderVoyage()},0);
+function renderSessions(){setTimeout(()=>{renderProgress();renderShoes();renderToday();renderRecap();renderGhostSel();renderVoyage();renderPlanCal();renderYear()},0);
   const ss=[...state.sessions].sort((a,b)=>b.date.localeCompare(a.date)),from=new Date(today()-6*864e5);
   const wk=ss.filter(s=>parseD(s.date)>=from),kmW=wk.reduce((t,s)=>t+(+s.km||0),0);
   const wp=ss.filter(s=>s.sec&&s.km).slice(0,5),avg=wp.length?wp.reduce((t,s)=>t+s.sec/s.km,0)/wp.length:null;
@@ -1844,6 +1902,122 @@ function joinFromHash(){const m=location.hash.match(/^#defi=([A-Za-z0-9_-]+)\.(.
   if(!state.challenges.some(c=>c.topic===m[1])){state.challenges.push({topic:m[1],t:String(meta.t).slice(0,60),s:meta.s,e:meta.e,board:{}});save();toast("Tu as rejoint le défi « "+meta.t+" »")}
   history.replaceState(null,"","#pass");showTab("pass");chSync()}catch(e){toast("Lien de défi invalide")}}
 
+
+// ================= Réglages =================
+function openSettings(focus){renderHome();renderGoals();renderNotif();openSheet("#settingsSheet");if(focus)setTimeout(()=>{const el=document.getElementById(focus);el&&el.focus()},300)}
+$("#openSettings").onclick=()=>openSettings();$("#openGoals").onclick=()=>openSettings("goalKm");
+document.addEventListener("click",e=>{if(e.target.closest("[data-settings]")){e.preventDefault();showTab("mine");openSettings("homeQ")}});
+$("#replayOnb").onclick=()=>{closeSheets();onbStart()};
+
+// ================= Accueil guidé =================
+const OB={i:0,name:"",city:null,pace:state.refPace||"5:45",race:null,shoe:"",shoeKm:""};
+const OB_STEPS=5;
+function onbStart(){OB.i=0;OB.name=state.liveName||"";$("#onb").hidden=false;document.body.style.overflow="hidden";onbRender()}
+function onbEnd(){$("#onb").hidden=true;document.body.style.overflow="";state.onboarded=true;save();renderAll()}
+function onbRender(){const o=$("#onb"),dots=`<div class="dots">${Array.from({length:OB_STEPS},(_,k)=>`<i class="${k===OB.i?"on":""}"></i>`).join("")}</div>`;let body="";
+  if(OB.i===0)body=`<img class="logo" src="icon-192.png?v=2" alt=""><h2>Bienvenue sur Foulée</h2><p>Ton calendrier de courses, ton coach et ton carnet d'entraînement, réunis. On règle l'essentiel en 1 minute.</p>
+    <label class="lbl" for="obName">Ton prénom</label><input id="obName" value="${esc(OB.name)}" placeholder="Thomas">`;
+  if(OB.i===1)body=`<h2>D'où pars-tu ?</h2><p>Pour les temps de trajet, la météo et les parcours autour de chez toi.</p>
+    <div style="display:flex;gap:8px"><input id="obCity" placeholder="Ta ville" value="${esc(state.home?.name&&state.home.name!=="Ma position"?state.home.name:"")}" style="flex:1"><button class="btn sm" id="obCityOk">OK</button></div>
+    <button class="btn ghost block" id="obGeo" style="margin-top:10px">${ic("pin")} Utiliser ma position</button><p class="hint" id="obCityInfo">${state.home?"✓ "+esc(state.home.name):""}</p>`;
+  if(OB.i===2)body=`<h2>Ton allure en footing</h2><p>Ton rythme habituel quand tu cours tranquille. Il sert à calculer tes séances et tes chronos.</p>
+    <div class="chips wrapc">${["5:00","5:30","5:45","6:00","6:30","7:00"].map(v=>`<button class="chip" data-op="${v}" aria-pressed="${OB.pace===v}">${v} /km</button>`).join("")}</div>
+    <label class="lbl" for="obPace" style="margin-top:14px">Ou précisément</label><input id="obPace" inputmode="numeric" value="${esc(OB.pace)}">`;
+  if(OB.i===3)body=`<h2>Ta prochaine course</h2><p>Cherche-la dans le calendrier, ou passe cette étape.</p><input id="obQ" placeholder="Ex. Paris-Versailles, Houilles…"><div class="res" id="obRes"></div>`;
+  if(OB.i===4)body=`<h2>Tes chaussures</h2><p>Pour suivre leur usure et savoir quand les changer.</p>
+    <label class="lbl" for="obShoe">Modèle</label><input id="obShoe" placeholder="Ex. Nike Pegasus 51" value="${esc(OB.shoe)}">
+    <label class="lbl" for="obShoeKm" style="margin-top:12px">Km déjà parcourus</label><input id="obShoeKm" type="number" inputmode="decimal" placeholder="0" value="${esc(OB.shoeKm)}">`;
+  o.innerHTML=`${dots}<div class="body">${body}</div><div class="foot">${OB.i>0?`<button class="btn ghost" id="obBack">Retour</button>`:`<button class="btn ghost" id="obSkip">Plus tard</button>`}<button class="btn y" id="obNext">${OB.i===OB_STEPS-1?"C'est parti !":"Suivant"}</button></div>`;
+  const q=$("#obQ");if(q){const draw=()=>{const t=norm(q.value).trim(),L_=upcomingDB().filter(e=>!t||norm(e.n+" "+e.c).includes(t)).slice(0,20);
+    $("#obRes").innerHTML=L_.map(e=>`<button data-or="${e.id}" aria-pressed="${OB.race===e.id}"><b>${esc(e.n)}</b><br><small>${flag(e.cc)} ${esc(e.c)} · ${fmt(e.d,{day:"numeric",month:"short",year:"numeric"})} · ${e.km.map(kmShort).join(", ")}</small></button>`).join("")||`<p class="hint">Rien trouvé : tu pourras l'ajouter à la main.</p>`};q.oninput=draw;draw()}
+}
+$("#onb").onclick=async e=>{const t=e.target;
+  if(t.closest("#obSkip")){onbEnd();return}
+  if(t.closest("#obBack")){OB.i--;onbRender();return}
+  const op=t.closest("[data-op]");if(op){OB.pace=op.dataset.op;onbRender();return}
+  const or=t.closest("[data-or]");if(or){OB.race=OB.race===or.dataset.or?null:or.dataset.or;$$("#obRes [data-or]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.or===OB.race));return}
+  if(t.closest("#obCityOk")){const v=$("#obCity").value.trim();if(!v)return;try{const j=await(await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=fr&countrycodes=fr,be,ch,lu&q="+encodeURIComponent(v))).json();
+    if(!j[0]){toast("Ville introuvable");return}state.home={name:v,lat:+j[0].lat,lon:+j[0].lon};save();$("#obCityInfo").textContent="✓ "+v}catch(err){toast("Recherche impossible hors connexion")}return}
+  if(t.closest("#obGeo")){navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#obCityInfo").textContent="✓ Position enregistrée"},()=>toast("Localisation refusée"),{timeout:15000});return}
+  if(t.closest("#obNext")){
+    if(OB.i===0){OB.name=$("#obName").value.trim();if(OB.name){state.liveName=OB.name;save()}}
+    if(OB.i===2){const v=$("#obPace").value.replace("'",":").trim();if(!paceToSec(v)){toast("Format attendu : 5:45");return}OB.pace=v;state.refPace=v;save()}
+    if(OB.i===3&&OB.race&&!state.races.some(r=>r.ref===OB.race)){const ev=DB.races.find(x=>x.id===OB.race);if(ev){const k=ev.km.find(x=>x>=5&&x<=21.1)||ev.km[0];state.races.push({id:uid(),ref:ev.id,cc:ev.cc,name:ev.km.length>1?`${ev.n} · ${kmShort(k)}`:ev.n,date:ev.d,dist:k,place:ev.c,goal:""});save()}}
+    if(OB.i===4){OB.shoe=$("#obShoe").value.trim();OB.shoeKm=$("#obShoeKm").value;if(OB.shoe&&!state.shoes.some(x=>x.name===OB.shoe)){state.shoes.forEach(x=>x.def=false);state.shoes.push({id:uid(),name:OB.shoe,start:+OB.shoeKm||0,limit:700,active:true,def:true});save()}
+      onbEnd();setTimeout(()=>{confetti();toast(OB.name?`C'est parti, ${OB.name} !`:"C'est parti !")},300);return}
+    OB.i++;onbRender()}};
+
+// ================= Calendrier du plan =================
+let calSel=null;
+function renderPlanCal(){const box=$("#planCal");if(!box)return;const r=planRace();
+  if(!r||!r.dist||!paceToSec(state.refPace)){box.innerHTML="";$("#calFold").hidden=true;return}$("#calFold").hidden=false;
+  const days=[...state.planDays].sort(),race=parseD(r.date),m0=monday(today()),done=new Set(state.sessions.map(s=>s.date));let h="",tot=0,ok=0,wk=0;
+  for(let w=new Date(m0);w<=race&&wk<40;w=new Date(w.getFullYear(),w.getMonth(),w.getDate()+7),wk++){const wl=Math.ceil((race-w)/864e5/7),p=planFor(r,Math.max(0,wl));let cells="";
+    for(let d=0;d<7;d++){const dt=new Date(w.getFullYear(),w.getMonth(),w.getDate()+d),is=iso(dt),k=days.indexOf(d),isRace=is===r.date,ses=!isRace&&k>=0&&dt<race?p.s[k]:null,past=dt<today(),fait=done.has(is);
+      if(ses&&dt>=m0){tot++;if(fait)ok++}
+      cells+=`<button class="${isRace?"race":""}${fait?" ok":""}${is===iso(today())?" td":""}${past?" past":""}" style="--c:${ses?`var(${ses[2]})`:"transparent"}" data-cd="${is}"${ses?` data-cs="${esc(ses[0]+" · "+ses[1])}"`:""}><span>${DAYN[d][0]}</span><b>${dt.getDate()}</b><i></i></button>`}
+    h+=`<div class="calw"><div class="h"><span><b>Semaine du ${fmt(iso(w),{day:"numeric",month:"short"})}</b> · ${p.name}</span><span>${wl<=0?"course":wl+" sem."}</span></div><div class="d">${cells}</div></div>`}
+  box.innerHTML=`<p class="hint" style="margin:8px 0">${ok}/${tot} séances faites depuis le début de la semaine · un point de couleur = séance prévue, vert = fait.</p>`+h}
+$("#planCal").onclick=e=>{const b=e.target.closest("[data-cd]");if(!b)return;const is=b.dataset.cd,ss=state.sessions.filter(s=>s.date===is);
+  $("#calDetail").innerHTML=`<b>${fmt(is,{weekday:"long",day:"numeric",month:"long"})}</b> : ${b.dataset.cs?esc(b.dataset.cs):b.classList.contains("race")?"jour de course !":"repos ou footing libre"}${ss.length?` · fait : ${ss.map(s=>esc(s.type)+" "+kmShort(s.km)).join(", ")}`:""}`};
+
+// ================= Carte de toutes les sorties =================
+let heatMap=null;
+async function renderHeat(){const box=$("#heatCard"),S=state.sessions.filter(s=>s.trace);
+  if(!S.length){box.innerHTML=`<p class="hint" style="margin:0;text-align:center">Tes sorties enregistrées en Direct ou importées de Garmin apparaîtront ici, superposées. Les rues que tu cours le plus brilleront.</p>`;return}
+  const T=[];for(const s of S){const t=await idb.get("traces",s.id).catch(()=>null);if(t&&t.pts?.length>1)T.push(t.pts.map(p=>[p[0],p[1]]))}
+  const km=S.reduce((t,s)=>t+(+s.km||0),0);
+  box.innerHTML=`<div class="rstat"><b>${T.length}</b><span>sorties tracées · ${Math.round(km)} km</span></div><div class="heat" id="heatMap"></div>`;
+  try{await loadLeaflet()}catch(e){return}if(heatMap){heatMap.remove();heatMap=null}heatMap=L.map("heatMap",{zoomControl:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"tiles-dark",attribution:'© OpenStreetMap'}).addTo(heatMap);
+  const g=L.featureGroup().addTo(heatMap);T.forEach(P=>{L.polyline(P,{color:"#FF6A3C",weight:7,opacity:.12}).addTo(g);L.polyline(P,{color:"#FFC36B",weight:2.5,opacity:.45}).addTo(g)});
+  heatMap.fitBounds(g.getBounds().pad(.08))}
+
+// ================= Récap de l'année =================
+function yearData(y){const ss=state.sessions.filter(s=>s.date.startsWith(y)),km=ss.reduce((t,s)=>t+(+s.km||0),0),sec=ss.reduce((t,s)=>t+(s.sec||0),0);
+  const months=Array.from({length:12},(_,m)=>ss.filter(s=>+s.date.slice(5,7)===m+1).reduce((t,s)=>t+(+s.km||0),0)),best=months.indexOf(Math.max(...months));
+  const races=state.races.filter(r=>r.date.startsWith(y)&&dayDiff(r.date)<0),cs=[...new Set(races.map(ccOf))],longest=ss.reduce((b,s)=>!b||+s.km>+b.km?s:b,null),dp=ss.reduce((t,s)=>t+(+s.dp||0),0);
+  return{y,ss,km,sec,months,best,races,cs,longest,dp}}
+function renderYear(){const y=String(new Date().getFullYear()),Y=yearData(y);$("#yrTitle").textContent="Mon année "+y;
+  if(!Y.ss.length){$("#yearCard").innerHTML=`<p class="hint" style="margin:0;text-align:center">Ton bilan ${y} se remplira avec tes séances.</p>`;return}
+  const mx=Math.max(...Y.months,1);
+  $("#yearCard").innerHTML=`<div style="display:flex;align-items:baseline;gap:6px"><span class="n" style="font-size:4.2rem">${Math.round(Y.km).toLocaleString("fr-FR")}</span><span class="hint" style="margin:0">km en ${y}</span></div>
+    <div style="display:flex;align-items:flex-end;gap:4px;height:70px;margin:12px 0 4px">${Y.months.map((v,i)=>`<div title="${v.toFixed(0)} km" style="flex:1;height:${Math.max(3,v/mx*100)}%;border-radius:5px;background:${i===Y.best?"var(--bib)":"rgba(180,155,255,.55)"}"></div>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)"><span>janv.</span><span>déc.</span></div>
+    <div class="recap" style="margin-top:12px"><div><b>${Y.ss.length}</b><small>séances</small></div><div><b>${Y.sec?secToDur(Y.sec):"–"}</b><small>de course</small></div>
+    <div><b>${fmt(y+"-"+String(Y.best+1).padStart(2,"0")+"-01",{month:"long"})}</b><small>meilleur mois · ${Math.round(Y.months[Y.best])} km</small></div><div><b>${Y.races.length}</b><small>course${Y.races.length>1?"s":""} terminée${Y.races.length>1?"s":""}${Y.cs.length>1?" · "+Y.cs.length+" pays":""}</small></div></div>
+    <button class="btn block" id="yearShare">${ic("share")} Créer mon image de l'année</button>`;
+  $("#yearShare").onclick=()=>yearImage(Y)}
+async function yearImage(Y){try{await document.fonts.load('800 60px "Barlow Condensed"')}catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F='"Barlow Condensed","Arial Narrow",sans-serif',B="Inter,Arial,sans-serif";
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0b1430");g.addColorStop(.55,"#3a1d6e");g.addColorStop(1,"#ff6a3c");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="#F4C430";x.font=`800 italic 60px ${F}`;x.fillText("Foulée",80,120);x.fillStyle="#fff";x.font=`800 64px ${F}`;x.fillText("Mon année "+Y.y,80,200);
+  x.font=`800 300px ${F}`;const k=Math.round(Y.km).toLocaleString("fr-FR");x.fillText(k,70,500);x.font=`800 90px ${F}`;x.fillText("km",90+x.measureText(k).width*(300/90)*0+0,580);
+  const mx=Math.max(...Y.months,1);Y.months.forEach((v,i)=>{const bh=Math.max(6,v/mx*230),bx=80+i*78;x.fillStyle=i===Y.best?"#F4C430":"rgba(255,255,255,.35)";x.fillRect(bx,880-bh,56,bh)});
+  x.font=`600 26px ${B}`;x.fillStyle="rgba(255,255,255,.7)";["J","F","M","A","M","J","J","A","S","O","N","D"].forEach((l,i)=>x.fillText(l,98+i*78,920));
+  const tiles=[[Y.ss.length,"séances"],[Y.sec?secToDur(Y.sec):"–","de course"],[Y.races.length,"courses"]];
+  tiles.forEach(([v,l],i)=>{const tx=80+i*320;x.fillStyle="#fff";x.font=`800 96px ${F}`;x.fillText(String(v),tx,1100);x.font=`600 32px ${B}`;x.globalAlpha=.8;x.fillText(l,tx,1150);x.globalAlpha=1});
+  x.font=`600 32px ${B}`;x.fillText("Meilleur mois : "+fmt(Y.y+"-"+String(Y.best+1).padStart(2,"0")+"-01",{month:"long"})+" ("+Math.round(Y.months[Y.best])+" km)",80,1260);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));deliverFile(new File([blob],"foulee-annee-"+Y.y+".jpg",{type:"image/jpeg"}),"Image de l'année enregistrée")}
+
+// ================= Notifications (ntfy) =================
+if(!state.notify)state.notify={on:false,topic:"",sent:{}};
+function renderNotif(){const N=state.notify;$("#ntOn").checked=!!N.on;$("#ntBox").hidden=!N.on;$("#ntTopic").textContent=N.topic||""}
+$("#ntOn").onchange=e=>{const N=state.notify;N.on=e.target.checked;if(N.on&&!N.topic)N.topic="foulee-"+uid()+uid()+uid();save();renderNotif();if(N.on)notifySchedule()};
+$("#ntCopy").onclick=async()=>{try{await navigator.clipboard.writeText(state.notify.topic);toast("Nom copié : colle-le dans ntfy")}catch(e){toast("Copie impossible")}};
+async function ntSend(title,message,at,tags){const body={topic:state.notify.topic,title,message,tags:tags||["running"],click:location.origin+location.pathname};if(at)body.delay=String(Math.floor(at/1000));
+  const r=await fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify(body)});if(!r.ok)throw 0}
+$("#ntTest").onclick=async()=>{try{await ntSend("Foulée","Les notifications fonctionnent. Bonne course !");toast("Test envoyé : regarde ton téléphone")}catch(e){toast("Envoi impossible pour l'instant")}};
+async function notifySchedule(){const N=state.notify;if(!N.on||!N.topic)return;const now=Date.now(),lim=now+3*864e5-36e5,jobs=[];
+  const at=(d,h,m)=>{const x=parseD(d);x.setHours(h,m||0,0,0);return x.getTime()};
+  DB.races.filter(e=>state.favs.includes(e.id)&&e.o).forEach(e=>jobs.push([`o-${e.id}-${e.o}`,at(e.o,9),"Inscriptions ouvertes",`${e.n} : les inscriptions ouvrent aujourd'hui${e.x?" (jusqu'au "+fmt(e.x,{day:"numeric",month:"long"})+")":""}.`,["bell"]]));
+  const r=upcoming()[0];if(r){jobs.push([`j7-${r.id}-${r.date}`,at(r.date,9)-7*864e5,"J-7 · "+r.name,"Dernière semaine : on réduit le volume, on dort bien, rien de nouveau.",["calendar"]]);
+    jobs.push([`j1-${r.id}-${r.date}`,at(r.date,18)-864e5,"Demain : "+r.name,"Prépare tes affaires ce soir, épingle ton dossard et couche-toi tôt. Ouvre Foulée pour ta checklist.",["checkered_flag"]])}
+  const T=todaySession();if(T&&T.s){const t=today();for(let k=1;k<=2;k++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+k),dow=(d.getDay()+6)%7,i=[...state.planDays].sort().indexOf(dow);if(i<0)continue;
+    const p=planFor(T.r,Math.ceil((parseD(T.r.date)-d)/864e5/7)),s=p.s[i];if(s)jobs.push([`s-${iso(d)}`,at(iso(d),7,30),"Séance du jour : "+s[0],s[1],["running"]])}}
+  for(const[key,t,title,msg,tags]of jobs){if(N.sent[key]||t<=now||t>lim)continue;try{await ntSend(title,msg,t,tags);N.sent[key]=1}catch(e){}}
+  for(const k of Object.keys(N.sent))if(Object.keys(N.sent).length>200)delete N.sent[k];save()}
+
 // ---------- Passeport ----------
 const finished=()=>state.races.filter(r=>dayDiff(r.date)<0);
 function ccOf(r){const e=r.ref&&DB.races.find(x=>x.id===r.ref);return e?e.cc:(r.cc||"FR")}
@@ -2168,9 +2342,9 @@ $("#homeQ").onkeydown=e=>{if(e.key==="Enter")$("#homeFind").click()};
 $("#homeGeo").onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{state.home={name:"Ma position",lat:p.coords.latitude,lon:p.coords.longitude};save();$("#homeQ").value="";renderHome();renderCatalog();renderFavs();toast("Point de départ enregistré")},()=>toast("Localisation refusée"),{timeout:15000});
 
 // ---------- Rendu & navigation ----------
-function renderAll(){if(typeof renderCoach==="function")renderCoach();renderGoals();renderPacer();renderJourJ();renderToday();renderPrep();renderRG();renderGuideSel();renderGhostSel();renderMetro();renderVoyage();renderChallenges();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
+function renderAll(){if(typeof renderCoach==="function")renderCoach();renderPlanCal();renderYear();renderGoals();renderPacer();renderJourJ();renderToday();renderPrep();renderRG();renderGuideSel();renderGhostSel();renderMetro();renderVoyage();renderChallenges();renderBib();renderRaces();renderFavs();renderClosing();renderChips();renderCatalog();renderPlanSelect();renderPlan();renderPred();renderSessionForm();renderSessions();renderPassport();renderGallery();renderHome();renderLiveShare();lvRender();$("#refPace").value=state.refPace||""}
 function showTab(id){$$("nav.tabbar button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===id));$$("section.panel").forEach(p=>p.classList.toggle("on",p.id===id));window.scrollTo({top:0});
-  try{history.replaceState(null,"","#"+id)}catch(e){}requestAnimationFrame(()=>animateIn(id));if(id==="live")lvMap();if(id==="explore"&&F.view==="map")renderCatalog();if(id==="pass")renderPassport()}
+  try{history.replaceState(null,"","#"+id)}catch(e){}requestAnimationFrame(()=>animateIn(id));if(id==="pass")renderHeat();if(id==="live")lvMap();if(id==="explore"&&F.view==="map")renderCatalog();if(id==="pass")renderPassport()}
 $$("nav.tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){e.preventDefault();showTab(g.dataset.go);closeSheets();if(g.dataset.focus)setTimeout(()=>{const el=document.getElementById(g.dataset.focus);el.scrollIntoView({block:"center"});el.focus()},250);return}
@@ -2241,8 +2415,8 @@ $("#importBtn").onclick=()=>$("#importFile").click();
 $("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.races))throw 0;state={...DEFAULT,...j};save();renderAll();toast("Données restaurées")}catch(err){toast("Fichier non reconnu")}e.target.value=""};
 
 $("#refPace").onchange=e=>{const v=e.target.value.replace("'",":");if(!paceToSec(v)){toast("Format attendu : 5:45");return}state.refPace=v;save();renderPlan();renderPred();renderBib()};
-$("#planRace").onchange=()=>{renderPlan();renderToday()};
-$("#planDays").onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;const d=+b.dataset.day,i=state.planDays.indexOf(d);if(i>=0)state.planDays.splice(i,1);else if(state.planDays.length<4)state.planDays.push(d);else{toast("4 jours maximum");return}save();renderPlan();renderToday()};
+$("#planRace").onchange=()=>{renderPlan();renderToday();renderPlanCal()};
+$("#planDays").onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;const d=+b.dataset.day,i=state.planDays.indexOf(d);if(i>=0)state.planDays.splice(i,1);else if(state.planDays.length<4)state.planDays.push(d);else{toast("4 jours maximum");return}save();renderPlan();renderToday();renderPlanCal()};
 $("#icsBtn").onclick=exportPlan;
 $("#sTypes").onclick=e=>{const b=e.target.closest("button");if(!b)return;sType=b.dataset.t;renderSessionForm()};
 $("#sDists").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#sKm").value=b.dataset.k;renderSessionForm()};
