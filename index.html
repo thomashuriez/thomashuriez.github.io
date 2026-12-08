@@ -766,6 +766,20 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .mvintro{margin:10px 0 4px;font-size:13px}.mvlink{margin:2px 0 6px;padding:0;font-size:13.5px;text-align:left}.mvreg{margin:18px 2px 8px;font-size:12.5px;color:#8E8796;font-weight:600}
 .mvd{background:#17141c;border:1px solid #2c2733;border-radius:14px;margin:0 0 8px;overflow:hidden}.mvd>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 14px;cursor:pointer}.mvd>summary::-webkit-details-marker{display:none}.mvd>summary::after{content:"";width:8px;height:8px;border-right:2px solid #8E8796;border-bottom:2px solid #8E8796;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s}.mvd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.mvdn{flex:1;font-weight:600;font-size:15.5px;color:#F1EBDD}.mvdc{font-size:12px;color:#8E8796;white-space:nowrap}.mvd>summary .ic{width:20px;height:20px;color:var(--a)}.mvdb{padding:0 10px 4px}.mvdb>.panel{margin-bottom:10px}
 .snapd{margin-top:14px;border-top:1px solid #ffffff14;padding-top:10px}.snapd>summary{cursor:pointer;font-size:14px;color:#F1EBDD}
+.pact{position:fixed;inset:0;z-index:2100;background:radial-gradient(70% 40% at 50% 0%,rgba(var(--ar),.22),transparent 70%),#0D0B10;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .25s}
+.pactw{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 54px) 22px calc(env(safe-area-inset-bottom,0px) + 40px);position:relative}
+.pactx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff22;background:#17141ccc;color:#F1EBDD;display:flex;align-items:center;justify-content:center;z-index:2}.pactx .ic{width:18px;height:18px}
+.pactk{font-size:12.5px;font-weight:700;color:var(--a);letter-spacing:.02em}.pacth{font-family:var(--display);font-size:34px;line-height:1.08;margin:6px 0 14px;color:#F1EBDD}
+.pactl{font-size:16px;line-height:1.6;color:#E4DDD0;margin:0 0 6px}.pacts{margin:26px 0 10px;font-family:var(--display);font-size:20px;color:#F1EBDD}
+.pactlaw{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-left:3px solid var(--a);background:#17141c;border-radius:0 12px 12px 0;margin:0 0 8px}.pactlaw b{font-size:15.5px;color:#F1EBDD}.pactlaw span{font-size:14.5px;line-height:1.5;color:#CFC7D6}
+.pactt{list-style:none;margin:0;padding:0 0 0 4px;position:relative}.pactt:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a),#F2C14E)}
+.pactt li{display:flex;gap:14px;margin:0 0 16px;position:relative}.pactt i{flex:none;width:14px;height:14px;border-radius:50%;background:#0D0B10;border:3px solid var(--a);margin-top:3px;position:relative;z-index:1}.pactt li:last-child i{border-color:#F2C14E;background:#F2C14E}
+.pactt small{display:block;font-size:12.5px;color:var(--a);font-weight:700}.pactt b{display:block;font-size:16px;color:#F1EBDD;margin:1px 0 3px}.pactt span{display:block;font-size:14.5px;line-height:1.5;color:#CFC7D6}
+.pactno{margin:0;padding-left:20px;color:#CFC7D6;font-size:14.5px;line-height:1.55}.pactno li{margin:0 0 6px}
+.pactq{font-family:var(--display);font-size:21px;line-height:1.3;color:#F2C14E;margin:26px 0 18px;text-align:center}
+.pactok{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;background:rgba(63,167,150,.14);border:1px solid #3FA79688;color:#BFF2E6;font-weight:600}
+.pactcard{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--ar),.22),rgba(242,193,78,.08));border:1px solid rgba(var(--ar),.45)}.pactcard>b{font-size:17px;color:#F1EBDD}.pactcard>span{font-size:13.5px;color:#CFC7D6;line-height:1.45}.pactcard .cta{margin:10px 0 0}
+.pactmini,.pactfeat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:12px 0;padding:12px 14px;border-radius:14px;background:#17141c;border:1px solid rgba(var(--ar),.35);color:#F1EBDD;font:inherit}.pactmini .ic,.pactfeat .ic{width:22px;height:22px;color:var(--a);flex:none}.pactmini b,.pactfeat b{display:block;font-size:14.5px}.pactmini small,.pactfeat small{display:block;font-size:12.5px;color:#8E8796;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2210,6 +2224,10 @@ const LEARN=[
 <li><b>La Phase 2</b> : quand la traction classique devient facile, on augmente la difficulté dans cet ordre, du plus doux au plus exigeant pour les coudes : tension, variantes et front lever, puis lest.</li></ul>`]
 ];
 const LEARN_SRC=[
+["Méta-analyse : effet de la musculation sur la masse musculaire chez l'homme adulte (Benito, 2020)","https://pmc.ncbi.nlm.nih.gov/articles/PMC7068252/"],
+["Combien de temps pour former une habitude : 66 jours en moyenne (Lally, 2010)","https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit"],
+["Le gonflement des premières semaines n'est pas que de l'hypertrophie (Damas, 2016)","https://doi.org/10.1007/s00421-015-3243-4"],
+["Musculation et symptômes dépressifs : méta-analyse de 33 essais (JAMA Psychiatry, 2018)","https://pubmed.ncbi.nlm.nih.gov/29800984/"],
 ["Pompes et développé couché à activité musculaire comparable : gains de force similaires (J Strength Cond Res, 2015)","https://pubmed.ncbi.nlm.nih.gov/24983847/"],
 ["Pompes progressives (calisthénie) vs développé couché : force et épaisseur musculaire (J Strength Cond Res, 2018)","https://pubmed.ncbi.nlm.nih.gov/29466268/"],
 ["Développé couché et pompes à faible charge : hypertrophie et force similaires (2017)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/"],
@@ -2222,7 +2240,7 @@ const LEARN_SRC=[
 ];
 function viewComprendre(){
   return `<div class="learn"><div style="height:14px"></div><h2 style="font-size:22px">Comprendre la musculation</h2>
-    <p class="mute" style="margin:2px 0 14px;font-size:14px">Comment ton corps se construit, et comment l'utiliser pour atteindre tes objectifs. Touche un thème pour l'ouvrir.</p>
+    <p class="mute" style="margin:2px 0 14px;font-size:14px">Comment ton corps se construit, et comment l'utiliser pour atteindre tes objectifs. Touche un thème pour l'ouvrir.</p><button class="pactfeat" onclick="pactOpen()">${ic("flame","il")}<span><b>La vérité sur la transformation</b><small>Discipline, temps, délais réels. Pas de miracle.</small></span></button>
     ${(()=>{LEARN.forEach(([t,b],i)=>{TTSRC["L"+i]=()=>t+". "+toText(b);});
       const all=LEARN.map((x,i)=>[x,i]),rec=all.filter(([x])=>recFiche(x[0])),oth=all.filter(([x])=>!recFiche(x[0]));
       const card=([x,i],open)=>`<details${open?" open":""}><summary>${recFiche(x[0])?'<span class="recb">Pour toi</span>':""}<span>${x[0]}</span></summary>${ttsBtn("L"+i)}${x[1]}</details>`;
@@ -2589,6 +2607,37 @@ async function exportData(){
 function bkAge(){return S.lastExport?daysBetween(S.lastExport,todayISO()):null;}
 function backupDue(){const has=S.history.length||(S.trained||[]).length;if(!has)return false;if(S.bkSnooze&&S.bkSnooze>todayISO())return false;const a=bkAge();return a==null||a>=7;}
 function bkSnooze(){const d=new Date();d.setDate(d.getDate()+3);S.bkSnooze=d.toISOString().slice(0,10);save();render();}
+/* ---------- « Ce qui t'attend vraiment » : discipline, temps, pas de miracle ---------- */
+const PACT_STEPS=[
+ ["Semaines 1 à 3","Le cerveau apprend","Tu deviens plus fort très vite, mais surtout grâce à ton système nerveux : il apprend à recruter plus de fibres et à mieux coordonner les muscles. Les muscles paraissent plus pleins, en partie à cause de l'inflammation de l'entraînement. Ce n'est pas encore du vrai muscle neuf."],
+ ["Semaines 4 à 10","Le muscle commence à se construire","L'hypertrophie réelle démarre. Repère moyen chez l'homme débutant : environ 1,5 kg de masse musculaire gagnée sur une dizaine de semaines d'entraînement sérieux. Moins si tu es déjà entraîné, autant ou un peu moins pour une femme en valeur absolue."],
+ ["Environ 2 mois","L'habitude s'installe","Il faut en moyenne 66 jours pour qu'un comportement devienne automatique, avec des écarts énormes : de 18 à plus de 250 jours selon les personnes. Avant ce cap, tu tiens par la discipline. Après, ça devient une partie de qui tu es."],
+ ["3 à 6 mois","Le miroir change","Tu vois la différence sur toi, dans les vêtements, dans la posture. Puis les autres commencent à la remarquer. Les charges ont nettement augmenté depuis le premier jour."],
+ ["1 an et plus","La transformation","Un corps et un mental différents. Ensuite les progrès ralentissent : c'est normal, plus tu es fort, plus chaque gain coûte cher. Ceux qui vont loin sont ceux qui continuent quand ça devient lent."]];
+function pactOpen(){let o=document.getElementById("pact");if(o)o.remove();o=document.createElement("div");o.id="pact";o.className="pact";
+  const sign=S.pact?`<div class="pactok">${ic("shield","il")} Engagé depuis le ${fmtLong(S.pact)} · jour ${daysBetween(S.pact,todayISO())+1}</div>`:`<button class="cta" onclick="pactSign()">Je m'engage</button><p class="mute" style="text-align:center;font-size:12.5px;margin:8px 0 0">Pas de promesse de perfection : juste revenir, encore et encore.</p>`;
+  o.innerHTML=`<div class="pactw"><button class="pactx" onclick="pactClose()" aria-label="Fermer">${ic("x")}</button>
+   <div class="pactk">La vérité sur la transformation</div><h2 class="pacth">Il n'y a pas de raccourci.</h2>
+   <p class="pactl">Aucune pilule, aucun programme miracle, aucun « résultat en 30 jours ». Ton corps change pour une seule raison : tu lui donnes, séance après séance, une raison de s'adapter. <b>La discipline et le temps font le travail.</b> Tout le reste, c'est du marketing.</p>
+   <div class="pacts">Les trois lois</div>
+   <div class="pactlaw"><b>1. La régularité bat l'intensité.</b><span>Trois séances correctes chaque semaine pendant un an valent infiniment mieux qu'une semaine héroïque suivie d'un mois d'arrêt.</span></div>
+   <div class="pactlaw"><b>2. La surcharge progressive.</b><span>Un peu plus de charge, une répétition de plus, un niveau au-dessus. Sans progression, le corps n'a aucune raison de changer. Éveil te dit quand monter.</span></div>
+   <div class="pactlaw"><b>3. Le muscle se construit au repos.</b><span>L'entraînement donne le signal, le sommeil et les protéines construisent. Sans récupération, il n'y a pas de résultat.</span></div>
+   <div class="pacts">Ce qui t'attend, en moyenne</div>
+   <ol class="pactt">${PACT_STEPS.map(([t,h,p])=>`<li><i></i><div><small>${t}</small><b>${h}</b><span>${p}</span></div></li>`).join("")}</ol>
+   <p class="mute" style="font-size:12.5px;margin:4px 0 0">Ce sont des moyennes : génétique, âge, sommeil, alimentation et stress font varier le rythme. Personne n'avance en ligne droite, il y aura des semaines sans progrès visible. C'est normal.</p>
+   <div class="pacts">Le mental change aussi</div>
+   <p class="pactl">Chaque séance tenue alors que tu n'en avais pas envie renforce ta confiance en toi : tu deviens quelqu'un qui tient parole. La musculation améliore aussi l'humeur : chez l'adulte, elle réduit les symptômes dépressifs de façon significative. La discipline construite ici déborde sur tout le reste de ta vie.</p>
+   <div class="pacts">Ce qui ne marche pas</div>
+   <ul class="pactno"><li>Perdre du gras à un endroit précis en faisant des abdos ou des exercices ciblés.</li><li>Changer de programme toutes les deux semaines.</li><li>Les compléments miracles : à part les protéines si l'alimentation n'en apporte pas assez, ils pèsent très peu face à l'entraînement, au sommeil et à l'assiette.</li><li>Tout donner une semaine, puis abandonner.</li></ul>
+   <p class="pactq">Les résultats ne récompensent pas ceux qui commencent fort. Ils récompensent ceux qui ne s'arrêtent pas.</p>
+   ${sign}
+   <p class="mute" style="font-size:11.5px;margin:14px 0 0">Sources : méta-analyse sur la prise de masse musculaire (Benito, 2020), formation des habitudes (Lally, 2010), gonflement musculaire du début (Damas, 2016), musculation et symptômes dépressifs (Gordon, 2018). Détails dans Comprendre › Sources.</p></div>`;
+  document.body.appendChild(o);}
+function pactClose(){S.pactSeen=true;save();const o=document.getElementById("pact");if(o)o.remove();render();}
+function pactSign(){S.pact=todayISO();S.pactSeen=true;save();toast("Engagement pris. On y va, un jour à la fois.");pactOpen();}
+function pactCard(){if(S.pact)return `<button class="pactmini" onclick="pactOpen()">${ic("shield","il")}<span><b>Ton engagement · jour ${daysBetween(S.pact,todayISO())+1}</b><small>La discipline et le temps font le travail.</small></span></button>`;
+  return `<section class="pactcard"><div class="pactk">À lire avant tout</div><b>Comment ton corps va vraiment changer</b><span>Pas de miracle : ce que la discipline et le temps vont te donner, avec les délais réels. 2 minutes.</span><button class="cta" onclick="pactOpen()">Lire</button></section>`;}
 function backupCard(){if(!backupDue())return "";const a=bkAge();
   return `<section class="bkcard"><div><b>${ic("shield","il")} Protège ta progression</b><span>${a==null?"Aucune sauvegarde pour l'instant.":`Dernière sauvegarde il y a ${a} jours.`} 10 secondes, une fois par semaine.</span></div>
     <div class="bkb"><button class="cta" onclick="exportData()">Sauvegarder</button><button class="link" onclick="bkSnooze()">Plus tard</button></div></section>`;}
@@ -4274,7 +4323,7 @@ function tutoRender(){const o=document.getElementById("tuto"),s=TUTO[TU.i],last=
    <h2>${s.t}</h2><p>${s.p}</p><div class="tdots">${TUTO.map((_,k)=>`<i class="${k===TU.i?"on":""}"></i>`).join("")}</div>
    <div class="tnav"><button class="painbtn" ${TU.i?"":"disabled"} onclick="TU.i--;tutoRender()">◀</button><button class="cta" style="margin:0" onclick="${last?"tutoClose()":"TU.i++;tutoRender()"}">${last?"C'est parti ▶":"Suivant ▶"}</button></div>`;
   const tw=o.querySelector(".tshot");let x0=null;tw.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});tw.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(dx<-40&&!last){TU.i++;tutoRender();}else if(dx>40&&TU.i){TU.i--;tutoRender();}x0=null;});}
-function tutoClose(){TU=null;S.tutoSeen=true;save();const o=document.getElementById("tuto");if(o)o.remove();}
+function tutoClose(){TU=null;S.tutoSeen=true;save();const o=document.getElementById("tuto");if(o)o.remove();if(!S.pactSeen&&!S.pact)setTimeout(pactOpen,400);}
 function tabHint(){if(!S.onboarded)return "";S.hints=S.hints||{};if(S.hints[TAB]||!TUTO.some(x=>x.tab===TAB))return "";
   return `<div class="thint"><span>👋 Première fois ici ?</span><button onclick="S.hints[TAB]=1;save();tutoOpen(TAB)">Voir en images</button><button class="x" aria-label="Masquer" onclick="S.hints[TAB]=1;save();render()">✕</button></div>`;}
 
@@ -4331,7 +4380,7 @@ function uiRestore(){let u=null;try{u=JSON.parse(localStorage.getItem("eveil-ui"
 
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
-  let h=todayCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
+  let h=todayCard()+pactCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
   h+=coach();
   h+=fold("meteo",ic(meteoToday()?{vert:"sun",orange:"cloudsun",rouge:"storm"}[meteoColor(meteoToday())]||"sun":"sun"),"Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
@@ -4576,7 +4625,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-17";
+const APP_VERSION="2026-12-08-18";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
