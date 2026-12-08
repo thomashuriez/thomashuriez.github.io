@@ -765,6 +765,7 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .mvseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 4px;padding:4px;background:#17141c;border:1px solid #2c2733;border-radius:14px}.mvseg button{display:flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;border-radius:10px;color:#BDB5C6;font:inherit;font-size:14.5px;font-weight:600;padding:10px 6px}.mvseg button.on{background:var(--a);color:#0D0B10}.mvseg .ic{width:18px;height:18px}
 .mvintro{margin:10px 0 4px;font-size:13px}.mvlink{margin:2px 0 6px;padding:0;font-size:13.5px;text-align:left}.mvreg{margin:18px 2px 8px;font-size:12.5px;color:#8E8796;font-weight:600}
 .mvd{background:#17141c;border:1px solid #2c2733;border-radius:14px;margin:0 0 8px;overflow:hidden}.mvd>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 14px;cursor:pointer}.mvd>summary::-webkit-details-marker{display:none}.mvd>summary::after{content:"";width:8px;height:8px;border-right:2px solid #8E8796;border-bottom:2px solid #8E8796;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s}.mvd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.mvdn{flex:1;font-weight:600;font-size:15.5px;color:#F1EBDD}.mvdc{font-size:12px;color:#8E8796;white-space:nowrap}.mvd>summary .ic{width:20px;height:20px;color:var(--a)}.mvdb{padding:0 10px 4px}.mvdb>.panel{margin-bottom:10px}
+.snapd{margin-top:14px;border-top:1px solid #ffffff14;padding-top:10px}.snapd>summary{cursor:pointer;font-size:14px;color:#F1EBDD}
 </style>
 </head>
 <body>
@@ -1307,7 +1308,7 @@ function load(){
   s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras","avb"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.equip=s.equip||{};s.inj=s.inj||{};s.daily=s.daily||{};s.titles=s.titles||[];s.bar=s.bar||20;s.trophies=s.trophies||[];s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
-function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}if(typeof snapSoon==="function")snapSoon();}
 let S=load();
 
 const cluster=(t,l)=>PALIERS[t]?PALIERS[t][Math.min(l??S.paliers[t],PALIERS[t].length-1)]:null;
@@ -2601,6 +2602,27 @@ async function importData(inp){
     localStorage.setItem("tractions",JSON.stringify(j.S));location.reload();
   }catch(e){alert("Ce fichier n'est pas une sauvegarde valide.");}
 }
+/* ---------- copies automatiques sur le téléphone (filet de sécurité) ---------- */
+let _sdb=null;const SNAP_MAX=14;
+function sdb(){return _sdb||(_sdb=new Promise((res,rej)=>{const r=indexedDB.open("eveil-copies",1);r.onupgradeneeded=()=>r.result.createObjectStore("c");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));}
+function sTx(mode,fn){return sdb().then(d=>new Promise((res,rej)=>{const t=d.transaction("c",mode),st=t.objectStore("c"),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);}));}
+let SNAPS=[],SNAPT=null;
+async function snapList(){try{const ks=await sTx("readonly",st=>st.getAllKeys());SNAPS=(ks||[]).sort().reverse();}catch(e){SNAPS=[];}return SNAPS;}
+async function snapNow(force){if(typeof APERCU!=="undefined"&&APERCU)return;if(!(S.history.length||(S.trained||[]).length))return;
+  /* la copie la plus récente est tenue à jour ; une nouvelle copie n'est créée que toutes les 6 h au plus */
+  const last=S.lastSnap||0,recent=!force&&S.lastSnapK&&Date.now()-last<6*3600e3;
+  const k=recent?S.lastSnapK:new Date().toISOString().slice(0,16).replace("T"," ");
+  try{if(!recent){S.lastSnap=Date.now();S.lastSnapK=k;localStorage.setItem(SKEY,JSON.stringify(S));}await sTx("readwrite",st=>st.put(JSON.stringify(S),k));
+    const ks=(await snapList());for(const old of ks.slice(SNAP_MAX))await sTx("readwrite",st=>st.delete(old));await snapList();}catch(e){}}
+function snapSoon(){clearTimeout(SNAPT);SNAPT=setTimeout(()=>snapNow(false),4000);}
+async function snapRestore(k){if(!confirm(`Revenir à la copie automatique du ${snapFmt(k)} ? Tes données actuelles seront remplacées (tu pourras annuler).`))return;
+  try{const j=await sTx("readonly",st=>st.get(k));if(!j)return;localStorage.setItem("tractions-avant-restauration",JSON.stringify(S));localStorage.setItem(SKEY,j);location.reload();}catch(e){alert("Impossible de lire cette copie.");}}
+function snapFmt(k){const d=new Date(k.replace(" ","T")+":00Z");return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
+function snapPanel(){if(!SNAPS.length)return `<p class="mute" style="font-size:12.5px;margin:12px 0 0">Copies automatiques : la première sera faite après ta prochaine séance.</p>`;
+  return `<details class="snapd"><summary>Copies automatiques sur ce téléphone <span class="mute">(${SNAPS.length})</span></summary><p class="mute" style="font-size:12.5px;margin:6px 0 8px">Éveil garde seul tes ${SNAP_MAX} derniers états : la copie la plus récente se met à jour en continu, et une nouvelle est créée toutes les 6 h au plus. Elles te protègent d'une erreur ou d'une restauration ratée, pas de la perte du téléphone : pour ça, la sauvegarde iCloud ci-dessus.</p>
+    ${SNAPS.map(k=>`<div class="row2" style="margin:4px 0"><span style="font-size:13.5px">${snapFmt(k)}</span><button class="painbtn" onclick="snapRestore('${k}')">Restaurer</button></div>`).join("")}</details>`;}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+snapList();
 function dataPanel(){
   const old=!S.lastExport||daysBetween(S.lastExport,todayISO())>=7;
   return `<section class="panel"><h2>Sauvegarde</h2>
@@ -2608,7 +2630,7 @@ function dataPanel(){
     <ol class="bkhow"><li>Touche « Sauvegarder mes données ».</li><li>Choisis <b>Enregistrer dans Fichiers</b>.</li><li>Choisis <b>iCloud Drive</b> : ta sauvegarde suit ton compte Apple, même sur un nouveau téléphone.</li></ol>
     ${old?`<div class="note">${S.lastExport?`Dernière sauvegarde le ${fmtLong(S.lastExport)}.`:"Aucune sauvegarde pour l'instant."} Pense à en faire une.</div>`:`<p class="mute" style="font-size:13px">Dernière sauvegarde le ${fmtLong(S.lastExport)}.</p>`}
     <button class="cta" onclick="exportData()">Sauvegarder mes données</button>
-    <label class="painbtn" style="display:block;text-align:center;padding:11px;position:relative">Restaurer une sauvegarde<input type="file" accept="application/json,.json" style="position:absolute;inset:0;opacity:0" onchange="importData(this)"></label>${localStorage.getItem("tractions-avant-restauration")?`<button class="link" style="margin-top:8px" onclick="undoRestore()">↶ Annuler la dernière restauration</button>`:""}</section>`;
+    <label class="painbtn" style="display:block;text-align:center;padding:11px;position:relative">Restaurer une sauvegarde<input type="file" accept="application/json,.json" style="position:absolute;inset:0;opacity:0" onchange="importData(this)"></label>${localStorage.getItem("tractions-avant-restauration")?`<button class="link" style="margin-top:8px" onclick="undoRestore()">↶ Annuler la dernière restauration</button>`:""}${snapPanel()}</section>`;
 }
 /* ---------- fenêtre de statut (accueil) ---------- */
 function radar(){
@@ -3215,7 +3237,7 @@ const FAM={
  hang(p,id,o){/* suspension : bras tendus, épaules actives */const sway=Math.sin((o.t||0)*1.6)*2,hy=o.towel?36:24,sh=[60+sway*.6,hy+39],hip=[60+sway*1.2,hy+78];
    return figS({hip,sh,hN:[58,hy],hF:o.one?[63+sway,sh[1]+38]:[62,hy-1],fN:[60+sway*1.8,141],fF:[58+sway*1.8,140],eb:-1,ebF:o.one?1:-1},id,p,{back:ln([[10,22],[110,22]],4,"#B9B2C2")+(o.towel?ln([[58,22],[58,hy+2]],5,"#E8E2D4"):""),glow:[60,sh[1]+4]});},
  carry(p,id,o){const b=Math.sin((o.t||0)*3)*1,hip=[58,89+b],sh=[58,49+b];
-   return figS({hip,sh,hN:[60,90],hF:[54,89],fN:[62,141],fF:[52,141]},id,p,{glow:[60,92],pN:o.pinch?h=>plate(h,7):dbSide,pF:o.pinch?h=>plate(h,7):h=>dbSide(h,true)});},
+   return figS({hip,sh,hN:[60,90],hF:[54,89],fN:[62,141],fF:[52,141]},id,p,{glow:[60,92],pN:o.pinch?h=>plate(h,7):dbSide,pF:o.one?null:o.pinch?h=>plate(h,7):h=>dbSide(h,true)});},
  wrist(p,id,o){/* assis sur le banc, avant-bras posé à plat sur la cuisse, le poignet dépasse du genou */
    const hip=[38,110],sh=[40,70],W=[84,104],E=[54,104];
    const a=(o.ext?lp(-40,40,p):o.rot?0:lp(-50,40,p))*Math.PI/180,H=[W[0]+Math.cos(a)*11,W[1]-Math.sin(a)*11];
@@ -3230,6 +3252,19 @@ const FAM={
      s+=`<text x="${c[0]}" y="${c[1]+26}" text-anchor="middle" font-size="6" fill="#BDB5C6">vue de face</text>`;}
    return s;},
  wrot(p,id,o){return FAM.wrist(p,id,Object.assign({},o,{rot:1}));},
+ cableCrunch(p,id,o){/* à genoux face à la poulie, le tronc s'enroule */const k=[66,128],hip=[60,108],a=lp(-8,62,p)*Math.PI/180,sh=[hip[0]+Math.sin(a)*40,hip[1]-Math.cos(a)*40],hd=[sh[0]+Math.sin(a)*11+2,sh[1]-Math.cos(a)*11+3],H=[hd[0]+3,hd[1]+2];
+   return figS({hip,sh,hd,hN:H,hF:[H[0]-2,H[1]+1],eN:[sh[0]+10*Math.cos(a)+6,sh[1]+10*Math.sin(a)+6],fN:[34,140],fF:[36,140],kN:k,kF:[64,129],eb:1},id,p,{back:floor+ln([[100,8],[100,142]],3,EQ)+`<circle cx="100" cy="12" r="4" fill="none" stroke="${EQ}" stroke-width="2"/>`+ln([[96,12],H],1.2,"#B9B2C2"),glow:[lpP(hip,sh,.45)[0],lpP(hip,sh,.45)[1]]});},
+ benchLegRaise(p,id,o){/* allongé sur le banc, jambes tendues qui montent */const sh=[30,100],hip=[70,102],a=lp(0,88,p)*Math.PI/180,L=52,F=[hip[0]+Math.cos(a)*L,hip[1]-Math.sin(a)*L];
+   return figS({hip,sh,hd:[18,98],hN:[12,104],hF:[14,104],fN:F,fF:[F[0]-1,F[1]+1],kN:lpP(hip,F,.5),kF:lpP(hip,F,.5),eb:1,dir:-1},id,p,{back:benchH(8,92,108),glow:[64,96]});},
+ crunchW(p,id,o){/* crunch au sol, haltère sur le sternum */const hip=[70,134],a=lp(4,34,p)*Math.PI/180,sh=[hip[0]-Math.cos(a)*38,hip[1]-Math.sin(a)*38],hd=[sh[0]-Math.cos(a)*11,sh[1]-Math.sin(a)*11-2],ch=lpP(sh,hip,.25);
+   return figS({hip,sh,hd,hN:[ch[0]+2,ch[1]-6],hF:[ch[0]+4,ch[1]-7],fN:[98,141],fF:[96,141],kN:[88,112],kF:[86,113],eb:-1,dir:-1},id,p,{back:floor,glow:[60,126],pN:h=>dbSide(h)});},
+ pallof(p,id,o){/* debout de profil, mains poussées droit devant contre l'élastique latéral */const hip=[58,89],sh=[58,49],H=[lp(66,94,p),58];
+   /* poteau placé sur le côté (derrière la silhouette dans cette vue) : l'élastique tire latéralement */
+   return figS({hip,sh,hN:H,hF:[H[0]-1,H[1]+1],fN:[50,141],fF:[66,141],eb:1},id,p,{back:ln([[70,20],[70,142]],4,"#3B3542")+band([70,60],[H[0]-1,H[1]+1]),glow:[58,70]});},
+ woodchop(p,id,o){/* vu de face : diagonale du haut gauche vers la hanche droite */const k=lp(0,1,p),A=[lp(22,86,k),lp(22,98,k)];
+   return figF({sy:60,aL:A,aR:[A[0]+4,A[1]+2]},id,p,{back:ln([[10,8],[10,142]],3,EQ)+`<circle cx="14" cy="12" r="4" fill="none" stroke="${EQ}" stroke-width="2"/>`+ln([[14,14],A],1.2,"#B9B2C2"),glow:[[54,80],[66,80]]});},
+ rollout(p,id,o){/* à genoux, la barre roule devant, le corps s'allonge */const k=[70,136],hip=[lp(66,58,p),lp(112,124,p)],H=[lp(48,14,p),134],sh=[lp(54,28,p),lp(84,112,p)];
+   return figS({hip,sh,hd:[sh[0]-8,sh[1]-6],hN:H,hF:[H[0]+2,H[1]],fN:[100,140],fF:[98,140],kN:k,kF:[72,137],eb:1,dir:-1},id,p,{back:floor+plate([H[0],134],7),glow:[lpP(hip,sh,.5)[0],lpP(hip,sh,.5)[1]+2]});},
  roller(p,id,o){/* rouleau à poignets : bras tendus, la corde s'enroule */const hip=[46,89],sh=[46,49],H=[86,52],y=lp(134,70,p);
    let s=figS({hip,sh,hN:H,hF:[88,51],fN:[50,141],fF:[42,141],eb:1},id,p,{glow:[82,52]});
    const r=(o.t||0)*3;s+=ln([[80,52],[102,52]],5,"#8B6B4A")+ln([[96,54],[96,y-8]],1.4,"#E8E2D4")+plate([96,y],8)+`<ellipse cx="96" cy="52" rx="3.5" ry="${lp(2.5,5,p).toFixed(1)}" fill="#E8E2D4" opacity=".85"/>`;
@@ -3245,9 +3280,12 @@ const FAMTXT={press:["Poussée","Bras tendus","Descente","Poitrine"],fly:["Ferme
  shrug:["Montée","Haut","Descente","Bas"],curl:["Montée","Contraction","Descente lente","Bras tendus"],pushdown:["Extension","Bras tendus","Retour","Départ"],ohExt:["Extension","Bras tendus","Descente","Étirement"],skull:["Extension","Bras tendus","Descente","Front"],
  kickback:["Extension","Bras tendu","Retour","Départ"],squat:["Montée","Debout","Descente","Bas"],lunge:["Montée","Haut","Descente","Bas"],hinge:["Redresse","Debout","Descente","Penché"],hipThrust:["Montée","Hanches hautes","Descente","Bas"],
  bridge:["Montée","Haut","Descente","Bas"],legCurl:["Flexion","Talons aux fesses","Retour","Départ"],calf:["Montée","Sur les pointes","Descente","Bas"],walk:["Pas","Tenue","Pas","Départ"],gluteKick:["Extension","Haut","Retour","Départ"],
- wrot:["Supination","Paume en haut","Pronation","Paume en bas"],hang:["Suspension","Tenue","Tenue","Tenue"],carry:["Tenue","Tenue","Tenue","Tenue"],wrist:["Flexion","Haut","Retour","Bas"],roller:["Enroule","Haut","Déroule","Bas"],fingers:["Ouverture","Tenue","Fermeture","Départ"],pull:PULL_LAB};
+ cableCrunch:["Enroulement","Contraction","Retour lent","Étirement"],benchLegRaise:["Montée","Haut","Descente lente","Bas"],crunchW:["Enroulement","Contraction","Retour","Départ"],pallof:["Poussée","Anti-rotation","Retour","Départ"],woodchop:["Diagonale","Fin","Retour lent","Départ"],rollout:["Extension","Allongé","Retour","Départ"],wrot:["Supination","Paume en haut","Pronation","Paume en bas"],hang:["Suspension","Tenue","Tenue","Tenue"],carry:["Tenue","Tenue","Tenue","Tenue"],wrist:["Flexion","Haut","Retour","Bas"],roller:["Enroule","Haut","Déroule","Bas"],fingers:["Ouverture","Tenue","Fermeture","Départ"],pull:PULL_LAB};
 /* exercice → famille */
 function famOf(e){const n=e.n,b=/élastique|bande/i.test(n);
+  if(/crunch à la poulie/i.test(n))return ["cableCrunch",{},T_STD];if(/relevés de jambes allongé/i.test(n))return ["benchLegRaise",{},T_SLOW];
+  if(/crunch lesté/i.test(n))return ["crunchW",{},T_STD];if(/pallof/i.test(n))return ["pallof",{},T_HOLD];if(/woodchop/i.test(n))return ["woodchop",{},T_SLOW];
+  if(/rollout/i.test(n))return ["rollout",{},T_SLOW];if(/marche valise/i.test(n))return ["carry",{one:1},null];
   if(/rouleau à poignets/i.test(n))return ["roller",{},T_SLOW];
   if(/ouverture des doigts/i.test(n))return ["fingers",{},T_STD];
   if(/rotations? de poignet/i.test(n))return ["wrot",{rot:1},T_STD];
@@ -3356,6 +3394,25 @@ famOf=function(e){const n=e.n;if(!e.cali)return famOf0(e);
   if(/^tractions|traction à un bras/i.test(n))return ["pull",{type:/négatives/i.test(n)?"hyper":"force"},null];
   return famOf0(e);};
 
+/* ---------- abdos au matériel ---------- */
+const ABX={
+ acc:{id:"a_ccr",n:"Crunch à la poulie haute, à genoux",s:3,r:[10,15],w:25,inc:2.5,mus:["abs"],g:"abdos",
+   cues:["À genoux face à la poulie, corde tenue de chaque côté de la tête","Enroule la colonne : côtes vers le bassin","Les hanches ne bougent pas, ce ne sont pas les bras qui tirent"],note:"La flexion du tronc avec une vraie charge : le grand droit se travaille comme n'importe quel muscle, en surcharge progressive."},
+ alr:{id:"a_lrb",n:"Relevés de jambes allongé sur le banc",s:3,r:[10,15],w:0,inc:0,bw:true,mus:["abs"],g:"abdos",
+   cues:["Allongé sur le banc, mains agrippées derrière la tête","Monte les jambes tendues jusqu'à la verticale","Décolle légèrement les fesses en haut, descends en 3 s sans cambrer"],note:"Le bas du grand droit et les fléchisseurs de hanche. Genoux fléchis pour simplifier."},
+ acw:{id:"a_cwt",n:"Crunch lesté, haltère sur la poitrine",s:3,r:[12,15],w:8,inc:1,unit:"kg",mus:["abs"],g:"abdos",
+   cues:["Allongé, pieds au sol, haltère tenu contre le sternum","Décolle les omoplates en enroulant le haut du dos","Bas du dos plaqué au sol, souffle en montant"],note:"Simple et efficace : le poids transforme un exercice d'endurance en exercice d'hypertrophie."},
+ apa:{id:"a_pal",n:"Pallof press à l'élastique",s:3,r:[10,12],ru:"reps / côté",w:10,inc:1,unit:"kg (élastique)",mus:["abs"],g:"abdos",
+   cues:["Élastique accroché sur le côté à hauteur de poitrine (le poteau est à côté de toi, pas devant)","Pousse les mains droit devant toi, bras tendus","Le buste ne tourne pas : tu résistes à la rotation 2 s"],note:"Anti-rotation : le gainage le plus utile pour le dos et pour tous les mouvements lourds."},
+ awc:{id:"a_woo",n:"Woodchop à la poulie, du haut vers le bas",s:3,r:[10,12],ru:"reps / côté",w:10,inc:2.5,mus:["abs"],g:"abdos",
+   cues:["Poulie haute sur le côté, bras presque tendus","Tire en diagonale vers la hanche opposée","Pivote sur le pied arrière, c'est le tronc qui tourne, pas les bras"],note:"Les obliques en rotation, comme dans un lancer ou un coup de hache."},
+ aro:{id:"a_rol",n:"Rollout à la barre (roue abdominale)",s:3,r:[6,10],w:0,inc:0,bw:true,mus:["abs"],g:"abdos",
+   cues:["À genoux, mains sur la barre chargée de disques ronds","Roule vers l'avant en gardant le bassin en rétroversion","Reviens en contractant les abdos, jamais en cambrant"],note:"Anti-extension : l'un des exercices d'abdos les plus durs. Commence en petite amplitude."},
+ asc:{id:"a_suc",n:"Marche valise (un seul haltère)",s:3,r:[30,45],rs:5,ru:"s / côté",w:20,inc:2,unit:"kg",mus:["abs","forearms"],g:"abdos",
+   cues:["Un seul haltère lourd, d'un côté","Marche en restant parfaitement droit, épaules à l'horizontale","Ne penche pas du côté de la charge"],note:"Anti-inclinaison : les obliques et le carré des lombes tiennent ton buste droit."}};
+Object.values(ABX).forEach(e=>ALLEX.push(e));
+Object.assign(EQ_REQ,{a_ccr:["poulie"],a_lrb:["banc"],a_cwt:["halteres"],a_pal:["elastiques"],a_woo:["poulie"],a_rol:["barre"],a_suc:["halteres"]});
+EXG.abdos="Abdos";
 genDemos();
 GX.dcb.demo="bench";GX.dcbp.demo="bench";GX.cgb.demo="bench";GX.sq.demo="squat";GX.ohp.demo="press";GX.dmh.demo="press";
 
@@ -4397,6 +4454,9 @@ function mvBuild(){const box={},ids={},seenT=new Set(),add=(k,id,title)=>{box[k]
       const key=title.replace(/\s*\(.*?\)\s*$/,"");if(seenT.has(key))return;seenT.add(key);
       let id=sec.id||("mvp_"+title.replace(/\W+/g,"_"));if(used.has(id))id=id+"_"+used.size;used.add(id);sec.id=id;
       box[mk].html+=sec.outerHTML;add(mk,id,title);});}
+  ALLEX.filter(e=>!e.cali&&!e.p2&&!e.p3).forEach(e=>{const t=e.n,key=t.replace(/\s*\(.*?\)\s*$/,"");if(seenT.has(key))return;seenT.add(key);
+    let mk=(e.mus&&e.mus[0])||"lats";if(!box[mk])mk="lats";const tpl2=document.createElement("template");tpl2.innerHTML=mvCard(e,GROUPS[e.g]?GROUPS[e.g].col:"#F2C14E","au choix");const sec=tpl2.content.firstElementChild;
+    let id=sec.id;if(used.has(id))id=id+"_"+used.size;used.add(id);sec.id=id;box[mk].html+=sec.outerHTML;add(mk,id,t);});
   box.profond={side:"mat",label:"Corps profond, respiration et étirements",html:mvProfond(),ids:[],titles:[]};
   RKEYS.forEach(k=>add("profond","mvr_"+k,ROUT[k].n));
   Object.entries(CSK).forEach(([k,sk])=>{const l=caliLvl(k),K="c_"+k;box[K]={side:"cali",label:sk.n,ico:sk.ico,sub:`niveau ${l+1}/${sk.L.length}`,html:"",ids:[],titles:[]};
@@ -4516,7 +4576,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-15";
+const APP_VERSION="2026-12-08-17";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
