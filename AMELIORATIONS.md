@@ -105,3 +105,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (29) : Aurèle a ses 5 stades d'aura.
 - 2026-12-08 (30) : Dimitri a ses 5 stades d'aura.
 - 2026-12-08 (31) : Kenji a ses 5 stades d'aura.
+- 2026-12-08 (32) : Ishara a ses 5 stades d'aura.
