@@ -1582,7 +1582,7 @@ const TOTEMS={
  luana:{n:"Luana",sx:"f",an:"Le jaguar",ti:"La Jaguar d'Or",tg:"La Jaguar Céleste",v:"Instinct · Agilité · Audace",a:"#E8B53A",img:"assets/h/luana.webp",card:"assets/h/card-luana.webp",alt:{aura1:"assets/h/luana-aura1.webp",aura2:"assets/h/luana-aura2.webp",aura3:"assets/h/luana-aura3.webp",aura4:"assets/h/luana-aura4.webp",aura5:"assets/h/luana-aura5.webp"},atk:["Griffe du Jaguar","Bond de la Jungle","Feulement","Morsure Royale"]},
  maya:{n:"Maya",sx:"f",an:"La veuve noire",ti:"La Veuve Noire",tg:"La Veuve Dorée",v:"Patience · Stratégie · Sang-froid",a:"#E0283C",img:"assets/h/maya.webp",card:"assets/h/card-maya.webp",alt:{aura1:"assets/h/maya-aura1.webp",aura2:"assets/h/maya-aura2.webp",aura3:"assets/h/maya-aura3.webp",aura4:"assets/h/maya-aura4.webp",aura5:"assets/h/maya-aura5.webp"},atk:["Morsure de la Veuve","Toile d'Acier","Piège Écarlate","Venin Ultime"]},
  elena:{n:"Elena",sx:"f",an:"La louve",ti:"La Louve Blanche",tg:"La Louve Dorée",v:"Loyauté · Harmonie · Protection",a:"#B8D4F0",img:"assets/h/elena.webp",card:"assets/h/card-elena.webp",alt:{aura1:"assets/h/elena-aura1.webp",aura2:"assets/h/elena-aura2.webp",aura3:"assets/h/elena-aura3.webp",aura4:"assets/h/elena-aura4.webp",aura5:"assets/h/elena-aura5.webp"},atk:["Morsure de la Louve","Course Lunaire","Hurlement","Esprit de la Meute"]},
- natalia:{n:"Natalia",sx:"f",an:"La tigresse",ti:"La Tigresse Blanche",tg:"La Tigresse Dorée",v:"Grâce · Équilibre · Détermination",a:"#5CC8FF",img:"assets/h/natalia.webp",card:"assets/h/card-natalia.webp",atk:["Griffe de Glace","Bond de la Tigresse","Feulement","Rugissement du Blizzard"]},
+ natalia:{n:"Natalia",sx:"f",an:"La tigresse",ti:"La Tigresse Blanche",tg:"La Tigresse Dorée",v:"Grâce · Équilibre · Détermination",a:"#5CC8FF",img:"assets/h/natalia.webp",card:"assets/h/card-natalia.webp",alt:{aura1:"assets/h/natalia-aura1.webp",aura2:"assets/h/natalia-aura2.webp",aura3:"assets/h/natalia-aura3.webp",aura4:"assets/h/natalia-aura4.webp",aura5:"assets/h/natalia-aura5.webp"},atk:["Griffe de Glace","Bond de la Tigresse","Feulement","Rugissement du Blizzard"]},
  amira:{n:"Amira",sx:"f",an:"Le cobra",ti:"La Reine Cobra",tg:"La Reine Dorée",v:"Mental · Transformation · Maîtrise",a:"#2FC48A",img:"assets/h/amira.webp",card:"assets/h/card-amira.webp",alt:{aura1:"assets/h/amira-aura1.webp",aura2:"assets/h/amira-aura2.webp",aura3:"assets/h/amira-aura3.webp",aura4:"assets/h/amira-aura4.webp",aura5:"assets/h/amira-aura5.webp"},atk:["Morsure du Cobra","Ondulation","Regard Hypnotique","Venin Royal"]}};
 const TOTK=Object.keys(TOTEMS);
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
@@ -4672,7 +4672,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-35";
+const APP_VERSION="2026-12-08-36";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

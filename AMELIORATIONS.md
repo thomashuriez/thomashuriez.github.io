@@ -109,3 +109,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (33) : Luana a ses 5 stades d'aura.
 - 2026-12-08 (34) : Maya a ses 5 stades d'aura.
 - 2026-12-08 (35) : Elena a ses 5 stades d'aura.
+- 2026-12-08 (36) : Natalia a ses 5 stades d'aura ; les 12 héros ont désormais leurs 5 stades.
