@@ -3595,8 +3595,10 @@ const ttsOK=()=>"speechSynthesis" in window;
 const VOX_BAD=/^(Eddy|Flo|Grand-?m[eè]re|Grand-?p[eè]re|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Jacques|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Albert|Fred|Junior|Kathy|Ralph)\b/i;
 function voxScore(x){const n=(x.name||"")+" "+(x.voiceURI||"");let s=0;if(/premium/i.test(n))s+=40;else if(/enhanced|améliorée|amelioree|neural|natural|naturelle/i.test(n))s+=25;if(/siri/i.test(n))s+=10;
   if(/^fr[-_]FR/i.test(x.lang||""))s+=6;if(/Audrey|Thomas|Amélie|Aurélie|Marie|Daniel|Google/i.test(x.name))s+=4;if(x.localService===false)s+=2;return s;}
-function voicesFR(){if(!ttsOK())return [];return speechSynthesis.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith("fr")&&!VOX_BAD.test(x.name||"")).sort((a,b)=>voxScore(b)-voxScore(a)||a.name.localeCompare(b.name));}
-function voiceFR(){const v=voicesFR();if(!v.length)return null;return (S.voiceURI&&v.find(x=>x.voiceURI===S.voiceURI))||v[0];}
+function voicesFR(){if(!ttsOK())return [];const seen=new Set();/* iOS liste souvent la même voix deux fois : on garde la meilleure de chaque nom */
+  return speechSynthesis.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith("fr")&&!VOX_BAD.test(x.name||"")).sort((a,b)=>voxScore(b)-voxScore(a)||a.name.localeCompare(b.name))
+    .filter(x=>{const k=voxLabel(x);if(seen.has(k))return false;seen.add(k);return true;});}
+function voiceFR(){const v=voicesFR();if(!v.length)return null;if(S.voiceURI){const all=speechSynthesis.getVoices(),w=all.find(x=>x.voiceURI===S.voiceURI);if(w)return v.find(x=>voxLabel(x)===voxLabel(w))||w;}return v[0];}
 function voxLabel(x){const n=(x.name||"")+" "+(x.voiceURI||"");return x.name.replace(/\s*\((premium|enhanced|améliorée)\)/i,"")+(/premium/i.test(n)?" · Premium":/enhanced|améliorée/i.test(n)?" · Améliorée":"")+((x.lang||"").toLowerCase()!=="fr-fr"?" ("+x.lang+")":"");}
 function voxPick(u){S.voiceURI=u;save();say("Bonjour. Voici ma voix pour te guider pendant ta séance.");render();}
 function voxRow(){const v=voicesFR();if(!v.length)return "";const cur=voiceFR(),best=/premium|enhanced|améliorée/i.test((cur.name||"")+(cur.voiceURI||""));
@@ -4451,7 +4453,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-10";
+const APP_VERSION="2026-12-08-11";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
