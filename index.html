@@ -1638,7 +1638,9 @@ function bolts(t){
 }
 function loop(ts){
   const t=ts/1000;
-  animated.forEach(a=>{if(!a.g||!a.g.isConnected)return;const tt=t+(a.off||0);if(a.demo){drawDemo(a.g,a.demo,tt);return;}if(a.pull){drawPull(a.g,a.type,tt);return;}a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
+  for(let i=animated.length-1;i>=0;i--){const a=animated[i];if(!a.g||!a.g.isConnected)animated.splice(i,1);}
+  const vh=innerHeight,cover=!!document.getElementById("mvsheet")||!!FOC||document.hidden;
+  animated.forEach(a=>{if(cover)return;const r=a.g.getBoundingClientRect();if(r.bottom<-40||r.top>vh+40||!r.width)return;const tt=t+(a.off||0);if(a.demo){drawDemo(a.g,a.demo,tt);return;}if(a.pull){drawPull(a.g,a.type,tt);return;}a.g.classList.contains("kdemo")?applyK(a.g,tempoAt(a.type,tt),a.type,tt):applyPose(a.g,tempoAt(a.type,tt));});
   const aura=null;
   if(aura){const f=1+Math.sin(t*3.1)*.03+Math.sin(t*7.3)*.015;aura.setAttribute("ry",105*f);aura.setAttribute("rx",80*(2-f));}
   requestAnimationFrame(loop);
@@ -1825,7 +1827,8 @@ function drawDemo(el,k,t){
   const d=DEMO[k],svg=el.querySelector("svg.exs"),id="g_"+el.id;let p=1,lab="",rail=1;
   if(d.tempo){if(t!=null){const r=easeSeg(d.tempo,t);p=r[0];lab=d.lab[r[1]];}rail=p;}
   else{const tt=t==null?0:t,dist=(tt%10)/10*40;rail=dist/40;if(t!=null)lab=Math.round(dist)+" m";}
-  svg.innerHTML=gdefs(id)+d.draw(p,t==null?.3:t,id);
+  if(!svg._b||!svg._b.isConnected||svg._id!==id+TC.a){svg.innerHTML=gdefs(id)+"<g></g>";svg._b=svg.lastChild;svg._id=id+TC.a;}
+  svg._b.innerHTML=d.draw(p,t==null?.3:t,id);
   el.querySelector(".rail i").style.height=(rail*100)+"%";
   const ph=el.querySelector(".ph");if(ph.textContent!==lab)ph.textContent=lab;
 }
@@ -1900,7 +1903,7 @@ function moveSheet(exId){const d=S.week.days[SEL]||{type:"hyper"};let cur;if(exI
   else if(g){if(MVS.demo)drawDemo(g,MVS.demo,null);else if(MVS.pull)drawPull(g,MVS.pull,null);}}
 /* mini-animation du mouvement directement sur l'écran de l'exercice */
 function fMini(kind,k,col){const box=kind==="pull"?pullBox("fmini_fig",k):demoBox(k,col,"fmini");return `<button class="fmini" id="fmini" data-${kind}="${k}" onclick="moveSheet()" aria-label="Voir le mouvement en grand">${box}<span class="fzoom">⤢</span></button>`;}
-(function fminiLoop(ts){const w=document.getElementById("fmini");if(w&&FOC){const g=w.querySelector(".kdemo"),t=reduce?null:(ts||0)/1000;
+(function fminiLoop(ts){const w=document.getElementById("fmini");if(w&&FOC&&!document.getElementById("mvsheet")&&!document.hidden){const g=w.querySelector(".kdemo"),t=reduce?null:(ts||0)/1000;
   if(g&&(t!=null||!w.dataset.drawn)){try{if(w.dataset.demo)drawDemo(g,w.dataset.demo,t);else if(w.dataset.pull)drawPull(g,w.dataset.pull,t);w.dataset.drawn=1;}catch(e){}}}requestAnimationFrame(fminiLoop);})();
 function moveClose(){if(MVS&&MVS.raf)cancelAnimationFrame(MVS.raf);MVS=null;const o=document.getElementById("mvsheet");if(o)o.remove();}
 function pullBox(id,type){
@@ -4417,7 +4420,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-6";
+const APP_VERSION="2026-12-08-7";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
