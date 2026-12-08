@@ -37,13 +37,13 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .hero{position:relative;height:calc(min(118vw,520px) + env(safe-area-inset-top,0px) + 14px);overflow:hidden;background:var(--abg)}
 .heroimg{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 14px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - 14px);object-fit:cover;object-position:50% 12%;
   animation:breathe 6s ease-in-out infinite;transform-origin:50% 0%;will-change:transform;backface-visibility:hidden;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px);mask-image:linear-gradient(180deg,transparent 0,#000 26px)}
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px);mask-image:linear-gradient(180deg,transparent 0,#000 10px)}
 .hero.square{height:calc(min(100vw,560px) + env(safe-area-inset-top,0px) + 14px)}
 .hero.band{height:calc(min(58vw,330px) + env(safe-area-inset-top,0px) + 14px)}
 .hero.square .heroimg,.hero.band .heroimg{animation-name:breathe2}
 .hero.wide{height:calc(min(80vw,420px) + env(safe-area-inset-top,0px) + 14px)}
 .hero.wide .heroimg{animation-name:breathe2}
-@keyframes breathe2{0%,100%{transform:scale(1);filter:brightness(1) saturate(1)}50%{transform:scale(1.015);filter:brightness(1.12) saturate(1.15)}}
+@keyframes breathe2{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.015)}}
 @keyframes breathe{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.045)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,11,16,.55) 0%,transparent 22%,transparent 50%,rgba(13,11,16,.75) 80%,var(--ink) 100%)}
@@ -4602,7 +4602,7 @@ const HERO={profil:["img","hero","50% 30%","mini"],comprendre:["img","hero","50%
 let heroNow=null;
 function setHero(){
   let [kind,key,pos,cls]=HERO[TAB];if(heroNow===TAB)return;heroNow=TAB;
-  const TT=TOT();if(cls==="mini"){kind="img";pos=TT.mpos||"50% 2%";}else if(TT.img){kind="img";pos=TT.pos||(cls==="square"?"50% 16%":"50% 12%");}
+  const TT=TOT();if(cls==="mini"){kind="img";pos=TT.mpos||"50% 2%";}else if(TT.img){kind="img";pos=cls==="wide"||cls==="square"?(TT.pos&&parseFloat(TT.pos.split(" ")[1])>30?TT.pos:"50% 0%"):(TT.pos||"50% 12%");}
   const im=document.getElementById("heroimg"),v=document.getElementById("herovid");
   const hb=document.getElementById("hero");["wide","square","band","mini"].forEach(c=>hb.classList.toggle(c,c===cls&&(kind==="img"||!reduce)));
   if(kind==="img"||reduce){if(reduce&&cls!=="mini")hb.classList.remove("wide","band"),hb.classList.add("square");im.src=IMG.hero;im.style.objectPosition=kind==="img"&&!reduce?pos:"50% 40%";im.style.display="";v.pause();v.style.display="none";return;}
@@ -4664,7 +4664,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-22";
+const APP_VERSION="2026-12-08-23";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
