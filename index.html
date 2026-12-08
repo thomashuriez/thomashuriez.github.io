@@ -1155,7 +1155,7 @@ const CCUES={pull:["Omoplates basses et serrées avant de tirer","Menton au-dess
   hs:["Pousse le sol, épaules aux oreilles","Gainage, bassin aligné","Regard entre les mains"],pl:["Bras tendus, épaules en avant des mains","Protraction des omoplates","Gainage, bassin en rétroversion"],
   legs:["Genou dans l'axe du pied","Talon au sol tout le long","Descente contrôlée, poussée franche"],ham:["Hanches tendues, gainage","Descente la plus lente possible","Rattrape-toi avec les mains si besoin"],
   core:["Bas du dos plaqué / bassin en rétroversion","Jambes tendues et serrées","Respire sans relâcher"],lr:["Pas de balancier","Monte en enroulant le bassin","Descente lente"],calf:["Monte haut sur les pointes","Pause 1 s en haut","Descente lente sous le niveau de la marche"]};
-function mvCali(){return `<div class="exhead"><h2 style="color:#5B8DEF">Calisthénie</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Toutes les progressions au poids du corps, niveau par niveau. Ton niveau actuel est surligné.</p>`+
+function mvCali(){return `<div class="exhead"><h2 style="color:#5B8DEF">Calisthénie</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Toutes les progressions au poids du corps, niveau par niveau. Ton niveau actuel est surligné.</p><button class="link" style="margin:-4px 0 14px;padding:0;font-size:13.5px;text-align:left" onclick="openFiche('Calisthénie ou poids')">Calisthénie ou poids : quelle différence ?</button>`+
   Object.entries(CSK).map(([k,sk])=>{const l=caliLvl(k);return `<div class="exhead"><h2 style="font-size:17px">${ic(sk.ico,"il")} ${sk.n}</h2><span class="mute" style="font-size:13px">niveau ${l+1}/${sk.L.length}</span></div>`+
     sk.L.map((_,i)=>mvCard(CX[`k_${k}_${i}`],"#5B8DEF",i===l?"<b style=\"color:#F2C14E\">ton niveau</b>":`niveau ${i+1}`,i>l)).join("");}).join("");}
 
@@ -1355,6 +1355,7 @@ function toggleMcg(i){const d=S.week.days[SEL];d.mcg=d.mcg||[];d.mcg[i]=!d.mcg[i
 function exReady(e,a){return a&&a.length>=e.s&&a.slice(0,e.s).every(x=>x>=e.r[1]);}
 
 function togglePain(){const d=S.week.days[SEL];d.pain=!d.pain;save();render();}
+function openFiche(t){go("comprendre");setTimeout(()=>{const d=[...document.querySelectorAll(".learn details")].find(x=>x.querySelector("summary").textContent.includes(t));if(d){d.open=true;window.scrollTo({top:d.getBoundingClientRect().top+scrollY-74,behavior:"smooth"});}},80);}
 function go(t){stopTTS();TAB=t;render();window.scrollTo({top:0});musicPlay();}
 
 function nextWeek(){
@@ -2007,6 +2008,28 @@ DEMO.frontlever={n:"Front lever",muscle:"Grand dorsal, abdos et gainage complet"
    Onglet Comprendre : comment le corps se muscle
    ========================================================= */
 const LEARN=[
+["Calisthénie ou poids : quelle différence ?",`
+<p><b>La calisthénie, c'est quoi ?</b> L'entraînement au poids du corps : tractions, dips, pompes, squats sur une jambe, gainage. S'y ajoutent les <b>skills</b>, des figures de force pure comme le handstand, la planche, le front lever ou le muscle-up. Le matériel se limite à une barre, des barres parallèles et le sol.</p>
+<p><b>Comment on progresse sans ajouter de kilos ?</b> Au lieu d'augmenter la charge, on augmente la difficulté mécanique :</p>
+<ul><li><b>Le bras de levier</b> : plus le corps s'éloigne du point d'appui, plus c'est lourd. Planche tuck, puis tuck avancée, puis straddle : même poids, résistance bien plus forte.</li>
+<li><b>L'appui</b> : pompes inclinées, classiques, déclinées, archer, puis à un bras. Chaque niveau charge davantage un seul côté.</li>
+<li><b>Le travail unilatéral</b> : le pistol squat met tout ton poids sur une jambe, soit environ le double d'un squat classique.</li>
+<li><b>Le tempo et l'amplitude</b> : excentrique lente, pause en bas, amplitude complète. Le temps sous tension augmente sans changer d'exercice.</li></ul>
+<p>C'est toujours le principe de <b>surcharge progressive</b>, seul l'outil change. Dans Éveil, chaque compétence a ses niveaux. Quand tu atteins le haut de la fourchette de répétitions sur toutes tes séries, tu passes au niveau suivant, appliqué dès la séance d'après.</p>
+<p><b>Est-ce aussi efficace que les poids ?</b> Oui, à condition de rester près de l'échec. Le muscle répond à la <b>tension mécanique</b>, pas à l'origine de la charge. Des études ont comparé pompes et développé couché à effort équivalent : gains de force et d'hypertrophie comparables. Si tu fais plus de 25 à 30 répétitions faciles, l'exercice est devenu trop léger : passe au niveau au-dessus.</p>
+<p><b>Ce que la calisthénie développe mieux</b></p>
+<ul><li><b>La force relative</b> (ta force rapportée à ton poids de corps) : c'est elle qui compte pour te déplacer, grimper, te suspendre.</li>
+<li><b>Le gainage et la coordination</b> : tout le corps travaille en bloc, la chaîne est solidaire de la tête aux pieds.</li>
+<li><b>La stabilité des épaules</b> : les mains sont fixes, en <b>chaîne cinétique fermée</b>, ce qui recrute fortement les stabilisateurs de l'omoplate.</li>
+<li><b>La force nerveuse</b> : les skills demandent un recrutement maximal des unités motrices et une coordination intermusculaire très fine.</li>
+<li><b>La mobilité active</b> : force en fin d'amplitude (pistol, dragon flag, L-sit).</li></ul>
+<p><b>Ce que les poids font mieux</b></p>
+<ul><li><b>Une progression fine et mesurable</b> : +1 kg, c'est précis. En calisthénie, l'écart entre deux niveaux est parfois grand.</li>
+<li><b>L'isolation</b> : biceps, deltoïdes latéraux, mollets, ischios se ciblent plus facilement avec une charge.</li>
+<li><b>Les jambes lourdes</b> : au poids du corps, le bas du corps manque vite de résistance, sauf avec le pistol et le nordic curl.</li>
+<li><b>La force absolue et le 1RM</b> : pour soulever le plus lourd possible, la barre reste l'outil le plus direct.</li>
+<li><b>Les débuts</b> : si une traction n'est pas encore possible, le tirage avec charge règle la résistance à ton niveau exact.</li></ul>
+<p><b>Lequel choisir ?</b> Tu cherches un corps fort, athlétique, mobile, entraînable partout : la calisthénie. Tu vises le volume maximal, des bras et des jambes très développés ou un 1RM : les poids. Le meilleur des deux se combine très bien. Tractions, dips et gainage au poids du corps, jambes et isolation avec les haltères : tu peux passer d'un mode à l'autre en un geste, en haut de l'onglet Semaine.</p>`],
 ["S'entraîner avec des élastiques",`
 <p>Les élastiques permettent un programme complet, à la maison ou en déplacement, sans aucun poids. Les études qui comparent élastiques et charges classiques trouvent des gains de force comparables, à condition de pousser les séries près de l'échec. Leur particularité : <b>la résistance augmente quand la bande s'étire</b>. L'effort est donc plus doux en début de mouvement, là où les articulations sont le plus vulnérables, et maximal en fin de mouvement.</p>
 <p><b>Les 3 types de bandes</b></p>
@@ -2184,6 +2207,9 @@ const LEARN=[
 <li><b>La Phase 2</b> : quand la traction classique devient facile, on augmente la difficulté dans cet ordre, du plus doux au plus exigeant pour les coudes : tension, variantes et front lever, puis lest.</li></ul>`]
 ];
 const LEARN_SRC=[
+["Pompes et développé couché à activité musculaire comparable : gains de force similaires (J Strength Cond Res, 2015)","https://pubmed.ncbi.nlm.nih.gov/24983847/"],
+["Pompes progressives (calisthénie) vs développé couché : force et épaisseur musculaire (J Strength Cond Res, 2018)","https://pubmed.ncbi.nlm.nih.gov/29466268/"],
+["Développé couché et pompes à faible charge : hypertrophie et force similaires (2017)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/"],
 ["Sommeil insuffisant et perte de gras en régime (Ann Intern Med, 2010)","https://pubmed.ncbi.nlm.nih.gov/20921542/"],
 ["Muscle memory in humans : myonuclear permanence (J Physiol, 2024)","https://pubmed.ncbi.nlm.nih.gov/39159314/"],
 ["Pause vs entraînement continu : force et volume (2024)","https://pubmed.ncbi.nlm.nih.gov/39364857/"],
@@ -4307,7 +4333,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
     +`<button class="cta tutob" onclick="tutoOpen()">${ic("scroll","il")} Guide illustré de l'appli</button>`
     +(featOn("formes")?fold("pformes",ic("spark"),"Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
     +fold("pprofil",ic("user"),"Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
-    +fold("pmode",ic("dumbbell"),"Mode d'entraînement",zenOn()?"Mode zen":S.mode==="elastiques"?"Mode élastiques":caliMode()?"Mode calisthénie":"Mode matériel",`<section class="panel"><h2>Changer de mode</h2>${quickMode()}<p class="mute" style="font-size:13px;margin:8px 0 0">Le même sélecteur est en haut de l'onglet Semaine.</p></section>`+modePanel())
+    +fold("pmode",ic("dumbbell"),"Mode d'entraînement",zenOn()?"Mode zen":S.mode==="elastiques"?"Mode élastiques":caliMode()?"Mode calisthénie":"Mode matériel",`<section class="panel"><h2>Changer de mode</h2>${quickMode()}<p class="mute" style="font-size:13px;margin:8px 0 0">Le même sélecteur est en haut de l'onglet Semaine.</p><button class="link" style="margin:10px 0 0;padding:0;font-size:13.5px;text-align:left" onclick="openFiche('Calisthénie ou poids')">Calisthénie ou poids : quelle différence ?</button></section>`+modePanel())
     +fold("pequip",ic("rack"),"Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
     +fold("paff",ic("eye"),"Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
     +fold("prem",ic("bell"),"Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
@@ -4453,7 +4479,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-11";
+const APP_VERSION="2026-12-08-12";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
