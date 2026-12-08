@@ -98,3 +98,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (22) : retour aux images d'origine des héros (vidéos d'aura des 7 héros retirées) ; Kael garde sa vidéo.
 - 2026-12-08 (23) : en-tête des héros cadré depuis le haut de l'image (tête et animal entiers), fondu supérieur réduit ; respiration de l'image sans filtre (plus fluide).
 - 2026-12-08 (24) : nouveau casting de 12 héros (6 hommes : Varek loup, Bako gorille, Ulric grizzly, Aurèle lion, Dimitri ours polaire, Kenji faucon ; 6 femmes : Ishara mante religieuse, Luana jaguar, Maya veuve noire, Elena louve, Natalia tigresse, Amira cobra) à la place des 8 anciens ; migration automatique du héros choisi et du nom personnalisé ; effets animés propres à chacun.
+- 2026-12-08 (25) : Amira a ses 5 stades d'aura ; l'image d'en-tête et la galerie Progrès suivent le stade du héros (mécanisme prêt pour tous les héros).
