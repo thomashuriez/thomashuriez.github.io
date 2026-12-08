@@ -4595,14 +4595,14 @@ const TABICON={
   mouvements:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M7 5v4a2 2 0 002 2M17 5v4a2 2 0 01-2 2"/><path d="M12 14v7M9 18l3 3 3-3"/></svg>`
 };
 
-const VID={nuit:"assets/nuit60.mp4",lune:"assets/lune60.mp4"};
+const VID={nuit:"assets/nuit60.mp4",lune:"assets/lune60.mp4",darius:"assets/t/v/darius.mp4",ryu:"assets/t/v/ryu.mp4",voran:"assets/t/v/voran.mp4",elya:"assets/t/v/elya.mp4",soren:"assets/t/v/soren.mp4",mira:"assets/t/v/mira.mp4",lyra:"assets/t/v/lyra.mp4"};
 const VURL={};
 function vidURL(k){return VID[k];}
 const HERO={profil:["img","hero","50% 30%","mini"],comprendre:["img","hero","50% 40%","mini"],semaine:["vid","nuit","64% 40%","wide"],progres:["img","hero","50% 40%","mini"],mouvements:["img","hero","50% 35%","mini"]};
 let heroNow=null;
 function setHero(){
   let [kind,key,pos,cls]=HERO[TAB];if(heroNow===TAB)return;heroNow=TAB;
-  const TT=TOT();if(cls==="mini"){kind="img";pos=TT.mpos||"50% 2%";}else if(TT.img){kind="img";pos=TT.pos||(cls==="square"?"50% 16%":"50% 12%");}
+  const TT=TOT(),tk=(S&&S.totem)||"kael";if(cls==="mini"){kind="img";pos=TT.mpos||"50% 2%";}else if(TT.img&&kind==="vid"&&VID[tk]){key=tk;pos="50% 42%";}else if(TT.img){kind="img";pos=TT.pos||(cls==="square"?"50% 16%":"50% 12%");}
   const im=document.getElementById("heroimg"),v=document.getElementById("herovid");
   const hb=document.getElementById("hero");["wide","square","band","mini"].forEach(c=>hb.classList.toggle(c,c===cls&&(kind==="img"||!reduce)));
   if(kind==="img"||reduce){if(reduce&&cls!=="mini")hb.classList.remove("wide","band"),hb.classList.add("square");im.src=IMG.hero;im.style.objectPosition=kind==="img"&&!reduce?pos:"50% 40%";im.style.display="";v.pause();v.style.display="none";return;}
@@ -4664,7 +4664,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-20";
+const APP_VERSION="2026-12-08-21";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
