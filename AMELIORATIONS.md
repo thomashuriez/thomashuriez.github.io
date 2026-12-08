@@ -111,3 +111,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (35) : Elena a ses 5 stades d'aura.
 - 2026-12-08 (36) : Natalia a ses 5 stades d'aura ; les 12 héros ont désormais leurs 5 stades.
 - 2026-12-08 (37) : Varek a ses 4 attaques.
+- 2026-12-08 (38) : Ishara a ses 4 attaques.
