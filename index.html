@@ -790,7 +790,7 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
   <video class="heroimg" id="herovid" muted loop playsinline autoplay preload="auto" style="display:none"></video>
   <canvas class="auracv" id="auraCv" aria-hidden="true"></canvas><div class="ambt" aria-hidden="true"></div><div class="embers" id="embers" aria-hidden="true"></div>
   <div class="hero-txt">
-    <div onclick="editHero()" style="cursor:pointer"><div class="title" id="htitle">Kael</div><div class="sub2"><span id="hsub">Le Loup Écarlate</span><span class="heroedit" aria-label="Modifier le nom du héros">✎ modifier</span></div></div>
+    <div onclick="editHero()" style="cursor:pointer"><div class="title" id="htitle">Varek</div><div class="sub2"><span id="hsub">Le Loup d'Argent</span><span class="heroedit" aria-label="Modifier le nom du héros">✎ modifier</span></div></div>
     <div class="rank" id="rank"></div>
   </div>
 </header>
@@ -1321,7 +1321,7 @@ const SKEY=APERCU?"tractions-apercu":"tractions";
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){}
   s=s||{paliers:{force:0,hyper:0,leger:0},week:emptyWeek(),history:[]};
-  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras","avb"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.equip=s.equip||{};s.inj=s.inj||{};s.daily=s.daily||{};s.titles=s.titles||[];s.bar=s.bar||20;s.trophies=s.trophies||[];s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Kael",title:"Le Loup Écarlate"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
+  s.badges=s.badges||[];s.celebrate=s.celebrate||[];s.w=s.w||{};s.wset=s.wset||{};s.exHist=s.exHist||{};s.photos=s.photos||[];s.p3=Object.assign({on:false,test15:false,noLest:false,oneArm:false,oaPause:0,wk:0,records:[]},s.p3||{});s.grp=s.grp||{};["pecs","jambes","epaules","bras","avb"].forEach(g=>{s.grp[g]=Object.assign({ph:1,ses:0,ups:0},s.grp[g]||{});});s.gxp=s.gxp||{};s.equip=s.equip||{};s.inj=s.inj||{};s.daily=s.daily||{};s.titles=s.titles||[];s.bar=s.bar||20;s.trophies=s.trophies||[];s.trained=s.trained||[];s.log=s.log||{};s.body=s.body||[];s.plan=s.plan||["force","pecsA","jambes","hyper","pecsB","epbras","repos"];s.hero=s.hero||{name:"Varek",title:"Le Loup d'Argent"};s.p2=Object.assign({on:false,stage:1,okWeeks:0,streak:0,painFree:0,test10:false,capOk:false},s.p2||{});
   ALLEX.forEach(e=>{if(s.w[e.id]==null)s.w[e.id]=e.w;});return s;
 }
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}if(typeof snapSoon==="function")snapSoon();}
@@ -1572,24 +1572,32 @@ function pose(p){ /* p : 0 bras tendus → 1 menton au-dessus */
 /* ---------- totems : 8 héros, chacun avec sa couleur ---------- */
 const IMG0=Object.assign({},IMG);
 const TOTEMS={
- kael:{n:"Kael",sx:"h",an:"Le loup",ti:"Le Loup Écarlate",tg:"Le Loup Doré",v:"Instinct · Loyauté · Force",a:"#EC3B4F",auraLand:true,banPos:"50% 9%",atk:["Morsure du Loup","Charge Sauvage","Hurlement du Loup","Instinct Ultime"]},
- darius:{n:"Darius",sx:"h",an:"L'aigle",ti:"L'Aigle d'Azur",tg:"L'Aigle Doré",v:"Vision · Liberté · Stratégie",a:"#3D7BFF",img:"assets/t/darius.webp",alt:{eveil:"assets/t/darius2.webp",cri:"assets/t/darius3.webp",aura4:"assets/t/darius2.webp",aura5:"assets/t/darius3.webp"},atk:["Serres de l'Aigle","Piqué Fulgurant","Cri de l'Aigle","Envol Céleste"]},
- ryu:{n:"Ryu",sx:"h",an:"Le dragon",ti:"Le Dragon d'Or",tg:"Le Dragon Céleste",v:"Puissance · Sagesse · Discipline",a:"#F59E0B",img:"assets/t/ryu.webp",atk:["Croc du Dragon","Vol du Dragon","Souffle du Dragon","Rugissement du Dragon"]},
- voran:{n:"Voran",sx:"h",an:"Le tigre",ti:"Le Tigre de Glace",tg:"Le Tigre Doré",v:"Courage · Détermination · Maîtrise",a:"#22C3F0",img:"assets/t/voran.webp",pos:"50% 22%",atk:["Griffe du Tigre","Bond du Tigre","Feulement","Rugissement du Tigre"]},
- elya:{n:"Elya",sx:"f",an:"Le phénix",ti:"Le Phénix Ardent",tg:"Le Phénix Doré",v:"Résilience · Renaissance · Espoir",a:"#FF6A1F",img:"assets/t/elya.webp",atk:["Serres de Feu","Envol du Phénix","Chant du Phénix","Renaissance"]},
- soren:{n:"Soren",sx:"f",an:"Le cerf",ti:"Le Cerf Lunaire",tg:"Le Cerf Doré",v:"Harmonie · Protection · Équilibre",a:"#7FB6FF",img:"assets/t/soren.webp",atk:["Charge du Cerf","Course Lunaire","Brame","Ramure Sacrée"]},
- mira:{n:"Mira",sx:"f",an:"Le serpent",ti:"Le Serpent Pourpre",tg:"Le Serpent Doré",v:"Intelligence · Transformation · Régénération",a:"#B04BFF",img:"assets/t/mira.webp",atk:["Morsure du Serpent","Ondulation","Sifflement","Mue Pourpre"]},
- lyra:{n:"Lyra",sx:"f",an:"La lionne",ti:"La Lionne Solaire",tg:"La Lionne Dorée",v:"Protection · Leadership · Courage",a:"#EFC46E",img:"assets/t/lyra.webp",atk:["Griffe du Lion","Bond Solaire","Rugissement","Crinière de Feu"]}};
+ varek:{n:"Varek",sx:"h",an:"Le loup",ti:"Le Loup d'Argent",tg:"Le Loup Doré",v:"Discipline · Loyauté · Instinct",a:"#8FB8E8",img:"assets/h/varek.webp",card:"assets/h/card-varek.webp",atk:["Morsure du Loup","Charge de la Meute","Hurlement Lunaire","Instinct Ultime"]},
+ bako:{n:"Bako",sx:"h",an:"Le gorille",ti:"Le Gorille d'Obsidienne",tg:"Le Gorille Doré",v:"Force brute · Protection · Domination",a:"#3BD16F",img:"assets/h/bako.webp",card:"assets/h/card-bako.webp",atk:["Poing du Gorille","Charge de la Jungle","Frappe du Torse","Colère du Silverback"]},
+ ulric:{n:"Ulric",sx:"h",an:"Le grizzly",ti:"Le Grizzly de Fer",tg:"Le Grizzly Doré",v:"Puissance · Endurance · Courage",a:"#F08A3C",img:"assets/h/ulric.webp",card:"assets/h/card-ulric.webp",atk:["Griffe du Grizzly","Charge de l'Ours","Rugissement","Étreinte de Fer"]},
+ aurele:{n:"Aurèle",sx:"h",an:"Le lion",ti:"Le Lion de Feu",tg:"Le Lion Doré",v:"Leadership · Fierté · Courage",a:"#F5A623",img:"assets/h/aurele.webp",card:"assets/h/card-aurele.webp",atk:["Griffe du Lion","Bond Royal","Rugissement","Crinière de Feu"]},
+ dimitri:{n:"Dimitri",sx:"h",an:"L'ours polaire",ti:"L'Ours Polaire",tg:"L'Ours d'Or Blanc",v:"Endurance · Sang-froid · Mental",a:"#7FD8F0",img:"assets/h/dimitri.webp",card:"assets/h/card-dimitri.webp",atk:["Griffe de Glace","Charge Arctique","Rugissement du Blizzard","Colosse du Nord"]},
+ kenji:{n:"Kenji",sx:"h",an:"Le faucon",ti:"Le Faucon Pèlerin",tg:"Le Faucon Doré",v:"Vitesse · Précision · Concentration",a:"#4C7DFF",img:"assets/h/kenji.webp",card:"assets/h/card-kenji.webp",atk:["Serres du Faucon","Piqué Fulgurant","Cri du Faucon","Lame du Vent"]},
+ ishara:{n:"Ishara",sx:"f",an:"La mante religieuse",ti:"La Mante Émeraude",tg:"La Mante Dorée",v:"Précision · Contrôle · Patience",a:"#3FE08A",img:"assets/h/ishara.webp",card:"assets/h/card-ishara.webp",atk:["Lames de la Mante","Frappe Éclair","Garde de Jade","Étreinte Fatale"]},
+ luana:{n:"Luana",sx:"f",an:"Le jaguar",ti:"La Jaguar d'Or",tg:"La Jaguar Céleste",v:"Instinct · Agilité · Audace",a:"#E8B53A",img:"assets/h/luana.webp",card:"assets/h/card-luana.webp",atk:["Griffe du Jaguar","Bond de la Jungle","Feulement","Morsure Royale"]},
+ maya:{n:"Maya",sx:"f",an:"La veuve noire",ti:"La Veuve Noire",tg:"La Veuve Dorée",v:"Patience · Stratégie · Sang-froid",a:"#E0283C",img:"assets/h/maya.webp",card:"assets/h/card-maya.webp",atk:["Morsure de la Veuve","Toile d'Acier","Piège Écarlate","Venin Ultime"]},
+ elena:{n:"Elena",sx:"f",an:"La louve",ti:"La Louve Blanche",tg:"La Louve Dorée",v:"Loyauté · Harmonie · Protection",a:"#B8D4F0",img:"assets/h/elena.webp",card:"assets/h/card-elena.webp",atk:["Morsure de la Louve","Course Lunaire","Hurlement","Esprit de la Meute"]},
+ natalia:{n:"Natalia",sx:"f",an:"La tigresse",ti:"La Tigresse Blanche",tg:"La Tigresse Dorée",v:"Grâce · Équilibre · Détermination",a:"#5CC8FF",img:"assets/h/natalia.webp",card:"assets/h/card-natalia.webp",atk:["Griffe de Glace","Bond de la Tigresse","Feulement","Rugissement du Blizzard"]},
+ amira:{n:"Amira",sx:"f",an:"Le cobra",ti:"La Reine Cobra",tg:"La Reine Dorée",v:"Mental · Transformation · Maîtrise",a:"#2FC48A",img:"assets/h/amira.webp",card:"assets/h/card-amira.webp",atk:["Morsure du Cobra","Ondulation","Regard Hypnotique","Venin Royal"]}};
 const TOTK=Object.keys(TOTEMS);
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
 function mixC(h,t,k){const a=hexRgb(h),b=hexRgb(t);return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("").toUpperCase();}
-TOTK.forEach(k=>{const T=TOTEMS[k],a=T.a;T.cc=k==="kael"?{a,ar:"236,59,79",l:"#FF6B5A",p:"#FFB3A8",d:"#8E0F1E",h:"#FF3B4E",m:"#FF9B8A",x:"#FF5A4E",b:"#B3121F",bg:"#120406",a9:"#3A0B14",adr:"60,14,22",adr2:"90,15,28",alr:"255,90,80"}
-  :{a,ar:hexRgb(a).join(","),l:mixC(a,"#FFFFFF",.35),p:mixC(a,"#FFFFFF",.68),d:mixC(a,"#000000",.55),h:mixC(a,"#FFFFFF",.15),m:mixC(a,"#FFFFFF",.5),x:mixC(a,"#FFFFFF",.25),b:mixC(a,"#000000",.25),bg:mixC(a,"#000000",.92),a9:mixC(a,"#000000",.78),adr:hexRgb(mixC(a,"#000000",.75)).join(","),adr2:hexRgb(mixC(a,"#000000",.62)).join(","),alr:hexRgb(mixC(a,"#FFFFFF",.3)).join(",")};});
-let TC=TOTEMS.kael.cc;
-const TOT=()=>TOTEMS[(typeof S!=="undefined"&&S&&S.totem)||"kael"]||TOTEMS.kael;
-function applyTotem(id){const T=TOTEMS[id]||TOTEMS.kael;TC=T.cc;const r=document.documentElement.style;
+TOTK.forEach(k=>{const T=TOTEMS[k],a=T.a;T.cc={a,ar:hexRgb(a).join(","),l:mixC(a,"#FFFFFF",.35),p:mixC(a,"#FFFFFF",.68),d:mixC(a,"#000000",.55),h:mixC(a,"#FFFFFF",.15),m:mixC(a,"#FFFFFF",.5),x:mixC(a,"#FFFFFF",.25),b:mixC(a,"#000000",.25),bg:mixC(a,"#000000",.92),a9:mixC(a,"#000000",.78),adr:hexRgb(mixC(a,"#000000",.75)).join(","),adr2:hexRgb(mixC(a,"#000000",.62)).join(","),alr:hexRgb(mixC(a,"#FFFFFF",.3)).join(",")};});
+let TC=TOTEMS.varek.cc;
+const TOT_MIG={kael:"varek",darius:"kenji",ryu:"aurele",voran:"dimitri",elya:"luana",soren:"elena",mira:"amira",lyra:"natalia"};
+const TOT_OLDN=["Kael","Darius","Ryu","Voran","Elya","Soren","Mira","Lyra"],TOT_OLDT=["Le Loup Écarlate","L'Aigle d'Azur","Le Dragon d'Or","Le Tigre de Glace","Le Phénix Ardent","Le Cerf Lunaire","Le Serpent Pourpre","La Lionne Solaire"],TOT_OLDG=["Le Loup Doré","L'Aigle Doré","Le Dragon Céleste","Le Tigre Doré","Le Phénix Doré","Le Cerf Doré","Le Serpent Doré","La Lionne Dorée"];
+function totMigrate(){if(typeof S==="undefined"||!S)return;if(!S.totem||!TOTEMS[S.totem]||(S.hero&&(TOT_OLDN.includes(S.hero.name)||TOT_OLDT.includes(S.hero.title)))){const n=TOTEMS[S.totem]?S.totem:(TOT_MIG[S.totem]||"varek"),T=TOTEMS[n];S.totem=n;S.hero=S.hero||{};
+  if(!S.hero.name||TOT_OLDN.includes(S.hero.name))S.hero.name=T.n;if(!S.hero.title||TOT_OLDT.includes(S.hero.title))S.hero.title=T.ti;else if(TOT_OLDG.includes(S.hero.title))S.hero.title=T.tg;
+  S.titles=(S.titles||[]).map(x=>TOT_OLDT.includes(x)?T.ti:TOT_OLDG.includes(x)?T.tg:x);try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}}
+const TOT=()=>TOTEMS[(typeof S!=="undefined"&&S&&S.totem)||"varek"]||TOTEMS.varek;
+function applyTotem(id){const T=TOTEMS[id]||TOTEMS.varek;TC=T.cc;const r=document.documentElement.style;
   const V={a:"--a",ar:"--ar",l:"--al",p:"--ap",d:"--ad",h:"--ah",m:"--am",x:"--ax",b:"--ab",bg:"--abg",a9:"--a9",adr:"--adr",adr2:"--adr2",alr:"--alr"};for(const k in V)r.setProperty(V[k],TC[k]);
-  document.body.classList.toggle("tot",!!T.img);document.body.dataset.totem=id in TOTEMS?id:"kael";
+  document.body.classList.toggle("tot",!!T.img);document.body.dataset.totem=id in TOTEMS?id:"varek";
   for(const k in IMG0)IMG[k]=T.img?((T.alt&&T.alt[k])||T.img):IMG0[k];
   ["force","hyper","leger","dos"].forEach((k,i)=>{if(ATTACK[k])ATTACK[k][1]=T.atk[i];});
   TITLES[0][0]=T.ti;TITLES[TITLES.length-1][0]=T.tg;heroNow=null;}
@@ -1599,7 +1607,7 @@ function setTotem(id,quiet){if(!TOTEMS[id])return;const T=TOTEMS[id];S.hero=S.he
   if(!S.hero.title||tis.includes(S.hero.title))S.hero.title=T.ti;else if(tgs.includes(S.hero.title))S.hero.title=T.tg;
   S.titles=(S.titles||[]).map(n=>tis.includes(n)?T.ti:tgs.includes(n)?T.tg:n);
   S.totem=id;applyTotem(id);save();if(!quiet)render();}
-function totemGrid(list,cur,fn){return `<div class="tgrid">${list.map(k=>{const T=TOTEMS[k];return `<button class="tcard${cur===k?" on":""}" style="--tc:${T.a}" aria-pressed="${cur===k}" onclick="${fn}('${k}')"><span class="tim"><img src="assets/t/card-${k}.webp" alt="" loading="lazy"></span><b>${T.n}</b><small>${T.an}</small><i>${T.v}</i></button>`;}).join("")}</div>`;}
+function totemGrid(list,cur,fn){return `<div class="tgrid">${list.map(k=>{const T=TOTEMS[k];return `<button class="tcard${cur===k?" on":""}" style="--tc:${T.a}" aria-pressed="${cur===k}" onclick="${fn}('${k}')"><span class="tim"><img src="${T.card}" alt="" loading="lazy"></span><b>${T.n}</b><small>${T.an}</small><i>${T.v}</i></button>`;}).join("")}</div>`;}
 const totOrder=sx=>sx==="f"?[...TOTK.filter(k=>TOTEMS[k].sx==="f"),...TOTK.filter(k=>TOTEMS[k].sx!=="f")]:TOTK;
 const totList=sx=>sx==="h"?TOTK.filter(k=>TOTEMS[k].sx==="h"):sx==="f"?TOTK.filter(k=>TOTEMS[k].sx==="f"):TOTK;
 const KSPRITE={back:"assets/back.jpg",front:"assets/front.jpg"};
@@ -1838,7 +1846,6 @@ const DEMO={
       return s;
     }}
 };
-["darius","ryu","voran","elya","soren","mira","lyra"].forEach(t=>{const T=TOTEMS[t];T.alt=Object.assign({},T.alt);["serieux","determine","confiant","colere","souffrance"].forEach(e=>T.alt[e]=`assets/t/x/${t}-${e}.webp`);[1,2,3,4,5].forEach(n=>T.alt["aura"+n]=`assets/t/x/${t}-aura${n}.webp`);["griffe","course","cri","rugissement"].forEach(k=>T.alt[k]=`assets/t/x/${t}-${k}.webp`);T.auraLand=true;});
 function easeSeg(segs,t){
   const tot=segs.reduce((a,s)=>a+s[0],0);let x=t%tot;
   for(const [d,a,b] of segs){if(x<=d){const k=d?x/d:1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [a+(b-a)*e,b>a?0:b<a?2:a===1?1:3];}x-=d;}
@@ -2890,10 +2897,10 @@ function auraPal(){const L=lvl(totXP());return L>=8?["#F2C14E","#FFF1C2",TC.a,"#
 const AURASPR={};function auraSpr(c){if(AURASPR[c])return AURASPR[c];const R=16,cv=document.createElement("canvas");cv.width=cv.height=R*2;const x=cv.getContext("2d"),g=x.createRadialGradient(R,R,0,R,R,R);
   g.addColorStop(0,"#FFFFFF");g.addColorStop(.12,c);g.addColorStop(.35,c+"88");g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,R*2,R*2);return AURASPR[c]=cv;}
 /* ---------- effets animés propres à chaque héros (en plus de l'aura) ---------- */
-const HFX={darius:{k:"wind",n:34,c:["#BFD8FF","#7FB0FF","#FFFFFF"]},ryu:{k:"ember",n:70,c:["#FFD36A","#F59E0B","#FFF1C2"],burst:1},
-  voran:{k:"snow",n:70,c:["#FFFFFF","#CFF3FF","#8EE3FF"]},elya:{k:"ember",n:90,c:["#FFB347","#FF6A1F","#FFE08A"],burst:1},
-  soren:{k:"stars",n:60,c:["#FFFFFF","#CFE3FF","#9CC4FF"],glow:[.93,.31,"#BFD8FF"]},mira:{k:"mist",n:16,c:["#B04BFF","#E0A8FF","#7A2BD9"]},
-  lyra:{k:"rays",n:46,c:["#FFE9A8","#EFC46E","#FFFFFF"]}};
+const HFX={varek:{k:"stars",n:60,c:["#FFFFFF","#CFE3FF","#9CC4FF"],glow:[.86,.08,"#DDE8FF"]},bako:{k:"mist",n:16,c:["#2BD16A","#7BFFA8","#0E8A3E"]},ulric:{k:"ember",n:70,c:["#FFB347","#FF7A1F","#FFE08A"],burst:1},
+  aurele:{k:"ember",n:90,c:["#FFD36A","#FF8A1F","#FFF1C2"],burst:1},dimitri:{k:"snow",n:70,c:["#FFFFFF","#CFF3FF","#8EE3FF"]},kenji:{k:"wind",n:34,c:["#BFD8FF","#7FB0FF","#FFFFFF"]},
+  ishara:{k:"mist",n:16,c:["#3FE08A","#A8FFCF","#0E8A3E"]},luana:{k:"rays",n:46,c:["#FFE9A8","#EFC46E","#FFFFFF"]},maya:{k:"ember",n:60,c:["#FF4A5A","#FF1F3A","#FFB3BC"]},
+  elena:{k:"snow",n:60,c:["#FFFFFF","#DDEBFF","#B8D4F0"]},natalia:{k:"snow",n:70,c:["#FFFFFF","#CFF3FF","#8EE3FF"]},amira:{k:"mist",n:16,c:["#E8C24A","#2FC48A","#FFE9A8"]}};
 const HFXS={P:[],key:null,rayImg:null};
 function hfxSpawn(f,W,H,init){const c=f.c[Math.floor(Math.random()*f.c.length)],r=Math.random;
   switch(f.k){
@@ -2905,7 +2912,7 @@ function hfxSpawn(f,W,H,init){const c=f.c[Math.floor(Math.random()*f.c.length)],
    case "rays":return {x:W*r(),y:H*(.3+r()*.7),vx:(r()-.5)*.2,vy:-.15-r()*.35,r:.6+r()*1.8,life:init?r()*200:0,max:160+r()*200,c,ph:r()*6};}}
 function hfxRay(){if(HFXS.rayImg)return HFXS.rayImg;const cv=document.createElement("canvas");cv.width=60;cv.height=600;const x=cv.getContext("2d"),g=x.createLinearGradient(0,0,0,600);
   g.addColorStop(0,"rgba(255,236,170,.55)");g.addColorStop(1,"rgba(255,236,170,0)");x.fillStyle=g;x.beginPath();x.moveTo(30,0);x.lineTo(60,600);x.lineTo(0,600);x.closePath();x.fill();return HFXS.rayImg=cv;}
-function hfxDraw(ctx,W,H,dt,ts){const key=(S&&S.totem)||"kael",f=HFX[key];if(!f){const h=document.getElementById("hero");if(h)h.classList.remove("rays");return;}
+function hfxDraw(ctx,W,H,dt,ts){const key=(S&&S.totem)||"varek",f=HFX[key];if(!f){const h=document.getElementById("hero");if(h)h.classList.remove("rays");return;}
   if(HFXS.key!==key){HFXS.key=key;HFXS.P=[];for(let i=0;i<f.n;i++)HFXS.P.push(hfxSpawn(f,W,H,true));}
   const t=ts/1000;ctx.globalCompositeOperation="lighter";
   const hero=document.getElementById("hero");if(hero)hero.classList.toggle("rays",f.k==="rays");
@@ -3119,7 +3126,7 @@ function recoveryInsight(){
     ${good.length>=3&&bad.length>=3?`<p style="font-size:14px;margin:0">Après une nuit de 7 h ou plus, tu t'entraînes <b style="color:#F2C14E">${rate(good)} %</b> du temps, contre <b>${rate(bad)} %</b> après une nuit plus courte.</p>`:`<p class="mute" style="font-size:13px;margin:0">Note ta nuit chaque matin : après quelques jours, l'app te montrera le lien entre ton sommeil et tes séances.</p>`}</section>`;
 }
 /* ---------- titres ---------- */
-const TITLES=[["Le Loup Écarlate","Ton titre de départ",()=>true],["L'Éveillé","Atteindre le niveau 3",()=>lvl(totXP())>=3],["Briseur de Golems","Vaincre ton premier boss",()=>(S.trophies||[]).length>=1],
+const TITLES=[["Le Loup d'Argent","Ton titre de départ",()=>true],["L'Éveillé","Atteindre le niveau 3",()=>lvl(totXP())>=3],["Briseur de Golems","Vaincre ton premier boss",()=>(S.trophies||[]).length>=1],
   ["Main de Fer","Avant-bras niveau 4",()=>lvl(gXP("avb"))>=4],["Maître de la Barre","1 000 tractions au total",()=>lifetime()>=1000],["Cœur d'Acier","8 semaines actives d'affilée",()=>weekStreak()>=8],
   ["Chasseur de Boss","Vaincre 5 boss",()=>(S.trophies||[]).length>=5],["Tueur de Légende","Vaincre un boss légendaire",()=>(S.trophies||[]).some(t=>t.rare)],["Colosse","Atteindre le niveau 10",()=>lvl(totXP())>=10],["Le Loup Doré","Atteindre le niveau 15",()=>lvl(totXP())>=15]];
 function checkTitles(){S.titles=S.titles||[];TITLES.forEach(([n,,ok])=>{if(!S.titles.includes(n)&&ok()){const first=S.titles.length>0;S.titles.push(n);save();if(first)setTimeout(()=>manga("NOUVEAU TITRE",n),400);}});}
@@ -3136,11 +3143,11 @@ const PLANS={3:["force","repos","pecsA","repos","jambes","repos","repos"],4:["fo
 function switchMode(m,cut){const prev=S.mode||"poids";if(m===prev)return;if(m==="cali"||prev==="cali"){caliSwitch(m==="cali");S.mode=m;save();return;}if(m==="elastiques"){S.equipPoids=Object.assign({},S.equip);S.equip.elastiques=true;if(cut)["barre","rack","poulie","dips","lest"].forEach(k=>S.equip[k]=false);}
   else{const back=S.equipPoids;S.equip={};EQUIP.forEach(([k])=>{S.equip[k]=back&&back[k]===false?false:true;});delete S.equipPoids;}S.mode=m;save();}
 function obMode(m){switchMode(m,true);obRender();}
-function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.assign({i:0,niv:2,plan:6,sexe:null,age:30,goals:[],totem:S.totem||null},D):{i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goals:goalKeys(P),totem:S.totem||(S.onboarded?"kael":null)};if(!Array.isArray(OB.goals))OB.goals=OB.goal&&GOALS[OB.goal]?[OB.goal]:[];obRender();}
+function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.assign({i:0,niv:2,plan:6,sexe:null,age:30,goals:[],totem:S.totem||null},D):{i:0,niv:2,plan:6,sexe:P.sexe||null,age:+P.age||30,goals:goalKeys(P),totem:S.totem||(S.onboarded?"varek":null)};if(!Array.isArray(OB.goals))OB.goals=OB.goal&&GOALS[OB.goal]?[OB.goal]:[];obRender();}
 function obClose(){S.onboarded=true;if(!S.ui)S.ui=(S.history.length||(S.trained||[]).length>3)?"complet":"essentiel";delete S.obDraft;save();OB=null;stopTTS();const o=document.getElementById("ob");if(o)o.remove();render();setTimeout(()=>{if(!S.tutoSeen)tutoOpen();},500);}
 function obNext(){
   if(OB.i===1){if(!OB.sexe){obMsg("Choisis une réponse (tu peux choisir « Je préfère ne pas dire »).");return;}S.profile=Object.assign(S.profile||{},{sexe:OB.sexe,age:OB.age});}
-  if(OB.i===2){if(!OB.totem){obMsg("Choisis ton totem pour continuer.");return;}setTotem(OB.totem,true);}
+  if(OB.i===2){if(OB.totem&&!TOTEMS[OB.totem])OB.totem=TOT_MIG[OB.totem]||null;if(!OB.totem){obMsg("Choisis ton totem pour continuer.");return;}setTotem(OB.totem,true);}
   if(OB.i===3){if(!OB.goals.length){obMsg("Choisis au moins un objectif pour continuer.");return;}S.profile.goals=OB.goals.slice();S.profile.goal=OB.goals[0];S.simple=goalsSimple(OB.goals);OB.plan=goalsPlan(OB.goals);}
   if(OB.i===4){const n=document.getElementById("obn").value.trim();S.hero.name=n||TOT().n;}
   if(OB.i===6){S.niv=OB.niv||2;const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
@@ -3154,7 +3161,7 @@ function obRender(){
   let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";o.style.animation="mIn .3s";document.body.appendChild(o);}
   const GL=OB.goals.map(k=>GOALS[k]),G=GL[0];
   const steps=[
-    `<div class="obtot">${TOTK.map(k=>`<img src="assets/t/card-${k}.webp" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 8 héros. Quelques questions pour adapter l'app à toi.</p>`,
+    `<div class="obtot">${TOTK.map(k=>`<img src="${TOTEMS[k].card}" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 8 héros. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
       <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
     `<h1>Ton totem</h1><p>Homme ou femme, choisis librement le héros ou l'héroïne qui te plaît. Son animal et ses couleurs teintent toute l'app. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(totOrder(OB.sexe),OB.totem,"obTot")}`,
@@ -4184,7 +4191,7 @@ function defiEnd(){const t=DF.t,v=DF.v,f=DF.from;clearInterval(DF.iv);S.duels=S.
     const url=location.origin+location.pathname+"#rep="+b64e({v:1,id:f.id,t,from:HN(),sc:v});
     defiShareView(res==="win"?"Victoire !":res==="lose"?"Défaite… cette fois.":"Égalité !",`${fmtSc(t,v)} contre ${fmtSc(t,f.sc)} pour ${esc(f.from)}. Renvoie-lui le résultat :`,url,`J'ai relevé ton défi « ${DEFIS[t].n} » : ${fmtSc(t,v)} !`);}
   else{const id=Math.random().toString(36).slice(2,9);S.duels.push({id,t,me:v,them:null,who:null,date:todayISO()});save();
-    const url=location.origin+location.pathname+"#defi="+b64e({v:1,id,t,from:HN(),tot:S.totem||"kael",sc:v});
+    const url=location.origin+location.pathname+"#defi="+b64e({v:1,id,t,from:HN(),tot:S.totem||"varek",sc:v});
     defiShareView("Défi prêt",`Ton score : ${fmtSc(t,v)}. Envoie ce lien à qui tu veux :`,url,`${HN()} te défie : « ${DEFIS[t].n} ». Score à battre : ${fmtSc(t,v)}. Relève le défi dans Éveil :`);}
   render();}
 function defiShareView(t,p,url,text){const o=document.getElementById("defi");if(!o)return;DF=null;
@@ -4659,12 +4666,12 @@ async function lkKey(k){
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
 function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else if(!(S.onboarded&&uiRestore()))render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
 addEventListener("hashchange",()=>{if(unlocked())defiHash();});
-applyTotem(S.totem||"kael");document.body.classList.toggle("big",!!S.big);
+totMigrate();applyTotem(S.totem||"varek");document.body.classList.toggle("big",!!S.big);
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-23";
+const APP_VERSION="2026-12-08-24";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
