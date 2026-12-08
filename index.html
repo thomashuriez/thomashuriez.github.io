@@ -1916,7 +1916,7 @@ const PULL_CUES={force:["Prise supination, largeur d'épaules","Montée explosiv
   hyper:["Pense « coudes dans les poches »","Poitrine vers la barre en haut","Omoplates basses au départ, 3 s de descente"],
   leger:["Gainage, jambes serrées","Mouvement propre et facile","Au moindre signal au coude : stop"]};
 let MVS=null;
-function moveSheet(exId){const d=S.week.days[SEL]||{type:"hyper"};let cur;if(exId){const e=exById(exId);if(!e)return;cur={k:"ex",e};}else{if(!FOC)return;cur=focusItems(d)[FOC.i];}if(!cur||cur.k==="mcg")return;
+function moveSheet(exId){const d=S.week.days[SEL]||{type:"hyper"};let cur;if(exId==="__pull"){cur={k:"cluster"};}else if(exId){const e=exById(exId);if(!e)return;cur={k:"ex",e};}else{if(!FOC)return;cur=focusItems(d)[FOC.i];}if(!cur||cur.k==="mcg")return;
   let fig,title,cues,extra="",col=COLORS[d.type]||TC.a;
   if(cur.k==="cluster"){fig=pullBox("mvs_fig",d.type);title="Tractions · "+LABELS[d.type];cues=PULL_CUES[d.type]||PULL_CUES.hyper;extra=tempoBar(d.type);MVS={pull:d.type};}
   else{const e=cur.e,gc=e.g?GROUPS[e.g].col:col;title=e.n;cues=e.cues||[];
@@ -4437,11 +4437,13 @@ function viewSemaine(){
   if(c&&!hasBar()){
     h+=`<div class="note" style="margin-top:12px">Pas de barre de traction : ta séance dos se fait avec les exercices ci-dessous.</div>`+exSection(d);
   } else if(c){
-    h+=`<div class="sets">${Array.from({length:c[0]},(_,k)=>`<button class="set ${d.done[k]?"ok":""}" style="${d.done[k]?`background:${COLORS[d.type]};box-shadow:0 0 18px ${COLORS[d.type]}66;color:${"#0D0B10"}`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?ICON.check:k+1}</button>`).join("")}</div>
-      <div class="meta"><span class="mute">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s ${hq("types")}</span>
-      <button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div>
-      <div class="demo">${kdemo("demoFig",d.type)}
-      <p>${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}<br><span class="mute">${HN()} suit ton tempo : il monte et descend au rythme de la séance.</span></p></div><div class="extempo" style="margin-top:12px">${tempoBar(d.type)}</div>`+exSection(d);
+    const col=COLORS[d.type],nd=doneCount(d);
+    h+=`<div class="exhead"><h2>Tractions · ${LABELS[d.type]}</h2><span class="mute" style="font-size:13px">${nd}/${c[0]}</span></div>
+    <div class="ex"><div class="top"><div><div class="name">Tractions à la barre</div><div class="rx">${c[0]} séries × ${c[1]} reps · repos ${REST_S[d.type]} s ${hq("types")}</div><button class="seebtn" onclick="moveSheet('__pull')">▶ Voir le mouvement</button></div>
+      <div class="stepper"><div class="w" style="font-size:13px;padding:5px 4px">Corps<small>sans charge</small></div></div></div>
+      <div class="exnote" style="margin-top:6px">${{force:"Montée explosive, descente contrôlée en 2 s.",hyper:"Descente lente en 3 s, 1 s de maintien en haut.",leger:"Reps propres, loin de l'échec."}[d.type]}</div>
+      <div class="exsets">${Array.from({length:c[0]},(_,k)=>`<button class="exset ${d.done[k]?"mx":""}" style="${d.done[k]?`background:${col};color:#0D0B10;box-shadow:0 0 14px ${col}55`:""}" onclick="tapSet(${k})" aria-label="Série ${k+1}">${d.done[k]?c[1]:k+1}</button>`).join("")}</div>
+      <div class="meta" style="margin-top:10px"><span></span><button class="painbtn ${d.pain?"on":""}" onclick="togglePain()">${d.pain?"Douleur signalée":"Douleur ?"}</button></div><div class="extempo" style="margin-top:12px">${tempoBar(d.type)}</div></div>`+exSection(d);
   } else if(GT[d.type]){
     h+=grpSession(d);
   } else if(d.type==="repos"){
@@ -4672,7 +4674,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-38";
+const APP_VERSION="2026-12-08-39";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

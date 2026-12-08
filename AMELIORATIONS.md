@@ -112,3 +112,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (36) : Natalia a ses 5 stades d'aura ; les 12 héros ont désormais leurs 5 stades.
 - 2026-12-08 (37) : Varek a ses 4 attaques.
 - 2026-12-08 (38) : Ishara a ses 4 attaques.
+- 2026-12-08 (39) : les tractions principales s'affichent comme les autres exercices (carte, petites séries, Voir le mouvement) au lieu des gros cercles et de la photo.
