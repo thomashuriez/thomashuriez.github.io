@@ -762,6 +762,9 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 @keyframes mvhit{0%,60%{box-shadow:0 0 0 2px #F2C14E}100%{box-shadow:0 0 0 2px transparent}}.mvhit{animation:mvhit 2.2s ease-out;border-radius:16px}
 .tswap{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff14}.tswh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:#BDB5C6}.tswh>span:first-child{white-space:nowrap}.tswap .gchips button.on{background:#F2C14E;color:#0D0B10;border-color:#F2C14E}.tswh .link{font-size:12.5px;margin:0;padding:0;text-align:right}.tswap .gchips{margin:8px 0 0}
 .voxl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.voxl button{background:#17141c;border:1px solid #2c2733;border-radius:999px;color:#F1EBDD;font:inherit;font-size:13px;padding:8px 12px;display:flex;align-items:center;gap:6px}.voxl button.on{border-color:var(--a);background:rgba(var(--ar),.18)}
+.mvseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 4px;padding:4px;background:#17141c;border:1px solid #2c2733;border-radius:14px}.mvseg button{display:flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;border-radius:10px;color:#BDB5C6;font:inherit;font-size:14.5px;font-weight:600;padding:10px 6px}.mvseg button.on{background:var(--a);color:#0D0B10}.mvseg .ic{width:18px;height:18px}
+.mvintro{margin:10px 0 4px;font-size:13px}.mvlink{margin:2px 0 6px;padding:0;font-size:13.5px;text-align:left}.mvreg{margin:18px 2px 8px;font-size:12.5px;color:#8E8796;font-weight:600}
+.mvd{background:#17141c;border:1px solid #2c2733;border-radius:14px;margin:0 0 8px;overflow:hidden}.mvd>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 14px;cursor:pointer}.mvd>summary::-webkit-details-marker{display:none}.mvd>summary::after{content:"";width:8px;height:8px;border-right:2px solid #8E8796;border-bottom:2px solid #8E8796;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s}.mvd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.mvdn{flex:1;font-weight:600;font-size:15.5px;color:#F1EBDD}.mvdc{font-size:12px;color:#8E8796;white-space:nowrap}.mvd>summary .ic{width:20px;height:20px;color:var(--a)}.mvdb{padding:0 10px 4px}.mvdb>.panel{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1141,7 +1144,6 @@ function groupsPanel(){
         ${G.ph<3?`<div class="gbar"><i style="width:${pS*100}%;background:${X.col}"></i></div><div class="mute" style="font-size:12px">${Math.min(G.ses,8)}/8 séances · ${Math.min(G.ups,3)}/3 hausses de charge</div>`:`<div class="mute" style="font-size:12px">Phase finale atteinte. Continue à battre tes charges.</div>`}</div>`;}).join("")}</section>`;
 }
 function wgChips(){return `<div class="gchips" style="margin:8px 0 2px">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===WG?"on":""}" style="${k===WG?`background:${x.col};color:#0D0B10`:""}" onclick="WG='${k}';render()">${x.nom}</button>`).join("")}</div>`;}
-function mvChips(){return `<div style="height:14px"></div><div class="gchips">${Object.entries(GROUPS).map(([k,x])=>`<button class="${k===MVG?"on":""}" style="${k===MVG?`background:${x.col};color:#0D0B10`:""}" onclick="MVG='${k}';render();window.scrollTo({top:0})">${x.nom}</button>`).join("")}<button class="${MVG==="profond"?"on":""}" style="${MVG==="profond"?"background:#4FD1C5;color:#0D0B10":""}" onclick="MVG='profond';render();window.scrollTo({top:0})">Profond</button><button class="${MVG==="cali"?"on":""}" style="${MVG==="cali"?"background:#5B8DEF;color:#0D0B10":""}" onclick="MVG='cali';render();window.scrollTo({top:0})">Calisthénie</button></div>`;}
 const MUS2G={pecs:"pecs",quads:"jambes",glutes:"jambes",ischios:"jambes",calves:"jambes",biceps:"bras",triceps:"bras",delts:"epaules",traps:"epaules",forearms:"avb",lats:"dos",deltsR:"dos",abs:"profond"};
 function gOf(x){if(x.cali)return "cali";if(x.g)return x.g;if(EXOS.force.includes(x)||EXOS.hyper.includes(x)||Object.values(GXB).includes(x)||Object.values(P2X).includes(x)||Object.values(P3X).includes(x))return "dos";return MUS2G[(x.mus||[])[0]]||"dos";}
 function mvCard(e,col,meta,lock){const cues=e.cues||CCUES[e.cali]||[];
@@ -1156,7 +1158,7 @@ const CCUES={pull:["Omoplates basses et serrées avant de tirer","Menton au-dess
   legs:["Genou dans l'axe du pied","Talon au sol tout le long","Descente contrôlée, poussée franche"],ham:["Hanches tendues, gainage","Descente la plus lente possible","Rattrape-toi avec les mains si besoin"],
   core:["Bas du dos plaqué / bassin en rétroversion","Jambes tendues et serrées","Respire sans relâcher"],lr:["Pas de balancier","Monte en enroulant le bassin","Descente lente"],calf:["Monte haut sur les pointes","Pause 1 s en haut","Descente lente sous le niveau de la marche"]};
 function mvCali(){return `<div class="exhead"><h2 style="color:#5B8DEF">Calisthénie</h2></div><p class="mute" style="margin:0 0 12px;font-size:13px">Toutes les progressions au poids du corps, niveau par niveau. Ton niveau actuel est surligné.</p><button class="link" style="margin:-4px 0 14px;padding:0;font-size:13.5px;text-align:left" onclick="openFiche('Calisthénie ou poids')">Calisthénie ou poids : quelle différence ?</button>`+
-  Object.entries(CSK).map(([k,sk])=>{const l=caliLvl(k);return `<div class="exhead"><h2 style="font-size:17px">${ic(sk.ico,"il")} ${sk.n}</h2><span class="mute" style="font-size:13px">niveau ${l+1}/${sk.L.length}</span></div>`+
+  Object.entries(CSK).map(([k,sk])=>{const l=caliLvl(k);return `<div class="exhead" id="csk_${k}"><h2 style="font-size:17px">${ic(sk.ico,"il")} ${sk.n}</h2><span class="mute" style="font-size:13px">niveau ${l+1}/${sk.L.length}</span></div>`+
     sk.L.map((_,i)=>mvCard(CX[`k_${k}_${i}`],"#5B8DEF",i===l?"<b style=\"color:#F2C14E\">ton niveau</b>":`niveau ${i+1}`,i>l)).join("");}).join("");}
 
 /* ---------- silhouette musculaire (face et dos) ---------- */
@@ -3649,7 +3651,7 @@ function readAloud(id){musicStop(true);if(VOX){VOXRES=true;voxToggle(false,true)
 }
 function stopTTS(){if(ttsOK())speechSynthesis.cancel();TTS.cur=null;}
 
-function seeDemo(k){const gx=ALLEX.find(x=>x.demo===k&&x.g);MVG=gx?gx.g:"dos";TAB="mouvements";render();setTimeout(()=>{const el=document.getElementById("card_"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},80);}
+function seeDemo(k){TAB="mouvements";mvBuild();const id=Object.keys(MVB.ids).find(i=>i==="card_"+k)||Object.keys(MVB.ids).find(i=>i.startsWith("card_"+k));if(id)mvGo("dos",id);else render();}
 
 /* =========================================================
    Visuels
@@ -4264,11 +4266,11 @@ function viewZen(){const sug=zenDay(),done=RKEYS.filter(k=>routDone(k));
     ZCATS.map(([c,t,ks])=>`<section class="panel rpanel"><h2>${t}</h2><div class="rgrid">${ks.filter(k=>ROUT[k]).map(k=>{const R=ROUT[k],ok=routDone(k),s=sug.includes(k);return `<button class="rcard${ok?" ok":""}${s?" sug":""}" style="--rc:${R.col}" onclick="routStart('${k}')"><span class="ri">${ok?"✓":R.ico}</span><b>${R.n}</b><small>${Math.round(routDur(k)/60)} min${s&&!ok?" · conseillé":""}</small></button>`;}).join("")}</div></section>`).join("");}
 let ZQ=[];function zenChain(l){ZQ=l.slice(1);routStart(l[0]);}
 /* ---------- garder sa place à l'écran quand on quitte l'appli ---------- */
-function uiSave(){try{localStorage.setItem("eveil-ui",JSON.stringify({tab:TAB,mvg:MVG,pg:PG,sel:SEL,y:Math.round(window.scrollY),at:Date.now(),wk:S.week.start}));}catch(e){}}
+function uiSave(){try{localStorage.setItem("eveil-ui",JSON.stringify({tab:TAB,mvg:MVG,mvo:[...MVOPEN],pg:PG,sel:SEL,y:Math.round(window.scrollY),at:Date.now(),wk:S.week.start}));}catch(e){}}
 let UIT=null;window.addEventListener("scroll",()=>{clearTimeout(UIT);UIT=setTimeout(uiSave,250);},{passive:true});
 window.addEventListener("pagehide",uiSave);document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")uiSave();});
 function uiRestore(){let u=null;try{u=JSON.parse(localStorage.getItem("eveil-ui")||"null");}catch(e){}if(!u||Date.now()-u.at>6*3600e3)return false;
-  TAB=u.tab||TAB;MVG=u.mvg||MVG;PG=u.pg||PG;if(u.wk===S.week.start&&u.sel!=null)SEL=u.sel;render();const y=u.y||0;[30,250,700].forEach(t=>setTimeout(()=>window.scrollTo({top:y}),t));return true;}
+  TAB=u.tab||TAB;MVG=u.mvg||MVG;(u.mvo||[]).forEach(k=>MVOPEN.add(k));PG=u.pg||PG;if(u.wk===S.week.start&&u.sel!=null)SEL=u.sel;render();const y=u.y||0;[30,250,700].forEach(t=>setTimeout(()=>window.scrollTo({top:y}),t));return true;}
 
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
@@ -4367,26 +4369,61 @@ function viewProgres0(){
 }
 
 /* ---------- recherche dans Mouvements ---------- */
-let MVQ="",MVIDX=null;
+let MVQ="";
 const nrm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/<[^>]+>/g,"").replace(/[^a-z0-9]+/g," ").trim();
-function mvIndex(){if(MVIDX&&MVIDX.mode===S.mode+"|"+NIV())return MVIDX.L;
-  const keep=MVG,L=[],seen=new Set(),gk=[...Object.keys(GROUPS).filter(k=>k==="dos"||curGL()[k]),"profond","cali"];
-  for(const g of gk){let h="";try{h=g==="profond"?mvProfond():g==="dos"?viewMouvementsDos():g==="cali"?mvCali():mvGroup(g);}catch(e){continue;}
-    const re=/id="(mv[xr]_[^"]+)"[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/g;let m;
-    while((m=re.exec(h))){const nm=m[2].replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").replace(EMO_RE,"").trim(),key=g+"|"+nm;if(seen.has(key))continue;seen.add(key);
-      const id=m[1],e=id.startsWith("mvx_")?ALLEX.find(x=>"mvx_"+x.id===id)||CX[id.slice(4)]:null;
-      const R=id.startsWith("mvr_")?ROUT[id.slice(4)]:null;
-      L.push({g,id,n:nm,k:nrm(nm+" "+(e&&e.mus?e.mus.map(x=>MUS_NOM[x]).join(" "):"")+" "+(R?R.steps.map(s=>s[0]).join(" "):"")),gn:g==="profond"?"Profond":g==="cali"?"Calisthénie":(GROUPS[g]||{}).nom||g,col:g==="profond"?"#4FD1C5":g==="cali"?"#5B8DEF":(GROUPS[g]||{}).col||"#F2C14E"});}}
-  MVG=keep;MVIDX={mode:S.mode+"|"+NIV(),L};return L;}
 function mvSearchBox(){return `<div class="mvs"><span class="mvsi">${ic("search")}</span><input id="mvq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Rechercher un exercice ou un muscle" value="${MVQ.replace(/"/g,"&quot;")}" oninput="mvSearch(this.value)"><button class="mvsx" style="${MVQ?"":"display:none"}" onclick="mvSearch('');const q=document.getElementById('mvq');q.value='';q.focus()" aria-label="Effacer">${ic("x")}</button></div><div id="mvres" class="mvres">${MVQ?mvResHTML(MVQ):""}</div>`;}
 function mvResHTML(q){const w=nrm(q).split(" ").filter(Boolean);if(!w.length)return "";
   const R=mvIndex().map(x=>{const n=nrm(x.n);let sc=0;for(const t of w){if(!x.k.includes(t))return null;sc+=n.startsWith(t)?3:n.split(" ").some(y=>y.startsWith(t))?2:1;}return [sc,x];}).filter(Boolean).sort((a,b)=>b[0]-a[0]||a[1].n.localeCompare(b[1].n)).slice(0,30).map(a=>a[1]);
   if(!R.length)return `<div class="mvr0">Aucun exercice ne correspond à « ${q.replace(/</g,"&lt;")} ».</div>`;
   return R.map(x=>`<button class="mvr" onclick="mvGo('${x.g}','${x.id}')"><b>${x.n}</b><span style="color:${x.col}">${x.gn}</span></button>`).join("");}
 function mvSearch(v){MVQ=v;const r=document.getElementById("mvres");if(r)r.innerHTML=v?mvResHTML(v):"";const b=document.querySelector(".mvsx");if(b)b.style.display=v?"":"none";}
-function mvGo(g,id){MVQ="";MVG=g;render();const q=document.getElementById("mvq");if(q)q.blur();
-  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:"smooth"});el.classList.remove("mvhit");void el.offsetWidth;el.classList.add("mvhit");},60);}
-function viewMouvements(){if(MVG!=="profond"&&MVG!=="dos"&&MVG!=="cali"&&!(curGL()[MVG]))MVG="dos";return mvSearchBox()+mvChips()+(MVG==="profond"?mvProfond():MVG==="dos"?viewMouvementsDos():MVG==="cali"?mvCali():mvGroup(MVG));}
+/* ---------- Mouvements : deux côtés (matériel / calisthénie), rangés par muscle dans des menus déroulants ---------- */
+let MVB=null;const MVOPEN=new Set();
+const MV_MUS=[["Dos (tirage)",[["lats","Grand dorsal : tractions et tirages verticaux"],["latsH","Grand dorsal : rowings et tirages horizontaux"],["traps","Trapèzes et milieu du dos"],["deltsR","Arrière d'épaule"]]],
+  ["Haut du corps (poussée)",[["pecs","Pectoraux"],["delts","Épaules (deltoïdes)"]]],
+  ["Bras",[["biceps","Biceps"],["triceps","Triceps"],["forearms","Avant-bras et grip"]]],
+  ["Jambes",[["quads","Quadriceps"],["glutes","Fessiers"],["ischios","Ischio-jambiers"],["calves","Mollets"]]],
+  ["Tronc",[["abs","Abdos et gainage"]]]];
+const DEMO_MUS={scapula:"traps",rowing:"traps",pullover:"lats",facepull:"deltsR",oiseau:"deltsR",archer:"lats",frontlever:"lats",onearm:"lats",bench:"pecs",squat:"quads",press:"delts"};
+function mvBuild(){const box={},ids={},seenT=new Set(),add=(k,id,title)=>{box[k].ids.push(id);box[k].titles.push(title);ids[id]=k;};
+  MV_MUS.forEach(([,L])=>L.forEach(([k,l])=>box[k]={side:"mat",label:l,html:"",ids:[],titles:[]}));
+  const gk=Object.keys(GROUPS).filter(k=>k==="dos"||curGL()[k]),tpl=document.createElement("template"),used=new Set();
+  for(const g of gk){let h="";try{h=g==="dos"?viewMouvementsDos():mvGroup(g);}catch(e){continue;}
+    tpl.innerHTML=h;[...tpl.content.children].forEach(sec=>{if(sec.tagName!=="SECTION"||!sec.classList.contains("move"))return;
+      const h2=sec.querySelector("h2"),title=(h2?h2.textContent:"").trim();let mk=null,X=(sec.id||"").replace(/^(mvx_|card_)/,"");
+      if(sec.querySelector('[id="mv_force"],[id="mv_hyper"],[id="mv_leger"]'))mk="lats";
+      const e=ALLEX.find(x=>x.n===title)||ALLEX.find(x=>x.id===X)||ALLEX.find(x=>x.demo===X);
+      if(!mk)mk=(sec.id.startsWith("card_")&&DEMO_MUS[X])||(/farmer|tenue lourde|pince/i.test(title)&&"forearms")||(/oiseau|face pull|rotation externe|pull-apart/i.test(title)&&"deltsR")||(e&&e.mus&&e.mus[0])||DEMO_MUS[X]||"lats";if(!box[mk])mk="lats";if(mk==="lats"&&/rowing|\brows?\b|horizontal|\bassis\b/i.test(title))mk="latsH";
+      const key=title.replace(/\s*\(.*?\)\s*$/,"");if(seenT.has(key))return;seenT.add(key);
+      let id=sec.id||("mvp_"+title.replace(/\W+/g,"_"));if(used.has(id))id=id+"_"+used.size;used.add(id);sec.id=id;
+      box[mk].html+=sec.outerHTML;add(mk,id,title);});}
+  box.profond={side:"mat",label:"Corps profond, respiration et étirements",html:mvProfond(),ids:[],titles:[]};
+  RKEYS.forEach(k=>add("profond","mvr_"+k,ROUT[k].n));
+  Object.entries(CSK).forEach(([k,sk])=>{const l=caliLvl(k),K="c_"+k;box[K]={side:"cali",label:sk.n,ico:sk.ico,sub:`niveau ${l+1}/${sk.L.length}`,html:"",ids:[],titles:[]};
+    sk.L.forEach((_,i)=>{const e=CX[`k_${k}_${i}`];if(!e)return;box[K].html+=mvCard(e,"#5B8DEF",i===l?"<b style=\"color:#F2C14E\">ton niveau</b>":`niveau ${i+1}`,i>l);add(K,"mvx_"+e.id,e.n);});});
+  MVB={box,ids};return MVB;}
+function mvDet(k,B){const o=MVOPEN.has(k),n=B.ids.length;
+  return `<details class="mvd" data-k="${k}"${o?" open":""} ontoggle="mvOpen(this)"><summary>${B.ico?ic(B.ico,"il"):""}<span class="mvdn">${B.label}</span><span class="mvdc">${B.sub?B.sub+" · ":""}${n} ${k==="profond"?"routine"+(n>1?"s":""):"exercice"+(n>1?"s":"")}</span></summary><div class="mvdb">${o?B.html:""}</div></details>`;}
+function mvOpen(el){const k=el.dataset.k,b=el.querySelector(".mvdb");if(el.open){MVOPEN.add(k);if(!b.innerHTML&&MVB&&MVB.box[k]){b.innerHTML=MVB.box[k].html;mvInitAnims(b);}}else MVOPEN.delete(k);}
+function mvInitAnims(root){root.querySelectorAll('[id="mv_force"],[id="mv_hyper"],[id="mv_leger"]').forEach((g,i)=>{const t=g.id.slice(3);drawPull(g,t,reduce?null:0);if(!reduce)animated.push({g,type:t,pull:true,off:i*.7});});
+  root.querySelectorAll(".kdemo[data-demo]").forEach((g,i)=>{const k=g.dataset.demo;if(!DEMO[k])return;drawDemo(g,k,reduce?null:0);if(!reduce)animated.push({g,demo:k,off:i*.9});});}
+function mvSide(k){MVG=k==="cali"?"cali":"dos";render();window.scrollTo({top:0});}
+function mvChips(){const cali=MVG==="cali";
+  return `<div class="mvseg" role="tablist"><button role="tab" aria-selected="${!cali}" class="${cali?"":"on"}" onclick="mvSide('mat')">${ic("dumbbell","il")} Poids & matériel</button><button role="tab" aria-selected="${cali}" class="${cali?"on":""}" onclick="mvSide('cali')">${ic("acro","il")} Calisthénie</button></div>`;}
+function viewMouvements(){const B=mvBuild().box,cali=MVG==="cali";
+  const intro=cali?`<p class="mute mvintro">Toutes les progressions au poids du corps, compétence par compétence. Ton niveau actuel est surligné.</p><button class="link mvlink" onclick="openFiche('Calisthénie ou poids')">Calisthénie ou poids : quelle différence ?</button>`
+    :`<p class="mute mvintro">Rangés par muscle principal travaillé. Touche un muscle pour voir ses exercices, animés.</p>`;
+  const body=cali?Object.keys(CSK).map(k=>mvDet("c_"+k,B["c_"+k])).join("")
+    :MV_MUS.map(([reg,L])=>`<div class="mvreg">${reg}</div>`+L.filter(([k])=>B[k].ids.length).map(([k])=>mvDet(k,B[k])).join("")).join("")+`<div class="mvreg">Récupération</div>`+mvDet("profond",B.profond);
+  return mvSearchBox()+mvChips()+intro+body;}
+function mvFindKey(id){return MVB&&MVB.ids[id];}
+function mvGo(g,id){MVQ="";if(!MVB)mvBuild();const k=mvFindKey(id)||Object.keys(MVB.box).find(x=>MVB.box[x].ids.some(i=>i.startsWith(id)));
+  if(k){MVG=MVB.box[k].side==="cali"?"cali":"dos";MVOPEN.add(k);}render();const q=document.getElementById("mvq");if(q)q.blur();
+  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-74,behavior:"smooth"});el.classList.remove("mvhit");void el.offsetWidth;el.classList.add("mvhit");},80);}
+function mvIndex(){if(MVB&&MVB.L)return MVB.L;const M=MVB||mvBuild(),L=[];
+  for(const [k,B] of Object.entries(M.box))B.ids.forEach((id,i)=>{const t=B.titles[i],e=ALLEX.find(x=>x.n===t),R=id.startsWith("mvr_")?ROUT[id.slice(4)]:null;
+    L.push({g:B.side==="cali"?"cali":"dos",id,n:t,k:nrm(t+" "+B.label+" "+(e&&e.mus?e.mus.map(x=>MUS_NOM[x]).join(" "):"")+" "+(R?R.steps.map(s=>s[0]).join(" "):"")),gn:B.side==="cali"?"Calisthénie · "+B.label:B.label,col:B.side==="cali"?"#5B8DEF":k==="profond"?"#4FD1C5":"#F2C14E"});});
+  M.L=L;return L;}
 function viewMouvementsDos(){
   const info={
     force:["Prise supination, largeur d'épaules","Montée explosive","Arrête la série si la technique lâche"],
@@ -4479,7 +4516,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-12";
+const APP_VERSION="2026-12-08-15";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
