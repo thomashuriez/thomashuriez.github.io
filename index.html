@@ -36,7 +36,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 /* ---------- hero ---------- */
 .hero{position:relative;height:calc(min(118vw,520px) + env(safe-area-inset-top,0px) + 14px);overflow:hidden;background:var(--abg)}
 .heroimg{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 14px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - 14px);object-fit:cover;object-position:50% 12%;
-  animation:breathe 6s ease-in-out infinite;transform-origin:50% 0%;
+  animation:breathe 6s ease-in-out infinite;transform-origin:50% 0%;will-change:transform;backface-visibility:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px);mask-image:linear-gradient(180deg,transparent 0,#000 26px)}
 .hero.square{height:calc(min(100vw,560px) + env(safe-area-inset-top,0px) + 14px)}
 .hero.band{height:calc(min(58vw,330px) + env(safe-area-inset-top,0px) + 14px)}
@@ -44,7 +44,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;lett
 .hero.wide{height:calc(min(80vw,420px) + env(safe-area-inset-top,0px) + 14px)}
 .hero.wide .heroimg{animation-name:breathe2}
 @keyframes breathe2{0%,100%{transform:scale(1);filter:brightness(1) saturate(1)}50%{transform:scale(1.015);filter:brightness(1.12) saturate(1.15)}}
-@keyframes breathe{0%,100%{transform:scale(1);filter:brightness(1) saturate(1)}50%{transform:scale(1.045);filter:brightness(1.12) saturate(1.15)}}
+@keyframes breathe{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.045)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,11,16,.55) 0%,transparent 22%,transparent 50%,rgba(13,11,16,.75) 80%,var(--ink) 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(50% 35% at 70% 25%,rgba(var(--alr),.55),transparent 70%);opacity:0;pointer-events:none;animation:flash 7s infinite}
@@ -2785,8 +2785,12 @@ function constellation(){
 /* ---------- aura vivante autour du héros ---------- */
 const AURA={P:[],last:0,run:false};
 function auraPal(){const L=lvl(totXP());return L>=8?["#F2C14E","#FFF1C2",TC.a,"#FFB070"]:L>=4?[TC.a,TC.l,"#FFB070","#F2C14E"]:[TC.d,TC.a,TC.l];}
+const AURASPR={};function auraSpr(c){if(AURASPR[c])return AURASPR[c];const R=16,cv=document.createElement("canvas");cv.width=cv.height=R*2;const x=cv.getContext("2d"),g=x.createRadialGradient(R,R,0,R,R,R);
+  g.addColorStop(0,"#FFFFFF");g.addColorStop(.12,c);g.addColorStop(.35,c+"88");g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,R*2,R*2);return AURASPR[c]=cv;}
 function auraLoop(ts){
   const cv=document.getElementById("auraCv");if(!cv){AURA.run=false;return;}
+  if(document.hidden||FOC||document.getElementById("mvsheet")){AURA.prev=ts;requestAnimationFrame(auraLoop);return;}
+  const dt=Math.min(3,Math.max(.25,(ts-(AURA.prev||ts))/16.667||1));AURA.prev=ts;
   const hero=document.getElementById("hero"),W=hero.offsetWidth,H=hero.offsetHeight,dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
@@ -2795,10 +2799,10 @@ function auraLoop(ts){
   while(AURA.P.length<N)AURA.P.push({x:W*(.25+Math.random()*.5),y:H*(.5+Math.random()*.6),vx:(Math.random()-.5)*.25,vy:-(.25+Math.random()*.9),r:.8+Math.random()*2.2,life:0,max:120+Math.random()*180,c:pal[Math.floor(Math.random()*pal.length)],ph:Math.random()*6});
   if(AURA.P.length>N)AURA.P.length=N;
   ctx.globalCompositeOperation="lighter";
-  AURA.P.forEach(p=>{p.life++;p.ph+=.04;p.x+=p.vx+Math.sin(p.ph)*.35;p.y+=p.vy;
+  AURA.P.forEach(p=>{p.life+=dt;p.ph+=.04*dt;p.x+=(p.vx+Math.sin(p.ph)*.35)*dt;p.y+=p.vy*dt;
     const k=Math.min(1,p.life/20)*(1-p.life/p.max);
     if(p.life>p.max||p.y<-10){Object.assign(p,{x:W*(.25+Math.random()*.5),y:H*(.75+Math.random()*.3),life:0,c:pal[Math.floor(Math.random()*pal.length)]});return;}
-    ctx.globalAlpha=Math.max(0,k)*.85;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+    ctx.globalAlpha=Math.max(0,k)*.9;const R=p.r*4.2;ctx.drawImage(auraSpr(p.c),p.x-R,p.y-R,R*2,R*2);});
   if(ts-AURA.last>(L>=4?700:1400)&&Math.random()<.5){AURA.last=ts;AURA.bolt={t:ts,pts:(()=>{const a0=Math.random()*Math.PI*2,cx=W/2,cy=H*.48,rx=W*.32,ry=H*.36,pts=[];for(let i=0;i<=10;i++){const a=a0+i*.09;pts.push([cx+Math.cos(a)*rx+(Math.random()-.5)*14,cy+Math.sin(a)*ry+(Math.random()-.5)*14]);}return pts;})(),c:pal[0]};}
   if(AURA.bolt&&ts-AURA.bolt.t<160){ctx.globalAlpha=1-(ts-AURA.bolt.t)/160;ctx.strokeStyle=AURA.bolt.c;ctx.shadowColor=AURA.bolt.c;ctx.shadowBlur=14;ctx.lineWidth=1.6;ctx.beginPath();AURA.bolt.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();}
   ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation="source-over";
@@ -4420,7 +4424,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-7";
+const APP_VERSION="2026-12-08-8";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
