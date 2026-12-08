@@ -1575,7 +1575,7 @@ const TOTEMS={
  varek:{n:"Varek",sx:"h",an:"Le loup",ti:"Le Loup d'Argent",tg:"Le Loup Doré",v:"Discipline · Loyauté · Instinct",a:"#8FB8E8",img:"assets/h/varek.webp",card:"assets/h/card-varek.webp",alt:{aura1:"assets/h/varek-aura1.webp",aura2:"assets/h/varek-aura2.webp",aura3:"assets/h/varek-aura3.webp",aura4:"assets/h/varek-aura4.webp",aura5:"assets/h/varek-aura5.webp"},atk:["Morsure du Loup","Charge de la Meute","Hurlement Lunaire","Instinct Ultime"]},
  bako:{n:"Bako",sx:"h",an:"Le gorille",ti:"Le Gorille d'Obsidienne",tg:"Le Gorille Doré",v:"Force brute · Protection · Domination",a:"#3BD16F",img:"assets/h/bako.webp",card:"assets/h/card-bako.webp",alt:{aura1:"assets/h/bako-aura1.webp",aura2:"assets/h/bako-aura2.webp",aura3:"assets/h/bako-aura3.webp",aura4:"assets/h/bako-aura4.webp",aura5:"assets/h/bako-aura5.webp"},atk:["Poing du Gorille","Charge de la Jungle","Frappe du Torse","Colère du Silverback"]},
  ulric:{n:"Ulric",sx:"h",an:"Le grizzly",ti:"Le Grizzly de Fer",tg:"Le Grizzly Doré",v:"Puissance · Endurance · Courage",a:"#F08A3C",img:"assets/h/ulric.webp",card:"assets/h/card-ulric.webp",alt:{aura1:"assets/h/ulric-aura1.webp",aura2:"assets/h/ulric-aura2.webp",aura3:"assets/h/ulric-aura3.webp",aura4:"assets/h/ulric-aura4.webp",aura5:"assets/h/ulric-aura5.webp"},atk:["Griffe du Grizzly","Charge de l'Ours","Rugissement","Étreinte de Fer"]},
- aurele:{n:"Aurèle",sx:"h",an:"Le lion",ti:"Le Lion de Feu",tg:"Le Lion Doré",v:"Leadership · Fierté · Courage",a:"#F5A623",img:"assets/h/aurele.webp",card:"assets/h/card-aurele.webp",atk:["Griffe du Lion","Bond Royal","Rugissement","Crinière de Feu"]},
+ aurele:{n:"Aurèle",sx:"h",an:"Le lion",ti:"Le Lion de Feu",tg:"Le Lion Doré",v:"Leadership · Fierté · Courage",a:"#F5A623",img:"assets/h/aurele.webp",card:"assets/h/card-aurele.webp",alt:{aura1:"assets/h/aurele-aura1.webp",aura2:"assets/h/aurele-aura2.webp",aura3:"assets/h/aurele-aura3.webp",aura4:"assets/h/aurele-aura4.webp",aura5:"assets/h/aurele-aura5.webp"},atk:["Griffe du Lion","Bond Royal","Rugissement","Crinière de Feu"]},
  dimitri:{n:"Dimitri",sx:"h",an:"L'ours polaire",ti:"L'Ours Polaire",tg:"L'Ours d'Or Blanc",v:"Endurance · Sang-froid · Mental",a:"#7FD8F0",img:"assets/h/dimitri.webp",card:"assets/h/card-dimitri.webp",atk:["Griffe de Glace","Charge Arctique","Rugissement du Blizzard","Colosse du Nord"]},
  kenji:{n:"Kenji",sx:"h",an:"Le faucon",ti:"Le Faucon Pèlerin",tg:"Le Faucon Doré",v:"Vitesse · Précision · Concentration",a:"#4C7DFF",img:"assets/h/kenji.webp",card:"assets/h/card-kenji.webp",atk:["Serres du Faucon","Piqué Fulgurant","Cri du Faucon","Lame du Vent"]},
  ishara:{n:"Ishara",sx:"f",an:"La mante religieuse",ti:"La Mante Émeraude",tg:"La Mante Dorée",v:"Précision · Contrôle · Patience",a:"#3FE08A",img:"assets/h/ishara.webp",card:"assets/h/card-ishara.webp",atk:["Lames de la Mante","Frappe Éclair","Garde de Jade","Étreinte Fatale"]},
@@ -4672,7 +4672,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-28";
+const APP_VERSION="2026-12-08-29";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
