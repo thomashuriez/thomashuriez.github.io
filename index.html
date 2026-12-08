@@ -1275,7 +1275,7 @@ const fmtW=v=>(Math.round(v*100)/100).toString().replace(".",",");
 function cycleSet(id,k){
   const d=S.week.days[SEL];d.ex=d.ex||{};const e=ALLEX.find(x=>x.id===id);const a=d.ex[id]=d.ex[id]||[];d.w=d.w||{};d.w[id]=S.w[id];
   const v=a[k];
-  if(v==null){a[k]=e.r[1];soundSet();}else if(v>e.r[0])a[k]=Math.max(e.r[0],v-(e.rs||1));else if(v===e.r[0])a[k]=0;else a[k]=null;
+  const st=e.rs||1;if(v==null){a[k]=e.r[0];soundSet();}else if(v>0&&v<e.r[1])a[k]=Math.min(e.r[1],v+st);else if(v>=e.r[1])a[k]=0;else a[k]=null;
   save();if(navigator.vibrate)navigator.vibrate(8);checkRecord(e,d);caliCheck(e,d);
   if(v==null&&a[k]!=null&&a[k]>0)restAfter(e,d,k);
   render();
@@ -2611,7 +2611,7 @@ function renderFocus(){
       <div class="frx">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}</div>${uniNote(e)}${subNote(e)}${lastTxt(e)}${ghostHTML(e,d)}${warmTxt(e)}
       ${e.bw?"":`<div class="fstep"><button onclick="stepW('${e.id}',-1)">−</button><div class="${BUMP===e.id?"bump":""}"><b>${e.lv?e.lv[S.w[e.id]]:fmtW(S.w[e.id])}</b><small>${e.lv?"niveau":e.assist?"kg d'aide":e.unit||"kg"}</small></div><button onclick="stepW('${e.id}',1)">+</button></div>${platesTxt(e)}`}
       <div class="fsets">${Array.from({length:e.s},(_,k)=>{const v=a[k];const st=v==null?"":v===0?"box-shadow:inset 0 0 0 2px #D7263D;color:#D7263D":v>=e.r[1]?`background:${gc};color:#0D0B10;box-shadow:0 0 0 3px #F2C14E,0 0 22px rgba(242,193,78,.55)`:`background:${gc}44`;return `<button style="${st}" onclick="cycleSet('${e.id}',${k})">${v==null?k+1:v===0?"×":v}</button>`;}).join("")}</div>
-      ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série réussie au max. Retouche : une rep de moins.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
+      ${feelRow(e,d)}<p class="mute" style="font-size:13px">Touche : série validée au minimum. Retouche pour monter (+1 jusqu'à ${e.r[1]}), puis × si raté.</p>${exTempo(e)}${e.mus?`<div class="fmap">${bodyMap(e.mus,gc)}</div>`:""}<p class="mute" style="font-size:13px">${e.note}</p>`;}
   el.innerHTML=`<div class="focus${FOC.fresh?" fin":""}" style="--fc:${col}"><div class="ftop"><button onclick="closeFocus()" aria-label="Fermer">✕</button>
     <div class="fdots">${it.map((x,i)=>`<i class="${itemDone(d,x)?"ok":""} ${i===FOC.i?"cur":""}" onclick="focusGo(${i})"></i>`).join("")}</div><span>${FOC.i+1}/${it.length}</span>${musMini()}</div>
     <div class="ftools"><button onclick="exSwap()">＋ Exercice</button><button class="${VOX?"on":""}" onclick="voxToggle()">🎙️ ${VOX?"Micro actif":"Mains libres"}</button>${meteoToday()?`<span class="mchip m-${meteoColor(meteoToday())}">${METEO_TXT[meteoColor(meteoToday())][0]}</span>`:""}</div>
@@ -3990,7 +3990,7 @@ function remExport(){const h=(document.getElementById("remh")||{}).value||S.remH
 const TUTO=[
  {tab:"all",img:"01",t:"Bienvenue dans Éveil",p:"Chaque séance fait progresser ton héros. Ce petit guide te montre tout, en images. Tu peux le revoir quand tu veux dans l'onglet Profil."},
  {tab:"semaine",img:"02",t:"1. Démarre ta séance",p:"En haut de l'onglet Semaine, la carte « Aujourd'hui » te dit quoi faire. Un seul bouton : ▶ Démarrer ma séance."},
- {tab:"semaine",img:"03",t:"2. Un exercice à la fois",p:"Le mode séance affiche un seul exercice. Règle la charge avec − et +, puis touche une bulle à chaque série réussie. Retouche-la si tu as fait une répétition de moins."},
+ {tab:"semaine",img:"03",t:"2. Un exercice à la fois",p:"Le mode séance affiche un seul exercice. Règle la charge avec − et +, puis touche une bulle à chaque série : elle affiche le minimum de la fourchette, et chaque nouveau toucher ajoute une rep."},
  {tab:"semaine",img:"04",t:"3. Le repos se lance tout seul",p:"Après chaque série, un minuteur démarre et sonne à la fin. « Passer » si tu es prêt avant."},
  {tab:"semaine",img:"05",t:"4. Dis comment c'était",p:"Facile, juste ou très dur : l'appli ajuste tes charges la semaine suivante. Tu n'as rien à calculer."},
  {tab:"semaine",img:"06",t:"5. Fin de séance",p:"À la fin, un résumé : séries, répétitions, poids soulevé, XP gagnée et ta prochaine séance."},
@@ -4233,7 +4233,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-1";
+const APP_VERSION="2026-12-08-2";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
