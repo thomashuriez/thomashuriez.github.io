@@ -751,6 +751,10 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .cskill{padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}.cshead{display:flex;align-items:center;gap:8px}.cshead b{flex:1;font-size:15px}.csic{color:var(--al)}
 .csbar{display:flex;gap:4px;margin:8px 0}.csbar i{flex:1;height:6px;border-radius:3px;background:var(--ink3)}.csbar i.ok{background:rgba(var(--ar),.55)}.csbar i.cur{background:var(--a);box-shadow:0 0 8px rgba(var(--ar),.7)}
 .csrow{display:flex;align-items:center;gap:8px}.csrow span{flex:1;display:flex;flex-direction:column;gap:2px}.csrow b{font-size:14px}.csrow small{font-size:12px;color:var(--steel,#8E8796)}.csrow .painbtn{width:40px;min-height:40px;padding:0}.csrow .painbtn:disabled{opacity:.3}
+.qmode{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;padding:5px;border-radius:18px;background:var(--ink2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.qmode button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 2px;border-radius:14px;font:700 12px/1.1 system-ui;color:var(--steel,#8E8796);background:transparent}
+.qmode button span{font-size:18px}.qmode button.on{background:rgba(var(--ar),.18);color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(var(--ar),.7)}
+.today.zen{background:linear-gradient(160deg,rgba(123,108,246,.22),rgba(123,108,246,.05) 60%),var(--ink2);box-shadow:inset 0 0 0 1px rgba(123,108,246,.5)}.today.zen .tdh{color:#B3A9FF}
 </style>
 </head>
 <body>
@@ -3294,7 +3298,63 @@ const ROUT={
       ["Clamshell à l'élastique","Allongé sur le côté, élastique au-dessus des genoux. Ouvre le genou du dessus, pieds collés. 15 par côté.","t",[60]],
       ["Rotation externe d'épaule à l'élastique","Coude collé au corps à 90°, ouvre l'avant-bras vers l'extérieur. 15 par côté, lentement.","t",[60]],
       ["Flexeurs profonds du cou","Allongé, rentre le menton comme pour faire un double menton, tête posée. Tiens.","r",[10,5,5]],
-      ["Gainage latéral","Sur l'avant-bras, corps aligné, 20 s par côté.","t",[40]]]}
+      ["Gainage latéral","Sur l'avant-bras, corps aligné, 20 s par côté.","t",[40]]]},
+  soir:{n:"Étirements complets du soir",ico:ic("moon"),min:12,col:"#7B6CF6",cat:"etire",but:"Tout le corps, en douceur, pour relâcher la journée et mieux dormir.",
+    steps:[["Respiration d'arrivée","Assis en tailleur, dos long. Inspire 4 s, expire 6 s, les épaules descendent à chaque expiration.","b",[4,0,6,5]],
+      ["Nuque, inclinaison (gauche)","Oreille vers l'épaule gauche, l'épaule droite descend vers le sol.","t",[30]],["Nuque, inclinaison (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Pectoraux, mains dans le dos","Doigts croisés dans le dos, ouvre la poitrine et tire les mains vers le bas.","t",[30]],
+      ["Posture de l'enfant","À genoux, fesses sur les talons, bras allongés devant toi, front au sol. Respire dans le dos.","t",[45]],
+      ["Torsion allongée (gauche)","Allongé, genou droit plié passe à gauche, bras ouverts, regard à droite.","t",[40]],["Torsion allongée (droite)","Même chose de l'autre côté.","t",[40]],
+      ["Ischios avec serviette","Allongé, une jambe tendue vers le ciel, serviette sous le pied. 30 s par jambe.","t",[60]],
+      ["Papillon","Assis, plantes de pieds collées, genoux qui s'ouvrent, dos long.","t",[45]],
+      ["Relâchement final","Allongé sur le dos, bras le long du corps. Laisse tout le poids s'enfoncer dans le sol.","b",[4,0,8,6]]]},
+  dos:{n:"Dos et lombaires",ico:ic("stretch"),min:8,col:"#3FA796",cat:"etire",but:"Soulage le bas du dos après une journée assis, en voiture ou au magasin.",
+    steps:[["Genoux à la poitrine","Allongé, ramène les deux genoux contre la poitrine et berce doucement de gauche à droite.","t",[45]],
+      ["Chat-vache","À quatre pattes, arrondis le dos en expirant, creuse en inspirant.","r",[3,3,8]],
+      ["Posture de l'enfant, bras sur le côté (gauche)","Fesses sur les talons, mains décalées vers la gauche : étire le flanc droit.","t",[30]],["Posture de l'enfant, bras sur le côté (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Sphinx","Allongé sur le ventre, en appui sur les avant-bras, bassin au sol, épaules basses.","t",[40]],
+      ["Pigeon couché (gauche)","Allongé, cheville gauche sur le genou droit, tire la cuisse droite vers toi.","t",[40]],["Pigeon couché (droite)","Même chose de l'autre côté.","t",[40]],
+      ["Respiration dans le dos","Posture de l'enfant : inspire en gonflant le bas du dos, expire lentement.","b",[4,0,6,5]]]},
+  hanches:{n:"Hanches et bassin",ico:ic("spark"),min:9,col:"#E8B04B",cat:"etire",but:"Hanches plus libres : meilleur squat, foulée plus ample, moins de tension lombaire.",
+    steps:[["Fente basse (gauche)","Genou arrière au sol, bassin qui avance, bras au ciel.","t",[40]],["Fente basse (droite)","Même chose de l'autre côté.","t",[40]],
+      ["Pigeon (gauche)","Jambe avant pliée devant toi, jambe arrière tendue. Buste qui s'allonge vers l'avant.","t",[45]],["Pigeon (droite)","Même chose de l'autre côté.","t",[45]],
+      ["Grenouille","À quatre pattes, genoux écartés au maximum, pieds en dehors. Recule doucement le bassin.","t",[45]],
+      ["Squat profond tenu","Talons au sol, coudes qui écartent les genoux, dos long.","t",[45]],
+      ["Adducteurs, jambe tendue sur le côté (gauche)","Accroupi sur une jambe, l'autre tendue sur le côté.","t",[30]],["Adducteurs (droite)","Même chose de l'autre côté.","t",[30]]]},
+  epaules:{n:"Épaules et haut du dos",ico:ic("pullbar"),min:8,col:"#5B8DEF",cat:"etire",but:"Épaules mobiles et sans douleur pour les tractions, les dips et le développé.",
+    steps:[["Suspension passive","Suspendu à la barre, épaules relâchées. Respire. (Sinon : mains sur un plan de travail, fesses en arrière.)","t",[30]],
+      ["Ouverture thoracique au sol (gauche)","Allongé sur le côté, genoux pliés, ouvre le bras du dessus vers l'arrière.","t",[30]],["Ouverture thoracique (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Passages de bâton","Bâton ou serviette tenus larges, bras tendus : passe de l'avant vers l'arrière, lentement.","r",[3,1,10]],
+      ["Sleeper stretch (gauche)","Allongé sur l'épaule gauche, coude à 90°, l'autre main pousse doucement l'avant-bras vers le sol.","t",[30]],["Sleeper stretch (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Étirement des trapèzes","Une main sur la tête, incline-la vers l'épaule opposée en regardant le genou.","t",[40]]]},
+  nuque:{n:"Nuque et cou",ico:ic("target"),min:5,col:"#4FD1C5",cat:"etire",but:"Après la voiture, l'écran ou le téléphone : relâche la nuque et les trapèzes.",
+    steps:[["Double menton","Dos au mur, rentre le menton en grandissant la nuque. 5 s par répétition.","r",[5,3,8]],
+      ["Inclinaison latérale (gauche)","Oreille vers l'épaule, main qui tire doucement la tête.","t",[30]],["Inclinaison latérale (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Rotation lente","Regarde par-dessus une épaule, puis l'autre, en expirant.","r",[3,2,6]],
+      ["Haussements et relâchements","Monte les épaules aux oreilles en inspirant, lâche tout en expirant.","r",[2,3,8]]]},
+  course:{n:"Après la course",ico:ic("wind"),min:8,col:"#FF8A3D",cat:"etire",but:"Mollets, quadriceps, ischios et hanches après un footing ou une sortie longue.",
+    steps:[["Mollets au mur (gauche)","Jambe arrière tendue, talon au sol.","t",[30]],["Mollets au mur (droite)","Même chose de l'autre côté.","t",[30]],
+      ["Quadriceps debout","Talon vers la fesse, genoux serrés, bassin en rétroversion. 30 s par jambe.","t",[60]],
+      ["Ischios, jambe sur une marche","Jambe tendue, dos plat, penche-toi depuis les hanches. 30 s par jambe.","t",[60]],
+      ["Fessiers en 4 debout","Cheville sur le genou opposé, assieds-toi en arrière. 30 s par côté.","t",[60]],
+      ["Fléchisseurs de hanche","Fente, genou au sol, bassin en avant. 30 s par côté.","t",[60]],
+      ["Retour au calme","Debout ou allongé : 6 respirations lentes.","b",[4,0,6,6]]]},
+  salut:{n:"Salutation au soleil",ico:ic("sunrise"),min:6,col:"#F2C14E",cat:"mobil",but:"Un enchaînement de yoga qui réveille tout le corps en quelques minutes.",
+    steps:[["Montagne, bras au ciel","Debout, pieds serrés. Inspire en montant les bras.","t",[15]],["Flexion avant","Expire en te penchant, mains vers le sol, genoux souples.","t",[20]],
+      ["Fente (gauche)","Pied droit en arrière, genou au sol, regard devant.","t",[20]],["Planche","Corps aligné, épaules au-dessus des mains.","t",[20]],
+      ["Cobra","Allongé sur le ventre, mains sous les épaules, soulève doucement la poitrine.","t",[20]],["Chien tête en bas","Bassin vers le ciel, talons vers le sol, dos long.","t",[30]],
+      ["Fente (droite)","Pied droit en avant entre les mains.","t",[20]],["Flexion avant puis montagne","Remonte en déroulant le dos, bras au ciel, puis mains au cœur.","t",[25]],
+      ["Deuxième tour, au rythme du souffle","Enchaîne les postures en suivant ta respiration, de l'autre côté.","t",[90]]]},
+  sommeil:{n:"Respiration du sommeil (4-7-8)",ico:ic("moon"),min:4,col:"#7B6CF6",cat:"respi",but:"Ralentit le cœur et prépare l'endormissement. À faire allongé, au lit.",
+    steps:[["4-7-8","Inspire par le nez 4 s, retiens 7 s, expire par la bouche 8 s en soufflant doucement.","b",[4,7,8,6]],["Respiration libre","Laisse la respiration redevenir naturelle, sans la contrôler.","t",[60]]]},
+  carree:{n:"Respiration carrée",ico:ic("wind"),min:5,col:"#5B8DEF",cat:"respi",but:"Utilisée par les militaires et les sportifs pour rester calme et concentré, avant une série lourde ou une journée chargée.",
+    steps:[["Respiration carrée","Inspire 4 s, retiens 4 s, expire 4 s, et attends 4 s poumons vides avant la suivante.","b",[4,4,8,10]],["Retour au calme","Respire normalement en gardant les épaules basses.","t",[40]]]},
+  scan:{n:"Scan corporel",ico:ic("lotus"),min:8,col:"#C46BFF",cat:"respi",but:"Méditation guidée : on traverse le corps de la tête aux pieds pour relâcher chaque zone.",
+    steps:[["Installation","Allongé ou assis, yeux fermés. Sens le contact du corps avec le sol.","b",[4,0,6,4]],["Visage et mâchoire","Relâche le front, les yeux, desserre les dents.","t",[45]],
+      ["Nuque et épaules","Laisse les épaules descendre, à chaque expiration un peu plus.","t",[45]],["Bras et mains","Sens le poids des bras, la chaleur dans les mains.","t",[45]],
+      ["Poitrine et ventre","Observe le ventre qui monte et descend, sans le modifier.","t",[60]],["Dos et bassin","Relâche le bas du dos, laisse le bassin s'enfoncer.","t",[45]],
+      ["Jambes et pieds","Descends jusqu'aux orteils, détends chaque partie.","t",[60]],["Le corps entier","Sens tout le corps d'un seul bloc, calme et lourd.","b",[4,0,6,5]]]}
+
 };
 const RKEYS=Object.keys(ROUT);
 function routDone(k,d){return !!((S.rout||{})[d||todayISO()]||{})[k];}
@@ -3323,7 +3383,7 @@ function routStep(n){if(!RT)return;const R=ROUT[RT.k];if(n>=R.steps.length){rout
 function routPause(){RT.pause=!RT.pause;RT.last=performance.now();routDraw();}
 function routFinish(){
   const k=RT.k;clearInterval(RT.iv);S.rout=S.rout||{};const d=todayISO();(S.rout[d]=S.rout[d]||{})[k]=1;save();soundSet();
-  const o=document.getElementById("rt");if(o)o.innerHTML=`<div class="rt"><div class="rtdone"><span>✓</span><h1>${ROUT[k].n}</h1><p>Routine terminée · <b style="color:#F2C14E">+15 XP</b></p><button class="cta" onclick="routClose()">Fermer</button></div></div>`;
+  const o=document.getElementById("rt");if(o)o.innerHTML=`<div class="rt"><div class="rtdone"><span>✓</span><h1>${ROUT[k].n}</h1><p>Routine terminée · <b style="color:#F2C14E">+15 XP</b></p>${ZQ.length?`<button class="cta" onclick="routStart(ZQ.shift())">▶ Suivante : ${ROUT[ZQ[0]].n}</button><button class="link" style="margin-top:8px" onclick="ZQ=[];routClose()">Arrêter là</button>`:`<button class="cta" onclick="routClose()">Fermer</button>`}</div></div>`;
   RT=null;if(navigator.vibrate)navigator.vibrate([40,40,80]);
 }
 function routPhase(st,el){
@@ -4066,6 +4126,26 @@ function demoPanel(){if(!APERCU)return "";const T=TOT(),at=["force","hyper","leg
    <button class="cta alt" style="margin-top:12px" onclick="demoStop()">Quitter le mode développeur</button></section>`;}
 function showSummaryDemo(){const i=tIdx(),d=S.week.days[i];d.type=d.type&&d.type!=="repos"?d.type:"force";d.done=d.done||[];d.ex=d.ex||{};const c=cluster(d.type);if(c)d.done=Array(c[0]).fill(true);focusItems(d).forEach(x=>{if(x.e)d.ex[x.e.id]=Array(x.e.s).fill(x.e.r[0]);});d.rec={tl:1};save();showSummary(i);}
 
+/* ---------- changer de mode en un geste + mode Zen ---------- */
+const ZCATS=[["respi","Respiration",["respi","carree","sommeil","scan"]],["etire","Étirements",["etireH","etireB","soir","dos","hanches","epaules","nuque","course"]],["mobil","Mobilité",["mobilite","salut"]],["profond","Corps profond",["profond","perinee","vacuum"]]];
+const zenOn=()=>S&&S.view==="zen";
+function modeKey(){return zenOn()?"zen":S.mode||"poids";}
+function quickMode(){const m=modeKey();return `<div class="qmode" role="tablist" aria-label="Mode d'entraînement">${[["poids","🏋️","Matériel"],["elastiques","🎗️","Élastiques"],["cali","🤸","Calisthénie"],["zen","🧘","Zen"]].map(([k,i,l])=>`<button role="tab" aria-selected="${m===k}" class="${m===k?"on":""}" onclick="pickMode('${k}')"><span>${i}</span>${l}</button>`).join("")}</div>`;}
+function pickMode(k){if(k==="zen"){S.view="zen";save();render();window.scrollTo({top:0});toast("Mode zen : respiration, étirements et mobilité.");return;}
+  delete S.view;if(k!==(S.mode||"poids"))switchMode(k,false);save();render();window.scrollTo({top:0});toast(k==="cali"?"Mode calisthénie : planning au poids du corps.":k==="elastiques"?"Mode élastiques.":"Mode matériel : barre, haltères, poulie.");}
+function zenDay(){const h=new Date().getHours();return h<11?["mobilite","respi"]:h<18?["dos","epaules"]:["soir","sommeil"];}
+function viewZen(){const sug=zenDay(),done=RKEYS.filter(k=>routDone(k));
+  return `<section class="today zen"><div class="tdh"><span>MODE ZEN · AUJOURD'HUI</span><span>${done.length?done.length+" faite"+(done.length>1?"s":""):""}</span></div><h2>${new Date().getHours()<11?"Réveil en douceur":new Date().getHours()<18?"Pause détente":"Retour au calme"}</h2>
+    <p>${sug.map(k=>ROUT[k].n).join(" puis ")} · ≈ ${Math.round(sug.reduce((a,k)=>a+routDur(k),0)/60)} min</p><button class="cta" onclick="zenChain(${JSON.stringify(sug).replace(/"/g,"'")})">▶ Commencer</button></section>`+
+    ZCATS.map(([c,t,ks])=>`<section class="panel rpanel"><h2>${t}</h2><div class="rgrid">${ks.filter(k=>ROUT[k]).map(k=>{const R=ROUT[k],ok=routDone(k),s=sug.includes(k);return `<button class="rcard${ok?" ok":""}${s?" sug":""}" style="--rc:${R.col}" onclick="routStart('${k}')"><span class="ri">${ok?"✓":R.ico}</span><b>${R.n}</b><small>${Math.round(routDur(k)/60)} min${s&&!ok?" · conseillé":""}</small></button>`;}).join("")}</div></section>`).join("");}
+let ZQ=[];function zenChain(l){ZQ=l.slice(1);routStart(l[0]);}
+/* ---------- garder sa place à l'écran quand on quitte l'appli ---------- */
+function uiSave(){try{localStorage.setItem("eveil-ui",JSON.stringify({tab:TAB,mvg:MVG,pg:PG,sel:SEL,y:Math.round(window.scrollY),at:Date.now(),wk:S.week.start}));}catch(e){}}
+let UIT=null;window.addEventListener("scroll",()=>{clearTimeout(UIT);UIT=setTimeout(uiSave,250);},{passive:true});
+window.addEventListener("pagehide",uiSave);document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")uiSave();});
+function uiRestore(){let u=null;try{u=JSON.parse(localStorage.getItem("eveil-ui")||"null");}catch(e){}if(!u||Date.now()-u.at>6*3600e3)return false;
+  TAB=u.tab||TAB;MVG=u.mvg||MVG;PG=u.pg||PG;if(u.wk===S.week.start&&u.sel!=null)SEL=u.sel;render();const y=u.y||0;[30,250,700].forEach(t=>setTimeout(()=>window.scrollTo({top:y}),t));return true;}
+
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
   let h=todayCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
@@ -4129,7 +4209,7 @@ function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.
     +`<button class="cta tutob" onclick="tutoOpen()">${ic("scroll","il")} Guide illustré de l'appli</button>`
     +(featOn("formes")?fold("pformes",ic("spark"),"Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
     +fold("pprofil",ic("user"),"Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
-    +fold("pmode",ic("dumbbell"),"Mode d'entraînement",S.mode==="elastiques"?"Mode élastiques":caliMode()?"Mode calisthénie":"Mode poids",modePanel())
+    +fold("pmode",ic("dumbbell"),"Mode d'entraînement",zenOn()?"Mode zen":S.mode==="elastiques"?"Mode élastiques":caliMode()?"Mode calisthénie":"Mode matériel",`<section class="panel"><h2>Changer de mode</h2>${quickMode()}<p class="mute" style="font-size:13px;margin:8px 0 0">Le même sélecteur est en haut de l'onglet Semaine.</p></section>`+modePanel())
     +fold("pequip",ic("rack"),"Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
     +fold("paff",ic("eye"),"Affichage et texte",uiMode()==="complet"?"Complet":"Essentiel · le reste se débloque",uiPanel())
     +fold("prem",ic("bell"),"Rappels dans l'agenda",S.remH?"Séances à "+S.remH:"Ajoute tes séances à ton agenda",remPanel())
@@ -4208,7 +4288,7 @@ function render(){
   setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
   const vin=render.lastTab!==TAB;render.lastTab=TAB;
-  document.getElementById("app").innerHTML=`${demoBar()}<div class="view${vin?" vin":""}">${tabHint()}${V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();formsCheck();featCheck();
+  document.getElementById("app").innerHTML=`${demoBar()}<div class="view${vin?" vin":""}">${tabHint()}${TAB==="semaine"?quickMode():""}${TAB==="semaine"&&zenOn()?viewZen():V[TAB]()}</div>`;hydratePhotos();if(FOC)renderFocus();miniBar();ambiance();startAura();checkLevel();checkTitles();formsCheck();featCheck();
   document.getElementById("tabs").innerHTML=[["semaine","Semaine"],["progres","Progrès"],["mouvements","Mouvements"],["comprendre","Comprendre"],["profil","Profil"]]
     .map(([k,l])=>`<button class="tab ${TAB===k?"act":""}" onclick="go('${k}')">${TABICON[k]}${l}</button>`).join("");
   animated.length=0;
@@ -4248,14 +4328,14 @@ async function lkKey(k){
     else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
 }
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
-function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
+function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else if(!(S.onboarded&&uiRestore()))render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
 addEventListener("hashchange",()=>{if(unlocked())defiHash();});
 applyTotem(S.totem||"kael");document.body.classList.toggle("big",!!S.big);
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-08-3";
+const APP_VERSION="2026-12-08-4";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
