@@ -101,3 +101,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (25) : Amira a ses 5 stades d'aura ; l'image d'en-tête et la galerie Progrès suivent le stade du héros (mécanisme prêt pour tous les héros).
 - 2026-12-08 (26) : Varek a ses 5 stades d'aura.
 - 2026-12-08 (27) : Bako a ses 5 stades d'aura.
+- 2026-12-08 (28) : Ulric a ses 5 stades d'aura.
