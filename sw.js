@@ -2,7 +2,7 @@
    Pages : réseau d'abord (pour recevoir les mises à jour), copie locale si pas de réseau.
    Images et vidéos : copie locale d'abord (elles ne changent pas). */
 const PAGES="eveil-pages-v1",ASSETS="eveil-assets-v1";
-const CORE=["./","index.html","manifest.json","apple-touch-icon.png?v=kael2"];
+const CORE=["./","index.html","manifest.json","apple-touch-icon.png?v=varek1"];
 const MEDIA=["base.webp","k/aura1.webp","k/aura2.webp","k/aura3.webp","k/aura4.webp","k/aura5.webp","serieux.jpg","colere.jpg","determine.jpg","souffrance.jpg","confiant.jpg","eveil.jpg","k/cri.webp","k/course.webp","k/griffe.webp","k/rugissement.webp","hero.jpg","back.jpg","front.jpg","nuit.mp4","lune.mp4","theme1.mp3","theme2.mp3","snd/cristal.mp3","snd/bol.mp3","snd/impact.mp3"].map(f=>"assets/"+f);
 self.addEventListener("install",e=>{self.skipWaiting();
   e.waitUntil(Promise.all([caches.open(PAGES).then(c=>c.addAll(CORE)),caches.open(ASSETS).then(c=>c.addAll(MEDIA))]).catch(()=>{}));});
