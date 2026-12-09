@@ -543,8 +543,8 @@ html,body{touch-action:manipulation}
 .tcard i{margin:3px 10px 0;font-style:normal;font-size:10.5px;color:var(--steel);line-height:1.3}
 .tcard.on{box-shadow:inset 0 0 0 2px var(--tc),0 0 22px color-mix(in srgb,var(--tc) 45%,transparent);transform:translateY(-2px)}
 .tmore{display:block;margin:12px auto 0;font-size:14px}
-.obtot{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-radius:18px;overflow:hidden;margin-bottom:6px;box-shadow:0 0 30px rgba(var(--ar),.3)}
-.obtot img{width:100%;aspect-ratio:.5;object-fit:cover;display:block}
+.obtot{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;border-radius:18px;overflow:hidden;margin-bottom:6px;box-shadow:0 0 30px rgba(var(--ar),.3)}
+.obtot img{width:100%;aspect-ratio:.55;object-fit:cover;object-position:50% 8%;display:block}
 .stages:not(.land) .stage:not(.locked) img.sg0{filter:saturate(.45) brightness(.7)}
 .stages:not(.land) .stage:not(.locked) img.sg1{filter:saturate(.7) brightness(.85)}
 .stages:not(.land) .stage:not(.locked) img.sg3{filter:saturate(1.25) contrast(1.05)}
@@ -1569,7 +1569,7 @@ function pose(p){ /* p : 0 bras tendus → 1 menton au-dessus */
   return {barY,hand,sh,elb,sy,cx,hip,leg};
 }
 
-/* ---------- totems : 8 héros, chacun avec sa couleur ---------- */
+/* ---------- totems : 12 héros, chacun avec sa couleur ---------- */
 const IMG0=Object.assign({},IMG);
 const TOTEMS={
  varek:{n:"Varek",sx:"h",an:"Le loup",ti:"Le Loup d'Argent",tg:"Le Loup Doré",v:"Discipline · Loyauté · Instinct",a:"#8FB8E8",img:"assets/h/varek.webp",card:"assets/h/card-varek.webp",alt:{aura1:"assets/h/varek-aura1.webp",aura2:"assets/h/varek-aura2.webp",aura3:"assets/h/varek-aura3.webp",aura4:"assets/h/varek-aura4.webp",aura5:"assets/h/varek-aura5.webp",griffe:"assets/h/varek-griffe.webp",course:"assets/h/varek-course.webp",cri:"assets/h/varek-cri.webp",rugissement:"assets/h/varek-rugissement.webp?v=2"},atk:["Morsure du Loup","Charge de la Meute","Hurlement Lunaire","Instinct Ultime"]},
@@ -3161,7 +3161,7 @@ function obRender(){
   let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";o.style.animation="mIn .3s";document.body.appendChild(o);}
   const GL=OB.goals.map(k=>GOALS[k]),G=GL[0];
   const steps=[
-    `<div class="obtot">${TOTK.map(k=>`<img src="${TOTEMS[k].card}" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 8 héros. Quelques questions pour adapter l'app à toi.</p>`,
+    `<div class="obtot">${TOTK.map(k=>`<img src="${TOTEMS[k].card}" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 12 héros. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
       <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
     `<h1>Ton totem</h1><p>Homme ou femme, choisis librement le héros ou l'héroïne qui te plaît. Son animal et ses couleurs teintent toute l'app. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(totOrder(OB.sexe),OB.totem,"obTot")}`,
@@ -4359,7 +4359,7 @@ const TUTO=[
  {tab:"progres",img:"09",t:"8. Tes progrès",p:"L'onglet Progrès montre tes chiffres, l'aura de ton héros qui grandit, tes charges et tes photos avant/après."},
  {tab:"mouvements",img:"10",t:"9. Les mouvements",p:"Chaque exercice est montré en animation. Choisis un groupe musculaire en haut, touche un exercice pour le voir bouger."},
  {tab:"comprendre",img:"11",t:"10. Comprendre",p:"Des fiches courtes pour comprendre la musculation. Touche 🔊 pour les écouter, et les « ? » de l'appli pour les mots techniques."},
- {tab:"profil",img:"12",t:"11. Ton profil",p:"Ton héros (8 totems, chacun sa couleur), la musique, ton matériel, l'affichage Essentiel ou Complet et la taille du texte."},
+ {tab:"profil",img:"12",t:"11. Ton profil",p:"Ton héros (12 totems, chacun sa couleur), la musique, ton matériel, l'affichage Essentiel ou Complet et la taille du texte."},
  {tab:"all",img:"13",t:"Bonus",p:"En mode séance : 📷 la caméra peut compter tes tractions, 🎙️ « mains libres » te laisse parler à l'appli. Bon entraînement !"}];
 let TU=null;
 function tutoOpen(from){const i=from&&from!=="all"?Math.max(0,TUTO.findIndex(x=>x.tab===from)):0;TU={i};let o=document.getElementById("tuto");if(!o){o=document.createElement("div");o.id="tuto";o.className="tuto fin";document.body.appendChild(o);setTimeout(()=>o.classList.remove("fin"),300);}tutoRender();}
@@ -4672,7 +4672,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-09-3";
+const APP_VERSION="2026-12-09-4";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();

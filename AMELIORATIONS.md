@@ -118,3 +118,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-09 (1) : Bako a ses 4 attaques.
 - 2026-12-09 (2) : nouvelle attaque 4 pour Varek et Ishara (l'animal géant bondit vers le titan).
 - 2026-12-09 (3) : Ulric a ses 4 attaques.
+- 2026-12-09 (4) : accueil : « parmi 12 héros », mosaïque des 12 héros sur 2 lignes (plus de héros coupés).
