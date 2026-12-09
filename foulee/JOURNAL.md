@@ -1,3 +1,4 @@
 # Journal du calendrier Foulée
 
 - 2026-12-08 : 37 courses ajoutées (dont 14 marches), 15 vérifiées, 0 remplacée, total 193 (25 marches). Notables : les Courses du Château de Sully à Rosny-sur-Seine et les Foulées Mantaises, la MoonWalk London (marche de nuit), et 19 éditions 2027 des courses RunThrough à Battersea Park. Le marathon de Hong Kong passe au 17/01/2027 ; L'Origole n'a pas de date confirmée.
+- 2026-12-09 : 32 courses ajoutées (dont 16 avec marche), 15 vérifiées, 0 remplacée, total 225 (42 marches). Notables : les Foulées Moissonnaises et le Trail urbain de la Galette à Mantes, tout près de Rosny ; le Seine Marathon 76 à Rouen ; la London Winter Walk et quatre Megamarsch de 100 km. Corrections : la Diagonale des Yvelines passe au 03/04/2027 (départ Breuil-Bois-Robert), Annecy aux 24-25/04, Rome au 14/03, LA au 07/03, Two Oceans au 04/04 ; Nordic Walk'In Lyon et le marathon de Bordeaux déplacés en automne (dates estimées).
