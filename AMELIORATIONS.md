@@ -116,3 +116,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-08 (40) : tractions principales : retour aux grands ronds de séries ; seule la photo animée est retirée (remplacée par Voir le mouvement).
 - 2026-12-08 (41) : nouvelle icône d'application (Varek et son loup) à la place de l'ancien héros.
 - 2026-12-09 (1) : Bako a ses 4 attaques.
+- 2026-12-09 (2) : nouvelle attaque 4 pour Varek et Ishara (l'animal géant bondit vers le titan).
