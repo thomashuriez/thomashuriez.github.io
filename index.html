@@ -930,7 +930,7 @@ const EXOS={
     {id:"th",n:"Tirage horizontal",s:3,r:[12,15],w:30,inc:2.5,adj:true,note:"Serre les omoplates sans hausser les épaules."},
     {id:"ruh",n:"Rowing unilatéral lent",s:3,r:[10,12],w:15,inc:2,unit:"kg / bras",note:"3 s de descente, 1 s de maintien contracté."},
     {id:"oi",n:"Oiseau couché sur banc incliné",s:3,r:[10,12],w:4,inc:1,adj:true,unit:"kg / main",demo:"oiseau",note:"Petits haltères, bras légèrement fléchis. Ouvre sur les côtés sans hausser les épaules."},
-    {id:"fw",n:"Farmer walk",s:3,r:[30,40],rs:5,ru:"m",w:22.5,inc:2.5,adj:true,unit:"kg / main",demo:"farmer",note:"Grand, épaules basses, gainage serré. Petits pas réguliers. Touche une série pour baisser de 5 m."}
+    {id:"fw",n:"Farmer walk",s:3,r:[30,40],rs:5,ru:"m",w:22.5,inc:2.5,adj:true,unit:"kg / main",demo:"farmer",note:"Grand, épaules basses, gainage serré. Petits pas réguliers. Touche une série : validée au minimum, chaque toucher ajoute 5 m."}
   ]
 };
 /* ---------- Phase 2 : après le dernier palier ---------- */
@@ -938,7 +938,7 @@ const FL_LV=["Tuck","Tuck avancé","Une jambe","Straddle","Complet"];
 const P2X={
   d5:{id:"p2d5",p2:1,n:"Tractions descente 5 s",s:4,r:[3,5],w:0,inc:0,bw:true,tempo:[[1,0,1],[.5,1,1],[5,1,0]],tlab:["Montée","Haut","Descente"],note:"Monte normalement, puis descends en 5 s pleines."},
   p90:{id:"p2p90",p2:1,n:"Tractions pause à mi-hauteur",s:3,r:[3,4],w:0,inc:0,bw:true,tempo:false,note:"Arrête-toi 2 s coudes à 90°, à la montée puis à la descente."},
-  top:{id:"p2top",p2:1,n:"Maintien menton au-dessus de la barre",s:3,r:[10,20],rs:2,ru:"s",w:0,inc:0,bw:true,note:"Épaules basses, poitrine vers la barre. Touche une série pour baisser de 2 s."},
+  top:{id:"p2top",p2:1,n:"Maintien menton au-dessus de la barre",s:3,r:[10,20],rs:2,ru:"s",w:0,inc:0,bw:true,note:"Épaules basses, poitrine vers la barre. Touche une série : validée au minimum, chaque toucher ajoute 2 s."},
   tmp:{id:"p2tmp",p2:1,n:"Tractions tempo 3-1-3",s:3,r:[5,8],w:0,inc:0,bw:true,tempo:[[3,0,1],[1,1,1],[3,1,0]],tlab:["Montée","Haut","Descente"],note:"3 s de montée, 1 s en haut, 3 s de descente."},
   arc:{id:"p2arc",p2:2,n:"Tractions archer",s:4,r:[3,5],ru:"reps / côté",w:0,inc:0,bw:true,demo:"archer",note:"Prise large : un bras tire, l'autre reste presque tendu sur la barre. Alterne les côtés."},
   c2b:{id:"p2c2b",p2:2,n:"Chest-to-bar strict",s:3,r:[3,6],w:0,inc:0,bw:true,note:"Tire le sternum jusqu'à la barre, coudes vers les hanches, sans élan."},
@@ -1044,7 +1044,7 @@ const GX={
     cues:["Bras tendus le long du corps","Monte les épaules vers les oreilles","Tiens 1 s, redescends lentement"],note:"Trapèzes hauts : ils stabilisent les épaules sous les charges lourdes."},
   /* avant-bras & préhension */
   hang:{id:"g_hang",n:"Suspension à la barre",s:3,r:[30,60],rs:5,ru:"s",w:0,inc:0,bw:true,mus:["forearms","lats"],
-    cues:["Prise pleine, pouces autour de la barre","Épaules légèrement engagées, pas avachi","Tiens jusqu'au temps cible, sans lâcher"],note:"La base de la préhension pour les tractions. Touche une série pour baisser de 5 s."},
+    cues:["Prise pleine, pouces autour de la barre","Épaules légèrement engagées, pas avachi","Tiens jusqu'au temps cible, sans lâcher"],note:"La base de la préhension pour les tractions. Touche une série : validée au minimum, chaque toucher ajoute 5 s."},
   wcf:{id:"g_wcf",n:"Curl poignets haltères",s:3,r:[12,15],w:8,inc:1,unit:"kg / main",mus:["forearms"],
     cues:["Avant-bras posés sur le banc, paumes vers le haut","Laisse rouler l'haltère jusqu'au bout des doigts","Remonte en fléchissant le poignet"],note:"Les fléchisseurs : la force qui ferme la main."},
   wce:{id:"g_wce",n:"Extension poignets haltères, lente",s:3,r:[12,15],w:4,inc:1,unit:"kg / main",mus:["forearms"],tempo:[[1,0,1],[1,1,1],[4,1,0]],tlab:["Montée","Haut","Descente 4 s"],
@@ -3911,7 +3911,7 @@ function exSection(d){
   const col=COLORS[d.type],onInk="#0D0B10";
   const doneEx=list.filter(e=>{const a=(d.ex||{})[e.id];return a&&a.slice(0,e.s).filter(x=>x!=null).length===e.s;}).length;
   let h=`<div class="exhead"><h2>${sessTitle(d.type)}</h2><span class="mute" style="font-size:13px">${doneEx}/${list.length}</span></div>
-    <p class="mute" style="margin:0;font-size:13px">Touche une série : réussie au haut de la fourchette. Retouche pour baisser d'une rep.</p>`;
+    <p class="mute" style="margin:0;font-size:13px">Touche une série : validée au minimum de la fourchette. Retouche pour ajouter une rep jusqu'au maximum, puis × si elle est ratée.</p>`;
   list.forEach((e,ix)=>{
     if(p2l.length&&ix===list0.length)h+=p2Head();
     if(fin.length&&ix===list0.length+p2l.length)h+=`<div class="exhead"><h2 style="color:${GROUPS.avb.col}">Finisher préhension</h2><span class="mute" style="font-size:13px">Avant-bras · Phase ${S.grp.avb.ph}</span></div><p class="mute" style="margin:0;font-size:13px">Un exercice court pour la prise : c'est elle qui lâche souvent en premier sur la barre.</p>`;
@@ -4672,7 +4672,7 @@ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portra
 if(unlocked()){boot();musBtn();}else lockScreen();
 if(!reduce)requestAnimationFrame(loop);
 /* ---------- mise à jour automatique : recharge si une nouvelle version est en ligne ---------- */
-const APP_VERSION="2026-12-09-4";
+const APP_VERSION="2026-12-13-1";
 async function checkUpdate(){
   if(location.protocol==="file:")return;if(FOC||timerId||document.getElementById("rt")){UPD_WAIT=true;return;}UPD_WAIT=false;
   try{const r=await fetch(location.pathname+"?maj="+Date.now(),{cache:"no-store"});const t=await r.text();
