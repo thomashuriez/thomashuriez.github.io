@@ -83,6 +83,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
 #presets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 #presets button{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-weight:600}
 #presets button.on{border-color:var(--work)}
+#presets .mine{display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+#presets .mine.on{border-color:var(--work)}
+#presets .mine button{border:0;border-radius:0}
+#presets .mine .x{background:var(--bg);color:var(--mute);padding:0 14px;font-size:20px}
+#savebox{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+#savebox input{flex:1 1 220px;min-height:48px;font:16px Barlow,sans-serif;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+#savebox button{background:var(--work);color:#fff;font-weight:600}
+#msg{color:var(--mute);margin:-10px 0 16px;min-height:1.5em}
+h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
 #fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .f{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:6px solid var(--k)}
 .f label{display:block;font-weight:600;margin-bottom:8px}
@@ -93,8 +102,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
 </style>
 <section id="set">
  <h2>Réglages</h2>
- <p>Choisis ton tempo. Les réglages sont gardés sur cet appareil.</p>
+ <p>Choisis ton tempo, puis enregistre-le sous un nom pour le retrouver. Tes séances sont gardées sur cet appareil.</p>
+ <h3>Mes séances</h3>
  <div id="presets"></div>
+ <div id="savebox"><input id="sname" type="text" placeholder="Nom de la séance (ex. Jambes du samedi)" maxlength="40" autocomplete="off"><button id="ssave">Enregistrer</button></div>
+ <div id="msg" aria-live="polite"></div>
  <div id="fields"></div>
 </section>
 
@@ -117,15 +129,19 @@ const P=[
 const $=i=>document.getElementById(i);
 let cfg={...P[0].v};
 try{const s=JSON.parse(localStorage.getItem('tabata-cfg'));if(s)cfg={...cfg,...s}}catch(e){}
+let mine=[];try{mine=JSON.parse(localStorage.getItem('tabata-mine'))||[]}catch(e){}
 let sound=true;try{sound=localStorage.getItem('tabata-snd')!=='0'}catch(e){}
 
 $('fields').innerHTML=F.map(f=>`<div class="f" style="--k:${f.k}"><label for="${f.id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${f.id}" aria-label="Moins">−</button><input id="${f.id}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}"><button data-d="1" data-f="${f.id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`).join('');
-$('presets').innerHTML=P.map((p,i)=>`<button data-p="${i}">${p.n}</button>`).join('');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const same=v=>F.every(f=>v[f.id]==cfg[f.id]);
+function renderP(){$('presets').innerHTML=mine.map((p,i)=>`<span class="mine${same(p.v)?' on':''}"><button data-m="${i}">${esc(p.n)}</button><button class="x" data-del="${i}" aria-label="Supprimer ${esc(p.n)}">×</button></span>`).join('')+P.map((p,i)=>`<button data-p="${i}" class="${same(p.v)?'on':''}">${p.n}</button>`).join('')}
+function saveMine(){try{localStorage.setItem('tabata-mine',JSON.stringify(mine))}catch(e){}}
 
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function fill(){F.forEach(f=>$(f.id).value=cfg[f.id]);markPreset();build();}
 function save(){try{localStorage.setItem('tabata-cfg',JSON.stringify(cfg))}catch(e){}}
-function markPreset(){document.querySelectorAll('#presets button').forEach(b=>{const v=P[b.dataset.p].v;b.classList.toggle('on',F.every(f=>v[f.id]==cfg[f.id]))})}
+function markPreset(){renderP()}
 function clamp(f,v){v=Math.round(+v||0);return Math.min(f.max,Math.max(f.min,v))}
 
 let plan=[],idx=0,left=0,running=false,last=0,raf=0,total=0,lock=null;
@@ -197,7 +213,11 @@ $('snd').onclick=()=>{sound=!sound;$('snd').textContent='Son : '+(sound?'oui':'n
 $('snd').textContent='Son : '+(sound?'oui':'non');
 $('fields').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=F.find(x=>x.id===b.dataset.f);cfg[f.id]=clamp(f,cfg[f.id]+b.dataset.d*f.st);save();fill()});
 $('fields').addEventListener('change',e=>{const f=F.find(x=>x.id===e.target.id);if(!f)return;cfg[f.id]=clamp(f,e.target.value);save();fill()});
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg={...P[b.dataset.p].v};save();fill()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!=null){const i=+b.dataset.del,n=mine[i].n;if(b.dataset.sure){mine.splice(i,1);saveMine();renderP();$('msg').textContent='« '+n+' » supprimée.'}else{b.dataset.sure=1;b.textContent='Sûr ?';setTimeout(()=>renderP(),3000)}return}
+ const v=b.dataset.m!=null?mine[b.dataset.m]:P[b.dataset.p];cfg={...cfg,...v.v};save();fill();$('msg').textContent='Séance « '+v.n+' » chargée.'});
+$('ssave').onclick=()=>{const n=$('sname').value.trim()||'Séance '+(mine.length+1);const v={};F.forEach(f=>v[f.id]=cfg[f.id]);const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());if(i>=0)mine[i]={n,v};else mine.unshift({n,v});saveMine();$('sname').value='';renderP();$('msg').textContent='« '+n+' » enregistrée.'};
+$('sname').addEventListener('keydown',e=>{if(e.key==='Enter')$('ssave').click()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('go').click()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)wl()});
 fill();
