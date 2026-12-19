@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +22,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 20px}
+html,body,button,input{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 20px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -113,12 +114,12 @@ h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
 <script>
 {
 const F=[
- {id:'work',l:'Effort',u:'secondes',min:5,max:600,st:5,k:'var(--work)'},
- {id:'rest',l:'Repos',u:'secondes',min:0,max:600,st:5,k:'var(--rest)'},
+ {id:'work',l:'Effort',u:'secondes',min:1,max:3600,st:1,k:'var(--work)'},
+ {id:'rest',l:'Repos',u:'secondes',min:0,max:3600,st:1,k:'var(--rest)'},
  {id:'rounds',l:'Rounds par série',u:'rounds',min:1,max:50,st:1,k:'var(--ink)'},
  {id:'sets',l:'Séries',u:'séries',min:1,max:20,st:1,k:'var(--ink)'},
- {id:'long',l:'Récup entre séries',u:'secondes',min:0,max:900,st:15,k:'var(--long)'},
- {id:'prep',l:'Préparation',u:'secondes',min:0,max:60,st:5,k:'var(--prep)'}
+ {id:'long',l:'Récup entre séries',u:'secondes',min:0,max:3600,st:1,k:'var(--long)'},
+ {id:'prep',l:'Préparation',u:'secondes',min:0,max:300,st:1,k:'var(--prep)'}
 ];
 const P=[
  {n:'Tabata classique',v:{work:20,rest:10,rounds:8,sets:1,long:60,prep:10}},
@@ -132,7 +133,7 @@ try{const s=JSON.parse(localStorage.getItem('tabata-cfg'));if(s)cfg={...cfg,...s
 let mine=[];try{mine=JSON.parse(localStorage.getItem('tabata-mine'))||[]}catch(e){}
 let sound=true;try{sound=localStorage.getItem('tabata-snd')!=='0'}catch(e){}
 
-$('fields').innerHTML=F.map(f=>`<div class="f" style="--k:${f.k}"><label for="${f.id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${f.id}" aria-label="Moins">−</button><input id="${f.id}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}"><button data-d="1" data-f="${f.id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`).join('');
+$('fields').innerHTML=F.map(f=>`<div class="f" style="--k:${f.k}"><label for="${f.id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${f.id}" aria-label="Moins">−</button><input id="${f.id}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" min="${f.min}" max="${f.max}"><button data-d="1" data-f="${f.id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`).join('');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const same=v=>F.every(f=>v[f.id]==cfg[f.id]);
 function renderP(){$('presets').innerHTML=mine.map((p,i)=>`<span class="mine${same(p.v)?' on':''}"><button data-m="${i}">${esc(p.n)}</button><button class="x" data-del="${i}" aria-label="Supprimer ${esc(p.n)}">×</button></span>`).join('')+P.map((p,i)=>`<button data-p="${i}" class="${same(p.v)?'on':''}">${p.n}</button>`).join('')}
@@ -172,7 +173,7 @@ function draw(){
  const cur=done?plan[plan.length-1]:p;
  $('cr').textContent=cur.r?`${cur.r}/${cfg.rounds}`:`–/${cfg.rounds}`;
  $('cs').textContent=cur.s?`${cur.s}/${cfg.sets}`:`–/${cfg.sets}`;
- const nx=plan[idx+1];$('next').textContent=done?'Bravo !':nx?'Ensuite : '+N[nx.t]+' '+fmt(nx.d):'Dernier effort';
+ const nx=plan[idx+1];$('next').textContent=done?'Bravo !':nx?(nx.t==='long'?'Fin de série → Récup '+fmt(nx.d):'Ensuite : '+N[nx.t]+' '+fmt(nx.d)):'Dernier effort !';
  const el=plan.slice(0,Math.min(idx,plan.length)).reduce((a,q)=>a+q.d,0)+(done?0:p.d-left);
  $('bari').style.width=(total?el/total*100:0)+'%';
  $('go').textContent=done?'Recommencer':running?'Pause':(idx||left!==plan[0].d)?'Reprendre':'Démarrer';
@@ -184,6 +185,12 @@ function strike(base,dur,vol,parts){if(!sound)return;try{const a=ctx(),t=a.curre
  parts.forEach(([r,g,dk])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.setValueAtTime(base*r,t);o.frequency.exponentialRampToValueAtTime(base*r*.995,t+dur);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+dur*dk);o.connect(e);e.connect(lp);o.start(t);o.stop(t+dur)})}catch(e){}}
 const GONG=[[1,1,1],[1.48,.55,.8],[2.02,.4,.6],[2.74,.25,.45],[3.76,.15,.3],[5.4,.08,.2]];
 const BELL=[[1,1,1],[2.76,.35,.5],[5.4,.12,.25]];
+// fin de série : trois coups montants (triangle) puis un gong bas qui résonne
+function seriesEnd(){[0,.28,.56].forEach((d,i)=>setTimeout(()=>strike([523,659,784][i],1.4,.3,BELL),d*1000));setTimeout(()=>strike(131,4,.45,GONG),900)}
+function finale(){[0,.25,.5,.75].forEach((d,i)=>setTimeout(()=>strike([523,659,784,1047][i],1.6,.3,BELL),d*1000));setTimeout(()=>strike(98,5,.55,GONG),1050)}
+// avertissement avant fin de série : double clochette plus grave, bien reconnaissable
+function warnLong(){strike(440,.7,.22,BELL);setTimeout(()=>strike(440,.7,.22,BELL),140)}
+function phaseSound(t){if(t==='work')beep(1040);else if(t==='long')seriesEnd();else beep(520)}
 function beep(f=880){if(f<10){try{ctx()}catch(e){}return}
  if(f===660)strike(880,.9,.18,BELL);            // avertissement 3-2-1 : petite clochette
  else if(f===1040)strike(196,3.2,.5,GONG);      // début d'effort / fin : gong grave
@@ -193,25 +200,33 @@ function tick(now){
  if(!running)return;
  const dt=(now-last)/1000;last=now;left-=dt;
  const sec=Math.ceil(left);
- if(sec!==lastSec&&sec<=3&&sec>0){beep(660,.12)}
+ if(sec!==lastSec&&sec<=3&&sec>0){const nx=plan[idx+1];(!nx||nx.t==='long')?warnLong():beep(660)}
  lastSec=sec;
  if(left<=0){
   idx++;
-  if(idx>=plan.length){running=false;beep(1040,.6);rel();draw();return}
-  left+=plan[idx].d;beep(plan[idx].t==='work'?1040:520,.4);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+  if(idx>=plan.length){running=false;finale();rel();draw();return}
+  left+=plan[idx].d;phaseSound(plan[idx].t);try{navigator.vibrate&&navigator.vibrate(plan[idx].t==='long'?[200,100,200,100,400]:200)}catch(e){}
  }
  draw();raf=requestAnimationFrame(tick);
 }
 async function wl(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
 function rel(){try{lock?.release()}catch(e){}lock=null}
-function start(){if(idx>=plan.length){idx=0;left=plan[0].d}running=true;last=performance.now();lastSec=-1;beep(1,.01);if(idx===0&&left===plan[0].d)beep(plan[0].t==='work'?1040:520,.3);wl();raf=requestAnimationFrame(tick);draw()}
+function start(){if(idx>=plan.length){idx=0;left=plan[0].d}running=true;last=performance.now();lastSec=-1;beep(1,.01);if(idx===0&&left===plan[0].d)phaseSound(plan[0].t);wl();raf=requestAnimationFrame(tick);draw()}
 function stop(){running=false;cancelAnimationFrame(raf);rel()}
 $('go').onclick=()=>{running?(stop(),draw()):start()};
 $('reset').onclick=()=>{stop();idx=0;left=plan[0].d;draw()};
-$('skip').onclick=()=>{if(idx>=plan.length)return;idx++;if(idx<plan.length){left=plan[idx].d;beep(520,.2)}else{stop()}draw()};
+$('skip').onclick=()=>{if(idx>=plan.length)return;idx++;if(idx<plan.length){left=plan[idx].d;phaseSound(plan[idx].t)}else{stop()}draw()};
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent='Son : '+(sound?'oui':'non');try{localStorage.setItem('tabata-snd',sound?'1':'0')}catch(e){}};
 $('snd').textContent='Son : '+(sound?'oui':'non');
-$('fields').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=F.find(x=>x.id===b.dataset.f);cfg[f.id]=clamp(f,cfg[f.id]+b.dataset.d*f.st);save();fill()});
+function bump(b){const f=F.find(x=>x.id===b.dataset.f);cfg[f.id]=clamp(f,cfg[f.id]+b.dataset.d*f.st);$(f.id).value=cfg[f.id]}
+let hold=null,rep=null,held=false;
+function endHold(){clearTimeout(hold);clearInterval(rep);if(held){save();fill()}held=false}
+$('fields').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();bump(b);held=true;hold=setTimeout(()=>{rep=setInterval(()=>bump(b),80)},450)});
+['pointerup','pointercancel','pointerleave'].forEach(x=>$('fields').addEventListener(x,endHold));
+$('fields').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b){bump(b);save();fill()}}});
+$('fields').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>e.target.select(),0)});
+$('fields').addEventListener('input',e=>{if(e.target.tagName==='INPUT')e.target.value=e.target.value.replace(/\D/g,'')});
+$('fields').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
 $('fields').addEventListener('change',e=>{const f=F.find(x=>x.id===e.target.id);if(!f)return;cfg[f.id]=clamp(f,e.target.value);save();fill()});
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.del!=null){const i=+b.dataset.del,n=mine[i].n;if(b.dataset.sure){mine.splice(i,1);saveMine();renderP();$('msg').textContent='« '+n+' » supprimée.'}else{b.dataset.sure=1;b.textContent='Sûr ?';setTimeout(()=>renderP(),3000)}return}
