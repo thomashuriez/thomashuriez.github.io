@@ -1947,7 +1947,8 @@ function torsoS(hip,sh){
 function headS(c,dir){
   const x=c[0],y=c[1];
   return `<path d="M${x-dir*6},${y-1} l${-dir*5},-3 l${dir*3},-2 l${-dir*3},-4 l${dir*6},1 l1,-4 l${dir*4},4z" fill="${HAIR}"/>`+
-    `<circle cx="${(x-dir*1.2).toFixed(1)}" cy="${(y-1.6).toFixed(1)}" r="7.6" fill="${HAIR}"/><circle cx="${(x+dir*.9).toFixed(1)}" cy="${(y+.8).toFixed(1)}" r="6.4" fill="${SKIN}"/>`;
+    `<circle cx="${(x-dir*1.2).toFixed(1)}" cy="${(y-1.6).toFixed(1)}" r="7.6" fill="${HAIR}"/><circle cx="${(x+dir*.9).toFixed(1)}" cy="${(y+.8).toFixed(1)}" r="6.4" fill="${SKIN}"/>`+
+    `<path d="M${(x+dir*6.9).toFixed(1)},${(y-.6).toFixed(1)} l${dir*2.4},2.6 l${-dir*2.6},.9z" fill="${SKIN}"/><circle cx="${(x+dir*4.1).toFixed(1)}" cy="${(y-.4).toFixed(1)}" r=".95" fill="#1A1218"/>`;
 }
 const dbSide=(c,far)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="5.6" fill="${far?"#1C1720":PAD}" stroke="${far?"#4A4452":EQ}" stroke-width="1.5"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="1.6" fill="${EQ}"/>`;
 
@@ -3710,11 +3711,11 @@ Object.assign(FAMTXT,{aussie:["Tirage","Poitrine à la barre","Descente","Bras t
  lsit:["Poussée","Maintien","Relâche","Départ"],legRaise:["Montée","Haut","Descente lente","Bas"],dragon:["Montée","Haut","Descente lente","Bas"],nordic:["Descente lente","Bas","Remontée","Départ"],pistol:["Montée","Debout","Descente","Bas"]});
 /* ---------- muscle-up : vrai mouvement (tirage, bascule au-dessus de la barre, appui bras tendus) ---------- */
 const MUK=[ // positions dans un repère où la barre est à y=0 (mains en [63,0]) ; la caméra suit le corps
- {p:0,  sh:[60,40], e:[61.5,20],hip:[57,79], f:[54,131]},  // suspension bras tendus
- {p:.4, sh:[55,8],  e:[60,24],  hip:[49,46], f:[56,98]},   // poitrine à la barre : coudes bas, le long des côtes
- {p:.55,sh:[67,5],  e:[48,6],   hip:[50,40], f:[52,92]},   // les épaules passent devant les mains, coudes vers l'arrière
- {p:.7, sh:[73,-8], e:[50,-14], hip:[51,28], f:[47,80]},   // bascule : poitrine au-dessus de la barre, coudes derrière et hauts
- {p:1,  sh:[66,-37],e:[61,-18], hip:[60,3],  f:[58,57]}];  // appui bras tendus au-dessus de la barre
+ {p:0,  sh:[60,40], e:[61,20],   hip:[57,79], f:[56,133.5]},  // suspension bras tendus, jambes presque tendues
+ {p:.4, sh:[57,4],  e:[55,22],   hip:[51,43], f:[57,97.5]},   // poitrine à la barre : coudes sous les épaules, le long des côtes
+ {p:.55,sh:[64,2],  e:[51,9],    hip:[50,40], f:[55,94.5]},   // les épaules passent devant les mains, les coudes reculent
+ {p:.7, sh:[72,-9], e:[52,-14],  hip:[52,28], f:[57,82.5]},   // bascule : poitrine au-dessus de la barre, coudes derrière
+ {p:1,  sh:[66,-37],e:[62,-18],  hip:[60,3],  f:[60,57.5]}];  // appui bras tendus au-dessus de la barre
 function muPose(q){q=Math.max(0,Math.min(1,q));let i=0;while(i<MUK.length-2&&q>MUK[i+1].p)i++;const A=MUK[i],B=MUK[i+1],t=(q-A.p)/(B.p-A.p),e=t*t*(3-2*t);
   return {sh:lpP(A.sh,B.sh,e),el:lpP(A.e,B.e,e),hip:lpP(A.hip,B.hip,e),f:lpP(A.f,B.f,e)};}
 function muDraw(q,id,o){const P=muPose(q),cy=(P.sh[1]+P.hip[1])/2,oy=76-cy,T=x=>[x[0],x[1]+oy];
