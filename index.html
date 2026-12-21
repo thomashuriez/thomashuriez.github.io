@@ -3709,22 +3709,22 @@ Object.assign(FAM,{
 Object.assign(FAMTXT,{aussie:["Tirage","Poitrine à la barre","Descente","Bras tendus"],handstand:["Montée","Maintien","Descente","Départ"],planche:["Bascule","Maintien","Retour","Départ"],hollow:["Gainage","Maintien","Relâche","Départ"],
  lsit:["Poussée","Maintien","Relâche","Départ"],legRaise:["Montée","Haut","Descente lente","Bas"],dragon:["Montée","Haut","Descente lente","Bas"],nordic:["Descente lente","Bas","Remontée","Départ"],pistol:["Montée","Debout","Descente","Bas"]});
 /* ---------- muscle-up : vrai mouvement (tirage, bascule au-dessus de la barre, appui bras tendus) ---------- */
-const MUK=[ // positions dans un repère où la barre est à y=0 ; la caméra suit le corps
- {p:0,  sh:[60,40], hip:[57,79], f:[54,131]},   // suspension bras tendus
- {p:.42,sh:[54,8],  hip:[49,46], f:[56,98]},    // poitrine à la barre (tirage explosif vers le bas des côtes)
- {p:.68,sh:[73,-8], hip:[51,28], f:[47,80]},    // bascule : poignets et buste passent au-dessus de la barre
- {p:1,  sh:[66,-37],hip:[60,3],  f:[58,57]}];   // appui bras tendus au-dessus de la barre
+const MUK=[ // positions dans un repère où la barre est à y=0 (mains en [63,0]) ; la caméra suit le corps
+ {p:0,  sh:[60,40], e:[61.5,20],hip:[57,79], f:[54,131]},  // suspension bras tendus
+ {p:.4, sh:[55,8],  e:[60,24],  hip:[49,46], f:[56,98]},   // poitrine à la barre : coudes bas, le long des côtes
+ {p:.55,sh:[67,5],  e:[48,6],   hip:[50,40], f:[52,92]},   // les épaules passent devant les mains, coudes vers l'arrière
+ {p:.7, sh:[73,-8], e:[50,-14], hip:[51,28], f:[47,80]},   // bascule : poitrine au-dessus de la barre, coudes derrière et hauts
+ {p:1,  sh:[66,-37],e:[61,-18], hip:[60,3],  f:[58,57]}];  // appui bras tendus au-dessus de la barre
 function muPose(q){q=Math.max(0,Math.min(1,q));let i=0;while(i<MUK.length-2&&q>MUK[i+1].p)i++;const A=MUK[i],B=MUK[i+1],t=(q-A.p)/(B.p-A.p),e=t*t*(3-2*t);
-  return {sh:lpP(A.sh,B.sh,e),hip:lpP(A.hip,B.hip,e),f:lpP(A.f,B.f,e)};}
+  return {sh:lpP(A.sh,B.sh,e),el:lpP(A.e,B.e,e),hip:lpP(A.hip,B.hip,e),f:lpP(A.f,B.f,e)};}
 function muDraw(q,id,o){const P=muPose(q),cy=(P.sh[1]+P.hip[1])/2,oy=76-cy,T=x=>[x[0],x[1]+oy];
-  const H=T([63,0]),HF=T([65,-1]),sh=T(P.sh),hip=T(P.hip),fN=T(P.f),fF=T([P.f[0]-3,P.f[1]-1]);
-  const side=q<.2?-1:-1,eN=ik(sh,H,20,21,side),by=H[1];
+  const H=T([63,0]),HF=T([65,-1]),sh=T(P.sh),hip=T(P.hip),fN=T(P.f),fF=T([P.f[0]-3,P.f[1]-1]),eN=T(P.el),by=H[1];
   const back=ln([[14,by],[106,by]],5,"#B9B2C2")+ln([[14,by],[106,by]],1.2,"#F1EBDD",.6)+(o.band?ln([[H[0]-6,by],[lpP(hip,fN,.55)[0]+3,lpP(hip,fN,.55)[1]],[H[0]+2,by]],2.4,BANDC):"");
   return figS({hip,sh,hN:H,hF:HF,eN,eF:[eN[0]+2,eN[1]-1],fN,fF,kb:-1},id,q,{back,glow:[sh[0]-3,sh[1]+9]});}
 Object.assign(FAM,{
  muFull(p,id,o){return muDraw(p,id,o);},
- muChest(p,id,o){return muDraw(p*.42,id,o);},
- muDip(p,id,o){return muDraw(.68+p*.32,id,o);}});
+ muChest(p,id,o){return muDraw(p*.4,id,o);},
+ muDip(p,id,o){return muDraw(.7+p*.3,id,o);}});
 Object.assign(FAMTXT,{muFull:["Tirage + bascule","Appui bras tendus","Descente contrôlée","Suspension"],muChest:["Tirage explosif","Poitrine à la barre","Descente","Bras tendus"],muDip:["Poussée","Bras tendus","Descente","Poitrine à la barre"]});
 const T_MUNEG=[[1.2,0,1],[.6,1,1],[4,1,0],[.6,0,0]];
 const famOf0=famOf;
