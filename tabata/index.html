@@ -63,7 +63,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
    <svg viewBox="0 0 200 200"><circle id="trk" cx="100" cy="100" r="90"/><circle id="arc" cx="100" cy="100" r="90"/></svg>
    <div id="mid"><div id="phase">Prêt</div><div id="time">0:00</div><div id="next"></div></div>
   </div>
+  <div id="ex"></div>
   <div id="counts">
+   <div>Tabata<b id="cb">–</b></div>
    <div>Round<b id="cr">–</b></div>
    <div>Série<b id="cs">–</b></div>
   </div>
@@ -93,22 +95,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
 #savebox button{background:var(--work);color:#fff;font-weight:600}
 #msg{color:var(--mute);margin:-10px 0 16px;min-height:1.5em}
 h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
-#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+.fg .f{padding:10px 10px}.fg .f button{width:40px}.fg .f input{font-size:26px}
 .f{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:6px solid var(--k)}
 .f label{display:block;font-weight:600;margin-bottom:8px}
 .f .row{display:flex;align-items:center;gap:8px}
 .f button{background:var(--bg);color:var(--ink);width:48px;padding:0;font-size:24px;font-weight:600;border:1px solid var(--line)}
 .f input{flex:1;width:100%;min-height:48px;text-align:center;font:800 30px "Barlow Condensed",sans-serif;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--line)}
 .f small{color:var(--mute)}
+#prepbox{max-width:340px;margin-bottom:22px}
+.blk{border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bh b{font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--work);flex:none}
+.bh input{flex:1 1 180px;min-height:48px;font:600 17px Barlow,sans-serif;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.bh button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600;padding:0 14px}
+.bh .dur{color:var(--mute);font-weight:600;flex:none}
+#addb{width:100%;min-height:64px;background:transparent;color:var(--work);border:3px dashed var(--work);font:800 24px "Barlow Condensed",sans-serif;border-radius:20px}
+#ex{font:800 clamp(20px,5vw,28px)/1.1 "Barlow Condensed",sans-serif;text-align:center;min-height:1.1em}
 </style>
 <section id="set">
  <h2>Réglages</h2>
- <p>Choisis ton tempo, puis enregistre-le sous un nom pour le retrouver. Tes séances sont gardées sur cet appareil.</p>
+ <p>Règle ton tempo. Ajoute d'autres Tabata avec le bouton « + » : ils s'enchaînent dans l'ordre. Enregistre la séance sous un nom pour la retrouver. Tes séances sont gardées sur cet appareil.</p>
  <h3>Mes séances</h3>
  <div id="presets"></div>
  <div id="savebox"><input id="sname" type="text" placeholder="Nom de la séance (ex. Jambes du samedi)" maxlength="40" autocomplete="off"><button id="ssave">Enregistrer</button></div>
  <div id="msg" aria-live="polite"></div>
  <div id="fields"></div>
+ <button id="addb">+ Ajouter un Tabata à la suite</button>
 </section>
 
 <script>
@@ -118,45 +131,56 @@ const F=[
  {id:'rest',l:'Repos',u:'secondes',min:0,max:3600,st:1,k:'var(--rest)'},
  {id:'rounds',l:'Rounds par série',u:'rounds',min:1,max:50,st:1,k:'var(--ink)'},
  {id:'sets',l:'Séries',u:'séries',min:1,max:20,st:1,k:'var(--ink)'},
- {id:'long',l:'Récup entre séries',u:'secondes',min:0,max:3600,st:1,k:'var(--long)'},
- {id:'prep',l:'Préparation',u:'secondes',min:0,max:300,st:1,k:'var(--prep)'}
+ {id:'long',l:'Récup après chaque série',u:'secondes (aussi avant le Tabata suivant)',min:0,max:3600,st:1,k:'var(--long)'}
 ];
+const PREP={id:'prep',l:'Préparation au départ',u:'secondes',min:0,max:300,st:1,k:'var(--prep)'};
+const B=(work,rest,rounds,sets,long,name='')=>({name,work,rest,rounds,sets,long});
 const P=[
- {n:'Tabata classique',v:{work:20,rest:10,rounds:8,sets:1,long:60,prep:10}},
- {n:'Tabata x4',v:{work:20,rest:10,rounds:8,sets:4,long:60,prep:10}},
- {n:'40 / 20',v:{work:40,rest:20,rounds:6,sets:3,long:90,prep:10}},
- {n:'30 / 30',v:{work:30,rest:30,rounds:10,sets:2,long:120,prep:10}}
+ {n:'Tabata classique',v:{prep:10,blocks:[B(20,10,8,1,60)]}},
+ {n:'Tabata x4',v:{prep:10,blocks:[B(20,10,8,4,60)]}},
+ {n:'40 / 20',v:{prep:10,blocks:[B(40,20,6,3,90)]}},
+ {n:'30 / 30',v:{prep:10,blocks:[B(30,30,10,2,120)]}}
 ];
 const $=i=>document.getElementById(i);
-let cfg={...P[0].v};
-try{const s=JSON.parse(localStorage.getItem('tabata-cfg'));if(s)cfg={...cfg,...s}}catch(e){}
-let mine=[];try{mine=JSON.parse(localStorage.getItem('tabata-mine'))||[]}catch(e){}
+// ancien format (un seul Tabata) → nouveau format (plusieurs Tabata)
+function norm(v){v=v||{};if(Array.isArray(v.blocks)&&v.blocks.length)return{prep:v.prep??10,blocks:v.blocks.map(x=>({...B(20,10,8,1,60),...x}))};
+ return{prep:v.prep??10,blocks:[B(v.work??20,v.rest??10,v.rounds??8,v.sets??1,v.long??60)]}}
+const copy=v=>JSON.parse(JSON.stringify(v));
+let cfg=copy(P[0].v);
+try{const s=JSON.parse(localStorage.getItem('tabata-cfg'));if(s)cfg=norm(s)}catch(e){}
+let mine=[];try{mine=(JSON.parse(localStorage.getItem('tabata-mine'))||[]).map(m=>({n:m.n,v:norm(m.v)}))}catch(e){}
 let sound=true;try{sound=localStorage.getItem('tabata-snd')!=='0'}catch(e){}
 
-$('fields').innerHTML=F.map(f=>`<div class="f" style="--k:${f.k}"><label for="${f.id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${f.id}" aria-label="Moins">−</button><input id="${f.id}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" min="${f.min}" max="${f.max}"><button data-d="1" data-f="${f.id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`).join('');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const same=v=>F.every(f=>v[f.id]==cfg[f.id]);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const key=v=>JSON.stringify(norm(v));
+const same=v=>key(v)===key(cfg);
 function renderP(){$('presets').innerHTML=mine.map((p,i)=>`<span class="mine${same(p.v)?' on':''}"><button data-m="${i}">${esc(p.n)}</button><button class="x" data-del="${i}" aria-label="Supprimer ${esc(p.n)}">×</button></span>`).join('')+P.map((p,i)=>`<button data-p="${i}" class="${same(p.v)?'on':''}">${p.n}</button>`).join('')}
 function saveMine(){try{localStorage.setItem('tabata-mine',JSON.stringify(mine))}catch(e){}}
 
-const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function fill(){F.forEach(f=>$(f.id).value=cfg[f.id]);markPreset();build();}
+const field=(f,id,v)=>`<div class="f" style="--k:${f.k}"><label for="${id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${id}" aria-label="Moins">−</button><input id="${id}" data-n="1" value="${v}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off"><button data-d="1" data-f="${id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`;
+function bdur(x,isLast){return x.sets*x.rounds*x.work+x.sets*(x.rounds-1)*x.rest+(x.sets-1+(isLast?0:1))*(x.long||x.rest)}
+function renderF(){const n=cfg.blocks.length;
+ $('fields').innerHTML=`<div id="prepbox">${field(PREP,'prep',cfg.prep)}</div>`+cfg.blocks.map((x,i)=>`<div class="blk"><div class="bh"><b>Tabata ${i+1}</b><input id="name-${i}" data-name="${i}" value="${esc(x.name)}" placeholder="Exercice (ex. Burpees)" maxlength="40" autocomplete="off" enterkeyhint="done"><span class="dur" id="dur-${i}">${fmt(bdur(x,i===n-1))}</span>${i>0?`<button data-up="${i}" aria-label="Monter">↑</button>`:''}<button data-dup="${i}">Dupliquer</button>${n>1?`<button data-rm="${i}">Retirer</button>`:''}</div><div class="fg">${F.map(f=>field(f,f.id+'-'+i,x[f.id])).join('')}</div></div>`).join('');}
+// lit / écrit une valeur à partir de l'id d'un champ ("prep" ou "work-2")
+function spec(id){if(id==='prep')return[PREP,null];const[k,i]=id.split('-');return[F.find(f=>f.id===k),+i]}
+function getV(id){const[f,i]=spec(id);return i==null?cfg.prep:cfg.blocks[i][f.id]}
+function setV(id,v){const[f,i]=spec(id);v=Math.min(f.max,Math.max(f.min,Math.round(+v||0)));if(i==null)cfg.prep=v;else cfg.blocks[i][f.id]=v;return v}
 function save(){try{localStorage.setItem('tabata-cfg',JSON.stringify(cfg))}catch(e){}}
-function markPreset(){renderP()}
-function clamp(f,v){v=Math.round(+v||0);return Math.min(f.max,Math.max(f.min,v))}
+function fill(){renderF();renderP();build()}
+function soft(){cfg.blocks.forEach((x,i)=>{const d=$('dur-'+i);if(d)d.textContent=fmt(bdur(x,i===cfg.blocks.length-1))});renderP();build()}
 
 let plan=[],idx=0,left=0,running=false,last=0,raf=0,total=0,lock=null;
 function build(){
- plan=[];
- if(cfg.prep)plan.push({t:'prep',d:cfg.prep});
- for(let s=1;s<=cfg.sets;s++){
-  for(let r=1;r<=cfg.rounds;r++){
-   plan.push({t:'work',d:cfg.work,r,s});
-   const lastR=r===cfg.rounds;
-   if(!lastR&&cfg.rest)plan.push({t:'rest',d:cfg.rest,r,s});
-   if(lastR&&s<cfg.sets){if(cfg.long)plan.push({t:'long',d:cfg.long,r,s});else if(cfg.rest)plan.push({t:'rest',d:cfg.rest,r,s});}
-  }
- }
+ plan=[];const nb=cfg.blocks.length;
+ if(cfg.prep)plan.push({t:'prep',d:cfg.prep,b:0});
+ cfg.blocks.forEach((x,bi)=>{const lastB=bi===nb-1;
+  for(let s=1;s<=x.sets;s++)for(let r=1;r<=x.rounds;r++){
+   plan.push({t:'work',d:x.work,r,s,b:bi});
+   const lastR=r===x.rounds,lastS=s===x.sets;
+   if(!lastR){if(x.rest)plan.push({t:'rest',d:x.rest,r,s,b:bi})}
+   else if(!(lastS&&lastB)){const d=x.long||x.rest;if(d)plan.push({t:'long',d,r,s,b:bi,nb:lastS?bi+1:null})}
+  }});
  total=plan.reduce((a,p)=>a+p.d,0);
  $('tot').textContent='Durée totale '+fmt(total);
  stop();idx=0;left=plan[0].d;draw();
@@ -164,16 +188,20 @@ function build(){
 const N={prep:'Prépare-toi',work:'Effort',rest:'Repos',long:'Récup',done:'Terminé !'};
 const C={prep:'var(--prep)',work:'var(--work)',rest:'var(--rest)',long:'var(--long)',done:'var(--done)'};
 const L=2*Math.PI*90;$('arc').style.strokeDasharray=L;
+const bname=i=>cfg.blocks[i]?.name||('Tabata '+(i+1));
 function draw(){
  const p=plan[idx];const done=idx>=plan.length;const t=done?'done':p.t;
  $('stage').style.setProperty('--c',C[t]);
  $('phase').textContent=(!running&&!done&&idx===0&&left===p.d)?'Prêt':N[t];
  $('time').textContent=done?'0:00':fmt(left);
  $('arc').style.strokeDashoffset=done?0:L*(1-left/p.d);
- const cur=done?plan[plan.length-1]:p;
- $('cr').textContent=cur.r?`${cur.r}/${cfg.rounds}`:`–/${cfg.rounds}`;
- $('cs').textContent=cur.s?`${cur.s}/${cfg.sets}`:`–/${cfg.sets}`;
- const nx=plan[idx+1];$('next').textContent=done?'Bravo !':nx?(nx.t==='long'?'Fin de série → Récup '+fmt(nx.d):'Ensuite : '+N[nx.t]+' '+fmt(nx.d)):'Dernier effort !';
+ const cur=done?plan[plan.length-1]:p,bk=cfg.blocks[cur.b],nb=cfg.blocks.length;
+ $('ex').textContent=done?'':(p.t==='long'&&p.nb!=null)?'Prochain : '+bname(p.nb):(nb>1||bk.name)?bname(cur.b):'';
+ $('cb').textContent=`${cur.b+1}/${nb}`;
+ $('cr').textContent=cur.r?`${cur.r}/${bk.rounds}`:`–/${bk.rounds}`;
+ $('cs').textContent=cur.s?`${cur.s}/${bk.sets}`:`–/${bk.sets}`;
+ const nx=plan[idx+1];
+ $('next').textContent=done?'Bravo !':nx?(nx.t==='long'?(nx.nb!=null?'Fin du Tabata → Récup '+fmt(nx.d):'Fin de série → Récup '+fmt(nx.d)):(nx.t==='work'&&nx.b!==cur.b?'Ensuite : '+bname(nx.b):'Ensuite : '+N[nx.t]+' '+fmt(nx.d))):'Dernier effort !';
  const el=plan.slice(0,Math.min(idx,plan.length)).reduce((a,q)=>a+q.d,0)+(done?0:p.d-left);
  $('bari').style.width=(total?el/total*100:0)+'%';
  $('go').textContent=done?'Recommencer':running?'Pause':(idx||left!==plan[0].d)?'Reprendre':'Démarrer';
@@ -218,20 +246,27 @@ $('reset').onclick=()=>{stop();idx=0;left=plan[0].d;draw()};
 $('skip').onclick=()=>{if(idx>=plan.length)return;idx++;if(idx<plan.length){left=plan[idx].d;phaseSound(plan[idx].t)}else{stop()}draw()};
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent='Son : '+(sound?'oui':'non');try{localStorage.setItem('tabata-snd',sound?'1':'0')}catch(e){}};
 $('snd').textContent='Son : '+(sound?'oui':'non');
-function bump(b){const f=F.find(x=>x.id===b.dataset.f);cfg[f.id]=clamp(f,cfg[f.id]+b.dataset.d*f.st);$(f.id).value=cfg[f.id]}
+function bump(b){const id=b.dataset.f;$(id).value=setV(id,getV(id)+ +b.dataset.d)}
 let hold=null,rep=null,held=false;
-function endHold(){clearTimeout(hold);clearInterval(rep);if(held){save();fill()}held=false}
-$('fields').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();bump(b);held=true;hold=setTimeout(()=>{rep=setInterval(()=>bump(b),80)},450)});
-['pointerup','pointercancel','pointerleave'].forEach(x=>$('fields').addEventListener(x,endHold));
-$('fields').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b){bump(b);save();fill()}}});
-$('fields').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>e.target.select(),0)});
-$('fields').addEventListener('input',e=>{if(e.target.tagName==='INPUT')e.target.value=e.target.value.replace(/\D/g,'')});
-$('fields').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
-$('fields').addEventListener('change',e=>{const f=F.find(x=>x.id===e.target.id);if(!f)return;cfg[f.id]=clamp(f,e.target.value);save();fill()});
+function endHold(){clearTimeout(hold);clearInterval(rep);if(held){save();soft()}held=false}
+const fe=$('fields');
+fe.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-f]');if(!b)return;e.preventDefault();bump(b);held=true;hold=setTimeout(()=>{rep=setInterval(()=>bump(b),80)},450)});
+['pointerup','pointercancel','pointerleave'].forEach(x=>fe.addEventListener(x,endHold));
+fe.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){if(e.detail===0){bump(b);save();soft()}return}
+ const d=b.dataset;
+ if(d.dup!=null){cfg.blocks.splice(+d.dup+1,0,copy(cfg.blocks[+d.dup]));save();fill();return}
+ if(d.up!=null){const i=+d.up;[cfg.blocks[i-1],cfg.blocks[i]]=[cfg.blocks[i],cfg.blocks[i-1]];save();fill();return}
+ if(d.rm!=null){if(d.sure){cfg.blocks.splice(+d.rm,1);save();fill()}else{d.sure=1;b.textContent='Sûr ?';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='Retirer'}},3000)}}});
+fe.addEventListener('focusin',e=>{if(e.target.dataset.n)setTimeout(()=>e.target.select(),0)});
+fe.addEventListener('input',e=>{const t=e.target;if(t.dataset.n)t.value=t.value.replace(/\D/g,'');else if(t.dataset.name!=null){cfg.blocks[+t.dataset.name].name=t.value;save();renderP();draw()}});
+fe.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
+fe.addEventListener('change',e=>{const t=e.target;if(t.dataset.n){t.value=setV(t.id,t.value);save();soft()}});
+$('addb').onclick=()=>{const lastB=cfg.blocks[cfg.blocks.length-1];cfg.blocks.push({...copy(lastB),name:''});save();fill();const i=cfg.blocks.length-1;setTimeout(()=>{$('name-'+i)?.scrollIntoView({block:'center'});$('name-'+i)?.focus()},50);$('msg').textContent='Tabata '+(i+1)+' ajouté. Donne-lui un nom d’exercice si tu veux.'};
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.del!=null){const i=+b.dataset.del,n=mine[i].n;if(b.dataset.sure){mine.splice(i,1);saveMine();renderP();$('msg').textContent='« '+n+' » supprimée.'}else{b.dataset.sure=1;b.textContent='Sûr ?';setTimeout(()=>renderP(),3000)}return}
- const v=b.dataset.m!=null?mine[b.dataset.m]:P[b.dataset.p];cfg={...cfg,...v.v};save();fill();$('msg').textContent='Séance « '+v.n+' » chargée.'});
-$('ssave').onclick=()=>{const n=$('sname').value.trim()||'Séance '+(mine.length+1);const v={};F.forEach(f=>v[f.id]=cfg[f.id]);const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());if(i>=0)mine[i]={n,v};else mine.unshift({n,v});saveMine();$('sname').value='';renderP();$('msg').textContent='« '+n+' » enregistrée.'};
+ const v=b.dataset.m!=null?mine[b.dataset.m]:P[b.dataset.p];cfg=norm(copy(v.v));save();fill();$('msg').textContent='Séance « '+v.n+' » chargée.'});
+$('ssave').onclick=()=>{const n=$('sname').value.trim()||'Séance '+(mine.length+1);const v=copy(cfg);const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());if(i>=0)mine[i]={n,v};else mine.unshift({n,v});saveMine();$('sname').value='';renderP();$('msg').textContent='« '+n+' » enregistrée.'};
 $('sname').addEventListener('keydown',e=>{if(e.key==='Enter')$('ssave').click()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('go').click()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)wl()});
