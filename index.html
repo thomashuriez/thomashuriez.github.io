@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Éveil">
 <meta name="theme-color" content="#0D0B10">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=varek1">
-<link rel="icon" href="apple-touch-icon.png?v=varek1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=leg1">
+<link rel="icon" href="apple-touch-icon.png?v=leg1">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -782,6 +782,34 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .pactmini,.pactfeat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:12px 0;padding:12px 14px;border-radius:14px;background:#17141c;border:1px solid rgba(var(--ar),.35);color:#F1EBDD;font:inherit}.pactmini .ic,.pactfeat .ic{width:22px;height:22px;color:var(--a);flex:none}.pactmini b,.pactfeat b{display:block;font-size:14.5px}.pactmini small,.pactfeat small{display:block;font-size:12.5px;color:#8E8796;margin-top:2px}
 .hero.rays::before{content:"";position:absolute;z-index:1;pointer-events:none;width:200%;height:200%;right:-100%;top:-100%;background:repeating-conic-gradient(from 190deg at 50% 50%,rgba(255,236,170,0) 0deg,rgba(255,236,170,.10) 5deg,rgba(255,236,170,0) 11deg,rgba(255,236,170,0) 30deg);-webkit-mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:raysrot 90s linear infinite;will-change:transform}
 @keyframes raysrot{to{transform:rotate(360deg)}}
+
+/* ===== Panthéon des légendes ===== */
+#heroimg,#herovid,#auraCv,.hero .embers,.hero .ambt,.hero svg.bolts{display:none!important}
+.hero{--lc:var(--a);background:radial-gradient(120% 90% at 85% 20%,color-mix(in srgb,var(--lc) 55%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--lc) 28%,#0D0B10),#0D0B10 75%)!important}
+.hero::after{display:none}
+.lgbg{position:absolute;right:-6px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:1;font-family:var(--display);font-size:min(52vw,300px);line-height:.9;color:#fff;opacity:.09;letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
+.lgmed{position:absolute;left:18px;top:calc(env(safe-area-inset-top,0px) + 24px);z-index:3;width:min(30vw,130px);height:min(30vw,130px);border-radius:50%;box-shadow:0 10px 40px color-mix(in srgb,var(--lc) 60%,transparent)}
+.hero.mini .lgmed{width:74px;height:74px;top:calc(env(safe-area-inset-top,0px) + 18px)}
+.hero .heroedit{white-space:nowrap}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.lcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--bone);font:inherit;cursor:pointer;min-height:44px}
+.lcard img{width:64px;height:64px;border-radius:50%}
+.lcard b{font-size:12.5px;line-height:1.2;text-align:center}.lcard small{font-size:11.5px;opacity:.7;text-align:center}
+.lcard.lock{opacity:.6}.lcard.cur{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc) inset}
+.lbar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:0 0 14px}.lbar i{display:block;height:100%;background:var(--a);border-radius:4px}
+.lfull{width:100%;max-width:460px;max-height:86vh;overflow:auto}
+.lhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}.lhead img{width:84px;height:84px;border-radius:50%;flex:none}
+.lhead small{color:var(--lc);font-weight:700;font-size:12.5px}.lhead h2{margin:2px 0 0;font-size:26px;line-height:1.1}
+.lteas{font-size:15px;color:var(--bone);margin:6px 0 12px}
+.lstat{display:flex;align-items:baseline;gap:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--lc) 18%,transparent);margin-bottom:12px}
+.lstat b{font-family:var(--display);font-size:40px;line-height:1;color:#fff}.lstat span{font-size:14px;opacity:.85}
+.lfull h3{font-size:15px;margin:14px 0 4px;color:var(--lc)}.lfull p{font-size:14.5px;line-height:1.6;margin:0 0 6px}
+.ldefi{display:grid;gap:3px;margin:14px 0 10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--lc)}.ldefi b{color:var(--lc)}.ldefi small{opacity:.65}
+.ldefi.lk{border-color:var(--line)}.ldefi.lk b{color:var(--bone)}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.lnav .painbtn{padding:10px 14px}
+.tcard.sw{gap:6px}.tcard.sw .swd{display:block;width:44px;height:44px;border-radius:50%;background:var(--tc);box-shadow:0 0 18px var(--tc)}
+.celebrate img.big[src^="data:image/svg"]{width:min(58vw,230px)!important;height:min(58vw,230px)!important;object-fit:contain!important;border-radius:50%;margin:0 auto 6px;display:block;-webkit-mask-image:none!important;mask-image:none!important}
+.obleg{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.obleg img{width:52px;height:52px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -789,8 +817,9 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
   <img class="heroimg" id="heroimg" alt="">
   <video class="heroimg" id="herovid" muted loop playsinline autoplay preload="auto" style="display:none"></video>
   <canvas class="auracv" id="auraCv" aria-hidden="true"></canvas><div class="ambt" aria-hidden="true"></div><div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="lgbg" id="lgbg" aria-hidden="true"></div><img class="lgmed" id="lgmed" alt="" onclick="openPantheon()">
   <div class="hero-txt">
-    <div onclick="editHero()" style="cursor:pointer"><div class="title" id="htitle">Varek</div><div class="sub2"><span id="hsub">Le Loup d'Argent</span><span class="heroedit" aria-label="Modifier le nom du héros">✎ modifier</span></div></div>
+    <div onclick="openPantheon()" style="cursor:pointer"><div class="title" id="htitle">Panthéon</div><div class="sub2"><span id="hsub"></span><span class="heroedit">Voir le Panthéon ›</span></div></div>
     <div class="rank" id="rank"></div>
   </div>
 </header>
@@ -901,8 +930,99 @@ const COLORS = {force:"#EC3B4F", hyper:"#FF8A3D", leger:"#3FA796", repos:"#6E6A8
 const REST_S = {force:25, hyper:40, leger:30};
 const JOURS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 const TARGET = 65;
-const RANKS = [[0,"Base"],[150,"Éveil"],[400,"Surpuissance"],[800,"Forme bestiale"],[1500,"Fusion totale"]];
-const ATTACK = {force:["griffe","Griffe du Prédateur"],hyper:["course","Course Écarlate"],leger:["cri","Cri du Loup"],dos:["rugissement","Rugissement Bestial"]};
+const ATTACK = {force:["griffe","Palier de force franchi"],hyper:["course","Palier d'hypertrophie franchi"],leger:["cri","Palier léger franchi"],dos:["rugissement","Charge en hausse"]};
+/* ---------- Panthéon : 12 légendes du sport et du mental (remplacent les héros et les auras) ---------- */
+const LGS=[
+ {k:"riner",n:"Teddy Riner",m:"TR",s:"Judo",c:"#2F6FE4",at:50,
+  t:"Judoka français, le plus titré de l'histoire de son sport.",st:"11",sl:"titres de champion du monde",
+  b:"Né en 1989 en Guadeloupe, Teddy Riner grandit à Paris. Champion du monde junior à 17 ans, il remporte ensuite 11 titres mondiaux en individuel et reste invaincu pendant 154 combats, entre 2010 et 2020. Aux Jeux olympiques, il cumule cinq médailles d'or, dont trois en individuel : Londres 2012, Rio 2016, puis Paris 2024, à 35 ans.",
+  l:"La domination se construit à l'entraînement, pas le jour du combat. Riner a gagné pendant quinze ans parce qu'il revenait chaque jour refaire les mêmes gestes, un peu mieux. Ta régularité, semaine après semaine, c'est exactement ça.",
+  d:"Fais toutes les séances prévues cette semaine, sans en sauter une."},
+ {k:"estanguet",n:"Tony Estanguet",m:"TE",s:"Canoë slalom",c:"#0E9FB0",at:150,
+  t:"Céiste français, triple champion olympique, puis patron des Jeux de Paris 2024.",st:"3",sl:"titres olympiques en 12 ans",
+  b:"Né à Pau en 1978 dans une famille de céistes, il doit battre son propre grand frère, déjà médaillé olympique, pour gagner sa place aux Jeux de Sydney. Il y décroche l'or en 2000, puis à Athènes en 2004. En 2008 à Pékin, c'est l'échec. Quatre ans plus tard, à Londres, il revient et remporte un troisième titre olympique. Il a ensuite présidé le comité d'organisation des Jeux de Paris 2024.",
+  l:"Un échec n'est qu'un chapitre. Après Pékin, Estanguet a repris quatre années de travail pour une seule course. Si une semaine se passe mal, la suivante peut tout changer.",
+  d:"Après une semaine ratée ou incomplète, termine la suivante à 100 %."},
+ {k:"arnold",n:"Arnold Schwarzenegger",m:"AS",s:"Culturisme",c:"#C99A1E",at:300,
+  t:"Culturiste autrichien, sept fois Mr. Olympia, puis acteur et gouverneur de Californie.",st:"7",sl:"titres de Mr. Olympia",
+  b:"Né en 1947 dans un petit village d'Autriche, il s'entraîne dès l'adolescence avec une idée fixe : devenir le meilleur culturiste du monde. Il part aux États-Unis en 1968, remporte sept fois le titre de Mr. Olympia, devient une star du cinéma, puis gouverneur de Californie de 2003 à 2011.",
+  l:"Il travaillait en priorité ses points faibles, ceux que les autres évitent. Regarde ton groupe musculaire le moins développé : c'est lui qui mérite le plus ton attention.",
+  d:"Ajoute une série à ton groupe musculaire le plus faible cette semaine."},
+ {k:"serena",n:"Serena Williams",m:"SW",s:"Tennis",c:"#9B3FC0",at:500,
+  t:"Joueuse de tennis américaine, 23 titres du Grand Chelem en simple.",st:"23",sl:"titres du Grand Chelem en simple",
+  b:"Née en 1981, elle apprend le tennis sur les courts publics de Compton, en Californie, avec sa sœur Venus. Elle gagne son premier Grand Chelem à 17 ans, à l'US Open 1999. En janvier 2017, elle remporte l'Open d'Australie sans perdre un set, alors qu'elle est enceinte : c'est son 23e titre, un record dans l'ère Open.",
+  l:"Elle a gagné avec ce que son corps lui permettait ce jour-là. Les jours sans énergie, une séance plus courte mais faite vaut mieux qu'une séance parfaite qui n'a jamais lieu.",
+  d:"Un jour où tu n'as pas envie, fais quand même au moins la moitié de ta séance."},
+ {k:"kobe",n:"Kobe Bryant",m:"KB",s:"Basket",c:"#E0A400",at:750,
+  t:"Basketteur américain, cinq fois champion NBA avec les Lakers, père de la « Mamba mentality ».",st:"81",sl:"points en un seul match",
+  b:"Né en 1978, il passe une partie de son enfance en Italie, puis entre en NBA directement après le lycée. Il joue ses vingt saisons aux Los Angeles Lakers et remporte cinq titres de champion. En 2006, il marque 81 points en un match, le deuxième total de l'histoire de la NBA. Il est mort en janvier 2020 dans un accident d'hélicoptère.",
+  l:"La « Mamba mentality », c'est chercher à être un peu meilleur qu'hier, tous les jours. Pas besoin d'en faire plus que tout le monde : juste un peu plus que toi la semaine dernière.",
+  d:"Bats d'au moins une répétition ton total de la semaine dernière."},
+ {k:"phelps",n:"Michael Phelps",m:"MP",s:"Natation",c:"#1C86E8",at:1000,
+  t:"Nageur américain, l'athlète le plus médaillé de l'histoire des Jeux olympiques.",st:"23",sl:"médailles d'or olympiques",
+  b:"Né en 1985 à Baltimore, il se met à la natation enfant. Au fil de ses participations aux Jeux, de 2004 à 2016, il remporte 28 médailles olympiques, dont 23 en or, et huit titres lors d'une seule édition, à Pékin en 2008. Après sa carrière, il parle publiquement de ses épisodes de dépression et fait de la santé mentale des sportifs son nouveau combat, avec sa fondation.",
+  l:"Le plus grand champion olympique a appris que demander de l'aide est une force. Le mental se travaille comme un muscle : repos, sommeil, et en parler quand ça ne va pas.",
+  d:"Cette semaine, respecte tous tes jours de repos sans en rogner un seul."},
+ {k:"kipchoge",n:"Eliud Kipchoge",m:"EK",s:"Marathon",c:"#2E9E5B",at:1300,
+  t:"Marathonien kényan, premier humain à courir un marathon en moins de 2 heures.",st:"1:59:40",sl:"pour 42,195 km",
+  b:"Né en 1984 au Kenya, il est d'abord champion du monde du 5 000 m en 2003, avant de passer au marathon. Il devient double champion olympique, en 2016 et en 2021. Le 12 octobre 2019 à Vienne, lors d'une course spécialement organisée, il parcourt les 42,195 km en 1 h 59 min 40 s : une première dans l'histoire.",
+  l:"Son calme impressionne autant que sa vitesse. La discipline, ce n'est pas l'intensité d'un jour, c'est la constance de tous les jours, sans drame et sans excuses.",
+  d:"Termine chaque séance de la semaine sans abandonner une série en cours."},
+ {k:"ali",n:"Muhammad Ali",m:"MA",s:"Boxe",c:"#D23A3A",at:1700,
+  t:"Boxeur américain, trois fois champion du monde des poids lourds.",st:"3",sl:"fois champion du monde",
+  b:"Né Cassius Clay en 1942 à Louisville, il commence la boxe à 12 ans, après qu'on lui a volé son vélo. Champion olympique à Rome en 1960, il devient champion du monde en 1964. En 1967, il refuse de partir combattre au Vietnam : on lui retire son titre et il ne peut plus boxer pendant plus de trois ans. Il revient et reprend la couronne en 1974, face à George Foreman, à Kinshasa.",
+  l:"On lui a pris ses plus belles années, il est revenu plus fort. Une blessure ou une pause n'efface pas ton travail : on reprend, on reconstruit, on revient.",
+  d:"Après une pause ou une douleur, reprends en douceur et termine trois séances complètes."},
+ {k:"jornet",n:"Kilian Jornet",m:"KJ",s:"Trail et montagne",c:"#14907E",at:2200,
+  t:"Coureur de montagne catalan, sans doute le plus grand de sa discipline.",st:"82",sl:"sommets de 4 000 m en 19 jours",
+  b:"Né en 1987, il grandit dans un refuge de montagne des Pyrénées catalanes, que gardait son père. Il domine l'ultra-trail et le ski-alpinisme pendant des années. En 2024, il enchaîne les 82 sommets de plus de 4 000 mètres des Alpes en 19 jours, en se déplaçant uniquement à pied et à vélo : 1 207 km au total.",
+  l:"Il avance sans s'épuiser, en écoutant son corps sur la durée. Les grands objectifs se gagnent en tenant longtemps, pas en se cramant en une semaine.",
+  d:"Tiens quatre semaines de suite sans en manquer une."},
+ {k:"honnold",n:"Alex Honnold",m:"AH",s:"Escalade",c:"#E8701A",at:2800,
+  t:"Grimpeur américain, le premier à gravir El Capitan sans corde.",st:"3 h 56",sl:"pour 884 m de paroi, sans corde",
+  b:"Né en 1985 en Californie, il devient célèbre pour ses ascensions en solo intégral, sans corde ni assurage. Le 3 juin 2017, il gravit El Capitan, dans le parc de Yosemite, par la voie Freerider : 884 mètres de granit en 3 heures et 56 minutes. Il avait préparé cette ascension pendant des années, mouvement par mouvement.",
+  l:"Sa maîtrise de la peur vient de la préparation : il a répété chaque passage jusqu'à ce qu'il devienne simple. La technique parfaite à charge légère prépare les grandes charges.",
+  d:"Fais une séance entière en tempo lent, en contrôlant chaque répétition."},
+ {k:"edgley",n:"Ross Edgley",m:"RE",s:"Nage en mer",c:"#0A74C2",at:3500,
+  t:"Athlète britannique, le premier à faire le tour de la Grande-Bretagne à la nage.",st:"157",sl:"jours en mer, sans toucher terre",
+  b:"Né en 1985 en Angleterre, il se spécialise dans les défis d'endurance extrêmes. Du 1er juin au 4 novembre 2018, il nage environ 2 880 km autour de la Grande-Bretagne, par sessions d'environ six heures, en dormant sur son bateau d'assistance sans jamais poser le pied à terre. Méduses, tempêtes, langue abîmée par le sel : il tient 157 jours. En 2025, il fait aussi le tour de l'Islande à la nage.",
+  l:"Il a découpé un défi impossible en sessions de six heures. Ne pense pas à l'objectif final : pense à la série en cours, puis à la suivante.",
+  d:"Pendant une séance difficile, ne regarde que la série en cours, jamais le total."},
+ {k:"goggins",n:"David Goggins",m:"DG",s:"Ultra-endurance",c:"#F2C14E",at:4500,
+  t:"Ancien Navy SEAL américain, devenu le symbole de la force mentale.",st:"4 030",sl:"tractions en 17 heures",
+  b:"Né en 1975, il a une enfance difficile. Jeune adulte, il pèse près de 135 kg et travaille de nuit. Il décide de devenir Navy SEAL : il perd 48 kg en moins de trois mois pour être accepté, puis réussit la formation, l'une des plus dures au monde. Il court ensuite des ultra-marathons et, en 2013, enchaîne 4 030 tractions en 17 heures, un record du monde Guinness à l'époque.",
+  l:"Quand tu crois être au bout, tu n'as souvent utilisé qu'une partie de tes ressources. La force mentale, c'est faire ce qui est prévu même quand tu n'en as pas envie, et surtout ce jour-là.",
+  d:"Fais ta séance prévue un jour où tu n'en as vraiment pas envie."}
+];
+const RANKS=[[0,"Départ"],...LGS.map(l=>[l.at,l.n])];
+const COLN={varek:"Argent",bako:"Émeraude",ulric:"Ambre",aurele:"Or",dimitri:"Glacier",kenji:"Azur",ishara:"Jade",luana:"Soleil",maya:"Rubis",elena:"Perle",natalia:"Ciel",amira:"Menthe"};
+const svgURI=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+function legImg(L,lock){const c=lock?"#55505E":L.c,id="g"+L.k+(lock?"x":"");
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#0D0B10"/></radialGradient></defs><rect width="200" height="200" fill="#0D0B10"/><circle cx="100" cy="100" r="92" fill="url(#${id})"/><circle cx="100" cy="100" r="92" fill="none" stroke="${lock?"#6E6878":"#F2C14E"}" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><text x="100" y="122" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="900" font-size="${lock?64:68}" fill="#fff" fill-opacity="${lock?.55:1}">${lock?"?":L.m}</text></svg>`);}
+function appImg(){let c="#EC3B4F";try{if(TC&&TC.a)c=TC.a;}catch(e){}
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0D0B10"/><circle cx="100" cy="100" r="92" fill="${c}" fill-opacity=".22"/><circle cx="100" cy="100" r="92" fill="none" stroke="${c}" stroke-width="5"/><path d="M62 150 L100 46 L138 150" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 116 H124" stroke="${c}" stroke-width="12" stroke-linecap="round"/></svg>`);}
+function legRank(){try{return rankOf(lifetime());}catch(e){return 0;}}
+const legNow=()=>{const r=legRank();return r?LGS[r-1]:null;};
+function legImgs(){const a=appImg(),L=legNow();for(const k in IMG0)IMG[k]=a;IMG.hero=L?legImg(L):a;LGS.forEach((l,i)=>IMG["aura"+(i+2)]=legImg(l));IMG.aura1=a;}
+function legGrid(){const ri=legRank();return `<div class="lgrid">${LGS.map((L,i)=>{const got=i<ri;return `<button class="lcard${got?"":" lock"}${i===ri-1?" cur":""}" style="--lc:${L.c}" onclick="openLeg(${i})"><img src="${legImg(L,!got)}" alt=""><b>${L.n}</b><small>${got?L.s:L.at+" reps"}</small></button>`;}).join("")}</div>`;}
+function legPanel(){const life=lifetime(),ri=legRank(),nx=LGS[ri];
+  return `<section class="panel"><h2>Panthéon · ${ri}/${LGS.length} légendes</h2>
+    <p class="mute" style="margin:0 0 12px;font-size:14px">${nx?`Encore <b style="color:var(--al)">${nx.at-life} reps</b> pour débloquer ${nx.n}. Touche une carte pour voir qui est derrière.`:"Tu as débloqué tout le Panthéon. Respect."}</p>
+    ${nx?`<div class="lbar"><i style="width:${Math.min(100,Math.round((life-(ri?LGS[ri-1].at:0))/(nx.at-(ri?LGS[ri-1].at:0))*100))}%"></i></div>`:""}${legGrid()}</section>`;}
+function openLeg(i){const L=LGS[i],life=lifetime(),got=i<legRank(),o=document.getElementById("overlay");
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull" style="--lc:${L.c}">
+    <div class="lhead"><img src="${legImg(L,!got)}" alt=""><div><small>Légende ${i+1}/${LGS.length} · ${L.s}</small><h2>${L.n}</h2></div></div>
+    <p class="lteas">${L.t}</p>
+    ${got?`<div class="lstat"><b>${L.st}</b><span>${L.sl}</span></div>
+      <h3>Son histoire</h3><p>${L.b}</p>
+      <h3>Ce que tu peux lui prendre</h3><p>${L.l}</p>
+      <div class="ldefi"><b>Défi de la légende</b><span>${L.d}</span><small>Facultatif, juste pour toi.</small></div>`
+     :`<div class="ldefi lk"><b>🔒 Pas encore débloquée</b><span>Débloquée à ${L.at} reps au total. Encore ${Math.max(0,L.at-life)} reps.</span><small>Son histoire complète s'ouvrira à ce moment-là.</small></div>`}
+    <div class="lnav">${i>0?`<button class="painbtn" onclick="openLeg(${i-1})">‹ Précédente</button>`:"<span></span>"}${i<LGS.length-1?`<button class="painbtn" onclick="openLeg(${i+1})">Suivante ›</button>`:"<span></span>"}</div>
+    <button class="cta" onclick="closePhoto()">Fermer</button></div></div>`;}
+function openPantheon(){const o=document.getElementById("overlay");
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull">${legPanel().replace(/^<section class="panel">|<\/section>$/g,"")}<button class="cta" onclick="closePhoto()">Fermer</button></div></div>`;}
+
 /* tempos : [durée s, position de départ, position d'arrivée] 0 = bras tendus, 1 = menton au-dessus */
 const TEMPO = {
   force:[[0.8,0,1],[0.3,1,1],[2,1,0],[0.6,0,0]],
@@ -1349,7 +1469,7 @@ function tapSet(k){
   if(navigator.vibrate)navigator.vibrate(12);
   const c=cluster(d.type);
   if(d.done[k]){soundSet();
-    if(doneCount(d)===c[0]){stopTimer();TLAB="Repos avant l'exercice suivant";startTimer(90);render();burst("Séance validée",`${c[0]*c[1]} reps au compteur. Le loup se réveille.`,d.type,IMG.eveil,true);return;}
+    if(doneCount(d)===c[0]){stopTimer();TLAB="Repos avant l'exercice suivant";startTimer(90);render();burst("Séance validée",`${c[0]*c[1]} reps au compteur. Une marche de plus vers ta prochaine légende.`,d.type,IMG.eveil,true);return;}
     TLAB="Repos";startTimer(REST_S[d.type]);
   }
   render();
@@ -1591,30 +1711,30 @@ TOTK.forEach(k=>{const T=TOTEMS[k],a=T.a;T.cc={a,ar:hexRgb(a).join(","),l:mixC(a
 let TC=TOTEMS.varek.cc;
 const TOT_MIG={kael:"varek",darius:"kenji",ryu:"aurele",voran:"dimitri",elya:"luana",soren:"elena",mira:"amira",lyra:"natalia"};
 const TOT_OLDN=["Kael","Darius","Ryu","Voran","Elya","Soren","Mira","Lyra"],TOT_OLDT=["Le Loup Écarlate","L'Aigle d'Azur","Le Dragon d'Or","Le Tigre de Glace","Le Phénix Ardent","Le Cerf Lunaire","Le Serpent Pourpre","La Lionne Solaire"],TOT_OLDG=["Le Loup Doré","L'Aigle Doré","Le Dragon Céleste","Le Tigre Doré","Le Phénix Doré","Le Cerf Doré","Le Serpent Doré","La Lionne Dorée"];
-function totMigrate(){if(typeof S==="undefined"||!S)return;if(!S.totem||!TOTEMS[S.totem]||(S.hero&&(TOT_OLDN.includes(S.hero.name)||TOT_OLDT.includes(S.hero.title)))){const n=TOTEMS[S.totem]?S.totem:(TOT_MIG[S.totem]||"varek"),T=TOTEMS[n];S.totem=n;S.hero=S.hero||{};
+function totMigrate(){if(typeof S==="undefined"||!S)return;S.hero=S.hero||{};{const nm=[...TOT_OLDN,...Object.values(TOTEMS).map(t=>t.n)],ti=[...TOT_OLDT,...Object.values(TOTEMS).map(t=>t.ti)],tg=[...TOT_OLDG,...Object.values(TOTEMS).map(t=>t.tg)];let ch=false;
+  if(nm.includes(S.hero.name)){S.hero.name="";ch=true;}if(ti.includes(S.hero.title)){S.hero.title="L'Initié";ch=true;}else if(tg.includes(S.hero.title)){S.hero.title="La Légende vivante";ch=true;}
+  if(S.titles&&S.titles.some(x=>ti.includes(x)||tg.includes(x))){S.titles=S.titles.map(x=>ti.includes(x)?"L'Initié":tg.includes(x)?"La Légende vivante":x);ch=true;}
+  if(ch)try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+  if(!S.totem||!TOTEMS[S.totem]){const n=TOTEMS[S.totem]?S.totem:(TOT_MIG[S.totem]||"varek");S.totem=n;try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}return;
+  {const n=S.totem,T=TOTEMS[n];
   if(!S.hero.name||TOT_OLDN.includes(S.hero.name))S.hero.name=T.n;if(!S.hero.title||TOT_OLDT.includes(S.hero.title))S.hero.title=T.ti;else if(TOT_OLDG.includes(S.hero.title))S.hero.title=T.tg;
   S.titles=(S.titles||[]).map(x=>TOT_OLDT.includes(x)?T.ti:TOT_OLDG.includes(x)?T.tg:x);try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}}
 const TOT=()=>TOTEMS[(typeof S!=="undefined"&&S&&S.totem)||"varek"]||TOTEMS.varek;
 function applyTotem(id){const T=TOTEMS[id]||TOTEMS.varek;TC=T.cc;const r=document.documentElement.style;
   const V={a:"--a",ar:"--ar",l:"--al",p:"--ap",d:"--ad",h:"--ah",m:"--am",x:"--ax",b:"--ab",bg:"--abg",a9:"--a9",adr:"--adr",adr2:"--adr2",alr:"--alr"};for(const k in V)r.setProperty(V[k],TC[k]);
-  document.body.classList.toggle("tot",!!T.img);document.body.dataset.totem=id in TOTEMS?id:"varek";
-  for(const k in IMG0)IMG[k]=T.img?((T.alt&&T.alt[k])||T.img):IMG0[k];
-  ["force","hyper","leger","dos"].forEach((k,i)=>{if(ATTACK[k])ATTACK[k][1]=T.atk[i];});
-  TITLES[0][0]=T.ti;TITLES[TITLES.length-1][0]=T.tg;heroNow=null;}
-function setTotem(id,quiet){if(!TOTEMS[id])return;const T=TOTEMS[id];S.hero=S.hero||{};
-  const names=TOTK.map(k=>TOTEMS[k].n),tis=TOTK.map(k=>TOTEMS[k].ti),tgs=TOTK.map(k=>TOTEMS[k].tg);
-  if(!S.hero.name||names.includes(S.hero.name))S.hero.name=T.n;
-  if(!S.hero.title||tis.includes(S.hero.title))S.hero.title=T.ti;else if(tgs.includes(S.hero.title))S.hero.title=T.tg;
-  S.titles=(S.titles||[]).map(n=>tis.includes(n)?T.ti:tgs.includes(n)?T.tg:n);
+  document.body.classList.remove("tot");document.body.dataset.totem=id in TOTEMS?id:"varek";
+  legImgs();
+  TITLES[0][0]="L'Initié";TITLES[TITLES.length-1][0]="La Légende vivante";heroNow=null;}
+function setTotem(id,quiet){if(!TOTEMS[id])return;
   S.totem=id;applyTotem(id);save();if(!quiet)render();}
-function totemGrid(list,cur,fn){return `<div class="tgrid">${list.map(k=>{const T=TOTEMS[k];return `<button class="tcard${cur===k?" on":""}" style="--tc:${T.a}" aria-pressed="${cur===k}" onclick="${fn}('${k}')"><span class="tim"><img src="${T.card}" alt="" loading="lazy"></span><b>${T.n}</b><small>${T.an}</small><i>${T.v}</i></button>`;}).join("")}</div>`;}
+function totemGrid(list,cur,fn){return `<div class="tgrid">${list.map(k=>{const T=TOTEMS[k];return `<button class="tcard sw${cur===k?" on":""}" style="--tc:${T.a}" aria-pressed="${cur===k}" onclick="${fn}('${k}')"><span class="swd"></span><b>${COLN[k]||k}</b></button>`;}).join("")}</div>`;}
 const totOrder=sx=>sx==="f"?[...TOTK.filter(k=>TOTEMS[k].sx==="f"),...TOTK.filter(k=>TOTEMS[k].sx!=="f")]:TOTK;
 const totList=sx=>sx==="h"?TOTK.filter(k=>TOTEMS[k].sx==="h"):sx==="f"?TOTK.filter(k=>TOTEMS[k].sx==="f"):TOTK;
 const KSPRITE={back:"assets/back.jpg",front:"assets/front.jpg"};
 const KVIEW={force:"front",hyper:"back",leger:"front"};
 const KORDERS={front:[0,1,7,2,3,4,5],back:[0,1,2,3,7,4,5]};
 function kdemo(id,type,big){
-  return `<div class="kdemo ${big?"big":""}" id="${id}" style="--kc:${COLORS[type]||"#E0263A"}"><div class="kf" role="img" aria-label="${HN()} en traction" style="background-image:url(${KSPRITE[KVIEW[type]||"front"]})"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
+  return `<div class="kdemo ${big?"big":""}" id="${id}" style="--kc:${COLORS[type]||"#E0263A"}"><div class="kf" role="img" aria-label="Démonstration de traction" style="background-image:url(${KSPRITE[KVIEW[type]||"front"]})"></div><div class="rail"><i></i></div><span class="ph"></span></div>`;
 }
 function phaseAt(type,t){
   const segs=TEMPO[type],tot=segs.reduce((a,x)=>a+x[0],0);let x=t%tot;
@@ -2336,25 +2456,27 @@ function photoPanel(){
 
 /* ---------- nom du héros ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const HN=()=>esc((S.hero&&S.hero.name)||TOT().n), HT=()=>esc((S.hero&&S.hero.title)||"");
+const PS=()=>esc((S.hero&&S.hero.name)||""),HN=()=>PS()||"Toi", HT=()=>esc((S.hero&&S.hero.title)||"");
 function heroText(){
-  const n=(S.hero&&S.hero.name)||TOT().n,el=document.getElementById("htitle");
-  el.textContent=n;el.style.fontSize=n.length>12?"26px":n.length>8?"31px":"38px";
-  document.getElementById("hsub").textContent=(S.hero&&S.hero.title)||"";
+  const ri=legRank(),L=ri?LGS[ri-1]:null,nx=LGS[ri],el=document.getElementById("htitle"),hb=document.getElementById("hero");
+  const n=L?L.n:"Ton Panthéon";el.textContent=n;el.style.fontSize=n.length>16?"26px":n.length>11?"31px":"38px";
+  document.getElementById("hsub").textContent=L?`Légende ${ri}/${LGS.length} · ${L.s}`:`Première légende : ${nx.n}`;
+  hb.style.setProperty("--lc",(L||nx).c);
+  document.getElementById("lgbg").textContent=(L||nx).m;
+  document.getElementById("lgmed").src=L?legImg(L):legImg(nx,true);
 }
 function editHero(){
   const o=document.getElementById("overlay");
   o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel" style="width:100%;max-width:360px">
-    <h2>Ton héros</h2><p class="mute" style="margin:2px 0 4px;font-size:13px">Donne-lui le nom et le titre que tu veux. Tu peux les changer quand tu veux.</p>
-    <label class="fl">Nom<input id="hn" maxlength="18" autocomplete="off" value="${HN()}"></label>
-    <label class="fl">Titre <span style="opacity:.7">(facultatif)</span><input id="ht" maxlength="30" autocomplete="off" value="${HT()}" placeholder="Ex. : ${TOT().ti}"></label>
+    <h2>Ton pseudo</h2><p class="mute" style="margin:2px 0 4px;font-size:13px">Il s'affiche sur ton profil et quand tu envoies un défi à quelqu'un.</p>
+    <label class="fl">Pseudo<input id="hn" maxlength="18" autocomplete="off" value="${PS()}" placeholder="Ex. : Thomas"></label>
     <button class="cta" onclick="saveHero()">Enregistrer</button>
     <button class="painbtn" style="width:100%;padding:11px" onclick="closePhoto()">Annuler</button></div></div>`;
   setTimeout(()=>{const i=document.getElementById("hn");if(i){i.focus();i.select();}},60);
 }
 function saveHero(){
-  const n=document.getElementById("hn").value.trim(),t=document.getElementById("ht").value.trim();
-  S.hero={name:n||TOT().n,title:t};save();closePhoto();render();
+  const n=document.getElementById("hn").value.trim();
+  S.hero=Object.assign(S.hero||{},{name:n});save();closePhoto();render();
 }
 
 /* =========================================================
@@ -2806,7 +2928,7 @@ function renderFocus(){
 }
 /* ---------- barre compacte au défilement ---------- */
 function miniBar(){const m=document.getElementById("minibar");if(!m)return;const h=document.getElementById("hero").offsetHeight;m.classList.toggle("show",scrollY>h-70);
-  m.innerHTML=`<b>${HN()}</b><span>Niv. ${lvl(totXP())}</span>`;}
+  m.innerHTML=`<b>${legNow()?legNow().n:"Éveil"}</b><span>Niv. ${lvl(totXP())}</span>`;}
 addEventListener("scroll",()=>{const m=document.getElementById("minibar");if(m)m.classList.toggle("show",scrollY>document.getElementById("hero").offsetHeight-70);},{passive:true});
 
 
@@ -2836,7 +2958,7 @@ function manga(big,sub,kind){
   if(navigator.vibrate)navigator.vibrate([60,40,120]);
   setTimeout(()=>o.classList.add("out"),reduce?1400:1900);setTimeout(()=>o.remove(),reduce?1700:2300);
 }
-function checkLevel(){const L=lvl(totXP());if(S.lastLvl==null){S.lastLvl=L;save();return;}if(L>S.lastLvl){S.lastLvl=L;save();setTimeout(()=>manga(`NIVEAU ${L}`,`${HN()} s'éveille encore`),250);}}
+function checkLevel(){const L=lvl(totXP());if(S.lastLvl==null){S.lastLvl=L;save();return;}if(L>S.lastLvl){S.lastLvl=L;save();setTimeout(()=>manga(`NIVEAU ${L}`,"Tu passes un cap"),250);}}
 function checkRecord(e,d){
   if(!kgEx(e))return;const a=(d.ex||{})[e.id];if(!a||a.slice(0,e.s).some(x=>x==null))return;
   d.rec=d.rec||{};if(d.rec[e.id])return;
@@ -2954,7 +3076,7 @@ function auraLoop(ts){
   ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation="source-over";
   requestAnimationFrame(auraLoop);
 }
-function startAura(){if(reduce||AURA.run)return;AURA.run=true;const em=document.getElementById("embers");if(em)em.style.display="none";requestAnimationFrame(auraLoop);}
+function startAura(){return;if(reduce||AURA.run)return;AURA.run=true;const em=document.getElementById("embers");if(em)em.style.display="none";requestAnimationFrame(auraLoop);}
 
 /* ---------- ambiance selon l'heure ---------- */
 function ambiance(){const h=new Date().getHours(),c=h>=5&&h<11?"aube":h<18?"jour":h<22?"soir":"nuit";
@@ -2985,13 +3107,13 @@ function storyClose(){clearTimeout(STORY&&STORY.tm);STORY=null;const s=document.
 function storyGo(n){if(!STORY)return;const max=storySlides().length;if(n>=max){storyClose();return;}STORY.i=Math.max(0,n);storyRender();}
 function storySlides(){
   const D=STORY.D,s=[];
-  s.push(`<div class="sl"><img class="slimg" src="${IMG.hero}" alt=""><div class="slt"><span>TON MOIS DE</span><b>${D.mois.toUpperCase()}</b><em>${HN()} · Niveau ${D.L}</em></div></div>`);
+  s.push(`<div class="sl"><img class="slimg" src="${IMG.hero}" alt=""><div class="slt"><span>TON MOIS DE</span><b>${D.mois.toUpperCase()}</b><em>${legNow()?legNow().n+" · ":""}Niveau ${D.L}</em></div></div>`);
   s.push(`<div class="sl"><div class="slc"><span>TU T'ES ENTRAÎNÉ</span><b class="huge">${D.days}</b><em>jour${D.days>1?"s":""} ce mois-ci</em>${D.streak?`<p>🔥 ${D.streak} semaine${D.streak>1?"s":""} active${D.streak>1?"s":""} d'affilée</p>`:""}</div></div>`);
   s.push(`<div class="sl"><div class="slc"><span>TU AS SOULEVÉ</span><b class="huge">${D.ton>=1000?fmtW(Math.round(D.ton/100)/10)+" t":Math.round(D.ton)+" kg"}</b><em>au total, et ${D.reps} tractions</em><p>${D.ton>=1000?`L'équivalent de ${Math.max(1,Math.round(D.ton/1400))} voiture${Math.round(D.ton/1400)>1?"s":""} citadine${Math.round(D.ton/1400)>1?"s":""}.`:"Chaque kilo compte."}</p></div></div>`);
   if(D.top&&D.top[1]>0)s.push(`<div class="sl"><div class="slc"><span>TON MUSCLE STAR</span><b style="color:${GROUPS[D.top[0]].col}">${GROUPS[D.top[0]].nom}</b><em>${D.top[1]} séries ce mois-ci</em><div class="slmap">${bodyMap(Object.keys(MUS_G).filter(m=>MUS_G[m]===D.top[0]),GROUPS[D.top[0]].col)}</div></div></div>`);
   s.push(`<div class="sl"><div class="slc"><span>TES RECORDS</span>${D.recs.length?D.recs.map(r=>`<p class="rec"><b>${fmtW(Math.round(r[1]*2)/2)} kg</b>${r[0]}</p>`).join(""):`<p>Pas encore de record ce mois-ci. Le prochain est pour bientôt.</p>`}<em style="margin-top:10px">charges max estimées</em></div></div>`);
   if(D.ph)s.push(`<div class="sl"><div class="slc"><span>AVANT · MAINTENANT</span><div class="slph"><img data-pk="${D.ph[0].k}" alt=""><img data-pk="${D.ph[1].k}" alt=""></div><em>${fmtLong(D.ph[0].date)} → ${fmtLong(D.ph[1].date)}</em></div></div>`);
-  s.push(`<div class="sl"><div class="slc"><span>LE MOIS PROCHAIN</span><b>On vise plus haut.</b><em>${HN()} t'attend.</em><button class="cta" style="margin-top:22px" onclick="event.stopPropagation();shareMonth()">Partager mon mois</button></div></div>`);
+  s.push(`<div class="sl"><div class="slc"><span>LE MOIS PROCHAIN</span><b>On vise plus haut.</b><em>Ta prochaine légende t'attend.</em><button class="cta" style="margin-top:22px" onclick="event.stopPropagation();shareMonth()">Partager mon mois</button></div></div>`);
   return s;
 }
 function storyRender(){
@@ -3006,7 +3128,7 @@ async function shareMonth(){
   const D=STORY?STORY.D:monthData(),c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
   const g=x.createRadialGradient(540,300,50,540,600,1000);g.addColorStop(0,"#5A0F1C");g.addColorStop(.6,"#140E18");g.addColorStop(1,"#0D0B10");x.fillStyle=g;x.fillRect(0,0,1080,1350);
   x.textAlign="center";x.fillStyle=TC.p;x.font="700 34px sans-serif";x.fillText("ÉVEIL · MON MOIS DE "+D.mois.toUpperCase(),540,120);
-  x.fillStyle="#F2C14E";x.font="900 120px sans-serif";x.fillText(HN().replace(/&[^;]+;/g,""),540,270);
+  x.fillStyle="#F2C14E";x.font="900 120px sans-serif";x.fillText((PS()||"ÉVEIL").replace(/&[^;]+;/g,""),540,270);
   x.fillStyle="#F1EBDD";x.font="700 44px sans-serif";x.fillText("Niveau "+D.L,540,340);
   const rows=[[D.days+"","jours d'entraînement"],[D.ton>=1000?fmtW(Math.round(D.ton/100)/10)+" t":Math.round(D.ton)+" kg","soulevés"],[D.reps+"","tractions"],[D.recs.length+"","records battus"]];
   rows.forEach((r,i)=>{const y=520+i*190;x.fillStyle="rgba(255,255,255,.05)";x.fillRect(140,y-110,800,160);x.fillStyle="#F2C14E";x.font="900 92px sans-serif";x.fillText(r[0],540,y);x.fillStyle="#8E8796";x.font="600 34px sans-serif";x.fillText(r[1],540,y+40);});
@@ -3126,13 +3248,13 @@ function recoveryInsight(){
     ${good.length>=3&&bad.length>=3?`<p style="font-size:14px;margin:0">Après une nuit de 7 h ou plus, tu t'entraînes <b style="color:#F2C14E">${rate(good)} %</b> du temps, contre <b>${rate(bad)} %</b> après une nuit plus courte.</p>`:`<p class="mute" style="font-size:13px;margin:0">Note ta nuit chaque matin : après quelques jours, l'app te montrera le lien entre ton sommeil et tes séances.</p>`}</section>`;
 }
 /* ---------- titres ---------- */
-const TITLES=[["Le Loup d'Argent","Ton titre de départ",()=>true],["L'Éveillé","Atteindre le niveau 3",()=>lvl(totXP())>=3],["Briseur de Golems","Vaincre ton premier boss",()=>(S.trophies||[]).length>=1],
+const TITLES=[["L'Initié","Ton titre de départ",()=>true],["L'Éveillé","Atteindre le niveau 3",()=>lvl(totXP())>=3],["Briseur de Golems","Vaincre ton premier boss",()=>(S.trophies||[]).length>=1],
   ["Main de Fer","Avant-bras niveau 4",()=>lvl(gXP("avb"))>=4],["Maître de la Barre","1 000 tractions au total",()=>lifetime()>=1000],["Cœur d'Acier","8 semaines actives d'affilée",()=>weekStreak()>=8],
   ["Chasseur de Boss","Vaincre 5 boss",()=>(S.trophies||[]).length>=5],["Tueur de Légende","Vaincre un boss légendaire",()=>(S.trophies||[]).some(t=>t.rare)],["Colosse","Atteindre le niveau 10",()=>lvl(totXP())>=10],["Le Loup Doré","Atteindre le niveau 15",()=>lvl(totXP())>=15]];
 function checkTitles(){S.titles=S.titles||[];TITLES.forEach(([n,,ok])=>{if(!S.titles.includes(n)&&ok()){const first=S.titles.length>0;S.titles.push(n);save();if(first)setTimeout(()=>manga("NOUVEAU TITRE",n),400);}});}
 function setTitle(n){S.hero.title=n;save();render();}
 function titlesPanel(){
-  return `<section class="panel"><h2>Titres</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Débloque des titres en progressant. Touche un titre obtenu pour l'afficher sous le nom de ton héros.</p>
+  return `<section class="panel"><h2>Titres</h2><p class="mute" style="margin:2px 0 8px;font-size:13px">Débloque des titres en progressant. Touche un titre obtenu pour l'afficher sur ton profil.</p>
     ${TITLES.map(([n,c])=>{const got=(S.titles||[]).includes(n),cur=S.hero.title===n;return `<button class="titr ${got?"got":""} ${cur?"cur":""}" ${got?`onclick="setTitle('${n.replace(/'/g,"\\'")}')"`:""}><b>${got?"":"🔒 "}${n}</b><span>${c}</span>${cur?"<em>affiché</em>":""}</button>`;}).join("")}</section>`;
 }
 /* ---------- boss légendaire (fin de cycle) ---------- */
@@ -3147,9 +3269,9 @@ function obOpen(){const P=S.profile||{},D=!S.onboarded&&S.obDraft;OB=D?Object.as
 function obClose(){S.onboarded=true;if(!S.ui)S.ui=(S.history.length||(S.trained||[]).length>3)?"complet":"essentiel";delete S.obDraft;save();OB=null;stopTTS();const o=document.getElementById("ob");if(o)o.remove();render();setTimeout(()=>{if(!S.tutoSeen)tutoOpen();},500);}
 function obNext(){
   if(OB.i===1){if(!OB.sexe){obMsg("Choisis une réponse (tu peux choisir « Je préfère ne pas dire »).");return;}S.profile=Object.assign(S.profile||{},{sexe:OB.sexe,age:OB.age});}
-  if(OB.i===2){if(OB.totem&&!TOTEMS[OB.totem])OB.totem=TOT_MIG[OB.totem]||null;if(!OB.totem){obMsg("Choisis ton totem pour continuer.");return;}setTotem(OB.totem,true);}
+  if(OB.i===2){if(OB.totem&&!TOTEMS[OB.totem])OB.totem=TOT_MIG[OB.totem]||null;if(!OB.totem){obMsg("Choisis une couleur pour continuer.");return;}setTotem(OB.totem,true);}
   if(OB.i===3){if(!OB.goals.length){obMsg("Choisis au moins un objectif pour continuer.");return;}S.profile.goals=OB.goals.slice();S.profile.goal=OB.goals[0];S.simple=goalsSimple(OB.goals);OB.plan=goalsPlan(OB.goals);}
-  if(OB.i===4){const n=document.getElementById("obn").value.trim();S.hero.name=n||TOT().n;}
+  if(OB.i===4){const n=document.getElementById("obn").value.trim();S.hero=S.hero||{};S.hero.name=n;}
   if(OB.i===6){S.niv=OB.niv||2;const k=[.6,1,1.2][OB.niv-1],fem=OB.sexe==="f";ALLEX.forEach(e=>{if(S.wset[e.id]||e.bw||e.lv||e.assist||!(e.w>0))return;let m=k;if(fem)m*=e.g==="jambes"?.75:.6;if(m!==1)S.w[e.id]=roundW(e,e.w*m);});}
   if(OB.i===7){S.plan=caliMode()?CALI_PLAN.slice():PLANS[OB.plan].slice();}
   OB.i++;save();if(OB.i>8)obClose();else obRender();
@@ -3161,12 +3283,12 @@ function obRender(){
   let o=document.getElementById("ob");if(!o){o=document.createElement("div");o.id="ob";o.style.animation="mIn .3s";document.body.appendChild(o);}
   const GL=OB.goals.map(k=>GOALS[k]),G=GL[0];
   const steps=[
-    `<div class="obtot">${TOTK.map(k=>`<img src="${TOTEMS[k].card}" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Ton entraînement devient une progression de héros : chaque série te rend plus fort, et ton personnage avec toi. Tu vas choisir ton totem parmi 12 héros. Quelques questions pour adapter l'app à toi.</p>`,
+    `<div class="obleg">${LGS.slice(0,6).map(l=>`<img src="${legImg(l)}" alt="">`).join("")}</div><h1>Bienvenue dans Éveil</h1><p>Chaque répétition te rapproche de vraies légendes du sport et du mental : Teddy Riner, Serena Williams, Michael Phelps… jusqu'à David Goggins. Chaque légende débloquée te raconte son histoire et ce que tu peux en tirer. Quelques questions pour adapter l'app à toi.</p>`,
     `<h1>Faisons connaissance</h1><p>Pour adapter les charges de départ et les conseils.</p><div class="tgl" style="margin-bottom:16px">${SEXES.map(([k,l])=>`<button class="${OB.sexe===k?"on":""}" onclick="OB.sexe='${k}';obRender()">${l}</button>`).join("")}</div>
       <div class="row2"><span style="font-size:16px">Ton âge</span><div class="stepper"><button onclick="OB.age=Math.max(14,OB.age-1);obRender()" aria-label="Un an de moins">−</button><div class="w ageW"><input id="obage" class="agein" type="number" inputmode="numeric" pattern="[0-9]*" min="14" max="95" value="${OB.age}" aria-label="Ton âge" onfocus="this.select()" oninput="OB.age=ageOf(this.value,OB.age)" onblur="this.value=OB.age"><small>ans</small></div><button onclick="OB.age=Math.min(95,OB.age+1);obRender()" aria-label="Un an de plus">+</button></div></div>`,
-    `<h1>Ton totem</h1><p>Homme ou femme, choisis librement le héros ou l'héroïne qui te plaît. Son animal et ses couleurs teintent toute l'app. Tu pourras en changer dans l'onglet Profil.</p>${totemGrid(totOrder(OB.sexe),OB.totem,"obTot")}`,
+    `<h1>Ta couleur</h1><p>Choisis la couleur de toute l'app. Tu pourras la changer dans l'onglet Profil.</p>${totemGrid(TOTK,OB.totem,"obTot")}`,
     `<h1>Tes objectifs</h1><p>Ce que tu veux obtenir. Plusieurs choix possibles : l'app mettra en avant ce qui compte pour toi.</p><div class="obch">${Object.entries(GOALS).map(([k,g])=>`<button class="${OB.goals.includes(k)?"on":""}" aria-pressed="${OB.goals.includes(k)}" onclick="OB.goals=OB.goals.includes('${k}')?OB.goals.filter(x=>x!=='${k}'):[...OB.goals,'${k}'];obRender()"><b>${g.ico} ${g.n}</b><span>${g.d}</span></button>`).join("")}</div>`,
-    `<h1>Ton héros</h1><p>Comment s'appelle-t-il ?</p><input id="obn" class="obin" maxlength="18" value="${HN()}" autocomplete="off">`,
+    `<h1>Ton pseudo</h1><p>Comment veux-tu qu'on t'appelle ? Il s'affiche sur ton profil et dans les défis que tu envoies.</p><input id="obn" class="obin" maxlength="18" value="${PS()}" placeholder="Ex. : Thomas" autocomplete="off">`,
     `<h1>Ton matériel</h1><p>Tu t'entraînes plutôt aux poids ou aux élastiques ?</p>${modeBtns("obMode")}<p style="margin-top:14px">Puis touche ce que tu <b>n'as pas</b> pour l'éteindre : l'app ne te proposera que des exercices faisables chez toi.</p>${equipGrid("obEquip")}`,
     `<h1>Ton niveau</h1><p>Pour régler les charges de départ et la longueur de tes séances. Tu pourras le changer dans Profil.</p><div class="obch">${[[1,"Débutant","Moins d'un an de musculation"],[2,"Intermédiaire","1 à 3 ans, technique solide"],[3,"Confirmé","Plus de 3 ans, charges lourdes"]].map(([v,t,s2])=>`<button class="${OB.niv===v?"on":""}" onclick="OB.niv=${v};obRender()"><b>${t}</b><span>${s2}</span></button>`).join("")}</div>`,
     `<h1>Ta semaine</h1><p>Combien de séances par semaine ?${GL.length?` Pour ${GL.length>1?"tes objectifs":"« "+G.n+" »"}, on te conseille ${goalsPlan(OB.goals)}.`:""}</p><div class="obch">${[[3,"3 séances","Dos, pecs, jambes"],[4,"4 séances","Dos deux fois, pecs, jambes"],[6,"6 séances","Le programme complet"]].map(([v,t,s2])=>`<button class="${OB.plan===v?"on":""}" onclick="OB.plan=${v};obRender()"><b>${t}${G&&G.plan===v?" · conseillé":""}</b><span>${s2}</span></button>`).join("")}</div>`,
@@ -3753,7 +3875,7 @@ function profilePanel(){
     <div class="row2"><span>Écran toujours allumé<br><small class="mute">${"wakeLock" in navigator?"Le téléphone ne se met pas en veille tant qu'Éveil est ouvert":"Non pris en charge par ce téléphone : mets iOS à jour"}</small></span><button class="painbtn ${S.awake!==false?"on":""}" style="${S.awake!==false?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="setAwake(${S.awake===false})">${S.awake!==false?"Activé":"Désactivé"}</button></div>
     <div class="row2"><span>Tractions : version simple<br><small class="mute">Cache les phases avancées des tractions et les paliers</small></span><button class="painbtn ${S.simple?"on":""}" style="${S.simple?"background:#3FA796;border-color:#3FA796;color:#0D0B10":""}" onclick="S.simple=!S.simple;save();render()">${S.simple?"Activé":"Désactivé"}</button></div>
     <div class="resetzone"><button class="resetq" onclick="obOpen()">↺ Refaire le questionnaire de départ</button>
-      <p class="mute">Sexe, âge, objectif, nom du héros, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
+      <p class="mute">Sexe, âge, objectif, pseudo, niveau et semaine type. Ton historique, tes charges déjà réglées et tes photos sont gardés.</p>
       <button class="resetall" onclick="resetAll()">Tout remettre à zéro</button>
       <p class="mute">Efface tout sur ce téléphone (séances, charges, niveaux, photos, profil) et relance l'app comme au premier jour.</p></div></section>`;
 }
@@ -3939,12 +4061,12 @@ function coach(){
   const fail=d.ex&&Object.values(d.ex).some(a=>a.includes(0));
   let k,line;
   if(S.week.days.some(x=>x.pain)){k="souffrance";line="Le coude parle, on l'écoute. On garde la dose, pas de montée cette semaine.";}
-  else if(t>=TARGET){k="confiant";line="65 reps posées. La meute est fière de toi.";}
+  else if(t>=TARGET){k="confiant";line="65 reps posées. Les légendes ont commencé comme ça.";}
   else if(fail){k="colere";line="Une série t'a résisté. La prochaine fois, c'est elle qui plie.";}
   else if(t===0){k="serieux";const tp=S.plan[todayI()];line=tp&&tp!=="repos"?"Ta séance t'attend. Un bouton, et on y va.":"Zéro rep pour l'instant. Choisis ta séance, on y va.";}
   else if(!count("force")||!count("hyper")){k="determine";line=`Encore ${TARGET-t} reps. Place ta séance ${!count("force")?"force":"hypertrophie"} cette semaine.`;}
   else {k="determine";line=`Encore ${TARGET-t} reps pour l'objectif. Garde le rythme.`;}
-  return `<div class="coach"><img src="${IMG[k]}" alt=""><p><b>${HN()}</b>${line}</p></div>`;
+  return `<div class="coach"><img src="${IMG[k]}" alt=""><p><b>Ton coach</b>${line}</p></div>`;
 }
 
 function dosGauge(){return `<section class="gauge">${gauge()}<div>
@@ -4023,7 +4145,7 @@ const FORMS=[{k:"base",n:"Forme d'origine",req:"Ton totem tel qu'il s'est éveil
   {k:"cuirasse",n:"Forme cuirassée",req:"Une traction ou un dip lesté",p:()=>(["tl","g_dipl"].some(id=>exHistory(id).some(h=>h.w>0&&h.sets.some(x=>x>0)))||Object.keys(S.log).some(id=>/lest/i.test((ALLEX.find(e=>e.id===id)||{}).n||"")&&S.log[id].some(h=>h.w>0)))?1:0},
   {k:"spectre",n:"Forme spectrale",req:"5 boss vaincus",p:()=>(S.trophies||[]).length/5},
   {k:"celeste",n:"Forme céleste",req:"30 jours d'entraînement",p:()=>S.trained.length/30}];
-function formsCheck(){S.formsGot=S.formsGot||["base"];FORMS.forEach(f=>{if(f.p()>=1&&!S.formsGot.includes(f.k)){S.formsGot.push(f.k);save();setTimeout(()=>manga("NOUVELLE FORME",`${HN()} · ${f.n}`),600);}});
+function formsCheck(){FORMS.forEach(f=>document.body.classList.remove("form-"+f.k));return;S.formsGot=S.formsGot||["base"];FORMS.forEach(f=>{if(f.p()>=1&&!S.formsGot.includes(f.k)){S.formsGot.push(f.k);save();setTimeout(()=>manga("NOUVELLE FORME",`${HN()} · ${f.n}`),600);}});
   const cur=S.form&&S.formsGot.includes(S.form)?S.form:"base";FORMS.forEach(f=>document.body.classList.toggle("form-"+f.k,f.k===cur&&f.k!=="base"));}
 function setForm(k){if(!(S.formsGot||[]).includes(k))return;S.form=k;save();render();toast(FORMS.find(f=>f.k===k).n+" activée");}
 function formsPanel(){formsCheck();const cur=S.form||"base";
@@ -4188,11 +4310,11 @@ function defiCam(){const X=DEFIS[DF.t];const d=document.getElementById("defi");i
 function defiClose(){if(DF)clearInterval(DF.iv);DF=null;const o=document.getElementById("defi");if(o)o.remove();}
 function defiEnd(){const t=DF.t,v=DF.v,f=DF.from;clearInterval(DF.iv);S.duels=S.duels||[];
   if(f){const res=v>f.sc?"win":v<f.sc?"lose":"tie";const d={id:f.id,t,me:v,them:f.sc,who:f.from,res,date:todayISO()};S.duels.push(d);save();
-    const url=location.origin+location.pathname+"#rep="+b64e({v:1,id:f.id,t,from:HN(),sc:v});
+    const url=location.origin+location.pathname+"#rep="+b64e({v:1,id:f.id,t,from:PS()||"Un ami",sc:v});
     defiShareView(res==="win"?"Victoire !":res==="lose"?"Défaite… cette fois.":"Égalité !",`${fmtSc(t,v)} contre ${fmtSc(t,f.sc)} pour ${esc(f.from)}. Renvoie-lui le résultat :`,url,`J'ai relevé ton défi « ${DEFIS[t].n} » : ${fmtSc(t,v)} !`);}
   else{const id=Math.random().toString(36).slice(2,9);S.duels.push({id,t,me:v,them:null,who:null,date:todayISO()});save();
-    const url=location.origin+location.pathname+"#defi="+b64e({v:1,id,t,from:HN(),tot:S.totem||"varek",sc:v});
-    defiShareView("Défi prêt",`Ton score : ${fmtSc(t,v)}. Envoie ce lien à qui tu veux :`,url,`${HN()} te défie : « ${DEFIS[t].n} ». Score à battre : ${fmtSc(t,v)}. Relève le défi dans Éveil :`);}
+    const url=location.origin+location.pathname+"#defi="+b64e({v:1,id,t,from:PS()||"Un ami",tot:S.totem||"varek",sc:v});
+    defiShareView("Défi prêt",`Ton score : ${fmtSc(t,v)}. Envoie ce lien à qui tu veux :`,url,`${PS()||"Quelqu'un"} te défie : « ${DEFIS[t].n} ». Score à battre : ${fmtSc(t,v)}. Relève le défi dans Éveil :`);}
   render();}
 function defiShareView(t,p,url,text){const o=document.getElementById("defi");if(!o)return;DF=null;
   o.innerHTML=`<div class="camtop"><button onclick="defiClose()" aria-label="Fermer">✕</button><span>Défi</span><span></span></div><div class="dmain"><div class="dbig" style="font-size:40px">${t}</div><p>${p}</p>
@@ -4235,7 +4357,7 @@ async function filmOpen(){if(FILM)return;const mt=filmPick();
   function frame(t){x.fillStyle="#0D0B10";x.fillRect(0,0,720,1280);let acc=0,sc=scenes[0],lt=0;for(const s of scenes){if(t<acc+s.d){sc=s;lt=t-acc;break;}acc+=s.d;}
     const a=ease(lt/.4)*(1-ease((lt-sc.d+.35)/.35));
     if(sc.k==="intro"){x.globalAlpha=a;cover(hero,1.05+lt*.02);x.globalAlpha=1;const g=x.createLinearGradient(0,700,0,1280);g.addColorStop(0,"rgba(13,11,16,0)");g.addColorStop(1,"rgba(13,11,16,.95)");x.fillStyle=g;x.fillRect(0,700,720,580);
-      txt(HN().toUpperCase(),1040,92,"#fff",a,900,TC.a);txt(T.ti,1110,34,TC.l,a*ease((lt-.5)/.5),700);txt("Mon mois de "+D.mois,1180,30,"#F1EBDD",a*ease((lt-.9)/.5),500);}
+      txt((PS()||"Éveil").toUpperCase(),1040,92,"#fff",a,900,TC.a);txt(legNow()?legNow().n:"",1110,34,TC.l,a*ease((lt-.5)/.5),700);txt("Mon mois de "+D.mois,1180,30,"#F1EBDD",a*ease((lt-.9)/.5),500);}
     if(sc.k==="stats"){const R=[[D.days,"jours d'entraînement"],[D.reps,"tractions"],D.ton>=100?[Math.round(D.ton/100)/10+" t","soulevées"]:[(S.trophies||[]).length,"boss vaincus"]];x.fillStyle=`rgba(${TC.ar},.12)`;x.fillRect(0,0,720,1280);
       txt("CE MOIS-CI",250,40,TC.l,a,800);R.forEach((r,i)=>{const p=ease((lt-.25-i*.35)/.5);const val=typeof r[0]==="number"?Math.round(r[0]*p):r[0];txt(String(val),470+i*260,130,"#fff",a*p,900,TC.a);txt(r[1],520+i*260,30,"#F1EBDD",a*p,500);});}
     if(sc.k==="recs"){txt("RECORDS",230,54,"#F2C14E",a,900,"#F2C14E");D.recs.forEach((r,i)=>{const p=ease((lt-.2-i*.35)/.5);txt(r[0],440+i*190,36,"#F1EBDD",a*p,700);txt(fmtW(Math.round(r[1]*2)/2)+" kg",500+i*190,56,TC.l,a*p,900);});}
@@ -4307,7 +4429,7 @@ function showSummary(i){const d=S.week.days[i];if(!d||!d.type||d.type==="repos")
     <button class="cta" onclick="document.getElementById('summ').remove()">Terminer</button></div>`;
   document.body.appendChild(o);soundLevel&&soundLevel();}
 /* ---------- Essentiel / Complet : on découvre petit à petit ---------- */
-const FEAT={statut:[1,"La fenêtre de statut et le boss de la semaine"],saga:[1,"La saga de ton héros"],defis:[2,"Les défis entre amis"],formes:[2,"Les formes de ton héros"],pred:[3,"Les prédictions de progression"],film:[3,"Le film de ton mois"]};
+const FEAT={statut:[1,"La fenêtre de statut et le boss de la semaine"],defis:[2,"Les défis entre amis"],pred:[3,"Les prédictions de progression"],film:[3,"Le film de ton mois"]};
 function uiMode(){return S.ui||((S.history.length||(S.trained||[]).length>3)?"complet":"essentiel");}
 function featOn(k){return uiMode()==="complet"||S.history.length>=FEAT[k][0];}
 function featCheck(){S.featSeen=S.featSeen||[];const fresh=Object.keys(FEAT).filter(k=>featOn(k)&&!S.featSeen.includes(k));if(!fresh.length)return;
@@ -4327,7 +4449,7 @@ const GLOSS={
  chargemax:["1RM estimé","La répétition maximale (1RM) : la charge que tu pourrais soulever une seule fois. Elle est estimée à partir de tes séries par la formule d'Epley (charge × (1 + reps / 30)), sans jamais la tester."],
  tempo:["Tempo","La durée de chaque phase du mouvement : concentrique (montée), isométrique (tenue) et excentrique (descente). Une excentrique lente augmente le temps sous tension."],
  reserve:["RIR (reps en réserve)","Le nombre de répétitions que tu aurais encore pu faire avant l'échec. « RIR 2 » : arrête-toi quand il t'en reste encore 2."],
- xp:["XP et niveaux","Chaque série te rapporte des points d'expérience (XP). Ils font monter ton niveau et l'aura de ton héros."]};
+ xp:["XP et niveaux","Chaque série te rapporte des points d'expérience (XP). Ils font monter ton niveau."]};
 const hq=k=>`<button class="hq" onclick="event.stopPropagation();helpTip('${k}')" aria-label="Explication : ${GLOSS[k][0]}">?</button>`;
 function helpTip(k){const g=GLOSS[k];if(!g)return;let o=document.getElementById("hlp");if(o)o.remove();o=document.createElement("div");o.id="hlp";o.className="hlp";
   o.innerHTML=`<div class="hbox" role="dialog" aria-label="${g[0]}"><b>${g[0]}</b><p>${g[1]}</p><button class="cta" onclick="document.getElementById('hlp').remove()">J'ai compris</button></div>`;
@@ -4348,7 +4470,7 @@ function remExport(){const h=(document.getElementById("remh")||{}).value||S.remH
   try{const u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="eveil-seances.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Fichier agenda créé : ouvre-le pour ajouter tes séances.");}catch(e){toast("Impossible de créer le fichier agenda ici.");}}
 /* ---------- tutoriel illustré ---------- */
 const TUTO=[
- {tab:"all",img:"01",t:"Bienvenue dans Éveil",p:"Chaque séance fait progresser ton héros. Ce petit guide te montre tout, en images. Tu peux le revoir quand tu veux dans l'onglet Profil."},
+ {tab:"all",img:"01",t:"Bienvenue dans Éveil",p:"Chaque séance te rapproche d'une nouvelle légende du sport. Ce petit guide te montre tout, en images. Tu peux le revoir quand tu veux dans l'onglet Profil."},
  {tab:"semaine",img:"02",t:"1. Démarre ta séance",p:"En haut de l'onglet Semaine, la carte « Aujourd'hui » te dit quoi faire. Un seul bouton : ▶ Démarrer ma séance."},
  {tab:"semaine",img:"03",t:"2. Un exercice à la fois",p:"Le mode séance affiche un seul exercice. Règle la charge avec − et +, puis touche une bulle à chaque série : elle affiche le minimum de la fourchette, et chaque nouveau toucher ajoute une rep."},
  {tab:"semaine",img:"04",t:"3. Le repos se lance tout seul",p:"Après chaque série, un minuteur démarre et sonne à la fin. « Passer » si tu es prêt avant."},
@@ -4356,10 +4478,10 @@ const TUTO=[
  {tab:"semaine",img:"06",t:"5. Fin de séance",p:"À la fin, un résumé : séries, répétitions, poids soulevé, XP gagnée et ta prochaine séance."},
  {tab:"semaine",img:"07",t:"6. La météo du corps",p:"Le matin, 3 questions (sommeil, courbatures, énergie). Jour vert : fonce. Orange ou rouge : l'appli allège ta journée."},
  {tab:"semaine",img:"08",t:"7. Le reste est rangé",p:"Statut, saga, défis, récupération, routines : tout est dans des volets. Touche une ligne pour l'ouvrir, retouche pour la fermer."},
- {tab:"progres",img:"09",t:"8. Tes progrès",p:"L'onglet Progrès montre tes chiffres, l'aura de ton héros qui grandit, tes charges et tes photos avant/après."},
+ {tab:"progres",img:"09",t:"8. Tes progrès",p:"L'onglet Progrès montre tes chiffres, ton Panthéon de légendes, tes charges et tes photos avant/après."},
  {tab:"mouvements",img:"10",t:"9. Les mouvements",p:"Chaque exercice est montré en animation. Choisis un groupe musculaire en haut, touche un exercice pour le voir bouger."},
  {tab:"comprendre",img:"11",t:"10. Comprendre",p:"Des fiches courtes pour comprendre la musculation. Touche 🔊 pour les écouter, et les « ? » de l'appli pour les mots techniques."},
- {tab:"profil",img:"12",t:"11. Ton profil",p:"Ton héros (12 totems, chacun sa couleur), la musique, ton matériel, l'affichage Essentiel ou Complet et la taille du texte."},
+ {tab:"profil",img:"12",t:"11. Ton profil",p:"Ton pseudo, la couleur de l'app, la musique, ton matériel, l'affichage Essentiel ou Complet et la taille du texte."},
  {tab:"all",img:"13",t:"Bonus",p:"En mode séance : 📷 la caméra peut compter tes tractions, 🎙️ « mains libres » te laisse parler à l'appli. Bon entraînement !"}];
 let TU=null;
 function tutoOpen(from){const i=from&&from!=="all"?Math.max(0,TUTO.findIndex(x=>x.tab===from)):0;TU={i};let o=document.getElementById("tuto");if(!o){o=document.createElement("div");o.id="tuto";o.className="tuto fin";document.body.appendChild(o);setTimeout(()=>o.classList.remove("fin"),300);}tutoRender();}
@@ -4395,12 +4517,12 @@ function demoState(){const D=JSON.parse(JSON.stringify(S)),day=864e5,now=Date.no
 function demoStart(){try{localStorage.setItem("tractions-apercu",JSON.stringify(demoState()));localStorage.setItem("eveil-apercu","1");}catch(e){toast("Impossible d'ouvrir le mode développeur.");return;}location.reload();}
 function demoStop(){try{localStorage.removeItem("eveil-apercu");localStorage.removeItem("tractions-apercu");}catch(e){}location.reload();}
 function demoBar(){return APERCU?`<div class="dbar"><span>Mode développeur · tes vraies données sont à l'abri</span><button onclick="demoStop()">Quitter</button></div>`:"";}
-function demoPanel(){if(!APERCU)return "";const T=TOT(),at=["force","hyper","leger","dos"],q=x=>String(x).replace(/'/g,"\\'");
-  return `<section class="panel dpanel"><h2>Galerie des célébrations</h2><p class="mute" style="font-size:13.5px;margin:0 0 10px">Rejoue chaque moment fort avec ${T.n}. Change de totem juste en dessous pour voir les autres.</p>
-   <div class="dgrid">${RANKS.map((r,i)=>`<button onclick="burst('Stade ${i+1} : ${q(r[1])}','Ton aura monte d\\'un cran.','force',IMG['aura${i+1}'])"><img src="${IMG["aura"+(i+1)]}" alt=""><span>${r[1]}</span></button>`).join("")}
+function demoPanel(){if(!APERCU)return "";const at=["force","hyper","leger","dos"],q=x=>String(x).replace(/'/g,"\\'");
+  return `<section class="panel dpanel"><h2>Galerie des célébrations</h2><p class="mute" style="font-size:13.5px;margin:0 0 10px">Rejoue chaque moment fort.</p>
+   <div class="dgrid">${LGS.map((L,i)=>`<button onclick="burst('Légende débloquée : ${q(L.n)}','${q(L.t)}','force',legImg(LGS[${i}]));legBtn(${i},'Lire son histoire')"><img src="${legImg(L)}" alt=""><span>${L.n}</span></button>`).join("")}
    ${at.map(k=>`<button onclick="burst(ATTACK['${k}'][1],'Palier franchi','${k}',IMG[ATTACK['${k}'][0]])"><img src="${IMG[ATTACK[k][0]]}" alt=""><span>${ATTACK[k][1]}</span></button>`).join("")}</div>
-   <div class="dlist"><button class="link" onclick="manga('NIVEAU 12',HN()+' s\\'éveille encore')">Niveau</button><button class="link" onclick="manga('NOUVEAU TITRE','${q(TITLES[TITLES.length-1][0])}')">Titre</button>
-   <button class="link" onclick="manga('NOUVELLE FORME',HN()+' · Forme céleste')">Forme</button><button class="link" onclick="showSummaryDemo()">Résumé de séance</button><button class="link" onclick="tutoOpen()">Guide</button><button class="link" onclick="go('semaine');setTimeout(()=>{SEL=tIdx();openFocus();},300)">Mode séance</button></div>
+   <div class="dlist"><button class="link" onclick="manga('NIVEAU 12','Tu passes un cap')">Niveau</button><button class="link" onclick="manga('NOUVEAU TITRE','${q(TITLES[TITLES.length-1][0])}')">Titre</button>
+   <button class="link" onclick="showSummaryDemo()">Résumé de séance</button><button class="link" onclick="tutoOpen()">Guide</button><button class="link" onclick="go('semaine');setTimeout(()=>{SEL=tIdx();openFocus();},300)">Mode séance</button></div>
    <button class="cta alt" style="margin-top:12px" onclick="demoStop()">Quitter le mode développeur</button></section>`;}
 function showSummaryDemo(){const i=tIdx(),d=S.week.days[i];d.type=d.type&&d.type!=="repos"?d.type:"force";d.done=d.done||[];d.ex=d.ex||{};const c=cluster(d.type);if(c)d.done=Array(c[0]).fill(true);focusItems(d).forEach(x=>{if(x.e)d.ex[x.e.id]=Array(x.e.s).fill(x.e.r[0]);});d.rec={tl:1};save();showSummary(i);}
 
@@ -4445,13 +4567,13 @@ function viewSemaine(){
   } else if(GT[d.type]){
     h+=grpSession(d);
   } else if(d.type==="repos"){
-    h+=`<div class="idle"><img src="${IMG.base}" alt=""><p><b>Jour de repos</b><span class="mute">${HN()} recharge son aura. Tes muscles grandissent aussi pendant ce temps-là.</span></p></div>`;
+    h+=`<div class="idle"><img src="${IMG.base}" alt=""><p><b>Jour de repos</b><span class="mute">Tu recharges les batteries. Tes muscles grandissent pendant le repos.</span></p></div>`;
   } else {
     h+=planIdle(d);
   }
   h+=`</section><button class="cta" onclick="if(confirm('Clôturer la semaine et passer à la suivante ?'))nextWeek()">Clôturer la semaine</button>`;
   const g=S.saga||{ch:0};
-  h+=`<div class="folds">`+(featOn("saga")?fold("saga",ic("scroll"),"Saga",`Chapitre ${g.ch+1}/${SAGA.length} · ${SAGA[g.ch][0]}${S.week.boss?" · boss vaincu ✓":""}`,sagaPanel()):"")
+  h+=`<div class="folds">`+(false&&featOn("saga")?fold("saga",ic("scroll"),"Saga",`Chapitre ${g.ch+1}/${SAGA.length} · ${SAGA[g.ch][0]}${S.week.boss?" · boss vaincu ✓":""}`,sagaPanel()):"")
     +(featOn("defis")?fold("defis",ic("duel"),"Défis",(S.duels||[]).length?`${(S.duels||[]).length} défi${(S.duels||[]).length>1?"s":""} · lance-en un`:"Défie un ami par lien",defiPanel()):"")
     +fold("recup",ic("moon"),"Récupération du jour","Sommeil, protéines, hydratation",recoveryPanel())
     +fold("routines",ic("lotus"),"Corps profond","Respiration, périnée, gainage, étirements",routinesPanel())+`</div>`;
@@ -4477,15 +4599,14 @@ function weightsPanel(){
 function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(caliMode()||S.cali?caliPanel():"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
 function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
   const mm={theme:"🎻 Bande-son d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
-  return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt=""></div><div style="flex:1;min-width:0">
-      <div class="pfname">${HN()}</div>
+  return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt="" onclick="openPantheon()"></div><div style="flex:1;min-width:0">
+      <div class="pfname">${PS()||"Mon profil"}</div>${HT()?`<div style="font-size:13px;color:var(--al);font-weight:700">${HT()}</div>`:""}
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
-      <button class="pfedit" onclick="editHero()">✎ Nom du héros</button></div></section>
+      <button class="pfedit" onclick="editHero()">✎ Mon pseudo</button></div></section>
     <section class="panel"><div class="row2" style="margin:0"><span><b>Musique</b><br><small class="mute">${mm}</small></span><button class="painbtn" onclick="audioUnlock();musPanel()">Changer</button></div></section>`
     +demoPanel()
-    +fold("ptotem",ic("claw"),"Ton totem",`${TOT().n} · ${TOT().an.toLowerCase()}`,`<section class="panel"><h2>Ton totem</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Ton héros et la couleur de toute l'app. Ton nom de héros personnalisé est gardé.</p>${totemGrid(TOTK,S.totem||"kael","setTotem")}</section>`)
+    +fold("ptotem",ic("spark"),"Couleur de l'app",COLN[S.totem]||"Argent",`<section class="panel"><h2>Couleur de l'app</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Elle teinte toute l'application.</p>${totemGrid(TOTK,S.totem||"varek","setTotem")}</section>`)
     +`<button class="cta tutob" onclick="tutoOpen()">${ic("scroll","il")} Guide illustré de l'appli</button>`
-    +(featOn("formes")?fold("pformes",ic("spark"),"Formes du héros",`${(S.formsGot||["base"]).length}/${FORMS.length} débloquées`,formsPanel()):"")
     +fold("pprofil",ic("user"),"Mon profil","Sexe, âge, objectifs, questionnaire",profilePanel())
     +fold("pmode",ic("dumbbell"),"Mode d'entraînement",zenOn()?"Mode zen":S.mode==="elastiques"?"Mode élastiques":caliMode()?"Mode calisthénie":"Mode matériel",`<section class="panel"><h2>Changer de mode</h2>${quickMode()}<p class="mute" style="font-size:13px;margin:8px 0 0">Le même sélecteur est en haut de l'onglet Semaine.</p><button class="link" style="margin:10px 0 0;padding:0;font-size:13.5px;text-align:left" onclick="openFiche('Calisthénie ou poids')">Calisthénie ou poids : quelle différence ?</button></section>`+modePanel())
     +fold("pequip",ic("rack"),"Mon matériel",`${EQUIP.filter(([k])=>S.equip[k]!==false).length} équipements`,equipPanel())
@@ -4501,10 +4622,7 @@ function viewProgres0(){
     <div class="stat"><b>${S.history.filter(x=>x.reps>=TARGET).length}</b><span class="mute">semaines à ${TARGET}+</span></div></div>`;
   if(PG==="corps")h+=bodyPanel()+photoPanel();
   if(PG==="bilan")h+=flameCal();
-  if(PG==="bilan")h+=`<section class="panel"><h2>Aura : ${RANKS[ri][1]}</h2>
-    <p class="mute" style="margin:0;font-size:14px">${next?`Encore ${next[0]-life} reps pour atteindre le stade ${ri+2} : ${next[1]}.`:"Fusion totale atteinte. "+TOT().an+" ne fait plus qu'un avec toi."}</p>
-    ${TOT().auraLand?`<div class="auraban"><img src="${IMG["aura"+(ri+1)]}" style="${TOT().banPos?"object-position:"+TOT().banPos:""}" alt="${RANKS[ri][1]}"><span>Stade ${ri+1}/5 · ${RANKS[ri][1]}</span></div>`:""}
-    <div class="stages${TOT().auraLand?" land":""}${TOT().banPos?" tall":""}">${RANKS.map((r,i)=>`<div class="stage ${i<=ri?"":"locked"} ${i===ri?"cur":""}"><img class="sg${i}" src="${IMG["aura"+(i+1)]}" alt="">${i>ri?'<span class="lock">🔒</span>':""}<span>${r[1]}<br><small style="font-weight:400;opacity:.7">${r[0]}</small></span></div>`).join("")}</div></section>`;
+  if(PG==="bilan")h+=legPanel();
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
     <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
@@ -4608,7 +4726,8 @@ function vidURL(k){return VID[k];}
 const HERO={profil:["img","hero","50% 30%","mini"],comprendre:["img","hero","50% 40%","mini"],semaine:["vid","nuit","64% 40%","wide"],progres:["img","hero","50% 40%","mini"],mouvements:["img","hero","50% 35%","mini"]};
 let heroNow=null;
 function setHero(){
-  let [kind,key,pos,cls]=HERO[TAB];if(heroNow===TAB)return;heroNow=TAB;
+  if(heroNow===TAB)return;heroNow=TAB;const hb0=document.getElementById("hero"),cls=TAB==="semaine"?"band":"mini";["wide","square","band","mini"].forEach(c=>hb0.classList.toggle(c,c===cls));return;
+  let [kind,key,pos]=HERO[TAB];
   const TT=TOT();if(cls==="mini"){kind="img";pos=TT.mpos||"50% 2%";}else if(TT.img){kind="img";pos=cls==="wide"||cls==="square"?(TT.pos&&parseFloat(TT.pos.split(" ")[1])>30?TT.pos:"50% 0%"):(TT.pos||"50% 12%");}
   const im=document.getElementById("heroimg"),v=document.getElementById("herovid");
   const hb=document.getElementById("hero");["wide","square","band","mini"].forEach(c=>hb.classList.toggle(c,c===cls&&(kind==="img"||!reduce)));
@@ -4620,8 +4739,8 @@ function setHero(){
 function render(){
   for(const k in SUBVIA)delete SUBVIA[k];
   const life=lifetime(),ri=rankOf(life);
-  {const T=TOT(),h=T.alt&&T.alt["aura"+(ri+1)]?T.alt["aura"+(ri+1)]:(T.img||IMG.hero);if(T.img&&IMG.hero!==h){IMG.hero=h;heroNow=null;}}
-  document.getElementById("rank").innerHTML=`<b>${RANKS[ri][1]}</b><span class="mute">Stade ${ri+1}/5 · ${life} reps</span>`;
+  legImgs();
+  {const nx=LGS[ri];document.getElementById("rank").innerHTML=nx?`<b>${nx.n}</b><span class="mute">dans ${nx.at-life} reps</span>`:`<b>Panthéon complet</b><span class="mute">${life} reps</span>`;}
   setHero();heroText();
   const V={semaine:viewSemaine,progres:viewProgres,mouvements:viewMouvements,comprendre:viewComprendre,profil:viewProfil};
   const vin=render.lastTab!==TAB;render.lastTab=TAB;
@@ -4636,11 +4755,12 @@ function render(){
   document.querySelectorAll(".kdemo[data-demo]").forEach((g,i)=>{const k=g.dataset.demo;if(!DEMO[k])return;drawDemo(g,k,reduce?null:0);if(!reduce)animated.push({g,demo:k,off:i*.9});});
   if(S.celebrate.length&&!document.querySelector(".celebrate")){const b=S.celebrate[0];const a=ATTACK[b.ex?"dos":b.type]||ATTACK.dos;
     burst(a[1],b.msg||`${b.ex?"Charge en hausse":"Palier franchi"} · ${b.ex||LABELS[b.type]} : ${b.from} → ${b.to}`,b.type,IMG[a[0]]);}
-  else if(S.rank==null){S.rank=ri;save();}
-  else if(ri>S.rank&&!document.querySelector(".celebrate")){S.rank=ri;save();burst("Stade "+(ri+1)+" : "+RANKS[ri][1],`${life} reps au total. Ton aura monte d'un cran.`,"force",IMG["aura"+(ri+1)]);}
+  else if(S.rank==null||S.legV!==1){S.rank=ri;S.legV=1;save();if(!document.querySelector(".celebrate")){burst("Le Panthéon est ouvert",ri?`Tes héros laissent place à de vraies légendes du sport. Tu en as déjà débloqué ${ri} sur ${LGS.length}.`:`Tes héros laissent place à de vraies légendes du sport. Première à débloquer : ${LGS[0].n}.`,"force",ri?legImg(LGS[ri-1]):legImg(LGS[0],true));legBtn(ri?ri-1:0,ri?"Voir ma légende":"Voir le Panthéon");}}
+  else if(ri>S.rank&&!document.querySelector(".celebrate")){S.rank=ri;save();const L=LGS[ri-1];burst("Légende débloquée : "+L.n,`${L.t} ${life} reps au total.`,"force",legImg(L));legBtn(ri-1,"Lire son histoire");}
 }
 
-/* héros + étincelles */
+function legBtn(i,t){const b=document.querySelector(".celebrate .box .cta");if(b)b.insertAdjacentHTML("beforebegin",`<button class="cta" style="margin-top:18px;display:block;width:100%" onclick="event.stopPropagation();closeBurst();setTimeout(()=>openLeg(${i}),350)">${t}</button>`);}
+/* étincelles (désactivées avec le Panthéon) */
 (function(){const e=document.getElementById("embers");let s="";for(let i=0;i<16;i++)s+=`<i style="left:${5+Math.random()*90}%;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`;e.innerHTML=s;})();
 
 document.getElementById("heroimg").src=IMG.hero;
@@ -4685,7 +4805,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate();});
 document.addEventListener("gesturestart",e=>e.preventDefault());
 </script>
-<script>window.IH_CONF={"name": "Éveil", "icon": "apple-touch-icon.png?v=varek1", "accent": "#8FB8E8", "accentInk": "#ffffff", "bg": "#18151D", "ink": "#F5F1F2", "muted": "#A99FA8", "key": "eveil", "warn": "Déjà commencé ? « Sauvegarder mes données », puis restaure dans l'appli installée."};</script>
+<script>window.IH_CONF={"name": "Éveil", "icon": "apple-touch-icon.png?v=leg1", "accent": "#8FB8E8", "accentInk": "#ffffff", "bg": "#18151D", "ink": "#F5F1F2", "muted": "#A99FA8", "key": "eveil", "warn": "Déjà commencé ? « Sauvegarder mes données », puis restaure dans l'appli installée."};</script>
 <script>
 /* Aide à l'installation sur l'écran d'accueil (iPhone et Android) — commune aux appli de Thomas */
 (function(){
