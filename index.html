@@ -1690,11 +1690,11 @@ function audioUnlock(){alarmPrime();
 }
 ["touchend","click"].forEach(ev=>document.addEventListener(ev,audioUnlock,{passive:true}));
 const soundOn=()=>S.sound!==false;
-/* ---------- musique de fond : thème orchestral, ou la musique de l'utilisateur ---------- */
-/* Musique : Tanner Helland (tannerhelland.com), licence Creative Commons Attribution 4.0 */
+/* ---------- musique de fond : bande-son hip-hop / électro d'Éveil, ou la musique de l'utilisateur ---------- */
+/* Bande-son composée par code pour Éveil (synthèse, aucun échantillon externe) */
 const musMode=()=>S&&S.music?S.music:"theme";
 const MUSVOL=.2;let MUS=null,MUSG=null,MUSwant=false,MUSblob={};
-const PLAYLIST=[["assets/theme1.mp3","March of the Zargansk"],["assets/m/m1.mp3","Defiance"],["assets/m/m2.mp3","Crossroads"],["assets/theme2.mp3","Dark Knight"],["assets/m/m3.mp3","Retribution"],["assets/m/m4.mp3","Destiny"],["assets/m/m5.mp3","Assault on Mist Castle"],["assets/m/m6.mp3","King of the Desert"],["assets/m/m7.mp3","Cyaron's Gate"],["assets/m/m8.mp3","Daybreak"]];
+const PLAYLIST=[["assets/bs/e1.mp3","Pas d'excuses"],["assets/bs/e2.mp3","Dernière série"],["assets/bs/e3.mp3","Quatre heures du matin"],["assets/bs/e4.mp3","Plus fort qu'hier"],["assets/bs/e5.mp3","La grotte"],["assets/bs/e6.mp3","Sans relâche"],["assets/bs/e7.mp3","Mentalité"],["assets/bs/e8.mp3","Sommet"]];
 const musCur=()=>PLAYLIST[((S.musIdx||0)%PLAYLIST.length+PLAYLIST.length)%PLAYLIST.length];
 const musTrack=()=>musCur()[0];
 function musNext(d){S.musIdx=(S.musIdx||0)+(d||1);save();if(MUS&&MUSwant){MUSwant=false;musicPlay();}const el=document.getElementById("mustit");if(el)el.textContent=musCur()[1];}
@@ -1730,13 +1730,13 @@ function musPanel(close){
   if(!o){o=document.createElement("div");o.id="muspanel";o.className="muspanel new";setTimeout(()=>o.classList.remove("new"),300);o.onclick=e=>{if(e.target===o)o.remove();};document.body.appendChild(o);}
   const m=musMode(),opt=(k,t,d)=>`<button class="musopt ${m===k?"on":""}" onclick="setMusic('${k}')"><b>${t}</b><span>${d}</span></button>`;
   o.innerHTML=`<div class="musbox"><div class="mushead"><h2>Musique</h2><button class="musx" onclick="musPanel(1)" aria-label="Fermer">✕</button></div>
-    ${opt("theme","🎻 Bande-son d'Éveil",`${PLAYLIST.length} morceaux épiques, environ 30 minutes qui s'enchaînent. Elle continue pendant les repos ; le bip de fin de repos la baisse juste un instant.`)}
+    ${opt("theme","🔥 Bande-son d'Éveil",`${PLAYLIST.length} morceaux hip-hop et électro composés pour Éveil, environ 20 minutes qui s'enchaînent. Elle continue pendant les repos ; le bip de fin de repos la baisse juste un instant.`)}
     ${m==="theme"?`<div class="musnow"><button onclick="musNext(-1)" aria-label="Morceau précédent">⏮</button><span>♪ <b id="mustit">${musCur()[1]}</b></span><button onclick="musNext(1)" aria-label="Morceau suivant">⏭</button></div>`:""}
     ${opt("ext","🎧 Ma musique","Choisis ta playlist dans ton appli, puis reviens ici : elle continue de jouer, les bips de repos la baissent juste un instant.")}
     <div class="musapps">${MUSAPPS.map((a,i)=>`<button onclick="openMusApp(${i})" style="--c:${a[3]}" class="${m==="ext"&&S.musApp===i?"on":""}">${a[0]}</button>`).join("")}</div>
     ${opt("off","🔇 Silence","Pas de musique. Le son de fin de repos reste actif.")}
     <h3 class="mush3">Son de fin de repos</h3><div class="sndrow">${RESTSND.map(([k,l,d])=>`<button class="${(S.restSnd||"cristal")===k?"on":""}" onclick="previewRest('${k}')"><b>${l}</b><small>${d}</small></button>`).join("")}</div>
-    <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Musique : Tanner Helland (tannerhelland.com), licence CC BY 4.0.</p></div>`;
+    <p class="mute" style="font-size:11.5px;margin:12px 2px 0">Bande-son originale composée pour Éveil.</p></div>`;
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){runSave();if(MUS&&!MUS.paused){MUSwant=false;MUS.pause();if(MUSG)MUSG.gain.value=0;}}});
 
@@ -4457,8 +4457,8 @@ async function filmOpen(){if(FILM)return;const mt=filmPick();
   const photos=await filmPhotos();
   const scenes=[{d:3.2,k:"intro"},{d:3.6,k:"stats"},...(D.recs.length?[{d:3.4,k:"recs"}]:[]),...(photos.length?[{d:Math.max(3,photos.length*1.6),k:"photos"}]:[]),{d:3.4,k:"aura"},{d:3.2,k:"fin"}];
   const tot=scenes.reduce((a,s)=>a+s.d,0);
-  // son : le thème épique de l'appli
-  let ac=null,dest=null,src=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();dest=ac.createMediaStreamDestination();const buf=await (await fetch("assets/theme2.mp3")).arrayBuffer();const ab=await ac.decodeAudioData(buf);
+  // son : un morceau de la bande-son d'Éveil
+  let ac=null,dest=null,src=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();dest=ac.createMediaStreamDestination();const buf=await (await fetch("assets/bs/e2.mp3")).arrayBuffer();const ab=await ac.decodeAudioData(buf);
     src=ac.createBufferSource();src.buffer=ab;const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.9,ac.currentTime+1);g.gain.setValueAtTime(.9,ac.currentTime+tot-2);g.gain.linearRampToValueAtTime(0,ac.currentTime+tot);src.connect(g);g.connect(dest);}catch(e){ac=null;}
   const vs=cv.captureStream(30);const stream=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
   const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:5e6});const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
@@ -4710,7 +4710,7 @@ function weightsPanel(){
 
 function viewProgres(){if(PG==="citations")return pgTabs()+citesPanel();return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(caliMode()||S.cali?caliPanel():"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
 function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
-  const mm={theme:"🎻 Bande-son d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
+  const mm={theme:"🔥 Bande-son d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
   return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt="" onclick="openPantheon()"></div><div style="flex:1;min-width:0">
       <div class="pfname">${PS()||"Mon profil"}</div>${HT()?`<div style="font-size:13px;color:var(--al);font-weight:700">${HT()}</div>`:""}
       <div class="mute" style="font-size:13px">${[sx,P.age?P.age+" ans":"",goalKeys().map(k=>GOALS[k].ico).join(" ")].filter(Boolean).join(" · ")||"Profil à compléter"}</div>
