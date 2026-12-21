@@ -810,6 +810,19 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .tcard.sw{gap:6px}.tcard.sw .swd{display:block;width:44px;height:44px;border-radius:50%;background:var(--tc);box-shadow:0 0 18px var(--tc)}
 .celebrate img.big[src^="data:image/svg"]{width:min(58vw,230px)!important;height:min(58vw,230px)!important;object-fit:contain!important;border-radius:50%;margin:0 auto 6px;display:block;-webkit-mask-image:none!important;mask-image:none!important}
 .obleg{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.obleg img{width:52px;height:52px;border-radius:50%}
+
+.idee{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 22%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--lc) 40%,transparent)}
+.idh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.idh img{width:34px;height:34px;border-radius:50%}.idh span{font-size:12.5px;font-weight:700;color:var(--lc);letter-spacing:.02em}
+.idee p{margin:0 0 6px;font-size:15.5px;line-height:1.5;color:var(--bone)}
+.idef{display:grid;gap:2px;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px dashed #F2C14E;background:rgba(242,193,78,.07);color:var(--bone);font:inherit;cursor:pointer}.idef b{color:#F2C14E;font-size:13px}.idef span{font-size:13.5px}
+.ldefi.on{border-style:solid;border-color:#F2C14E;background:rgba(242,193,78,.07)}.ldefi.on b{color:#F2C14E}.ldbt{display:flex;gap:10px;align-items:center;margin-top:8px}.ldbt .cta{flex:1}
+.ldefi.ok{border-style:solid;border-color:#F2C14E;background:rgba(242,193,78,.12)}.ldefi.ok b{color:#F2C14E}
+.lstar{font-style:normal;color:#F2C14E}
+.jsbtn{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:var(--bone);font:inherit;font-size:14px;cursor:pointer;opacity:.85}
+.jsb{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(242,193,78,.16);color:#F2C14E;font-family:inherit;letter-spacing:0}
+.wint{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--bone);resize:vertical}
+.wins{display:grid;gap:10px;margin-top:12px}.win{position:relative;padding:12px 40px 12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border-left:3px solid var(--a)}
+.win small{color:var(--al);font-weight:700;font-size:12px}.win p{margin:4px 0 0;font-size:14.5px;line-height:1.5}.win .musx{position:absolute;top:8px;right:8px}
 </style>
 </head>
 <body>
@@ -1024,9 +1037,9 @@ function appImg(){let c="#EC3B4F";try{if(TC&&TC.a)c=TC.a;}catch(e){}
 function legRank(){try{return rankOf(lifetime());}catch(e){return 0;}}
 const legNow=()=>{const r=legRank();return r?LGS[r-1]:null;};
 function legImgs(){const a=appImg(),L=legNow();for(const k in IMG0)IMG[k]=a;IMG.hero=L?legImg(L):a;LGS.forEach((l,i)=>IMG["aura"+(i+2)]=legImg(l));IMG.aura1=a;}
-function legGrid(){const ri=legRank();return `<div class="lgrid">${LGS.map((L,i)=>{const got=i<ri;return `<button class="lcard${got?"":" lock"}${i===ri-1?" cur":""}" style="--lc:${L.c}" onclick="openLeg(${i})"><img src="${legImg(L,!got)}" alt=""><b>${L.n}</b><small>${got?L.s:L.at+" reps"}</small></button>`;}).join("")}</div>`;}
+function legGrid(){const ri=legRank();return `<div class="lgrid">${LGS.map((L,i)=>{const got=i<ri;return `<button class="lcard${got?"":" lock"}${i===ri-1?" cur":""}" style="--lc:${L.c}" onclick="openLeg(${i})"><img src="${legImg(L,!got)}" alt=""><b>${L.n}${got&&(ldef(L.k)||{}).s==="done"?' <i class="lstar">★</i>':""}</b><small>${got?L.s:L.at+" reps"}</small></button>`;}).join("")}</div>`;}
 function legPanel(){const life=lifetime(),ri=legRank(),nx=LGS[ri];
-  return `<section class="panel"><h2>Panthéon · ${ri}/${LGS.length} légendes</h2>
+  return `<section class="panel"><h2>Panthéon · ${ri}/${LGS.length} légendes${honored()?` · <span style="color:#F2C14E">★ ${honored()}</span>`:""}</h2>
     <p class="mute" style="margin:0 0 12px;font-size:14px">${nx?`Encore <b style="color:var(--al)">${nx.at-life} reps</b> pour débloquer ${nx.n}. Touche une carte pour voir qui est derrière.`:"Tu as débloqué tout le Panthéon. Respect."}</p>
     ${nx?`<div class="lbar"><i style="width:${Math.min(100,Math.round((life-(ri?LGS[ri-1].at:0))/(nx.at-(ri?LGS[ri-1].at:0))*100))}%"></i></div>`:""}${legGrid()}</section>`;}
 function openLeg(i){const L=LGS[i],life=lifetime(),got=i<legRank(),o=document.getElementById("overlay");
@@ -1036,12 +1049,63 @@ function openLeg(i){const L=LGS[i],life=lifetime(),got=i<legRank(),o=document.ge
     ${got?`<div class="lstat"><b>${L.st}</b><span>${L.sl}</span></div>
       <h3>Son histoire</h3><p>${L.b}</p>
       <h3>Ce que tu peux lui prendre</h3><p>${L.l}</p>
-      <div class="ldefi"><b>Défi de la légende</b><span>${L.d}</span><small>Facultatif, juste pour toi.</small></div>`
+      ${defiBlock(i)}`
      :`<div class="ldefi lk"><b>🔒 Pas encore débloquée</b><span>Débloquée à ${L.at} reps au total. Encore ${Math.max(0,L.at-life)} reps.</span><small>Son histoire complète s'ouvrira à ce moment-là.</small></div>`}
     <div class="lnav">${i>0?`<button class="painbtn" onclick="openLeg(${i-1})">‹ Précédente</button>`:"<span></span>"}${i<LGS.length-1?`<button class="painbtn" onclick="openLeg(${i+1})">Suivante ›</button>`:"<span></span>"}</div>
     <button class="cta" onclick="closePhoto()">Fermer</button></div></div>`;}
 function openPantheon(){const o=document.getElementById("overlay");
   o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull">${legPanel().replace(/^<section class="panel">|<\/section>$/g,"")}<button class="cta" onclick="closePhoto()">Fermer</button></div></div>`;}
+/* ---------- Mindset : idée du jour, défis de légende, jour sans, carnet de victoires ---------- */
+const dKey=(x)=>{const d=x||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const dFr=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});};
+const firstSent=t=>{const m=t.match(/^.*?[.!?](\s|$)/);return m?m[0].trim():t;};
+function ldef(k){S.ldefi=S.ldefi||{};return S.ldefi[k]||null;}
+const honored=()=>LGS.filter(L=>{const x=ldef(L.k);return x&&x.s==="done";}).length;
+function ideeCard(){const ri=legRank();if(!ri)return "";
+  const day=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/864e5),i=day%ri,L=LGS[i];
+  const act=LGS.map((x,j)=>[x,j]).filter(([x])=>{const d=ldef(x.k);return d&&d.s==="on";});
+  return `<section class="idee" style="--lc:${L.c}"><div class="idh"><img src="${legImg(L)}" alt=""><span>Idée du jour · ${L.n}</span></div><p>${firstSent(L.l)}</p>
+    ${act.length?act.map(([x,j])=>`<button class="idef" onclick="openLeg(${j})"><b>Défi en cours · ${x.n}</b><span>${x.d}</span></button>`).join(""):`<button class="link" onclick="openLeg(${i})">Voir sa fiche ›</button>`}</section>`;}
+function defiSet(i,s){const L=LGS[i];S.ldefi=S.ldefi||{};
+  if(s==="off")delete S.ldefi[L.k];else S.ldefi[L.k]={s,d:dKey(),since:(ldef(L.k)||{}).since||dKey()};
+  save();render();
+  if(s==="done"){closePhoto();burst("Légende honorée : "+L.n,"Défi réussi. Une étoile de plus dans ton Panthéon.","force",legImg(L));legBtn(i,"Voir sa fiche");}
+  else{openLeg(i);if(s==="on")toast("Défi relevé. Il s'affiche sur l'accueil.");}}
+function defiBlock(i){const L=LGS[i],x=ldef(L.k);
+  if(x&&x.s==="done")return `<div class="ldefi ok"><b>★ Défi réussi le ${dFr(x.d)}</b><span>${L.d}</span><small>Cette légende est honorée dans ton Panthéon.</small><button class="link" onclick="defiSet(${i},'on')">Le refaire</button></div>`;
+  if(x&&x.s==="on")return `<div class="ldefi on"><b>Défi en cours depuis le ${dFr(x.since||x.d)}</b><span>${L.d}</span><div class="ldbt"><button class="cta" onclick="defiSet(${i},'done')">✓ Défi réussi</button><button class="link" onclick="defiSet(${i},'off')">Abandonner</button></div></div>`;
+  return `<div class="ldefi"><b>Défi de la légende</b><span>${L.d}</span><small>Facultatif. Réussi, il ajoute une étoile à sa carte.</small><button class="cta alt" style="margin-top:8px" onclick="defiSet(${i},'on')">Relever ce défi</button></div>`;}
+/* jour sans */
+const JSMSG=[
+ ["goggins","Les jours où tu n'as pas envie sont ceux qui construisent le mental. Pas besoin d'être brillant aujourd'hui : juste de venir."],
+ ["serena","Une séance courte mais faite vaut mieux qu'une séance parfaite qui n'a jamais lieu."],
+ ["ali","Une mauvaise journée n'efface rien. On fait le minimum, et on revient plus fort demain."],
+ ["edgley","Ne pense pas à toute la séance. Pense au premier exercice. Puis au suivant."],
+ ["kipchoge","La constance bat l'intensité. Aujourd'hui, l'objectif est simple : ne pas casser la chaîne."]];
+function jourSans(){const o=document.getElementById("overlay"),m=JSMSG[Math.floor(Math.random()*JSMSG.length)],L=LGS.find(x=>x.k===m[0]),w=(S.wins||[]);const wv=w.length?w[Math.floor(Math.random()*w.length)]:null;
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull" style="--lc:${L.c}">
+    <div class="lhead"><img src="${legImg(L,legRank()<=LGS.indexOf(L))}" alt=""><div><small>Jour sans</small><h2>On fait le minimum</h2></div></div>
+    <p class="lteas">${m[1]}</p><p class="mute" style="font-size:12.5px;margin:-4px 0 10px">Dans l'esprit de ${L.n}.</p>
+    ${wv?`<div class="ldefi"><b>Souviens-toi, le ${dFr(wv.d)}</b><span>${esc(wv.t)}</span></div>`:""}
+    <p style="font-size:14px">La version minimum garde seulement <b>les 2 premiers exercices</b> de ta séance du jour. Fais-les, et ta journée compte.</p>
+    <button class="cta" onclick="jourSansGo()">▶ Faire la version minimum</button>
+    <button class="link" style="margin-top:10px" onclick="closePhoto()">Finalement, je fais ma séance normale</button></div></div>`;}
+function jourSansGo(){const i=tIdx(),d=S.week.days[i],t=d.type||S.plan[i];if(!t||t==="repos")return closePhoto();if(!d.type){d.type=t;d.done=[];d.ex={};d.mcg=[];}d.mini=true;save();closePhoto();startToday();toast("Version minimum : 2 exercices");}
+function jourSansOff(){const d=S.week.days[tIdx()];delete d.mini;save();render();toast("Séance complète rétablie");}
+/* carnet de victoires */
+function winAdd(){const o=document.getElementById("overlay");
+  o.innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull"><h2>Une victoire mentale</h2>
+    <p class="mute" style="font-size:13.5px;margin:2px 0 10px">Pas une performance : une victoire sur toi-même. Tu la reliras les jours difficiles.</p>
+    <textarea id="wint" class="wint" maxlength="300" rows="4" placeholder="Aujourd'hui j'ai fait ma séance alors que…"></textarea>
+    <button class="cta" style="margin-top:10px" onclick="winSave()">Enregistrer</button><button class="link" style="margin-top:8px" onclick="closePhoto()">Annuler</button></div></div>`;
+  setTimeout(()=>{const t=document.getElementById("wint");t&&t.focus();},60);}
+function winSave(){const t=(document.getElementById("wint").value||"").trim();if(!t)return toast("Écris quelques mots d'abord");S.wins=S.wins||[];S.wins.unshift({d:dKey(),t});save();closePhoto();render();toast("Victoire ajoutée à ton carnet");}
+function winDel(j){if(!confirm("Supprimer cette victoire ?"))return;S.wins.splice(j,1);save();render();}
+function winsPanel(){const w=S.wins||[];
+  return `<section class="panel"><h2>Carnet de victoires mentales</h2><p class="mute" style="margin:0 0 10px;font-size:13.5px">Les jours où tu t'es battu contre toi-même. Relis-les quand ça devient dur.</p>
+    <button class="cta alt" onclick="winAdd()">＋ Noter une victoire</button>
+    ${w.length?`<div class="wins">${w.map((x,j)=>`<div class="win"><small>${dFr(x.d)}</small><p>${esc(x.t)}</p><button class="musx" aria-label="Supprimer" onclick="winDel(${j})">✕</button></div>`).join("")}</div>`:`<p class="mute" style="font-size:13.5px;margin:10px 0 0">Ton carnet est vide pour l'instant. La première victoire, c'est souvent juste d'être venu.</p>`}</section>`;}
+
 
 /* tempos : [durée s, position de départ, position d'arrivée] 0 = bras tendus, 1 = menton au-dessus */
 const TEMPO = {
@@ -2894,7 +2958,7 @@ function sessList(d){const t=d.type;const base=resolveList([...(dosEx(t)||(GT[t]
   base.forEach(e=>{const to=sw[e.id];if(to==="__none")return;const x=to?exById(to)||e:e;if(!seen.has(x.id)){seen.add(x.id);out.push(x);}});
   [...((S.adds||{})[t]||[]),...(d.add||[])].forEach(id=>{const to=sw[id];if(to==="__none")return;const x=exById(to||id);if(x&&!seen.has(x.id)){seen.add(x.id);out.push(x);}});return out;}
 function focusItems(d){const it=[];if(cluster(d.type)&&hasBar())it.push({k:"cluster"});
-  sessList(d).forEach(e=>it.push({k:"ex",e}));if(!(GT[d.type]&&GT[d.type].cali))it.push({k:"mcg"});return it;}
+  sessList(d).forEach(e=>it.push({k:"ex",e}));if(!(GT[d.type]&&GT[d.type].cali))it.push({k:"mcg"});if(d.mini)return it.filter(x=>x.k!=="mcg").slice(0,2);return it;}
 const EXG={cali:"Calisthénie",dos:"Dos",pecs:"Pectoraux",jambes:"Jambes",epaules:"Épaules",bras:"Bras",avb:"Avant-bras"};
 function exGrp(x){if(x.cali)return "cali";if(x.g)return x.g;if(typeof gOf==="function")return gOf(x);if(EXOS.force.includes(x)||EXOS.hyper.includes(x)||Object.values(GXB).includes(x))return "dos";return null;}
 function exPool(g,d){const used=new Set(sessList(d).map(e=>e.id)),names=new Set();
@@ -4420,10 +4484,10 @@ function dayDoneAll(d){if(!d.type||d.type==="repos")return false;if(d.finished)r
 function todayCard(){const i=tIdx(),d=S.week.days[i],t=d.type||S.plan[i];
   if(!t)return `<section class="today"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span></div><h2>Pas de séance prévue</h2><p>Choisis-en une ci-dessous, ou repose-toi.</p><button class="cta" onclick="todayPick()">Choisir ma séance</button></section>`;
   if(t==="repos"){const r=(routSuggest()||[])[0];return `<section class="today rest"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span></div><h2>Jour de repos</h2><p>Tes muscles grandissent pendant le repos.${r?" Une petite routine douce si tu veux :":""}</p>${r?`<button class="cta" onclick="routStart('${r}')">▶ ${ROUT[r].nom||"Routine du jour"}</button>`:""}${todaySwapRow(i,t)}</section>`;}
-  if(dayDoneAll(d))return `<section class="today ok"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span></div><h2>Séance faite ✓</h2><p>${sessTitle(t)} · bravo, tu peux souffler.</p><button class="cta alt" onclick="showSummary(${i})">Voir le résumé</button><button class="link" style="margin-top:8px" onclick="delete S.week.days[${i}].finished;save();startToday()">Rouvrir la séance</button></section>`;
+  if(dayDoneAll(d))return `<section class="today ok"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span></div><h2>Séance faite ✓</h2><p>${sessTitle(t)} · ${d.mini?"version minimum faite, la chaîne tient. C'est une vraie victoire.":"bravo, tu peux souffler."}</p><button class="cta alt" onclick="showSummary(${i})">Voir le résumé</button><button class="cta alt" style="margin-top:8px" onclick="winAdd()">＋ Noter une victoire mentale</button><button class="link" style="margin-top:8px" onclick="delete S.week.days[${i}].finished;save();startToday()">Rouvrir la séance</button></section>`;
   const started=dayHasData(d)&&d.type===t;
-  return `<section class="today"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span><span>≈ ${estMin(t)} min</span></div><h2>${sessTitle(t)}</h2>
-    <p>${focusItemsFor(t)} exercices · un à la fois, l'appli te guide.</p><button class="cta tgo" onclick="startToday()">${started?"▶ Reprendre ma séance":"▶ Démarrer ma séance"}</button>${started?`<button class="link" style="margin-top:8px" onclick="S.week.days[${i}].finished=true;save();stopTimer();render();showSummary(${i})">✓ J'ai terminé ma séance</button>`:""}${todaySwapRow(i,t)}</section>`;}
+  return `<section class="today"><div class="tdh"><span>AUJOURD'HUI · ${JLONG[i].toUpperCase()}</span><span>≈ ${estMin(t)} min</span></div><h2>${sessTitle(t)}${d.mini?' <span class="jsb">Version minimum</span>':""}</h2>
+    <p>${d.mini?"2 exercices seulement aujourd'hui. Fais-les, et ta journée compte.":focusItemsFor(t)+" exercices · un à la fois, l'appli te guide."}</p><button class="cta tgo" onclick="startToday()">${started?"▶ Reprendre ma séance":"▶ Démarrer ma séance"}</button>${started?`<button class="link" style="margin-top:8px" onclick="S.week.days[${i}].finished=true;save();stopTimer();render();showSummary(${i})">✓ J'ai terminé ma séance</button>`:""}${d.mini?`<button class="link" style="margin-top:8px" onclick="jourSansOff()">Revenir à la séance complète</button>`:`<button class="jsbtn" onclick="jourSans()">Jour sans ? Fais la version minimum</button>`}${todaySwapRow(i,t)}</section>`;}
 function todaySwapRow(i,t){const cali=S.mode==="cali",rec=S.plan[i],opts=PLAN_OPTS.filter(([v])=>v&&(cali?/^ca/.test(v):!/^ca/.test(v)));
   return `<div class="tswap"><div class="tswh"><span>Changer de bloc</span>${rec&&rec!==t&&rec!=="repos"?`<button class="link" onclick="todaySwap('${rec}')">↺ Préconisé : ${sessTitle(rec)}</button>`:rec===t?`<span class="mute">préconisé aujourd'hui</span>`:""}</div><div class="gchips">${opts.map(([v,l])=>`<button class="${v===t?"on":""}" onclick="todaySwap('${v}')">${l}</button>`).join("")}</div></div>`;}
 function todaySwap(t){const i=tIdx(),d=S.week.days[i],cur=d.type||S.plan[i];if(t===cur)return;
@@ -4569,7 +4633,7 @@ function uiRestore(){let u=null;try{u=JSON.parse(localStorage.getItem("eveil-ui"
 
 function viewSemaine(){
   const todayIdx=(new Date().getDay()+6)%7,d=S.week.days[SEL],c=cluster(d.type),b=byType();
-  let h=todayCard()+pactCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
+  let h=todayCard()+ideeCard()+pactCard()+backupCard()+(featOn("statut")?fold("statut",ic("sword"),"Fenêtre de statut",statusSub(),homeCard()):"");
   h+=coach();
   h+=fold("meteo",ic(meteoToday()?{vert:"sun",orange:"cloudsun",rouge:"storm"}[meteoColor(meteoToday())]||"sun":"sun"),"Météo du corps",meteoSub(),meteoPanel(),!meteoToday()&&new Date().getHours()<14);
   if(S.deloadNext)h+=`<div class="note">🌙 Semaine allégée conseillée : la semaine dernière, plus de la moitié de tes exercices notés étaient « très durs ». Fais environ deux tiers de tes séries habituelles, avec les mêmes charges.</div>`;
@@ -4643,7 +4707,7 @@ function viewProgres0(){
     <div class="stat"><b>${S.history.filter(x=>x.reps>=TARGET).length}</b><span class="mute">semaines à ${TARGET}+</span></div></div>`;
   if(PG==="corps")h+=bodyPanel()+photoPanel();
   if(PG==="bilan")h+=flameCal();
-  if(PG==="bilan")h+=legPanel();
+  if(PG==="bilan")h+=legPanel()+winsPanel();
   if(PG==="bilan")h+=`<section class="panel"><h2>Tractions par semaine</h2>${chart()}
     <div class="legend mute"><span><i style="background:${COLORS.force}"></i>Force</span><span><i style="background:${COLORS.hyper}"></i>Hypertrophie</span><span><i style="background:${COLORS.leger}"></i>Léger</span><span><i style="background:#D7263D;border-radius:50%"></i>Douleur</span></div>
     ${S.history.length?"":`<p class="mute" style="font-size:14px;margin:10px 0 0">La courbe se remplit chaque fois que tu clôtures une semaine.</p>`}</section>`;
