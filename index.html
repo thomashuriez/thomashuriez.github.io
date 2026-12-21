@@ -823,6 +823,13 @@ body.focusing .timer button[onclick^="toggleSound"]{order:5}
 .wint{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--bone);resize:vertical}
 .wins{display:grid;gap:10px;margin-top:12px}.win{position:relative;padding:12px 40px 12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border-left:3px solid var(--a)}
 .win small{color:var(--al);font-weight:700;font-size:12px}.win p{margin:4px 0 0;font-size:14.5px;line-height:1.5}.win .musx{position:absolute;top:8px;right:8px}
+
+.cpop{text-align:center;padding-top:26px}.cpimg{width:96px;height:96px;border-radius:50%!important;object-fit:cover;box-shadow:0 10px 40px color-mix(in srgb,var(--lc) 55%,transparent)}
+.cpk{display:block;margin:14px 0 8px;color:var(--lc);font-weight:700;font-size:12.5px;text-transform:none}
+.cpt{font-family:var(--display);font-size:clamp(24px,7vw,30px)!important;line-height:1.2!important;color:#fff;margin:0 0 10px!important}
+.cpa{font-size:14px!important;opacity:.75;margin:0 0 18px!important}
+.cites{display:grid;gap:10px}.cite{display:grid;gap:6px;text-align:left;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-left:4px solid var(--lc);color:var(--bone);font:inherit;cursor:pointer}
+.cite small{color:var(--lc);font-weight:700;font-size:12px}.cite p{margin:0;font-size:16px;line-height:1.45;font-family:var(--display)}.cite span{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.8}.cite span img{width:24px;height:24px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -946,82 +953,82 @@ const TARGET = 65;
 const ATTACK = {force:["griffe","Palier de force franchi"],hyper:["course","Palier d'hypertrophie franchi"],leger:["cri","Palier léger franchi"],dos:["rugissement","Charge en hausse"]};
 /* ---------- Panthéon : 12 légendes du sport et du mental (remplacent les héros et les auras) ---------- */
 const LGS=[
- {k:"riner",n:"Teddy Riner",m:"TR",s:"Judo",c:"#2F6FE4",at:50,
+ {k:"riner",q:["Les titres se gagnent dans les séances que personne ne regarde.","Refaire le même geste mille fois, c'est comme ça qu'il devient une arme.","Rester au sommet demande plus de travail que d'y arriver."],n:"Teddy Riner",m:"TR",s:"Judo",c:"#2F6FE4",at:50,
   t:"Judoka français, le plus titré de l'histoire de son sport.",st:"11",sl:"titres de champion du monde",
   b:"Né en 1989 en Guadeloupe, Teddy Riner grandit à Paris. Champion du monde junior à 17 ans, il remporte ensuite 11 titres mondiaux en individuel et reste invaincu pendant 154 combats, entre 2010 et 2020. Aux Jeux olympiques, il cumule cinq médailles d'or, dont trois en individuel : Londres 2012, Rio 2016, puis Paris 2024, à 35 ans.",
   l:"La domination se construit à l'entraînement, pas le jour du combat. Riner a gagné pendant quinze ans parce qu'il revenait chaque jour refaire les mêmes gestes, un peu mieux. Ta régularité, semaine après semaine, c'est exactement ça.",
   d:"Fais toutes les séances prévues cette semaine, sans en sauter une."},
- {k:"estanguet",n:"Tony Estanguet",m:"TE",s:"Canoë slalom",c:"#0E9FB0",at:150,
+ {k:"estanguet",q:["Perdre une fois ne t'enlève rien de ce que tu as construit.","La patience est un entraînement à part entière.","Quand tu tombes, regarde ce qui a manqué, corrige, et recommence."],n:"Tony Estanguet",m:"TE",s:"Canoë slalom",c:"#0E9FB0",at:150,
   t:"Céiste français, triple champion olympique, puis patron des Jeux de Paris 2024.",st:"3",sl:"titres olympiques en 12 ans",
   b:"Né à Pau en 1978 dans une famille de céistes, il doit battre son propre grand frère, déjà médaillé olympique, pour gagner sa place aux Jeux de Sydney. Il y décroche l'or en 2000, puis à Athènes en 2004. En 2008 à Pékin, c'est l'échec. Quatre ans plus tard, à Londres, il revient et remporte un troisième titre olympique. Il a ensuite présidé le comité d'organisation des Jeux de Paris 2024.",
   l:"Un échec n'est qu'un chapitre. Après Pékin, Estanguet a repris quatre années de travail pour une seule course. Si une semaine se passe mal, la suivante peut tout changer.",
   d:"Après une semaine ratée ou incomplète, termine la suivante à 100 %."},
- {k:"marchand",n:"Léon Marchand",m:"LM",s:"Natation",c:"#1F5FD1",at:250,
+ {k:"marchand",q:["Pour progresser, va chercher plus fort que toi.","Sortir de ton confort, c'est le prix du prochain niveau.","Demander de l'aide n'est pas une faiblesse, c'est une stratégie."],n:"Léon Marchand",m:"LM",s:"Natation",c:"#1F5FD1",at:250,
   t:"Nageur français, quatre fois champion olympique aux Jeux de Paris 2024.",st:"4",sl:"titres olympiques aux mêmes Jeux",
   b:"Né en 2002 à Toulouse, fils de deux nageurs olympiques, il grandit au bord des bassins. Pour franchir un cap, il écrit à Bob Bowman, l'ancien entraîneur de Michael Phelps, et part s'entraîner avec lui aux États-Unis. Aux Jeux de Paris 2024, il remporte quatre titres en individuel, dont le 200 m papillon et le 200 m brasse le même soir, à deux heures d'intervalle : aucun Français n'avait jamais gagné quatre titres lors d'une même édition.",
   l:"Il a osé demander à travailler avec le meilleur, et il a quitté son confort pour progresser. Pour avancer, cherche ce qui te fait sortir de ta routine : un nouvel exercice, une charge un peu plus lourde, un conseil.",
   d:"Essaie cette semaine un exercice que tu n'as encore jamais fait dans l'appli."},
- {k:"arnold",n:"Arnold Schwarzenegger",m:"AS",s:"Culturisme",c:"#C99A1E",at:350,
+ {k:"arnold",q:["Écris ton objectif. Ce qui est écrit devient réel.","Tes points faibles sont ta plus grosse marge de progression.","La discipline, c'est faire ce qui est prévu, même sans public."],n:"Arnold Schwarzenegger",m:"AS",s:"Culturisme",c:"#C99A1E",at:350,
   t:"Culturiste autrichien, sept fois Mr. Olympia, puis acteur et gouverneur de Californie.",st:"7",sl:"titres de Mr. Olympia",
   b:"Né en 1947 dans un petit village d'Autriche, il s'entraîne dès l'adolescence avec une idée fixe : devenir le meilleur culturiste du monde. Il part aux États-Unis en 1968, remporte sept fois le titre de Mr. Olympia, devient une star du cinéma, puis gouverneur de Californie de 2003 à 2011.",
   l:"Il travaillait en priorité ses points faibles, ceux que les autres évitent. Regarde ton groupe musculaire le moins développé : c'est lui qui mérite le plus ton attention.",
   d:"Ajoute une série à ton groupe musculaire le plus faible cette semaine."},
- {k:"serena",n:"Serena Williams",m:"SW",s:"Tennis",c:"#9B3FC0",at:500,
+ {k:"serena",q:["Fais avec l'énergie du jour, mais fais-le.","Le doute est normal. Avance quand même.","Une victoire commence souvent le jour où tu n'avais pas envie."],n:"Serena Williams",m:"SW",s:"Tennis",c:"#9B3FC0",at:500,
   t:"Joueuse de tennis américaine, 23 titres du Grand Chelem en simple.",st:"23",sl:"titres du Grand Chelem en simple",
   b:"Née en 1981, elle apprend le tennis sur les courts publics de Compton, en Californie, avec sa sœur Venus. Elle gagne son premier Grand Chelem à 17 ans, à l'US Open 1999. En janvier 2017, elle remporte l'Open d'Australie sans perdre un set, alors qu'elle est enceinte : c'est son 23e titre, un record dans l'ère Open.",
   l:"Elle a gagné avec ce que son corps lui permettait ce jour-là. Les jours sans énergie, une séance plus courte mais faite vaut mieux qu'une séance parfaite qui n'a jamais lieu.",
   d:"Un jour où tu n'as pas envie, fais quand même au moins la moitié de ta séance."},
- {k:"nadal",n:"Rafael Nadal",m:"RN",s:"Tennis",c:"#D9622B",at:650,
+ {k:"nadal",q:["Chaque répétition compte, surtout la dernière.","La concentration se joue point par point, pas sur tout le match.","Ce qui fait mal aujourd'hui peut devenir ta fierté demain."],n:"Rafael Nadal",m:"RN",s:"Tennis",c:"#D9622B",at:650,
   t:"Joueur de tennis espagnol, 22 titres du Grand Chelem, dont 14 à Roland-Garros.",st:"14",sl:"victoires à Roland-Garros",
   b:"Né en 1986 à Majorque, il remporte son premier Roland-Garros en 2005, à 19 ans, et en gagnera quatorze, un record inégalé dans un tournoi du Grand Chelem. Il totalise 22 titres du Grand Chelem. Toute sa carrière, son corps le fait souffrir : dos, genoux, hanche, et surtout un pied malade. Il prend sa retraite en novembre 2024, à 38 ans.",
   l:"Il jouait chaque point comme s'il était le dernier, même quand il menait largement. Ne bâcle pas tes dernières répétitions : c'est souvent là que se fait la progression.",
   d:"Sur chaque série de la semaine, fais la dernière répétition aussi propre que la première."},
- {k:"kobe",n:"Kobe Bryant",m:"KB",s:"Basket",c:"#E0A400",at:800,
+ {k:"kobe",q:["Sois un peu meilleur qu'hier. Juste un peu.","Le travail que tu fais quand les autres dorment fait la différence.","Les détails que tu soignes sont ceux que les autres négligent."],n:"Kobe Bryant",m:"KB",s:"Basket",c:"#E0A400",at:800,
   t:"Basketteur américain, cinq fois champion NBA avec les Lakers, père de la « Mamba mentality ».",st:"81",sl:"points en un seul match",
   b:"Né en 1978, il passe une partie de son enfance en Italie, puis entre en NBA directement après le lycée. Il joue ses vingt saisons aux Los Angeles Lakers et remporte cinq titres de champion. En 2006, il marque 81 points en un match, le deuxième total de l'histoire de la NBA. Il est mort en janvier 2020 dans un accident d'hélicoptère.",
   l:"La « Mamba mentality », c'est chercher à être un peu meilleur qu'hier, tous les jours. Pas besoin d'en faire plus que tout le monde : juste un peu plus que toi la semaine dernière.",
   d:"Bats d'au moins une répétition ton total de la semaine dernière."},
- {k:"phelps",n:"Michael Phelps",m:"MP",s:"Natation",c:"#1C86E8",at:1000,
+ {k:"phelps",q:["Le repos fait partie de l'entraînement.","Parler quand ça ne va pas, c'est aussi être fort.","Le mental se travaille comme un muscle."],n:"Michael Phelps",m:"MP",s:"Natation",c:"#1C86E8",at:1000,
   t:"Nageur américain, l'athlète le plus médaillé de l'histoire des Jeux olympiques.",st:"23",sl:"médailles d'or olympiques",
   b:"Né en 1985 à Baltimore, il se met à la natation enfant. Au fil de ses participations aux Jeux, de 2004 à 2016, il remporte 28 médailles olympiques, dont 23 en or, et huit titres lors d'une seule édition, à Pékin en 2008. Après sa carrière, il parle publiquement de ses épisodes de dépression et fait de la santé mentale des sportifs son nouveau combat, avec sa fondation.",
   l:"Le plus grand champion olympique a appris que demander de l'aide est une force. Le mental se travaille comme un muscle : repos, sommeil, et en parler quand ça ne va pas.",
   d:"Cette semaine, respecte tous tes jours de repos sans en rogner un seul."},
- {k:"kipchoge",n:"Eliud Kipchoge",m:"EK",s:"Marathon",c:"#2E9E5B",at:1250,
+ {k:"kipchoge",q:["La constance bat l'intensité.","Le calme est une force.","Aucune limite n'est définitive tant que tu continues."],n:"Eliud Kipchoge",m:"EK",s:"Marathon",c:"#2E9E5B",at:1250,
   t:"Marathonien kényan, premier humain à courir un marathon en moins de 2 heures.",st:"1:59:40",sl:"pour 42,195 km",
   b:"Né en 1984 au Kenya, il est d'abord champion du monde du 5 000 m en 2003, avant de passer au marathon. Il devient double champion olympique, en 2016 et en 2021. Le 12 octobre 2019 à Vienne, lors d'une course spécialement organisée, il parcourt les 42,195 km en 1 h 59 min 40 s : une première dans l'histoire.",
   l:"Son calme impressionne autant que sa vitesse. La discipline, ce n'est pas l'intensité d'un jour, c'est la constance de tous les jours, sans drame et sans excuses.",
   d:"Termine chaque séance de la semaine sans abandonner une série en cours."},
- {k:"ali",n:"Muhammad Ali",m:"MA",s:"Boxe",c:"#D23A3A",at:1500,
+ {k:"ali",q:["Une pause n'efface pas ton travail.","On ne gagne pas sur le ring, on gagne pendant la préparation.","Croire en toi est le premier entraînement de la journée."],n:"Muhammad Ali",m:"MA",s:"Boxe",c:"#D23A3A",at:1500,
   t:"Boxeur américain, trois fois champion du monde des poids lourds.",st:"3",sl:"fois champion du monde",
   b:"Né Cassius Clay en 1942 à Louisville, il commence la boxe à 12 ans, après qu'on lui a volé son vélo. Champion olympique à Rome en 1960, il devient champion du monde en 1964. En 1967, il refuse de partir combattre au Vietnam : on lui retire son titre et il ne peut plus boxer pendant plus de trois ans. Il revient et reprend la couronne en 1974, face à George Foreman, à Kinshasa.",
   l:"On lui a pris ses plus belles années, il est revenu plus fort. Une blessure ou une pause n'efface pas ton travail : on reprend, on reconstruit, on revient.",
   d:"Après une pause ou une douleur, reprends en douceur et termine trois séances complètes."},
- {k:"dauwalter",n:"Courtney Dauwalter",m:"CD",s:"Ultra-trail",c:"#C2387A",at:1800,
+ {k:"dauwalter",q:["Quand ça devient dur, c'est que tu es en train de progresser.","Accueille l'effort avec curiosité plutôt qu'avec peur.","Le sourire aussi est un outil de performance."],n:"Courtney Dauwalter",m:"CD",s:"Ultra-trail",c:"#C2387A",at:1800,
   t:"Ultra-traileuse américaine, ancienne professeure, reine des courses de 160 km.",st:"3",sl:"courses mythiques de 160 km gagnées la même année",
   b:"Née en 1985, elle est professeure de sciences quand elle se met aux ultra-trails. En 2017, elle gagne la Moab 240, une course de 386 km dans le désert de l'Utah, avec plus de 10 heures d'avance sur le deuxième, hommes compris, et devient professionnelle. En 2023, elle est la première personne à remporter la même année la Western States, la Hardrock et l'UTMB.",
   l:"Elle parle de la « grotte de la douleur » comme d'un endroit qu'elle va visiter avec curiosité, et non avec peur. Quand une série devient dure, ce n'est pas le signal d'arrêter : c'est l'endroit où tu progresses.",
   d:"Sur ta dernière série de la semaine, va jusqu'au bout de la fourchette prévue sans t'arrêter avant."},
- {k:"jornet",n:"Kilian Jornet",m:"KJ",s:"Trail et montagne",c:"#14907E",at:2200,
+ {k:"jornet",q:["Les grands objectifs se gagnent en tenant longtemps.","Écoute ton corps, il te dit quand pousser et quand récupérer.","Le plaisir de l'effort est le meilleur carburant sur la durée."],n:"Kilian Jornet",m:"KJ",s:"Trail et montagne",c:"#14907E",at:2200,
   t:"Coureur de montagne catalan, sans doute le plus grand de sa discipline.",st:"82",sl:"sommets de 4 000 m en 19 jours",
   b:"Né en 1987, il grandit dans un refuge de montagne des Pyrénées catalanes, que gardait son père. Il domine l'ultra-trail et le ski-alpinisme pendant des années. En 2024, il enchaîne les 82 sommets de plus de 4 000 mètres des Alpes en 19 jours, en se déplaçant uniquement à pied et à vélo : 1 207 km au total.",
   l:"Il avance sans s'épuiser, en écoutant son corps sur la durée. Les grands objectifs se gagnent en tenant longtemps, pas en se cramant en une semaine.",
   d:"Tiens quatre semaines de suite sans en manquer une."},
- {k:"honnold",n:"Alex Honnold",m:"AH",s:"Escalade",c:"#E8701A",at:2700,
+ {k:"honnold",q:["La peur recule devant la préparation.","Maîtrise d'abord le mouvement, la charge viendra ensuite.","Répète jusqu'à ce que le difficile devienne simple."],n:"Alex Honnold",m:"AH",s:"Escalade",c:"#E8701A",at:2700,
   t:"Grimpeur américain, le premier à gravir El Capitan sans corde.",st:"3 h 56",sl:"pour 884 m de paroi, sans corde",
   b:"Né en 1985 en Californie, il devient célèbre pour ses ascensions en solo intégral, sans corde ni assurage. Le 3 juin 2017, il gravit El Capitan, dans le parc de Yosemite, par la voie Freerider : 884 mètres de granit en 3 heures et 56 minutes. Il avait préparé cette ascension pendant des années, mouvement par mouvement.",
   l:"Sa maîtrise de la peur vient de la préparation : il a répété chaque passage jusqu'à ce qu'il devienne simple. La technique parfaite à charge légère prépare les grandes charges.",
   d:"Fais une séance entière en tempo lent, en contrôlant chaque répétition."},
- {k:"purja",n:"Nimsdai Purja",m:"NP",s:"Alpinisme",c:"#5A6BD8",at:3200,
+ {k:"purja",q:["Ne laisse pas les autres fixer tes limites.","Décide d'abord, organise-toi ensuite.","Ce qui paraît impossible est souvent juste pas encore planifié."],n:"Nimsdai Purja",m:"NP",s:"Alpinisme",c:"#5A6BD8",at:3200,
   t:"Alpiniste népalais, ancien soldat d'élite, qui a gravi les 14 sommets de plus de 8 000 m en six mois.",st:"14",sl:"sommets de plus de 8 000 m en 6 mois et 6 jours",
   b:"Né en 1983 dans un village du Népal, il entre chez les Gurkhas de l'armée britannique, puis devient en 2009 le premier Gurkha admis dans le Special Boat Service, une unité d'élite. Il ne commence l'alpinisme que tardivement. En 2019, avec son projet « Project Possible », il gravit les 14 sommets de plus de 8 000 mètres de la planète en 6 mois et 6 jours, alors que le record précédent était de près de 8 ans.",
   l:"On lui disait que c'était impossible ; il a appelé son projet « Possible ». Ne laisse pas l'avis des autres fixer tes limites : décide d'abord, puis organise-toi pour y arriver.",
   d:"Fixe-toi un objectif chiffré pour le mois et note-le quelque part où tu le vois chaque jour."},
- {k:"edgley",n:"Ross Edgley",m:"RE",s:"Nage en mer",c:"#0A74C2",at:3800,
+ {k:"edgley",q:["Ne pense qu'à la série en cours.","Découpe le grand défi en petites étapes, puis avance.","Le corps suit quand le mental a décidé."],n:"Ross Edgley",m:"RE",s:"Nage en mer",c:"#0A74C2",at:3800,
   t:"Athlète britannique, le premier à faire le tour de la Grande-Bretagne à la nage.",st:"157",sl:"jours en mer, sans toucher terre",
   b:"Né en 1985 en Angleterre, il se spécialise dans les défis d'endurance extrêmes. Du 1er juin au 4 novembre 2018, il nage environ 2 880 km autour de la Grande-Bretagne, par sessions d'environ six heures, en dormant sur son bateau d'assistance sans jamais poser le pied à terre. Méduses, tempêtes, langue abîmée par le sel : il tient 157 jours. En 2025, il fait aussi le tour de l'Islande à la nage.",
   l:"Il a découpé un défi impossible en sessions de six heures. Ne pense pas à l'objectif final : pense à la série en cours, puis à la suivante.",
   d:"Pendant une séance difficile, ne regarde que la série en cours, jamais le total."},
- {k:"goggins",n:"David Goggins",m:"DG",s:"Ultra-endurance",c:"#F2C14E",at:4500,
+ {k:"goggins",q:["Quand tu crois être au bout, il te reste encore de la réserve.","Fais ce qui est prévu, surtout les jours où tu n'en as pas envie.","Le confort ne t'a jamais rendu plus fort."],n:"David Goggins",m:"DG",s:"Ultra-endurance",c:"#F2C14E",at:4500,
   t:"Ancien Navy SEAL américain, devenu le symbole de la force mentale.",st:"4 030",sl:"tractions en 17 heures",
   b:"Né en 1975, il a une enfance difficile. Jeune adulte, il pèse près de 135 kg et travaille de nuit. Il décide de devenir Navy SEAL : il perd 48 kg en moins de trois mois pour être accepté, puis réussit la formation, l'une des plus dures au monde. Il court ensuite des ultra-marathons et, en 2013, enchaîne 4 030 tractions en 17 heures, un record du monde Guinness à l'époque.",
   l:"Quand tu crois être au bout, tu n'as souvent utilisé qu'une partie de tes ressources. La force mentale, c'est faire ce qui est prévu même quand tu n'en as pas envie, et surtout ce jour-là.",
@@ -1061,11 +1068,30 @@ const dFr=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toL
 const firstSent=t=>{const m=t.match(/^.*?[.!?](\s|$)/);return m?m[0].trim():t;};
 function ldef(k){S.ldefi=S.ldefi||{};return S.ldefi[k]||null;}
 const honored=()=>LGS.filter(L=>{const x=ldef(L.k);return x&&x.s==="done";}).length;
-function ideeCard(){const ri=legRank();if(!ri)return "";
-  const day=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/864e5),i=day%ri,L=LGS[i];
+const legByK=k=>LGS.findIndex(x=>x.k===k);
+function citePool(){const n=Math.max(1,legRank()),out=[];LGS.slice(0,n).forEach(L=>(L.q||[]).forEach(t=>out.push({k:L.k,t})));return out;}
+function citeToday(){const d=dKey();S.cites=S.cites||[];if(!S.citeV){const ok=new Set(LGS.flatMap(L=>L.q||[]));S.cites=S.cites.filter(x=>ok.has(x.t));S.citeV=1;}let c=S.cites.find(x=>x.d===d);if(c)return c;
+  const pool=citePool(),seen=new Set(S.cites.map(x=>x.t));let fresh=pool.filter(x=>!seen.has(x.t));if(!fresh.length)fresh=pool;
+  const day=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/864e5),pk=fresh[day%fresh.length];
+  c={d,k:pk.k,t:pk.t};S.cites.unshift(c);try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}return c;}
+function ideeCard(){const c=citeToday(),i=legByK(c.k),L=LGS[i];
   const act=LGS.map((x,j)=>[x,j]).filter(([x])=>{const d=ldef(x.k);return d&&d.s==="on";});
-  return `<section class="idee" style="--lc:${L.c}"><div class="idh"><img src="${legImg(L)}" alt=""><span>Idée du jour · ${L.n}</span></div><p>${firstSent(L.l)}</p>
-    ${act.length?act.map(([x,j])=>`<button class="idef" onclick="openLeg(${j})"><b>Défi en cours · ${x.n}</b><span>${x.d}</span></button>`).join(""):`<button class="link" onclick="openLeg(${i})">Voir sa fiche ›</button>`}</section>`;}
+  return `<section class="idee" style="--lc:${L.c}"><div class="idh"><img src="${legImg(L,i>=legRank())}" alt=""><span>Citation du jour · dans l'esprit de ${L.n}</span></div><p>${esc(c.t)}</p>
+    ${act.map(([x,j])=>`<button class="idef" onclick="openLeg(${j})"><b>Défi en cours · ${x.n}</b><span>${x.d}</span></button>`).join("")}
+    <button class="link" onclick="PG='citations';go('progres');window.scrollTo({top:0})">Toutes mes citations (${(S.cites||[]).length}) ›</button></section>`;}
+let citeTry=0;
+function citePop(n){if(!S.onboarded||S.citeSeen===dKey())return;
+  const busy=document.querySelector(".celebrate")||(typeof OB!=="undefined"&&OB)||(document.getElementById("overlay")||{}).innerHTML;
+  if(busy){if((n||0)<20)setTimeout(()=>citePop((n||0)+1),1500);return;}
+  const c=citeToday(),i=legByK(c.k),L=LGS[i];S.citeSeen=dKey();save();
+  document.getElementById("overlay").innerHTML=`<div class="phov" onclick="if(event.target===this)closePhoto()"><div class="panel lfull cpop" style="--lc:${L.c}">
+    <img class="cpimg" src="${legImg(L,i>=legRank())}" alt=""><small class="cpk">Citation du jour · ${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</small>
+    <p class="cpt">${esc(c.t)}</p><p class="cpa">Dans l'esprit de ${L.n}</p>
+    <button class="cta" onclick="closePhoto()">C'est parti</button>
+    <button class="link" style="margin-top:10px" onclick="closePhoto();PG='citations';go('progres');window.scrollTo({top:0})">Toutes mes citations (${S.cites.length})</button></div></div>`;}
+function citesPanel(){citeToday();const c=S.cites||[],ri=legRank();
+  return `<section class="panel"><h2>Mes citations · ${c.length}</h2><p class="mute" style="margin:0 0 12px;font-size:13.5px">Une nouvelle chaque jour, tirée des légendes que tu as débloquées : plus tu avances, plus elles sont variées. Ce sont des leçons écrites dans leur esprit, pas leurs mots exacts.</p>
+    <div class="cites">${c.map(x=>{const i=legByK(x.k),L=LGS[i];if(!L)return "";return `<button class="cite" style="--lc:${L.c}" onclick="openLeg(${i})"><small>${x.d===dKey()?"Aujourd'hui":dFr(x.d)}</small><p>${esc(x.t)}</p><span><img src="${legImg(L,i>=ri)}" alt="">${L.n}</span></button>`;}).join("")}</div></section>`;}
 function defiSet(i,s){const L=LGS[i];S.ldefi=S.ldefi||{};
   if(s==="off")delete S.ldefi[L.k];else S.ldefi[L.k]={s,d:dKey(),since:(ldef(L.k)||{}).since||dKey()};
   save();render();
@@ -2950,7 +2976,7 @@ function flameCal(){
     <div class="flamew"><div class="fdays">${["L","","M","","V","","D"].map(j=>`<span>${j}</span>`).join("")}</div><div class="flames">${cells}</div></div><div class="mute" style="font-size:11px;display:flex;justify-content:space-between;margin-top:4px"><span>il y a 12 semaines</span><span>cette semaine</span></div></section>`;
 }
 /* ---------- onglets de Progrès ---------- */
-function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
+function pgTabs(){return `<div style="height:14px"></div><div class="gchips pgtabs">${[["bilan","Bilan"],["citations","Citations"],["charges","Charges"],["corps","Corps"],["programme","Programme"]].map(([k,l])=>`<button class="${PG===k?"on":""}" onclick="PG='${k}';render();window.scrollTo({top:0})">${l}</button>`).join("")}</div>`;}
 /* ---------- mode séance plein écran ---------- */
 /* ---------- changer / ajouter un exercice ---------- */
 function sessList(d){const t=d.type;const base=resolveList([...(dosEx(t)||(GT[t]?grpList(t):[])),...p2List(t),...avbFinisher(t)]);
@@ -4681,7 +4707,7 @@ function weightsPanel(){
   return `<section class="panel" id="charges"><h2>Charges</h2>${wgChips()}<p class="mute" style="margin:0 0 4px;font-size:13px">Touche un exercice pour voir son historique et ton 1RM estimé.</p>${rows}</section>`;
 }
 
-function viewProgres(){return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(caliMode()||S.cali?caliPanel():"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
+function viewProgres(){if(PG==="citations")return pgTabs()+citesPanel();return pgTabs()+(PG==="bilan"?`<button class="cta storybtn" onclick="storyOpen()">▶ Mon mois en story</button>`+(featOn("film")?`<button class="cta storybtn alt" onclick="filmOpen()">🎬 Mon film du mois</button>`:"")+(caliMode()||S.cali?caliPanel():"")+(featOn("pred")?predictPanel():"")+recoveryInsight():"")+(PG==="programme"?planPanel():"")+viewProgres0()+(PG==="programme"?titlesPanel()+`<button class="profgo" onclick="go('profil')">👤 Profil, matériel, musique et réglages : onglet Profil ›</button>`:"");}
 function viewProfil(){const P=S.profile||{},G=goal(),sx=(SEXES.find(x=>x[0]===P.sexe)||[])[1];
   const mm={theme:"🎻 Bande-son d'Éveil",ext:"🎧 Ma musique",off:"🔇 Silence"}[musMode()];
   return `<section class="panel profcard"><div class="pfav"><img src="${IMG.hero}" alt="" onclick="openPantheon()"></div><div style="flex:1;min-width:0">
@@ -4871,7 +4897,7 @@ async function lkKey(k){
     else{const b=document.querySelector(".lkdots");b.classList.add("bad");if(navigator.vibrate)navigator.vibrate([60,40,60]);setTimeout(()=>{LK="";lockScreen();},550);}}
 }
 function relock(){if(!confirm("Verrouiller l'app sur cet appareil ? Il faudra retaper le code à la prochaine ouverture."))return;try{localStorage.removeItem("eveil-acces");}catch(e){}location.reload();}
-function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else if(!(S.onboarded&&uiRestore()))render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);}
+function boot(){setTimeout(musBtn,0);setTimeout(wakeOn,500);maybeOnboard();if(S.week.start!==monday())nextWeek();else if(!(S.onboarded&&uiRestore()))render();setTimeout(defiHash,300);if(S.onboarded)setTimeout(runRestore,50);setTimeout(()=>citePop(0),1400);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>citePop(0),800);});}
 addEventListener("hashchange",()=>{if(unlocked())defiHash();});
 totMigrate();applyTotem(S.totem||"varek");document.body.classList.toggle("big",!!S.big);
 try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{});}catch(e){}
