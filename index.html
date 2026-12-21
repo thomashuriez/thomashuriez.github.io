@@ -312,7 +312,7 @@ body.focusing{overflow:hidden}
 .bmapw{background:radial-gradient(circle at 50% 45%,#2A1E26,#141017 75%);border-radius:16px;padding:8px 4px 4px;align-self:start}
 .bmap{width:100%;height:auto;display:block}
 .gmove{grid-template-columns:132px 1fr}
-.gmove.lock{opacity:.55}
+.gmove.lock{opacity:1}
 .gmove .extempo{grid-column:1/-1;margin-top:0}
 .extempo{margin-top:10px}.extempo svg{display:block;height:auto}
 .fbstars{display:flex;gap:4px;margin:6px 0 2px}.fbstars button{font-size:30px;line-height:1;color:#38323F;padding:2px}.fbstars button.on{color:#FF8A3D}
@@ -1396,7 +1396,7 @@ const MUS2G={pecs:"pecs",quads:"jambes",glutes:"jambes",ischios:"jambes",calves:
 function gOf(x){if(x.cali)return "cali";if(x.g)return x.g;if(EXOS.force.includes(x)||EXOS.hyper.includes(x)||Object.values(GXB).includes(x)||Object.values(P2X).includes(x)||Object.values(P3X).includes(x))return "dos";return MUS2G[(x.mus||[])[0]]||"dos";}
 function mvCard(e,col,meta,lock){const cues=e.cues||CCUES[e.cali]||[];
   return `<section class="move gmove${lock?" lock":""}" id="mvx_${e.id}">${e.demo&&DEMO[e.demo]?demoBox(e.demo,col,"m"+e.id):`<div class="bmapw">${bodyMap(e.mus||[],col)}</div>`}<div>
-    <h2 style="font-size:16px;color:${lock?"#8E8796":col}">${e.n}</h2><div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}${meta?" · "+meta:""}</div>
+    <h2 style="font-size:16px;color:${col}">${e.n}</h2><div class="mute" style="font-size:12.5px">${e.s} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.ru||"reps"}${uniRx(e)}${meta?" · "+meta:""}</div>
     ${(TTSRC["E"+e.id]=()=>e.n+". "+cues.join(". ")+". "+(e.note||""),ttsBtn("E"+e.id))}${e.mus&&e.mus.length?`<span class="musc" style="background:${col}22;color:#F1EBDD">${e.mus.map(m=>MUS_NOM[m]).join(", ")}</span>`:""}
     ${cues.length?`<ul>${cues.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}${e.note&&!e.cali?`<p class="mute" style="font-size:13px;margin:6px 0 0">${e.note}</p>`:""}</div>${exTempo(e)}</section>`;}
 const CCUES={pull:["Omoplates basses et serrées avant de tirer","Menton au-dessus de la barre, sans élan","Descente contrôlée jusqu'aux bras tendus"],mu:["Tirage explosif vers le bas des côtes","Bascule les poignets au-dessus de la barre","Repousse jusqu'aux bras tendus"],
@@ -1519,9 +1519,17 @@ Object.assign(COLORS,{caPull:"#5B8DEF",caPush:"#FF8A3D",caLegs:"#3FA796",caSkill
 Object.defineProperty(GROUPS,"cali",{value:{nom:"Calisthénie",col:"#5B8DEF",note:"Progressions au poids du corps."},enumerable:false});
 const CALI_START={pull:2,mu:0,fl:0,push:1,dips:2,hspu:0,hs:0,pl:0,legs:1,ham:0,core:0,lr:1,calf:1};
 const CALI_PLAN=["caPull","caPush","caLegs","repos","caSkill","caFull","repos"];
+const CLCUES={
+ mu_0:["Tire fort et vite, comme pour lancer la barre vers le bas","La poitrine vient toucher la barre, pas seulement le menton","Descente contrôlée jusqu'aux bras tendus"],
+ mu_1:["En appui sur la barre, bras tendus, barre au niveau des hanches","Descends jusqu'à ce que la barre touche le bas de la poitrine","Repousse jusqu'aux bras tendus, coudes près du corps"],
+ mu_2:["Saute pour te mettre en appui au-dessus de la barre","Descends lentement en repassant la bascule","Contrôle jusqu'aux bras tendus, en suspension"],
+ mu_3:["Élastique accroché à la barre, sous les genoux ou les pieds","Tirage explosif vers le bas des côtes, puis bascule les poignets","Repousse jusqu'aux bras tendus au-dessus de la barre"],
+ mu_4:["Tirage explosif jusqu'au bas des côtes","Bascule rapide : poitrine et poignets passent au-dessus de la barre","Repousse jusqu'aux bras tendus, puis redescends en contrôle"],
+ pull_0:["Corps gainé et droit, talons au sol","Tire la poitrine jusqu'à la barre","Omoplates serrées en haut, descente lente"]};
 const CX={};
 Object.entries(CSK).forEach(([k,sk])=>sk.L.forEach((l,i)=>{const [n,s,a,b,u,rs]=l;const e={id:`k_${k}_${i}`,n,s,r:[a,b],ru:u||"reps",bw:true,cali:k,lvl:i,mus:sk.mus,g:"cali",
   note:`Niveau ${i+1}/${sk.L.length} de la progression ${sk.n}. Quand toutes tes séries atteignent ${b} ${u&&u[0]==="s"?"s":"reps"}, tu passes au niveau suivant.`};
+  if(CLCUES[k+"_"+i])e.cues=CLCUES[k+"_"+i];if(k==="mu"&&i===2){e.tlab=["Saut en appui","Appui bras tendus","Descente lente"];}
   if(rs)e.rs=rs;if(u==="s"){e.tempo=[[1,0,1],[Math.max(2,a/2),1,1],[1,1,0]];e.tlab=["Entrée","Maintien","Sortie"];}
   if(/traction|muscle-up|front lever|suspendu|toes-to-bar|barre droite/i.test(n)&&!/australien/i.test(n))e.eqr=["traction"];else if(/dips (aux|négatifs|penchés|russes)/i.test(n))e.eqr=["dips"];
   CX[e.id]=e;ALLEX.push(e);}));
@@ -3508,7 +3516,7 @@ const FAM={
    return figS({hip,sh,hd:[sh[0]-12,sh[1]-2],hN:H,hF:[42,140],fN,fF:[106,140],kb:1,eb:1,dir:-1,kN:lpP(hip,fN,.5),kF:lpP(hip,[106,140],.5)},id,p,{back:floor+(o.deficit?dbSide([40,137])+"":"")+(o.band?ln([[40,140],[50,lp(118,98,k)],[60,lp(126,110,k)]],2.4,BANDC):""),glow:[48,lp(126,108,k)]});},
  dips(p,id,o){/* mains sur les barres à hauteur de hanche ; en bas les épaules descendent au niveau des coudes, coudes vers l'arrière ; en haut bras tendus */
    const H=[60,78],sh=[lp(69,61,p),lp(58,38,p)],hip=[lp(58,59,p),lp(94,77,p)],e1=ik(sh,H,20,21,1),e2=ik(sh,H,20,21,-1),E=e1[0]<e2[0]?e1:e2;
-   return figS({hip,sh,hN:H,hF:[62,77],eN:E,eF:[E[0]+2,E[1]-1],fN:[hip[0]-8,hip[1]+40],fF:[hip[0]-12,hip[1]+38],kb:1},id,p,{back:ln([[44,78],[80,78]],4,"#B9B2C2")+ln([[46,78],[46,142]],3,EQ)+ln([[78,78],[78,142]],3,EQ)+(o.band?ln([[44,78],[hip[0]-4,hip[1]+22],[80,78]],2.4,BANDC):""),glow:[sh[0]-2,sh[1]+8]});},
+   return figS({hip,sh,hN:H,hF:[62,77],eN:E,eF:[E[0]+2,E[1]-1],fN:[hip[0]-8,hip[1]+40],fF:[hip[0]-12,hip[1]+38]},id,p,{back:ln([[44,78],[80,78]],4,"#B9B2C2")+ln([[46,78],[46,142]],3,EQ)+ln([[78,78],[78,142]],3,EQ)+(o.band?ln([[44,78],[hip[0]-4,hip[1]+22],[80,78]],2.4,BANDC):""),glow:[sh[0]-2,sh[1]+8]});},
  pulldown(p,id,o){/* tirage vertical vu de profil : les coudes descendent le long du buste (plan frontal), la barre arrive en haut de la poitrine */
    const hip=[59,108],sh=[lp(57,54,p),70],th=p*172*Math.PI/180,E=[sh[0]-4*Math.sin(th),sh[1]-20*Math.cos(th)],H=[E[0]+lp(3,13,p),E[1]-lp(21,16,p)];
    return figS({hip,sh,hN:H,eN:E,eF:[E[0]+2,E[1]-1],hF:[H[0]+2,H[1]-1],fN:[84,141],fF:[80,141],eb:-1,kb:-1},id,p,{back:benchH(44,72,112)+(o.band?band([60,6],H):cable([60,8],H)+ln([[46,H[1]],[74,H[1]]],3,EQ)),glow:[58,82]});},
@@ -3700,12 +3708,34 @@ Object.assign(FAM,{
 });
 Object.assign(FAMTXT,{aussie:["Tirage","Poitrine à la barre","Descente","Bras tendus"],handstand:["Montée","Maintien","Descente","Départ"],planche:["Bascule","Maintien","Retour","Départ"],hollow:["Gainage","Maintien","Relâche","Départ"],
  lsit:["Poussée","Maintien","Relâche","Départ"],legRaise:["Montée","Haut","Descente lente","Bas"],dragon:["Montée","Haut","Descente lente","Bas"],nordic:["Descente lente","Bas","Remontée","Départ"],pistol:["Montée","Debout","Descente","Bas"]});
+/* ---------- muscle-up : vrai mouvement (tirage, bascule au-dessus de la barre, appui bras tendus) ---------- */
+const MUK=[ // positions dans un repère où la barre est à y=0 ; la caméra suit le corps
+ {p:0,  sh:[60,40], hip:[57,79], f:[54,131]},   // suspension bras tendus
+ {p:.42,sh:[54,8],  hip:[49,46], f:[56,98]},    // poitrine à la barre (tirage explosif vers le bas des côtes)
+ {p:.68,sh:[73,-8], hip:[51,28], f:[47,80]},    // bascule : poignets et buste passent au-dessus de la barre
+ {p:1,  sh:[66,-37],hip:[60,3],  f:[58,57]}];   // appui bras tendus au-dessus de la barre
+function muPose(q){q=Math.max(0,Math.min(1,q));let i=0;while(i<MUK.length-2&&q>MUK[i+1].p)i++;const A=MUK[i],B=MUK[i+1],t=(q-A.p)/(B.p-A.p),e=t*t*(3-2*t);
+  return {sh:lpP(A.sh,B.sh,e),hip:lpP(A.hip,B.hip,e),f:lpP(A.f,B.f,e)};}
+function muDraw(q,id,o){const P=muPose(q),cy=(P.sh[1]+P.hip[1])/2,oy=76-cy,T=x=>[x[0],x[1]+oy];
+  const H=T([63,0]),HF=T([65,-1]),sh=T(P.sh),hip=T(P.hip),fN=T(P.f),fF=T([P.f[0]-3,P.f[1]-1]);
+  const side=q<.2?-1:-1,eN=ik(sh,H,20,21,side),by=H[1];
+  const back=ln([[14,by],[106,by]],5,"#B9B2C2")+ln([[14,by],[106,by]],1.2,"#F1EBDD",.6)+(o.band?ln([[H[0]-6,by],[lpP(hip,fN,.55)[0]+3,lpP(hip,fN,.55)[1]],[H[0]+2,by]],2.4,BANDC):"");
+  return figS({hip,sh,hN:H,hF:HF,eN,eF:[eN[0]+2,eN[1]-1],fN,fF,kb:-1},id,q,{back,glow:[sh[0]-3,sh[1]+9]});}
+Object.assign(FAM,{
+ muFull(p,id,o){return muDraw(p,id,o);},
+ muChest(p,id,o){return muDraw(p*.42,id,o);},
+ muDip(p,id,o){return muDraw(.68+p*.32,id,o);}});
+Object.assign(FAMTXT,{muFull:["Tirage + bascule","Appui bras tendus","Descente contrôlée","Suspension"],muChest:["Tirage explosif","Poitrine à la barre","Descente","Bras tendus"],muDip:["Poussée","Bras tendus","Descente","Poitrine à la barre"]});
+const T_MUNEG=[[1.2,0,1],[.6,1,1],[4,1,0],[.6,0,0]];
 const famOf0=famOf;
 famOf=function(e){const n=e.n;if(!e.cali)return famOf0(e);
   if(/australien/i.test(n))return ["aussie",{},T_STD];
   if(/front lever/i.test(n))return ["demo:frontlever"];
-  if(/muscle-up|explosives/i.test(n))return ["pull",{type:"force"},null];
-  if(/barre droite|dips/i.test(n))return ["dips",{},T_STD];
+  if(/explosives/i.test(n))return ["muChest",{},T_STD];
+  if(/muscle-up négatif/i.test(n))return ["muFull",{neg:1},T_MUNEG];
+  if(/muscle-up/i.test(n))return ["muFull",{band:/élastique/i.test(n)},T_STD];
+  if(/barre droite/i.test(n))return ["muDip",{},T_STD];
+  if(/dips/i.test(n))return ["dips",{},T_STD];
   if(/pike/i.test(n))return ["handstand",{pike:1},T_STD];
   if(/hspu/i.test(n))return ["handstand",{hspu:1,wall:1},T_SLOW];
   if(/oblique/i.test(n))return ["handstand",{oblique:1},T_HOLD];
