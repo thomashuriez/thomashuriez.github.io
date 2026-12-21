@@ -717,6 +717,7 @@ body.focusing #musbtn{display:none!important}
 .timer .tmid{min-width:0}.timer #tmL{font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.focusing .timer{bottom:calc(env(safe-area-inset-bottom) + 100px);width:calc(100% - 36px);max-width:440px;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:16px 16px 14px;border-radius:26px;background:rgba(24,21,30,.96);border:1px solid rgba(var(--ar),.45);box-shadow:0 16px 50px rgba(0,0,0,.65),0 0 40px rgba(var(--ar),.18)}
 body.focusing .timer svg{width:104px;height:104px}
+.timer button svg{width:22px!important;height:22px!important}
 body.focusing .timer .tmid{flex:1;min-width:150px}
 body.focusing .timer .t{font-size:52px;line-height:1}
 body.focusing .timer #tmL{font-size:14.5px;max-width:none;white-space:normal;margin-top:4px;color:var(--bone)}
@@ -4588,7 +4589,7 @@ const TUTO=[
  {tab:"semaine",img:"05",t:"4. Dis comment c'était",p:"Facile, juste ou très dur : l'appli ajuste tes charges la semaine suivante. Tu n'as rien à calculer."},
  {tab:"semaine",img:"06",t:"5. Fin de séance",p:"À la fin, un résumé : séries, répétitions, poids soulevé, XP gagnée et ta prochaine séance."},
  {tab:"semaine",img:"07",t:"6. La météo du corps",p:"Le matin, 3 questions (sommeil, courbatures, énergie). Jour vert : fonce. Orange ou rouge : l'appli allège ta journée."},
- {tab:"semaine",img:"08",t:"7. Le reste est rangé",p:"Statut, saga, défis, récupération, routines : tout est dans des volets. Touche une ligne pour l'ouvrir, retouche pour la fermer."},
+ {tab:"semaine",img:"08",t:"7. Le reste est rangé",p:"Statut, météo, défis, récupération, routines : tout est dans des volets. Touche une ligne pour l'ouvrir, retouche pour la fermer."},
  {tab:"progres",img:"09",t:"8. Tes progrès",p:"L'onglet Progrès montre tes chiffres, ton Panthéon de légendes, tes charges et tes photos avant/après."},
  {tab:"mouvements",img:"10",t:"9. Les mouvements",p:"Chaque exercice est montré en animation. Choisis un groupe musculaire en haut, touche un exercice pour le voir bouger."},
  {tab:"comprendre",img:"11",t:"10. Comprendre",p:"Des fiches courtes pour comprendre la musculation. Touche 🔊 pour les écouter, et les « ? » de l'appli pour les mots techniques."},
@@ -4598,7 +4599,7 @@ let TU=null;
 function tutoOpen(from){const i=from&&from!=="all"?Math.max(0,TUTO.findIndex(x=>x.tab===from)):0;TU={i};let o=document.getElementById("tuto");if(!o){o=document.createElement("div");o.id="tuto";o.className="tuto fin";document.body.appendChild(o);setTimeout(()=>o.classList.remove("fin"),300);}tutoRender();}
 function tutoRender(){const o=document.getElementById("tuto"),s=TUTO[TU.i],last=TU.i===TUTO.length-1;
   o.innerHTML=`<div class="camtop"><button onclick="tutoClose()" aria-label="Fermer">✕</button><span>Guide · ${TU.i+1}/${TUTO.length}</span><button class="link" onclick="tutoClose()" style="width:auto;border-radius:10px;padding:0 6px">Passer</button></div>
-   <div class="tshot"><img src="assets/tuto/${s.img}.webp" alt="${esc(s.t)}"></div>
+   <div class="tshot"><img src="assets/tuto/${s.img}.webp?v=leg2" alt="${esc(s.t)}"></div>
    <h2>${s.t}</h2><p>${s.p}</p><div class="tdots">${TUTO.map((_,k)=>`<i class="${k===TU.i?"on":""}"></i>`).join("")}</div>
    <div class="tnav"><button class="painbtn" ${TU.i?"":"disabled"} onclick="TU.i--;tutoRender()">◀</button><button class="cta" style="margin:0" onclick="${last?"tutoClose()":"TU.i++;tutoRender()"}">${last?"C'est parti ▶":"Suivant ▶"}</button></div>`;
   const tw=o.querySelector(".tshot");let x0=null;tw.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});tw.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(dx<-40&&!last){TU.i++;tutoRender();}else if(dx>40&&TU.i){TU.i--;tutoRender();}x0=null;});}
@@ -4875,7 +4876,7 @@ function legBtn(i,t){const b=document.querySelector(".celebrate .box .cta");if(b
 /* étincelles (désactivées avec le Panthéon) */
 (function(){const e=document.getElementById("embers");let s="";for(let i=0;i<16;i++)s+=`<i style="left:${5+Math.random()*90}%;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`;e.innerHTML=s;})();
 
-document.getElementById("heroimg").src=IMG.hero;
+try{legImgs();}catch(e){}
 if(S.week.start!==monday()&&Math.abs(new Date(monday())-new Date(S.week.start))<3*864e5){S.week.start=monday();save();}
 
 /* ---------- accès privé : verrou par code ---------- */
