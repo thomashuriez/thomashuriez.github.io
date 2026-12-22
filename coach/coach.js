@@ -125,12 +125,15 @@ const ld=(i,x=EXO[i.id])=>i.w==null?(x.lb||(/^(fp|rext|pome|fext|pallof|apart|tv
 const u=(i,r)=>r+(i.sec?" s":"");
 const line=i=>`<button class="li" data-a="ex" data-v="${i.id}">${ico(EXO[i.id])}<div><b>${EXO[i.id].n}</b><br><span class="s">${i.cal?"mesure de ton niveau":i.soft?`${i.n} × ${u(i,i.R)}`:`${i.n-1} × ${u(i,i.R)}, puis ${u(i,i.G)} en test`}</span></div><span class="n">${i.cal&&i.w!=null?"":i.w==null?"":nb(i.w)+" kg"}</span></button>`;
 const cite=()=>{const n=Math.max(1,rank()),P=PANTH.slice(0,n).flatMap(L=>L.q.map(t=>[t,L.n])),d=Math.floor(d0(Date.now())/DAY);return P[d*7%P.length]};
+/* tractions du jour : petit entretien quotidien, à part du programme */
+function daily(){if(!MAT.has("trac"))return "";const r=rd("muscu-rappel"),t=d0(Date.now()),ok=r&&r.log&&r.log.some(l=>d0(l.t)===t)||C.log.some(l=>d0(l.t)===t&&l.ex.some(e=>/^A:/.test(e.id)));return `<a class="day" href="rappel/?eveil"><b>Tractions du jour</b><span>${ok?"✓ Fait":"Lancer ›"}</span></a>`}
 function home(){if(!C.ok)return setup();
   if(C.cur)return go(`<p class="s">Éveil</p><h1 class="ord">Tu n'as pas fini.</h1><p class="lead">${C.cur.n}, exercice ${C.cur.i+1} sur ${C.cur.its.length}.</p><button class="btn" data-a="resume">Reprendre la séance</button><button class="btn sec" style="margin-top:12px" data-a="stopq">Arrêter là</button>`);
   const o=order(),w=week(),s=sess(),k=streak(),exp=Object.keys(C.zt).filter(z=>C.zt[z]<=Date.now()),c=cite();
   go(`<div class="top"><p class="s">Éveil, semaine ${wkN()} · ${BLOC[bloc()][0].toLowerCase()}</p><button class="lk" data-a="set">Réglages</button></div>
   <h1 class="ord">${o.t}</h1><p class="lead">${o.s}</p>
   <div class="wk" role="img" aria-label="${w.done} séances faites sur ${w.goal} cette semaine">${Array.from({length:Math.max(w.goal,w.done)},(_,i)=>`<i class="${i<w.done?"ok":""}">${i<w.done?"✓":i+1}</i>`).join("")}</div>${k>1?`<p class="s">${k} semaines de suite tenues.</p>`:""}
+  ${daily()}
   ${exp.map(z=>`<div class="box"><b>${ZONE[z].n} : la douleur est partie ?</b>${chips("zt:"+z,"",[["ok","Oui, partie"],["no","Non, encore là"]])}</div>`).join("")}
   <h2>${o.go?"Ta séance":"La prochaine"} : ${low(s.n)}</h2>${o.go?`<button class="btn" data-a="start">Commencer · ${dur(s.its)} min</button>`:""}
   <div style="margin:10px 0">${s.its.map(line).join("")}</div>
@@ -328,7 +331,7 @@ const ACT={tab:v=>{TAB=v;SUB=null;draw()},home:()=>{TAB="home";SUB=null;draw()},
  stop:()=>finish(),pause:()=>{SUB=null;TAB="home";wake(false);draw()},chrono,tstop:()=>{const s=Math.max(0,Math.floor((performance.now()-T.t0)/1000));T.i.inp=s||T.i.inp;T=null;$("#tempo").hidden=true;save();draw(false)},tkill:()=>{T=null;$("#tempo").hidden=true},r:()=>{C.cur.rest=null;save()},
  ex:v=>{SUB={ex:v,y:scrollY,p:SUB};draw()},leg:v=>{SUB={leg:v,y:scrollY,p:SUB&&SUB.end?null:SUB};if(TAB!=="mental"&&!SUB.p)TAB="mental";draw()},back:()=>{const q=SUB;SUB=q.p||null;draw(false);scrollTo(0,q.y||0)},
  copy:async()=>{const k={};for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(/^(eveil-coach|muscu-|socle1|tabata-)/.test(n))k[n]=localStorage.getItem(n)}const t=JSON.stringify({eveil:1,k});try{await navigator.clipboard.writeText(t);say("Sauvegarde copiée. Colle-la dans tes notes.")}catch(e){$("#imp").value=t;$("#imp").select();say("Copie le texte affiché ci-dessus.")}},
- imp:()=>{try{const o=JSON.parse($("#imp").value);if(o.eveil&&o.k){for(const n in o.k)if(/^(eveil-coach|muscu-|socle1|tabata-)/.test(n)){JSON.parse(o.k[n]);localStorage.setItem(n,o.k[n])}C=Object.assign(DEF(),rd(KEY)||{});}else if(o.apps){for(const a in o.apps)if(/^[a-z]+$/.test(a)&&a!=="tabata"&&o.apps[a])wr(a==="socle"?"socle1":"muscu-"+a,o.apps[a]);if(o.mat)MAT.put(o.mat)}else throw 0;save();rank0=rank();say("Restaurée. Tes charges connues servent déjà.")}catch(e){say("Ce texte n'est pas une sauvegarde d'Éveil ou d'Atlas.")}},
+ imp:()=>{try{const o=JSON.parse($("#imp").value);if(o.eveil&&o.k){for(const n in o.k)if(/^(eveil-coach|muscu-|socle1|tabata-)/.test(n)){JSON.parse(o.k[n]);localStorage.setItem(n,o.k[n])}C=Object.assign(DEF(),rd(KEY)||{});}else if(o.apps){for(const a in o.apps)if(/^[a-z]+$/.test(a)&&a!=="tabata"&&o.apps[a])wr(a==="socle"?"socle1":"muscu-"+a,o.apps[a]);if(o.mat)MAT.put(o.mat);if(o.rap&&Array.isArray(o.rap.log))wr("muscu-rappel",o.rap)}else throw 0;save();rank0=rank();say("Restaurée. Tes charges connues servent déjà.")}catch(e){say("Ce texte n'est pas une sauvegarde d'Éveil ou d'Atlas.")}},
  reset:(v,b)=>sure(b,()=>{const l=C.leg0;C=DEF();C.leg0=l;save();rank0=rank();SUB=null;TAB="home";draw()})};
 const say=t=>{$("#msg").textContent=t};
 function sure(b,f){if(b.dataset.ok)return f();b.dataset.ok=1;const o=b.textContent;b.textContent="Touche encore pour confirmer";setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=o}},4000)}
