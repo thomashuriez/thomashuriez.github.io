@@ -43,9 +43,11 @@ button{min-height:44px;border:0;border-radius:22px;padding:0 18px;font-weight:60
 #act .main{background:var(--hot);color:#2b0710;font-size:19px;min-height:56px;border-radius:28px;padding:0 34px}
 #act button:not(.main),#snd{border:1.5px solid #9a4a5c}
 .run #stage{min-height:100%;display:flex}.run #stage .w{flex:1;min-height:100%;margin-block:0}.run #sling{max-height:none}
-.run section:not(#stage),.run footer,.run #pick{display:none}
+#atl{align-self:flex-start;display:flex;align-items:center;min-height:44px;margin-top:-10px;color:#ffb3a6;font-weight:600;text-decoration:none}#atl[hidden]{display:none}
+.run #atl,.run section:not(#stage),.run footer,.run #pick{display:none}
 </style>
 <section id="stage"><div class="w">
+<a id="atl" href="../atlas/" hidden>‹ Tous les muscles</a>
 <div id="top"><h1>Socle</h1><button id="snd" aria-pressed="true">Son activé</button></div>
 <div id="pick" role="group" aria-label="Choisir une séance"></div>
 <svg id="sling" viewBox="0 -28 400 240" role="img" aria-label="Le périnée, tendu comme un hamac entre le pubis et le coccyx">
@@ -129,6 +131,8 @@ footer{background:var(--wine);color:#f3c3bd;font-size:14px}footer .w{padding-top
 <footer><div class="w">Repères de dosage : fiches patients d’hôpitaux du NHS britannique. Cette appli guide l’entraînement, elle ne remplace pas une rééducation prescrite. Pas de son sur iPhone ? Vérifie que le mode silencieux est coupé.</div></footer>
 
 <script>
+/* ouverte depuis Atlas : lien de retour vers la silhouette */
+try{if(/[?&]atlas/.test(location.search))sessionStorage.setItem('atlas','1');if(sessionStorage.getItem('atlas')==='1')document.getElementById('atl').hidden=false}catch(e){}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),KEY='socle1';
 let S={hold:5,goal:3,snd:true,sx:'h',easy:0,mine:[],log:[],at:0},sel='prog',run=null,lvl=0,draft=null,ac=null,store=null,wl=null;
