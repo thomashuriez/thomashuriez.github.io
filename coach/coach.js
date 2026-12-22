@@ -4,8 +4,10 @@
 const $=s=>document.querySelector(s),KEY="eveil-coach",DAY=864e5;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nb=n=>String(Math.round(n*10)/10).replace(".",","),sum=(a,g=x=>x)=>a.reduce((t,x)=>t+g(x),0),low=s=>s[0].toLowerCase()+s.slice(1);
-const DEF=()=>({v:1,ok:0,sex:"h",lvl:1,freq:4,min:60,prio:[],run:0,zone:[],zt:{},log:[],q:0,light:0,lightAt:-99,vol:{},nx:{},from:{},mode:{},va:{},stag:{},jr:[],weeks:{},leg0:0,snd:1,inc:{b:2.5,h:2,p:2.5,m:1},cur:null,und:null});
-const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEF=()=>({v:1,ok:0,sex:"h",lvl:1,freq:4,min:60,prio:[],run:0,zone:[],zt:{},log:[],q:0,light:0,lightAt:-99,vol:{},nx:{},deg:{},auto:"",from:{},mode:{},va:{},stag:{},jr:[],weeks:{},leg0:0,snd:1,inc:{b:2.5,h:2,p:2.5,m:1},cur:null,und:null});
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{RD=null;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let RD=null;/* lecture des applis d'Atlas, gardée le temps d'un écran */
+const rdA=a=>{if(!RD){RD={};queueMicrotask(()=>{RD=null})}return a in RD?RD[a]:RD[a]=rd("muscu-"+a)};
 let C=Object.assign(DEF(),rd(KEY)||{}),TAB="home",SUB=null,T=null;
 const save=()=>wr(KEY,C);
 
@@ -18,7 +20,7 @@ const SLOT={
  epa:["epa","sec","C:ohp C:ohc C:pike"],lat:["epa","iso","C:lat C:late C:latb C:latm"],arr:["epa","iso","C:ois C:fp C:oisa C:pronw"],arr2:["epa","iso","C:fp C:ois C:oisa C:pront"],
  bic:["bra","iso","L:cinc L:curl L:curle L:taub L:curls"],ham:["bra","iso","L:ham L:hame L:hams"],tri:["bra","iso","L:pdn L:pdne L:oheh L:pser"],tri2:["bra","iso","L:oheh L:ohel L:pdn L:pser"],
  qua:["jam","main","R:bsq R:gob R:bulgh R:sq"],uni:["jam","sec","R:bulgh R:split R:bulg R:gob R:spl0 R:sq"],hip:["jam","main","R:thr R:thrh R:pont1"],isc:["jam","iso","R:slide R:thrh R:pont1"],mol:["jam","iso","R:calf R:cal0"],sol:["jam","iso","R:sol R:calg"],
- co1:["tro","gai","T:dead"],co2:["tro","gai","T:splank"],co3:["tro","gai","T:pallof T:bird"],co4:["tro","gai","T:bird"],
+ co1:["tro","gai","T:dead T:curlup"],co2:["tro","gai","T:splank T:suit"],co3:["tro","gai","T:pallof T:bird"],co4:["tro","gai","T:bird"],
  avb:["avb","iso","G:hang G:farm G:tord"],avb2:["avb","iso","G:wce G:fext G:fexm"]};
 const SEM={
  2:[["Corps entier A","qua pech ver lat row co1 bic"],["Corps entier B","hip ver2 epa peci row2 co2 tri"]],
@@ -40,24 +42,25 @@ const flo=(w,x)=>{const i=incOf(x);return Math.max(i,Math.round(Math.floor(w/i+1
 /* historique d'un exercice : séances du coach et séances faites dans l'appli du muscle */
 function past(id){const x=EXO[id],f=C.from[id]||0,o=[];
   C.log.forEach(l=>{if(!l.light)l.ex.forEach(e=>{if(e.id===id&&l.t>f)o.push({t:l.t,v:e.v,w:e.w,r:e.r,g:e.g})})});
-  const S=rd("muscu-"+x.a);if(S&&Array.isArray(S.log))S.log.forEach(l=>{if(l.s==="coach"||l.de||l.soft||l.t<=f)return;l.ex.forEach(e=>{if(e.id!==x.i||!e.sets.length||e.lad!=null&&!isB(x))return;const v=q=>isB(x)?q.r+(x.sec?0:q.rir):e1(q.w,q.r+q.rir),b=e.sets.reduce((a,q)=>v(q)>v(a)?q:a);o.push({t:l.t,v:v(b),w:b.w,r:b.r})})});
+  const S=rdA(x.a);if(S&&Array.isArray(S.log))S.log.forEach(l=>{if(l.s==="coach"||l.de||l.soft||l.t<=f)return;l.ex.forEach(e=>{if(e.id!==x.i||!e.sets.length||e.lad!=null&&!isB(x))return;const v=q=>isB(x)?q.r+(x.sec?0:q.rir):e1(q.w,q.r+q.rir),b=e.sets.reduce((a,q)=>v(q)>v(a)?q:a);o.push({t:l.t,v:v(b),w:b.w,r:b.r})})});
   return o.sort((a,b)=>a.t-b.t)}
 /* une hausse compte tout de suite, une baisse à moitié : un mauvais jour ne fait pas reculer, deux de suite oui */
 const capOf=h=>h.reduce((E,q)=>E==null||q.v>=E?q.v:(E+q.v)/2,null);
 const cap=id=>capOf(past(id));
-const wkN=()=>Math.floor(C.q/C.freq)+1,bloc=()=>Math.floor((wkN()-1)%12/4);
+const wkN=()=>Math.floor(C.q/C.freq)+1,cyc_=()=>Math.floor((wkN()-1)/12),pri=g=>C.prio.includes(g)||C.auto===g,bloc=()=>Math.floor((wkN()-1)%12/4);
 const lastT=()=>C.log.length?C.log[C.log.length-1].t:0,gapF=()=>{const d=C.log.length?(Date.now()-lastT())/DAY:0;return d>60?.75:d>28?.85:d>14?.93:1};
 function scale(){const a=[];for(const id in EXO){const x=EXO[id];if(isB(x)||x.sec||!x.w)continue;const l=past(id);if(l.length)a.push(l[l.length-1].v/(x.w*1.43))}a.sort((p,q)=>p-q);return a.length>1?a[a.length>>1]*.85:[.55,.75,.95][C.lvl]*(C.sex==="f"?.6:1)}
 
 /* ---------- la séance du jour ---------- */
 const adv=id=>{for(let g=0;g<6;g++){const n=C.nx[id];if(!n||!EXO[n]||!MAT.ok(EXO[n].q)||banned(n))break;id=n}return id};
 function pick(sl,used){const L=SLOT[sl][2].split(" ").filter(i=>EXO[i]&&MAT.ok(EXO[i].q)&&!banned(i)&&!used.has(adv(i)));if(!L.length)return null;
-  let c=L.includes(C.va[sl])?C.va[sl]:L[0];if(C.lvl===0&&c==="R:bsq"&&L.length>1)c=L[1];return adv(c)}
+  /* tous les 3 mois, les exercices secondaires tournent ; les gros mouvements restent pour mesurer la force */
+  const A=L.filter(q=>!!EXO[q].q===!!EXO[L[0]].q).slice(0,3);let c=L.includes(C.va[sl])?C.va[sl]:SLOT[sl][1]==="main"?L[0]:A[cyc_()%A.length];if(C.lvl===0&&c==="R:bsq"&&L.length>1)c=L[1];return adv(c)}
 function rx(sl,id){const x=EXO[id],[g,role]=SLOT[sl],R0=ROLE[role],b=bloc(),h=past(id),lw=h[h.length-1],soft=role==="gai"||fragile(id),it={sl,id,g,role,rest:R0.rest,soft,done:[],why:""};
-  let n=R0.n+(role==="gai"?0:Math.max(-1,Math.min(1,C.vol[g]||0)))-(C.lvl===0&&role!=="gai"?1:0)+(C.prio.includes(g)&&role!=="gai"?1:0)-(C.run&&g==="jam"&&role!=="main"?1:0);it.n=Math.max(2,Math.min(6,n));
+  let n=R0.n+(role==="gai"?0:Math.max(-1,Math.min(1+Math.min(1,Math.floor(wkN()/52)),C.vol[g]||0)))-(C.lvl===0&&role!=="gai"?1:0)+(pri(g)&&role!=="gai"?1:0)-(C.run&&g==="jam"&&role!=="main"?1:0);it.n=Math.max(2,Math.min(6,n));
   let E=capOf(h);it.old=E;if(E!=null)E*=gapF();
-  if(isB(x)){const rg=(x.rg||[[8,15]])[0],free=id==="A:str",hi=free?99:rg[1],u=x.sec?5:1;it.sec=!!x.sec;it.hi=hi;
-    if(E==null){it.cal=1;it.R=it.G=free?5:rg[0];it.w=null;it.n=Math.min(it.n,role==="gai"?2:3);it.why=soft?"Première fois : je mesure ton niveau.":"Première fois : série test, je veux ton vrai niveau.";return it}
+  if(isB(x)){const rg=(x.rg||[[8,15]])[0],free=id==="A:str",hi=free?99:rg[1],u=x.sec?5:1;it.sec=!!x.sec;it.hi=hi;const D=DEG.get(x,C.deg[id]||0);if(D.tp)it.tp=D.tp;it.dg=D.t;
+    if(E==null){it.cal=1;it.R=it.G=free?5:rg[0];it.w=null;it.n=Math.min(it.n,role==="gai"?2:3);it.why=soft?(D.t?"Nouveau degré : je remesure.":"Première fois : je mesure ton niveau."):(D.t?"Nouveau degré : je remesure ton niveau.":"Première fois : série test, je veux ton vrai niveau.");return it}
     E=Math.max(0,x.sec?Math.round(E):Math.floor(E+.01));
     if(soft){it.R=Math.max(1,Math.min(hi,E+u));it.G=it.R;if(it.R<=3&&role!=="gai"){it.n=6;it.rest=60}}
     else{it.G=Math.min(hi+u,E+u);it.R=Math.max(1,x.sec?Math.max(5,Math.round(E*.75/5)*5):Math.round(E*.75));if(free&&(E<=4||C.mode[id])){it.n=6;it.R=Math.max(1,E<=4?Math.ceil(E/2):Math.round(E*.6));it.rest=60}}
@@ -77,7 +80,7 @@ function rx(sl,id){const x=EXO[id],[g,role]=SLOT[sl],R0=ROLE[role],b=bloc(),h=pa
   return it}
 const dur=its=>Math.round((240+sum(its,i=>i.n*(i.rest+40)+(i.role==="main"&&i.w?150:0)))/60);
 function sess(q=C.q,min=C.min){const L=SEM[C.freq],[n,s]=L[q%L.length],used=new Set(),its=[];let sl=s.split(" ");
-  sl=sl.slice(0,1).concat(sl.slice(1).map((k,i)=>[k,i-(C.prio.includes(SLOT[k][0])?2.5:0)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]));
+  sl=sl.slice(0,1).concat(sl.slice(1).map((k,i)=>[k,i-(pri(SLOT[k][0])?2.5:0)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]));
   for(const k of sl){const id=pick(k,used);if(!id)continue;used.add(id);its.push(rx(k,id))}
   /* si le temps manque, on retire d'abord les derniers exercices, jamais les gros mouvements ; le gainage reste s'il peut */
   while(its.length>2&&dur(its)>min){let i=its.length-1;for(let j=its.length-1;j>0;j--)if(its[j].role==="iso"){i=j;break}its.splice(i,1)}
@@ -156,9 +159,9 @@ function run(){const c=C.cur,i=it(),x=EXO[i.id],full=i.over,t=isTest(i),W=i.done
   i.ask?`<p class="ord2">${u(i,i.ask)}. ${i.soft?"Il t'en restait au moins 3 ?":"La suivante serait passée ?"}</p><div class="gap" style="margin-top:16px">${i.soft?`<button class="btn" data-a="ans" data-v="0">Oui, au moins ${i.sec?"10 s":"3"}</button><button class="btn sec" data-a="ans" data-v="1">Non, c'était dur</button>${i.w!=null&&!i.sec?`<button class="btn sec" data-a="ans" data-v="2">Beaucoup plus, c'était léger</button>`:""}`:`<button class="btn" data-a="ans" data-v="0">Non, j'étais au bout</button><button class="btn sec" data-a="ans" data-v="1">Oui, j'en avais encore</button>`}</div>`:
   i.push?`<p class="ord2">Alors ce n'est pas fini.</p><p class="lead">Souffle 20 secondes, reprends la même charge et fais ce qu'il reste. Propre, jusqu'au bout.</p>${st("Répétitions en plus","rep",i.inp,1)}<button class="btn" style="margin-top:14px" data-a="ok">Valider</button>`:
   `<p class="kg n">${i.w==null?"":nb(i.w)+" kg × "}${t&&i.cal?"max":u(i,goal)}${t&&!i.cal?"<sup>+</sup>":""}</p>
-  <p class="s" style="margin-bottom:10px">${i.w!=null?(/par main/.test(ld(i))?"par main · ":""):ld(i)+" · "}${i.sec?"maintien":`tempo ${TP(x).join("-")}`}${x.side?" · de chaque côté":""} · série ${i.done.length+1}${i.ramp?"":` sur ${i.n}`}</p>
+  <p class="s" style="margin-bottom:10px">${i.w!=null?(/par main/.test(ld(i))?"par main · ":""):ld(i)+" · "}${i.sec?"maintien":`tempo ${(i.tp||TP(x)).join("-")}`}${x.side?" · de chaque côté":""} · série ${i.done.length+1}${i.ramp?"":` sur ${i.n}`}</p>
   ${t?`<p class="box test"><b>Série test.</b> ${i.cal?`Fais le maximum ${i.sec?"de secondes":"de répétitions propres"}.${i.w!=null?" À 20, arrête-toi : c'est trop léger.":""}`:`Objectif ${u(i,i.G)}. Si tu peux en faire plus, tu en fais plus.`} ${solo(i)?"Sécurités du rack réglées. Tu t'arrêtes quand tu n'es plus sûr de remonter la suivante.":"Tu t'arrêtes quand la technique casse, pas avant."}</p>`:i.ramp?`<p class="box"><b>On cherche ta charge.</b> 5 répétitions propres, puis dis-moi.</p>`:i.soft&&i.role!=="gai"&&fragile(i.id)?`<p class="box">Zone fragile : garde 3 répétitions en réserve, sans douleur.</p>`:""}
-  ${W?`<p class="box"><b>Échauffement :</b> ${W} kg.</p>`:""}
+  ${i.dg?`<p class="box"><b>${i.dg}</b></p>`:""}${W?`<p class="box"><b>Échauffement :</b> ${W} kg.</p>`:""}
   ${i.ramp?`<div class="gap"><button class="btn" data-a="ramp" data-v="0">Facile, j'en avais plein d'autres</button><button class="btn sec" data-a="ramp" data-v="1">Ça devient sérieux</button><button class="btn sec" data-a="ramp" data-v="2">Je n'ai pas réussi les 5</button></div>`:
   `${st(i.sec?"Secondes faites":"Répétitions faites","rep",i.inp,i.sec?5:1)}<button class="btn" style="margin-top:14px" data-a="ok">${t?"Valider le test":"Série faite"}</button>${i.sec?`<button class="btn sec" style="margin-top:10px" data-a="chrono">Lancer le chrono</button>`:""}`}
   ${i.why?`<p class="s" style="margin-top:14px">${i.why}</p>`:""}`}
@@ -210,10 +213,11 @@ function finish(man){const c=man||C.cur,at=c.at||Date.now(),ex=c.its.filter(i=>i
   sync(at,ex,lt);
   if(!lt)ex.forEach(e=>{const x=EXO[e.id];if(e.p&&e.v>e.p*1.001&&!e.soft)rec.push(`${x.n} : ${x.sec||e.w==null?`${Math.floor(e.v)}${x.sec?" s":" répétitions"}`:`1RM estimé ${nb(e.v)} kg`}`);
     if(isB(x)&&e.id!=="A:str"){const hi=(x.rg||[[8,15]])[0][1];
-      if(e.v>=hi){const nx=x.next&&EXO[x.next]&&MAT.ok(EXO[x.next].q)&&!banned(x.next)?x.next:0;if(nx){C.nx[e.id]=nx;J(`${x.n} : maîtrisé. Tu passes à « ${EXO[nx].n} ».`)}else if(/élastique/i.test(x.n)&&!/traction/i.test(x.n)){C.from[e.id]=at;J(`${x.n} : prends un élastique plus fort la prochaine fois. On repart à ${(x.rg||[[8]])[0][0]}.`)}}}
+      if(e.v>=hi){const nx=x.next&&EXO[x.next]&&MAT.ok(EXO[x.next].q)&&!banned(x.next)?x.next:0;if(nx){C.nx[e.id]=nx;J(`${x.n} : maîtrisé. Tu passes à « ${EXO[nx].n} ».`)}else if(/trac ela/.test(x.q||"")){C.from[e.id]=at;J(`${x.n} : prends un élastique un cran plus fin. Si tu n'en as pas de plus fin, essaie sans.`)}else if(/élastique/i.test(x.n)){C.from[e.id]=at;J(`${x.n} : prends un élastique plus fort la prochaine fois. On repart à ${(x.rg||[[8]])[0][0]}.`)}
+        else{const n=C.deg[e.id]||0,mx=SLOT[e.sl][1]==="gai"?2:e.soft?3:DEG.max(x);if(n<mx){C.deg[e.id]=n+1;C.from[e.id]=at;J(`${x.n} : maximum atteint, je durcis. ${DEG.get(x,n+1).t}`)}}}}
     if(e.id==="A:str"&&e.v<1){C.va.ver=SLOT.ver[2].split(" ").find(q=>q!=="A:str"&&MAT.ok(EXO[q].q)&&!banned(q));C.from[e.id]=at;J("Pas encore de traction stricte : on construit la force au tirage, je te reteste dans 4 semaines.");C.retest=C.q+4*C.freq}
     /* plateau : trois passages qui ne font pas mieux que les trois d'avant → autre fourchette, puis autre exercice */
-    if(e.soft||C.stag[e.id]>at)return;const h=past(e.id).filter(q=>q.t>(C.stag[e.id]||0)),k=h.length;const av=a=>sum(a,q=>q.v)/a.length;if(k>=6&&av(h.slice(-3))<=av(h.slice(-6,-3))*1.005){C.stag[e.id]=at;
+    if(e.soft||C.stag[e.id]>at)return;const h=past(e.id).filter(q=>q.t>(C.stag[e.id]||0)),k=h.length;const av=a=>sum(a,q=>q.v)/a.length;const z=wkN()>52?4:3;if(k>=2*z&&av(h.slice(-z))<=av(h.slice(-2*z,-z))*1.005){C.stag[e.id]=at;
       if(e.id==="A:str"){C.mode[e.id]=C.mode[e.id]?0:1;J(C.mode[e.id]?"Tractions : tu plafonnes. On passe en clusters, plus de séries courtes avec peu de repos.":"Tractions : retour aux séries longues, avec ce que les clusters ont construit.")}
       else if(!isB(x)&&!C.mode[e.id]){C.mode[e.id]=e.lo>=8?-3:3;J(`${x.n} : tu plafonnes. Je change le stimulus, on passe en séries plus ${C.mode[e.id]<0?"lourdes":"longues"}.`)}
       else{C.mode[e.id]=0;const L=SLOT[e.sl][2].split(" ").filter(q=>EXO[q]&&MAT.ok(EXO[q].q)&&!banned(q)),k0=L.findIndex(q=>adv(q)===e.id),o=L.slice(k0+1).concat(L.slice(0,Math.max(0,k0))).find(q=>adv(q)!==e.id&&!ex.some(z=>z.id===adv(q)));if(o){C.va[e.sl]=o;J(`${x.n} : toujours bloqué. Je le remplace par « ${EXO[adv(o)].n} » pour relancer.`)}}}});
@@ -225,14 +229,26 @@ function finish(man){const c=man||C.cur,at=c.at||Date.now(),ex=c.its.filter(i=>i
   if(!cut)C.q=Math.max(C.q,c.q)+1;
   if(!cut&&C.q%C.freq===0&&!lt)review(J);
   const b0=Math.floor(fromN(C.q-1)%12/4);if(!cut&&C.q>1&&bloc()!==b0)J(`Nouveau bloc : ${BLOC[bloc()][0].toLowerCase()}, ${BLOC[bloc()][1]}.`);
+  if(!cut&&C.q>1&&C.q%C.freq===0&&(wkN()-1)%12===0)cycle(J);
+  if(!cut&&C.q>1&&C.q%C.freq===0&&(wkN()-1)%52===0)year(J);
+  /* au-delà de 13 mois, on garde les résultats, plus le détail des séries */
+  C.log.forEach(l=>{if(!l.z&&Date.now()-l.t>400*DAY){l.z=1;l.ex.forEach(e=>{delete e.sets})}});
   C.jr=jr.concat(C.jr).slice(0,60);C.und={t:at,st:sn};const r0=rank0;C.cur=null;save();wake(false);const nr=rank();SUB={end:{n:c.n,ex,rec,jr,leg:nr>r0?PANTH[nr-1]:null,part:ex.length<total,cut}};rank0=nr;draw()}
+/* nouveau cycle : gains de chaque groupe sur 12 semaines, le plus lent devient la priorité */
+const gains=(from,to)=>{const B={};C.log.slice(from,to).forEach(l=>{if(!l.light)l.ex.forEach(e=>{if(e.v>0&&SLOT[e.sl])(B[e.id]=B[e.id]||{g:SLOT[e.sl][0],v:[]}).v.push(e.v)})});return B};
+function cycle(J){const B=gains(-12*C.freq),G={};for(const i in B){const v=B[i].v,g=B[i].g;if(v.length>3&&g!=="tro"&&g!=="avb")(G[g]=G[g]||[]).push(sum(v.slice(-2))/sum(v.slice(0,2))-1)}
+  const R=Object.keys(G).map(g=>[g,sum(G[g])/G[g].length*100]).sort((a,b)=>a[1]-b[1]);C.mode={};const v=C.va.ver;C.va=v&&C.retest?{ver:v}:{};C.auto="";
+  if(R.length>1&&!C.prio.includes(R[0][0]))C.auto=R[0][0];
+  J(`Cycle ${cyc_()+1} : les exercices secondaires changent, les gros mouvements restent.${C.auto?` Ton point le plus lent, c'est ${low(GR[C.auto])} (${R[0][1]>=0?"+":"−"}${nb(Math.abs(R[0][1]))} % en 12 semaines, contre ${R[R.length-1][1]>=0?"+":"−"}${nb(Math.abs(R[R.length-1][1]))} % pour ${low(GR[R[R.length-1][0]])}). J'en fais la priorité.`:""}`)}
+function year(J){const n=Math.round((wkN()-1)/52),B=gains(-52*C.freq),T=Object.keys(B).filter(i=>B[i].v.length>7&&!isB(EXO[i])).map(i=>[i,(sum(B[i].v.slice(-3))/sum(B[i].v.slice(0,3))-1)*100]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  if(C.lvl<2)C.lvl++;J(`Bilan de l'année ${n} : ${C.log.filter(l=>!l.cut).length} séances au total.${T.length?` Tes plus gros gains : ${T.map(([i,p])=>`${low(EXO[i].n)} +${nb(p)} %`).join(", ")}.`:""} On ouvre l'année ${n+1} avec des paliers plus fins et plus de volume là où tu l'encaisses.`)}
 /* bilan de chaque semaine d'entraînement : le nombre de séries suit la réponse de chaque muscle */
 function review(J){const L=C.log.filter(l=>!l.light).slice(-2*C.freq);if(C.q<2*C.freq)return;
   Object.keys(GR).forEach(g=>{if(g==="tro")return;const E=L.flatMap(l=>l.ex).filter(e=>SLOT[e.sl]&&SLOT[e.sl][0]===g&&e.p);if(E.length<3)return;const d=sum(E,e=>e.v/e.p-1)/E.length,a=C.vol[g]||0;
-    if(d<-.03&&a>-1){C.vol[g]=a-1;J(`${GR[g]} : en baisse, une série de moins par exercice.`)}else if(Math.abs(d)<=.004&&a<1){C.vol[g]=a+1;J(`${GR[g]} : ça stagne et tu récupères. Une série de plus par exercice.`)}})}
+    if(d<-.03&&a>-1){C.vol[g]=a-1;J(`${GR[g]} : en baisse, une série de moins par exercice.`)}else if(Math.abs(d)<=.004&&a<1+Math.min(1,Math.floor(wkN()/52))){C.vol[g]=a+1;J(`${GR[g]} : ça stagne et tu récupères. Une série de plus par exercice.`)}})}
 /* les applis d'Atlas reçoivent les séries : une seule progression */
 function sync(at,ex,lt){if(lt)return;const by={};ex.forEach(e=>{const x=EXO[e.id];(by[x.a]=by[x.a]||[]).push({id:x.i,k:"",lo:e.lo,hi:e.hi,rir:e.soft?3:1,sets:e.sets.filter(s=>s.r>0).map(s=>({w:s.w==null?null:s.w,r:s.r,rir:s.t?0:e.soft?3:2}))})});
-  for(const a in by){const S=rd("muscu-"+a)||{v:1,ok:0,log:[]};S.log=S.log||[];const E=by[a].filter(e=>e.sets.length);if(!E.length)continue;S.log.push({t:at,d:0,man:0,wk:S.wk||1,cyc:S.cyc||1,s:"coach",name:"Avec Éveil",pain:0,soft:0,de:0,m:1,ex:E});S.log.sort((p,q)=>p.t-q.t);wr("muscu-"+a,S)}}
+  for(const a in by){const S=rd("muscu-"+a)||{v:1,ok:0,log:[]};S.log=S.log||[];const E=by[a].filter(e=>e.sets.length);if(!E.length)continue;S.log.push({t:at,d:0,man:0,wk:S.wk||1,cyc:S.cyc||1,s:"coach",name:"Avec Éveil",pain:0,soft:0,de:0,m:1,ex:E});S.log=S.log.filter(l=>l.s!=="coach"||at-l.t<120*DAY);S.log.sort((p,q)=>p.t-q.t);wr("muscu-"+a,S)}}
 function undo(){const U=C.und;if(!U)return;const log=C.log.filter(l=>l.t!==U.t);for(const k in APPS){const n="muscu-"+APPS[k],S=rd(n);if(S&&S.log){S.log=S.log.filter(l=>!(l.s==="coach"&&l.t===U.t));wr(n,S)}}C=Object.assign(U.st,{log,und:null});rank0=rank();save();draw()}
 function end(){const E=SUB.end;go(`<h1 class="ord">${E.part?"Séance écourtée.":E.rec.length>1?"Ça, c'est une séance.":"Séance faite."}</h1><p class="lead">${E.part?E.cut?"Moins de la moitié est faite : elle ne compte pas, et elle reste la prochaine à faire.":"C'est noté. Les exercices non faits ne comptent pas.":E.rec.length?`${E.rec.length} record${E.rec.length>1?"s":""} aujourd'hui.`:"Rien de spectaculaire, et c'est normal. C'est la répétition qui construit."}</p>
   ${E.leg?`<div class="box"><b>Panthéon : ${E.leg.n} débloqué.</b><br><button class="lk" data-a="leg" data-v="${E.leg.k}">Lire son histoire</button></div>`:""}
@@ -244,21 +260,22 @@ function mok(d){const s=sess();s.its=s.its.filter(i=>!i.cal);s.its.forEach(i=>{c
   finish(Object.assign(s,{at:Date.now()-(SUB.d||0)*DAY}))}
 
 /* ---------- progrès ---------- */
-function chart(p,un){if(p.length<2)return `<p class="s">La courbe apparaît à la deuxième mesure.</p>`;const a=Math.min(...p),b=Math.max(...p),d=b-a||1,px=i=>12+i/(p.length-1)*300,py=v=>110-(v-a)/d*84;return `<svg viewBox="0 0 330 140" width="100%" role="img" aria-label="De ${nb(p[0])} à ${nb(p[p.length-1])} ${un}"><path d="M12 110H318M12 26H318" stroke="var(--line)"/><polyline points="${p.map((v,i)=>px(i)+","+py(v)).join(" ")}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>${p.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="3.5" fill="var(--hot)"/>`).join("")}<text x="12" y="18" fill="var(--soft)" font-size="13">${nb(b)} ${un}</text><text x="12" y="130" fill="var(--soft)" font-size="13">${nb(a)} ${un}</text></svg>`}
+function chart(p,un){if(p.length<2)return `<p class="s">La courbe apparaît à la deuxième mesure.</p>`;if(p.length>60){const k=p.length/60;p=Array.from({length:60},(_,i)=>p[Math.min(p.length-1,Math.round((i+1)*k)-1)])}const a=Math.min(...p),b=Math.max(...p),d=b-a||1,px=i=>12+i/(p.length-1)*300,py=v=>110-(v-a)/d*84;return `<svg viewBox="0 0 330 140" width="100%" role="img" aria-label="De ${nb(p[0])} à ${nb(p[p.length-1])} ${un}"><path d="M12 110H318M12 26H318" stroke="var(--line)"/><polyline points="${p.map((v,i)=>px(i)+","+py(v)).join(" ")}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>${p.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="3.5" fill="var(--hot)"/>`).join("")}<text x="12" y="18" fill="var(--soft)" font-size="13">${nb(b)} ${un}</text><text x="12" y="130" fill="var(--soft)" font-size="13">${nb(a)} ${un}</text></svg>`}
 const unit=x=>x.sec?"s":isB(x)?"reps":"kg";
 function prog(){const ids=[...new Set(C.log.flatMap(l=>l.ex.map(e=>e.id)))],V=ids.map(i=>[i,C.log.filter(l=>!l.light).flatMap(l=>l.ex.filter(e=>e.id===i).map(e=>e.v))]).filter(a=>a[1].length);
   const w=sess().n;go(`<h1>Progrès</h1>${C.log.length?`<p class="lead">${C.log.length} séance${C.log.length>1?"s":""}, ${streak()} semaine${streak()>1?"s":""} de suite tenue${streak()>1?"s":""}.</p><h2>Tes capacités mesurées</h2>${V.map(([i,v])=>{const x=EXO[i],d=v.length>1?(v[v.length-1]/v[0]-1)*100:0;return `<button class="row wide" data-a="ex" data-v="${i}"><span>${x.n}</span><span class="n">${nb(v[v.length-1])} ${unit(x)}${v.length>1?` <span class="s">${d>=0?"+":"−"}${nb(Math.abs(d))} %</span>`:""}</span></button>`}).join("")}`:`<p class="lead">Fais ta première séance. Ensuite, ici, il n'y aura que des chiffres.</p>`}
   <h2>Les ${C.freq} prochaines séances</h2>${Array.from({length:C.freq},(_,k)=>sess(C.q+k)).map(s=>`<details><summary>${s.n}</summary><div>${s.its.map(line).join("")}</div></details>`).join("")}
-  <h2>Où tu en es</h2><p>Semaine d'entraînement ${wkN()}. Bloc « ${BLOC[bloc()][0]} » : ${BLOC[bloc()][1]}. Tu avances quand les séances sont faites, pas quand le calendrier tourne.</p>
+  <h2>Où tu en es</h2><p>Semaine d'entraînement ${wkN()}. Bloc « ${BLOC[bloc()][0]} » : ${BLOC[bloc()][1]}. Tu avances quand les séances sont faites, pas quand le calendrier tourne.</p><p style="margin-top:10px">Après 12 semaines, un nouveau cycle commence : tes exercices secondaires changent, ton muscle le plus lent passe en priorité, et les charges repartent de ton nouveau niveau. Il n'y a pas de dernière séance.</p>${C.auto?`<p style="margin-top:10px"><b>Priorité du cycle :</b> ${low(GR[C.auto])}.</p>`:""}
   ${C.jr.length?`<h2>Mes décisions</h2><ul class="jr">${C.jr.slice(0,20).map(j=>`<li><span class="s">${new Date(j.t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span><br>${j.x}</li>`).join("")}</ul>`:""}
-  ${C.log.length?`<h2>Historique</h2>${C.log.slice(-20).reverse().map(l=>`<details><summary><span>${l.n}<br><span class="s" style="font-weight:400">${new Date(l.t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}${l.man?" · notée à la main":""}${l.light?" · allégée":""}${l.part?" · écourtée, "+l.part:""}</span></span></summary><div>${l.ex.map(e=>`<div class="row"><span>${EXO[e.id].n}</span><span class="n">${e.sets.map(s=>(s.w==null?"":nb(s.w)+"×")+s.r).join("  ")}</span></div>`).join("")}</div></details>`).join("")}${C.und?`<button class="btn sec" style="margin-top:14px" data-a="undoS">Annuler la dernière séance</button>`:""}`:""}`)}
+  ${C.log.length?`<h2>Historique</h2>${C.log.slice(-20).reverse().map(l=>`<details><summary><span>${l.n}<br><span class="s" style="font-weight:400">${new Date(l.t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}${l.man?" · notée à la main":""}${l.light?" · allégée":""}${l.part?" · écourtée, "+l.part:""}</span></span></summary><div>${l.ex.map(e=>`<div class="row"><span>${EXO[e.id].n}</span><span class="n">${(e.sets||[{w:e.w,r:e.r}]).map(s=>(s.w==null?"":nb(s.w)+"×")+s.r).join("  ")}</span></div>`).join("")}</div></details>`).join("")}${C.und?`<button class="btn sec" style="margin-top:14px" data-a="undoS">Annuler la dernière séance</button>`:""}`:""}`)}
 function exV(){const x=EXO[SUB.ex],p=past(SUB.ex).map(q=>q.v);go(`<button class="lk" data-a="back">Retour</button><h1 style="margin:6px 0 12px">${x.n}</h1>${fig(x)}<p style="margin:14px 0">${x.why}</p>${p.length?`<h2>${unit(x)==="kg"?"1RM estimé":"Meilleure série"}</h2>${chart(p,unit(x))}`:""}<h2>Exécution</h2><ul>${x.c.map(c=>`<li>${c}</li>`).join("")}</ul><p><b>Erreur fréquente :</b> ${x.e}</p>`)}
 
 /* ---------- panthéon : une légende par palier de séances ---------- */
 const PAL=[1,3,6,10,15,20,26,32,40,48,58,68,80,92,106,120];
 const rank=()=>Math.max(C.leg0,PAL.filter((n,i)=>i<PANTH.length&&C.log.filter(l=>!l.part).length>=n).length);let rank0=rank();
-function mental(){const r=rank(),n=PANTH[r],c=cite(),f=C.log.filter(l=>!l.part).length;go(`<h1>Panthéon</h1><p class="lead">${n?`${n.n} : encore ${Math.max(1,PAL[r]-f)} séance${PAL[r]-f>1?"s":""} complète${PAL[r]-f>1?"s":""}.`:"Tout le Panthéon est à toi."}</p><p class="cit">${c[0]}<br><span class="s">L'esprit de ${c[1]}</span></p>
-  ${PANTH.map((L,i)=>`<button class="li leg" data-a="leg" data-v="${L.k}"><i class="${i<r?"ok":""}">${i<r?L.m:PAL[i]}</i><div><b>${L.n}</b><br><span class="s">${i<r?L.s:L.t}</span></div></button>`).join("")}`)}
+const tour=f=>Math.floor(Math.max(0,f-120)/160)+1,stars=(f,i)=>Math.max(0,Math.floor((Math.floor(Math.max(0,f-120)/10)-1-i)/PANTH.length)+1);
+function mental(){const r=rank(),n=PANTH[r],c=cite(),f=C.log.filter(l=>!l.part).length;go(`<h1>Panthéon</h1><p class="lead">${n?`${n.n} : encore ${Math.max(1,PAL[r]-f)} séance${PAL[r]-f>1?"s":""} complète${PAL[r]-f>1?"s":""}.`:`Tout le Panthéon est à toi. Tour ${tour(f)+1} : une étoile de plus à chaque légende, toutes les 10 séances. Encore ${10-(f-120)%10} pour ${PANTH[Math.floor((f-120)/10)%PANTH.length].n}.`}</p><p class="cit">${c[0]}<br><span class="s">L'esprit de ${c[1]}</span></p>
+  ${PANTH.map((L,i)=>`<button class="li leg" data-a="leg" data-v="${L.k}"><i class="${i<r?"ok":""}">${i<r?L.m:PAL[i]}</i><div><b>${L.n}${stars(f,i)?" "+(stars(f,i)>3?"★×"+stars(f,i):"★".repeat(stars(f,i))):""}</b><br><span class="s">${i<r?L.s:L.t}</span></div></button>`).join("")}`)}
 function legV(){const i=PANTH.findIndex(l=>l.k===SUB.leg),L=PANTH[i],got=i<rank();go(`<button class="lk" data-a="back">Retour</button><p class="s" style="margin-top:8px">${L.s}</p><h1>${L.n}</h1><p class="lead">${L.t}</p>${got?`<p class="kg n">${L.st}</p><p class="s">${L.sl}</p><h2>Son histoire</h2><p>${L.b}</p><h2>Ce que tu peux lui prendre</h2><p>${L.l}</p><h2>Son état d'esprit</h2><ul>${L.q.map(q=>`<li>${q}</li>`).join("")}</ul><p class="box"><b>Défi :</b> ${L.d}</p>`:`<p class="box">Débloqué après ${PAL[i]} séances complètes.</p>`}`)}
 
 /* ---------- premier contact et réglages ---------- */

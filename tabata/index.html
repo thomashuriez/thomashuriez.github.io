@@ -193,6 +193,7 @@ function harder(v,turn){v=copy(v);const x=v.blocks[turn%v.blocks.length],mx=x.se
  if(x.rounds<mx){x.rounds++;return[v,x,'un round de plus, soit '+x.rounds]}
  if(x.rest-5>=floor){x.rest-=5;return[v,x,'5 s de repos en moins, soit '+x.rest+' s']}
  if(x.sets<4&&tot+tot/x.sets<1500){x.sets++;x.rounds=Math.max(4,Math.min(x.rounds,x.sets>=3?6:8));return[v,x,'une série de plus, soit '+x.sets+' × '+x.rounds+' rounds']}
+ if(x.work>=50||tot>=1800){x.work=20;x.rest=10;x.rounds=8;x.sets=Math.min(2,x.sets);return[v,x,'nouveau cycle, '+x.sets+' × 8 rounds de 20 s à fond et 10 s de repos, avec un mouvement plus dur ou une charge']}
  x.work+=5;x.rounds=Math.max(4,x.rounds-2);return[v,x,'5 s d’effort en plus, soit '+x.work+' s, sur '+x.rounds+' rounds']}
 function easier(v,turn){v=copy(v);const x=v.blocks[turn%v.blocks.length];
  if(x.rounds>4){x.rounds--;return[v,x,'un round de moins, soit '+x.rounds]}
