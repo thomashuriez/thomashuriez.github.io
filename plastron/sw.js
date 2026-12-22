@@ -1,5 +1,5 @@
 /* Plastron : réseau d'abord (mises à jour), copie locale hors connexion. */
-const C="plastron-v1",F=["./","index.html","programme.js","manifest.json","icon-192.png","../muscu/moteur.js","../muscu/moteur.css","../muscu/figures.js"];
+const C="plastron-v2",F=["./","index.html","programme.js","manifest.json","icon-192.png","../muscu/moteur.js","../muscu/moteur.css","../muscu/figures.js","../muscu/materiel.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("plastron-")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url),font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
