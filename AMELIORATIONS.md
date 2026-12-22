@@ -127,3 +127,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (4) : Socle (périnée) ajouté à Atlas, avec sa zone, sa carte, le lien de retour et la sauvegarde commune.
 - 2026-12-22 (5) : Tabata ajouté à Atlas (carte Minuteur, lien de retour, sauvegarde commune) ; Tabata sait maintenant copier et restaurer ses séances.
 - 2026-12-22 (6) : Atlas, Socle, Tabata et les huit applis de musculation vérifient la dernière version à chaque ouverture (sw.js, no-cache).
+- 2026-12-22 (7) : Ascension, programme complet de tractions strictes (12 paliers, de 4 × 2 à 12 d'affilée), ajouté à Atlas. Éveil reste une appli à part : coach sportif global.

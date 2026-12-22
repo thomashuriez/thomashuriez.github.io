@@ -85,6 +85,7 @@ function bust(dx,rot,p,m){const c=[122+dx,64];let s=`<path d="M62 180Q58 126 100
 const A={
  tv:pull(),tn:pull({wide:0}),tu:pull({uni:1}),
  trac:chin(),tracb:chin({band:1}),
+ top(p){return chin()(.97+.03*Math.sin(p*3));},spull(p){return chin()(L(-.06,.12,p));},
  scap(p){const y=L(80,90,p);return front({y,h:136,legs:sl,lat:1,under:1,arms:q=>[M(q,32,y-28),M(q,40,y-56)],back:cable([120,4],[120,y-56])+line([[66,y-56],[174,y-56]],5,IR)+seat,front:[-1,1].map(q=>line([M(q,34,y-4),M(q,34,y+8)],2.5,HOT)).join("")},p);},
  pob(p){const sh=[100,52],a=rad(L(-42,78,p)),h=[sh[0]+57*Math.cos(a),sh[1]+57*Math.sin(a)];return side({hip:[84,94],sh,fN:[92,166],fF:[82,166],kb:-1,hN:h,eN:mid(sh,h,4),hF:[h[0]+2,h[1]-1],eF:mid(sh,h,4),m:LAT,back:cable([212,8],h)},p);},
  row(p){const sh=[L(108,94,p),80],h=P([163,92],[114,107],p);return side({hip:[96,132],sh,fN:[166,150],fF:[170,148],kb:-1,hN:h,hF:[h[0]+2,h[1]-2],eb:1,m:LAT,back:bench(60,122,148)+cable([226,104],h)},p);},
