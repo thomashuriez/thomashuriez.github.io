@@ -22,6 +22,8 @@ const bench=(a,b,y)=>line([[a,y],[b,y]],9,PD)+line([[a+10,y+4],[a+10,169]],4,IR)
 const pad=(a,b,x)=>line([a,b],9,PD)+line([[a[0]+(x||0),a[1]+5],[a[0]+(x||0),169]],4,IR)+line([[b[0],b[1]+5],[b[0],169]],4,IR);
 const cable=(a,b)=>line([a,b],1.8,IR)+circ(a,5,"none",`stroke="${IR}" stroke-width="2.5"`);
 const band=(a,b)=>line([a,b],3.2,HOT,'opacity=".75"')+circ(a,3,IR);
+/* élastique d'assistance : liseré foncé pour rester lisible sur le corps */
+const elas=pts=>line(pts,7,SH)+line(pts,3.6,HOT);
 const blob=(c,rx,ry,rot,p)=>`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${rx}" ry="${ry}" transform="rotate(${f(rot)} ${f(c[0])} ${f(c[1])})" fill="${HOT}" opacity="${f(.35+.6*p)}"/>`;
 const txt=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="var(--soft)">${t}</text>`;
 const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
@@ -62,7 +64,7 @@ const pull=(o={})=>p=>{const wide=o.wide!==0,x0=wide?40:9,E=q=>P(M(q,wide?30:19,
   const hy=H(1)[1];return front({y:86,h:134,legs:sl,lat:1,under:1,arms:q=>[E(q),H(q)],back:cable([120,8],[120,hy])+line([[wide?66:108,hy],[wide?174:132,hy]],5,IR)+seat},p);};
 const chin=(o={})=>p=>{const y=L(o.y0||82,o.y1||50,p),h=y+50,bar=line([[40,22],[200,22]],6,IR),x=o.x||38;
   return front({y,h,lat:!o.hang,fa:o.hang,legs:[[[111,h],[109,h+26],[113,h+34]],[[129,h],[131,h+26],[127,h+34]]],arms:q=>[P(M(q,...(o.e0||[30,52])),M(q,...(o.e1||[x+2,74])),p),M(q,o.towel?26:x,o.towel?34:o.vh?36:22)],
-   back:bar+(o.towel?[-1,1].map(q=>line([M(q,26,20),M(q,26,54)],8,PD)).join(""):""),front:o.band?line([[96,22],[116,h+38],[144,22]],3,HOT,'opacity=".7"'):""},p)+(o.vh?line([[120,22],[132,36]],5,IR)+line([[120,22],[108,36]],5,IR):"")+(o.t?o.t.split("|").map((w,i)=>txt(204,96+i*13,w)).join(""):"");};
+   back:bar+(o.towel?[-1,1].map(q=>line([M(q,26,20),M(q,26,54)],8,PD)).join(""):""),front:o.band?elas([[98,22],[116,h+36],[124,h+36],[142,22]]):""},p)+(o.vh?line([[120,22],[132,36]],5,IR)+line([[120,22],[108,36]],5,IR):"")+(o.t?o.t.split("|").map((w,i)=>txt(204,96+i*13,w)).join(""):"");};
 /* traction australienne : corps incliné sous une barre basse */
 const austr=(o={})=>p=>{const F=[204,o.up?140:163],bx=o.face?86:98,H=[bx,76],sh=o.sc?[98,L(136,128,p)]:[98,L(134,95,p)],hip=P(F,sh,.52),kn=P(F,sh,.26);
   return side({hip,sh,hd:P(hip,sh,1.36),hN:H,hF:[bx+3,76],eN:o.sc?mid(sh,H,1):P([bx+1,105],[o.face?80:108,116],p),eF:o.sc?mid(sh,H,1):P([bx+4,105],[o.face?84:112,115],p),fN:F,fF:[F[0]+3,F[1]],toe:[F[0]+3,F[1]-9],kN:kn,kF:kn,m:[[.16,8,14,7],[.5,8,14,5]],back:line([[bx-10,76],[bx-10,169]],4,IR)+line([[bx-10,76],[bx,76]],4,IR)+(o.up?bench(182,232,F[1]+9):""),front:circ(H,5,IR)},p);};
@@ -88,10 +90,10 @@ function bust(dx,rot,p,m){const c=[122+dx,64];let s=`<path d="M62 180Q58 126 100
 const A={
  tv:pull(),tn:pull({wide:0}),tu:pull({uni:1}),
  trac:chin(),tracb:chin({band:1}),
- top(p){return chin()(.97+.03*Math.sin(p*3));}, twide:chin({x:52,y0:76,y1:54,e0:[38,50],e1:[54,78]}),tneu:chin({vh:1,x:12,y0:92,y1:60,e0:[20,62],e1:[33,86]}),
- tsup:chin({x:20,y0:80,y1:47,e0:[21,51],e1:[29,74],t:"Paumes|vers toi"}),
- tcross:chin({x:20,y0:80,y1:47,e0:[21,51],e1:[29,74],t:"Une paume|vers toi,|l'autre non"}),
- stern(p){const sh=P([114,82],[96,50],p),hip=P([108,132],[118,96],p),H=[130,22];return side({hip,sh,hd:P([112,60],[82,34],p),hN:H,hF:[133,22],eN:P([124,52],[108,66],p),eF:P([127,52],[112,65],p),kN:P([116,150],[148,112],p),kF:P([118,150],[151,112],p),fN:P([92,164],[134,146],p),fF:P([94,164],[137,146],p),m:[[.2,8,14,6],[.55,8,16,5]],back:circ(H,6,IR)},p);},
+ top(p){return chin()(.97+.03*Math.sin(p*3));}, twide:chin({band:1,x:52,y0:76,y1:54,e0:[38,50],e1:[54,78]}),tneu:chin({band:1,vh:1,x:12,y0:92,y1:60,e0:[20,62],e1:[33,86]}),
+ tsup:chin({band:1,x:20,y0:80,y1:47,e0:[21,51],e1:[29,74],t:"Paumes|vers toi"}),
+ tcross:chin({band:1,x:20,y0:80,y1:47,e0:[21,51],e1:[29,74],t:"Une paume|vers toi,|l'autre non"}),
+ stern(p){const sh=P([114,82],[96,50],p),hip=P([108,132],[118,96],p),H=[130,22];return side({hip,sh,hd:P([112,60],[82,34],p),hN:H,hF:[133,22],eN:P([124,52],[108,66],p),eF:P([127,52],[112,65],p),kN:P([116,150],[148,112],p),kF:P([118,150],[151,112],p),fN:P([92,164],[134,146],p),fF:P([94,164],[137,146],p),m:[[.2,8,14,6],[.55,8,16,5]],back:circ(H,6,IR),front:elas([H,P([99,163],[140,143],p)])+circ(H,6,IR)},p);},
  aus:austr(),ausd:austr({up:1}),ausf:austr({face:1}),scaph:austr({sc:1}),
  spull(p){return chin()(L(-.06,.12,p));},
  scap(p){const y=L(80,90,p);return front({y,h:136,legs:sl,lat:1,under:1,arms:q=>[M(q,32,y-28),M(q,40,y-56)],back:cable([120,4],[120,y-56])+line([[66,y-56],[174,y-56]],5,IR)+seat,front:[-1,1].map(q=>line([M(q,34,y-4),M(q,34,y+8)],2.5,HOT)).join("")},p);},
