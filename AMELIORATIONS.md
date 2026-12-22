@@ -126,3 +126,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (3) : Atlas, silhouette cliquable qui ouvre les huit applis de musculation ; lien « Tous les muscles » dans chaque appli ouverte depuis Atlas ; sauvegarde commune.
 - 2026-12-22 (4) : Socle (périnée) ajouté à Atlas, avec sa zone, sa carte, le lien de retour et la sauvegarde commune.
 - 2026-12-22 (5) : Tabata ajouté à Atlas (carte Minuteur, lien de retour, sauvegarde commune) ; Tabata sait maintenant copier et restaurer ses séances.
+- 2026-12-22 (6) : Atlas, Socle, Tabata et les huit applis de musculation vérifient la dernière version à chaque ouverture (sw.js, no-cache).
