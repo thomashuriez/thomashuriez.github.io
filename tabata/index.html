@@ -55,9 +55,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
 #bar{width:100%;max-width:640px;height:10px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:#fff;transition:width .25s linear}
 #tot{font-weight:600;opacity:.9}
+#atl{justify-self:start;display:flex;align-items:center;min-height:44px;margin:-12px 0 -14px;color:#fff;font-weight:600;text-decoration:none}#atl[hidden]{display:none}
+#bk summary{padding:16px 0;font-weight:600;cursor:pointer}#bk textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}#bk button{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-weight:600;margin:10px 10px 0 0}
 </style>
 <section id="stage">
  <div class="in">
+  <a id="atl" href="../atlas/" hidden>‹ Tous les muscles</a>
   <div id="top"><h1>Tabata</h1><span id="tot">Durée totale —</span></div>
   <div id="ringbox">
    <svg viewBox="0 0 200 200"><circle id="trk" cx="100" cy="100" r="90"/><circle id="arc" cx="100" cy="100" r="90"/></svg>
@@ -122,9 +125,14 @@ h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
  <div id="msg" aria-live="polite"></div>
  <div id="fields"></div>
  <button id="addb">+ Ajouter un Tabata à la suite</button>
+ <details id="bk"><summary>Sauvegarder ou transférer mes séances</summary>
+  <textarea id="bt" placeholder="Colle ici une sauvegarde" aria-label="Sauvegarde à restaurer"></textarea>
+  <button id="bc">Copier ma sauvegarde</button><button id="br">Restaurer</button><p id="bm" role="status"></p></details>
 </section>
 
 <script>
+/* ouverte depuis Atlas : lien de retour vers la silhouette */
+try{if(/[?&]atlas/.test(location.search))sessionStorage.setItem('atlas','1');if(sessionStorage.getItem('atlas')==='1')document.getElementById('atl').hidden=false}catch(e){}
 {
 const F=[
  {id:'work',l:'Effort',u:'secondes',min:1,max:3600,st:1,k:'var(--work)'},
@@ -204,6 +212,7 @@ function draw(){
  $('next').textContent=done?'Bravo !':nx?(nx.t==='long'?(nx.nb!=null?'Fin du Tabata → Récup '+fmt(nx.d):'Fin de série → Récup '+fmt(nx.d)):(nx.t==='work'&&nx.b!==cur.b?'Ensuite : '+bname(nx.b):'Ensuite : '+N[nx.t]+' '+fmt(nx.d))):'Dernier effort !';
  const el=plan.slice(0,Math.min(idx,plan.length)).reduce((a,q)=>a+q.d,0)+(done?0:p.d-left);
  $('bari').style.width=(total?el/total*100:0)+'%';
+ $('atl').style.visibility=running?'hidden':'';
  $('go').textContent=done?'Recommencer':running?'Pause':(idx||left!==plan[0].d)?'Reprendre':'Démarrer';
 }
 let ac=null;
@@ -267,6 +276,9 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(b.dataset.del!=null){const i=+b.dataset.del,n=mine[i].n;if(b.dataset.sure){mine.splice(i,1);saveMine();renderP();$('msg').textContent='« '+n+' » supprimée.'}else{b.dataset.sure=1;b.textContent='Sûr ?';setTimeout(()=>renderP(),3000)}return}
  const v=b.dataset.m!=null?mine[b.dataset.m]:P[b.dataset.p];cfg=norm(copy(v.v));save();fill();$('msg').textContent='Séance « '+v.n+' » chargée.'});
 $('ssave').onclick=()=>{const n=$('sname').value.trim()||'Séance '+(mine.length+1);const v=copy(cfg);const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());if(i>=0)mine[i]={n,v};else mine.unshift({n,v});saveMine();$('sname').value='';renderP();$('msg').textContent='« '+n+' » enregistrée.'};
+$('bc').onclick=async()=>{const t=JSON.stringify({tabata:1,cfg,mine});try{await navigator.clipboard.writeText(t);$('bm').textContent='Sauvegarde copiée.'}catch(e){$('bt').value=t;$('bt').select();$('bm').textContent='Copie le texte affiché ci-dessus.'}};
+// ajoute les séances de la sauvegarde ; à nom égal, celle de la sauvegarde remplace l'autre
+$('br').onclick=()=>{try{const o=JSON.parse($('bt').value);if(o.tabata!==1||!Array.isArray(o.mine))throw 0;const k=new Map([...mine,...o.mine.map(m=>({n:String(m.n),v:norm(m.v)}))].map(m=>[m.n.toLowerCase(),m]));mine=[...k.values()];cfg=norm(o.cfg);saveMine();save();fill();$('bm').textContent=o.mine.length+(o.mine.length>1?' séances restaurées.':' séance restaurée.')}catch(e){$('bm').textContent="Ce texte n'est pas une sauvegarde de Tabata."}};
 $('sname').addEventListener('keydown',e=>{if(e.key==='Enter')$('ssave').click()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('go').click()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)wl()});

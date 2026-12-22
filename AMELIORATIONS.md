@@ -125,3 +125,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (2) : cinq nouvelles applis, Carrure (épaules), Rempart (abdos et gainage), Ressort (jambes du coureur), Levier (bras), Aplomb (cou et posture). Dose Entretien ajoutée au moteur commun, donc aussi à Étau, Envergure et Plastron.
 - 2026-12-22 (3) : Atlas, silhouette cliquable qui ouvre les huit applis de musculation ; lien « Tous les muscles » dans chaque appli ouverte depuis Atlas ; sauvegarde commune.
 - 2026-12-22 (4) : Socle (périnée) ajouté à Atlas, avec sa zone, sa carte, le lien de retour et la sauvegarde commune.
+- 2026-12-22 (5) : Tabata ajouté à Atlas (carte Minuteur, lien de retour, sauvegarde commune) ; Tabata sait maintenant copier et restaurer ses séances.
