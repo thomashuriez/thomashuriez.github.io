@@ -131,3 +131,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (8) : Ascension refaite avec uniquement des tractions (15 variantes) réparties sur tout le dos : largeur, fibres basses, milieu, trapèzes inférieurs. L'ancien historique reste lisible.
 - 2026-12-22 (9) : élastique dessiné sur toutes les tractions assistées d'Ascension.
 - 2026-12-22 (10) : tractions et suspensions dessinées avec les jambes et les pieds entiers ; élastique placé sous les pieds.
+- 2026-12-22 (11) : Socle, 3 bips avant la fin de chaque maintien (aigus) et de chaque relâchement ou repos (plus graves).

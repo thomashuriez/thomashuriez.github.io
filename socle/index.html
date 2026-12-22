@@ -182,6 +182,11 @@ const gong=(w=0)=>[[130,.3],[196,.14],[311,.09],[415,.05]].forEach(([f,v])=>tone
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const cue=k=>{if(k==='pulse')return tone(620,720,.16);if(k==='up'){tone(330,520,.3);buzz(70)}else if(k==='down'||k==='step'){tone(400,220,.4);buzz([30,50,30])}else if(k==='rest'){gong();buzz(200)}else if(k==='in')tone(262,330,.7,.13);else if(k==='out')tone(330,220,.9,.13)};
 
+// Décompte des 3 dernières secondes : aigu = bientôt relâcher, plus grave = bientôt serrer.
+// Rien sur les rapides (trop courtes), ni avant les impulsions, qui ont leur propre son.
+function tick(x,sec){if(sec>3||sec<1||sec>=x.s||x.s<3||x.end||run.test&&x.k==='up')return;const nx=run.st[run.i+1];
+if(x.k==='up'){if(!nx||nx.k!=='pulse')tone(880,880,.13,.22)}else if(x.k==='down'||x.k==='rest'||x.k==='prep')tone(523,523,.13,.28)}
+
 // Dessin
 $('fib').innerHTML=Array.from({length:7},()=>'<path/>').join('');
 const fp=[...$('fib').children],col=['#a83a50','#c4505f','#de6f73','#f2938f','#de6f73','#c4505f','#a83a50'];
@@ -203,7 +208,7 @@ function quit(){run=null;try{wl&&wl.release()}catch(e){}wl=null}
 function loop(){if(!run)return;const now=performance.now();if(!run.pause){run.t+=(now-run.last)/1000}run.last=now;let x=run.st[run.i];
 if(run.t>=x.s){run.t-=x.s;run.from=x.lv;run.i++;if(run.i>=run.st.length)return run.test?endTest(10):done();x=run.st[run.i];enter()}
 const m=x.k==='in'||x.k==='out'?x.s:Math.min(1,x.s*.6),q=Math.min(1,run.t/m),e=q*q*(3-2*q);draw(run.from+(x.lv-run.from)*e+(x.k==='pulse'?.16*Math.sin(Math.PI*Math.min(1,run.t)):0));
-const sec=Math.ceil(x.s-run.t);if(sec!==run.sec){run.sec=sec;$('num').textContent=run.test&&x.k==='up'?Math.floor(run.t):x.j||(x.s<=2&&x.R?x.r:sec);if((x.k==='prep'||x.k==='rest')&&sec<=3&&sec>0&&!run.pause)tone(260,260,.12,.15)}
+const sec=Math.ceil(x.s-run.t);if(sec!==run.sec){run.sec=sec;$('num').textContent=run.test&&x.k==='up'?Math.floor(run.t):x.j||(x.s<=2&&x.R?x.r:sec);if(!run.pause)tick(x,sec)}
 $('bar').firstElementChild.style.width=100*(dur(run.st.slice(0,run.i))+run.t)/run.tot+'%';requestAnimationFrame(loop)}
 function endTest(n){quit();gong();document.body.className='run';$('bar').hidden=true;draw(0);if(n<1){return idle()}
 const h=Math.max(2,Math.min(10,n));S.hold=h;S.easy=0;save();$('num').textContent=n;$('say').textContent=n+' s tenues';$('sub').textContent=`Ton temps de maintien est réglé sur ${h} s. Refais le test dans deux semaines.`;$('act').innerHTML=btn('ok','Continuer',1);$('ok').onclick=()=>{all_()}}
