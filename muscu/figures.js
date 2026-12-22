@@ -63,8 +63,11 @@ const pull=(o={})=>p=>{const wide=o.wide!==0,x0=wide?40:9,E=q=>P(M(q,wide?30:19,
   if(o.uni)return front({y:86,h:134,legs:kneel(134),lat:1,one:1,arms:q=>q>0?[P([150,56],[153,112],p),P([146,28],[146,84],p)]:[[86,112],[106,130]],front:cable([146,8],P([146,24],[146,80],p))},p);
   const hy=H(1)[1];return front({y:86,h:134,legs:sl,lat:1,under:1,arms:q=>[E(q),H(q)],back:cable([120,8],[120,hy])+line([[wide?66:108,hy],[wide?174:132,hy]],5,IR)+seat},p);};
 const chin=(o={})=>p=>{const y=L(o.y0||82,o.y1||50,p),h=y+50,bar=line([[40,22],[200,22]],6,IR),x=o.x||38;
-  return front({y,h,lat:!o.hang,fa:o.hang,legs:[[[111,h],[109,h+26],[113,h+34]],[[129,h],[131,h+26],[127,h+34]]],arms:q=>[P(M(q,...(o.e0||[30,52])),M(q,...(o.e1||[x+2,74])),p),M(q,o.towel?26:x,o.towel?34:o.vh?36:22)],
-   back:bar+(o.towel?[-1,1].map(q=>line([M(q,26,20),M(q,26,54)],8,PD)).join(""):""),front:o.band?elas([[98,22],[116,h+36],[124,h+36],[142,22]]):""},p)+(o.vh?line([[120,22],[132,36]],5,IR)+line([[120,22],[108,36]],5,IR):"")+(o.t?o.t.split("|").map((w,i)=>txt(204,96+i*13,w)).join(""):"");};
+  const foot=q=>tap([120+q*9,h+66],[120+q*8,h+76],5,3.2,B);
+  const g=front({y,h,lat:!o.hang,fa:o.hang,legs:[[[111,h],[109,h+34],[111,h+66]],[[129,h],[131,h+34],[129,h+66]]],arms:q=>[P(M(q,...(o.e0||[30,52])),M(q,...(o.e1||[x+2,74])),p),M(q,o.towel?26:x,o.towel?34:o.vh?36:22)],
+   back:bar+(o.band?elas([[99,22],[112,h]])+elas([[141,22],[128,h]]):"")+(o.towel?[-1,1].map(q=>line([M(q,26,20),M(q,26,54)],8,PD)).join(""):""),front:foot(-1)+foot(1)+(o.band?elas([[117.5,h+17],[117,h+60],[108,h+79],[132,h+79],[123,h+60],[122.5,h+17]]):"")},p)+(o.vh?line([[120,22],[132,36]],5,IR)+line([[120,22],[108,36]],5,IR):"")+(o.t?o.t.split("|").map((w,i)=>txt(204,96+i*13,w)).join(""):"");
+  /* corps entier : la figure est réduite, le sol reste à sa place */
+  return floor+`<g transform="translate(26.4 -6) scale(.78)">${g.replace(floor,"")}</g>`;};
 /* traction australienne : corps incliné sous une barre basse */
 const austr=(o={})=>p=>{const F=[204,o.up?140:163],bx=o.face?86:98,H=[bx,76],sh=o.sc?[98,L(136,128,p)]:[98,L(134,95,p)],hip=P(F,sh,.52),kn=P(F,sh,.26);
   return side({hip,sh,hd:P(hip,sh,1.36),hN:H,hF:[bx+3,76],eN:o.sc?mid(sh,H,1):P([bx+1,105],[o.face?80:108,116],p),eF:o.sc?mid(sh,H,1):P([bx+4,105],[o.face?84:112,115],p),fN:F,fF:[F[0]+3,F[1]],toe:[F[0]+3,F[1]-9],kN:kn,kF:kn,m:[[.16,8,14,7],[.5,8,14,5]],back:line([[bx-10,76],[bx-10,169]],4,IR)+line([[bx-10,76],[bx,76]],4,IR)+(o.up?bench(182,232,F[1]+9):""),front:circ(H,5,IR)},p);};

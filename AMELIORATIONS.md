@@ -130,3 +130,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (7) : Ascension, programme complet de tractions strictes (12 paliers, de 4 × 2 à 12 d'affilée), ajouté à Atlas. Éveil reste une appli à part : coach sportif global.
 - 2026-12-22 (8) : Ascension refaite avec uniquement des tractions (15 variantes) réparties sur tout le dos : largeur, fibres basses, milieu, trapèzes inférieurs. L'ancien historique reste lisible.
 - 2026-12-22 (9) : élastique dessiné sur toutes les tractions assistées d'Ascension.
+- 2026-12-22 (10) : tractions et suspensions dessinées avec les jambes et les pieds entiers ; élastique placé sous les pieds.
