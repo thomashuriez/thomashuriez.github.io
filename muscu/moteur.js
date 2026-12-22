@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),KEY="muscu-"+APP.id,X=APP.X,DAY=864e5;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nb=n=>String(Math.round(n*10)/10).replace(".",","),sum=(a,g=x=>x)=>a.reduce((t,x)=>t+g(x),0);
-const DEF=()=>({v:1,ok:0,days:APP.days,dose:1,snd:1,inc:{b:2.5,h:2,p:2.5,m:1},w:{},wk:1,cyc:1,done:[],log:[],swap:{},lad:APP.lad0||0,meas:[],cur:null});
+const DEF=()=>({v:1,ok:0,days:APP.days,dose:APP.dose!=null?APP.dose:1,mr:0,snd:1,inc:{b:2.5,h:2,p:2.5,m:1},w:{},wk:1,cyc:1,done:[],log:[],swap:{},lad:APP.lad0||0,meas:[],cur:null});
 let S=Object.assign(DEF(),(()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}})()||{});
 let TAB="home",SUB=null,PEND={pain:0,fit:1},SHOWN=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -15,8 +15,8 @@ const ROLE={main:{n:"Principal",sets:[[3,4,4],[4,4,5],[4,5,5]],reps:[[8,10],[6,8
  sec:{n:"Secondaire",sets:[[2,2,3],[2,3,3],[2,3,3]],reps:[[8,12],[8,12],[6,10]],rir:[[3,2,1],[2,1,1],[2,1,1]],rest:[120,120,120]},
  iso:{n:"Isolation",sets:[[2,2,2],[2,2,3],[2,2,3]],reps:[[12,15],[10,15],[10,15]],rir:[[2,2,1],[2,1,1],[2,1,1]],rest:[75,75,75]},
  pre:{n:"Prévention",sets:[[2,2,2],[2,2,2],[2,2,2]],reps:[[15,20],[15,20],[15,20]],rir:[[3,3,3],[3,3,3],[3,3,3]],rest:[60,60,60]}};
-const wkInfo=w=>({b:Math.floor((w-1)/4),i:(w-1)%4,de:w%4===0});
-const sesList=()=>APP.SES[S.days],exId=(k,d)=>X[S.swap[k]]?S.swap[k]:d;
+const ent=()=>S.dose===2,wkInfo=w=>ent()?{b:1,i:0,de:false}:({b:Math.floor((w-1)/4),i:(w-1)%4,de:w%4===0});
+const sesList=()=>{const l=APP.SES[S.days];if(!ent())return l;const s=l[S.mr%l.length],k=s.ex.filter(e=>e[2]!=="iso");return [Object.assign({},s,{ex:k.length>2?k:s.ex.slice(0,4)})]},exId=(k,d)=>X[S.swap[k]]?S.swap[k]:d;
 const unit=x=>x.u||(x.t==="b"?"kg":x.t==="h"?(x.one?"kg":"kg / main"):x.t==="p"?"kg":"");
 const incOf=x=>x.inc||S.inc[x.t]||1;
 const e1=(w,r,rir)=>w*(1+(r+rir)/30);
@@ -30,10 +30,11 @@ function rx(slot,wk,o={}){
   if(o.pain>=4&&x.risk>1){const a=x.alt.filter(q=>X[q].risk<x.risk).sort((p,q)=>X[p].risk-X[q].risk)[0];if(a){why=`Remplace « ${x.n} », trop exigeant avec une douleur à ${o.pain}/10. `;id=a;x=X[id]}}
   let n=R.sets[W.b][i],[lo,hi]=x.rg?x.rg[W.b]||x.rg[0]:R.reps[W.b],rir=R.rir[W.b][i],rest=x.rest||R.rest[W.b],w=null,tg=lo;
   if(S.days===3&&role==="sec")n=Math.min(n,2);
+  if(ent()){n=2;rir=2}
   if(!S.dose&&role!=="pre")n=Math.max(2,n-1);
   if(o.fit===0)n=Math.max(2,n-1);
-  const bw=x.t==="c",hs=hist(id,6),h=hs.find(q=>q.lo===lo&&q.hi===hi&&hs[0].at-q.at<21*DAY)||hs[0];
-  if(x.lad){const l=APP.LAD[S.lad];n=W.de?2:Math.min(n+1,l.n);lo=l.lo;hi=l.hi;rir=W.de?3:Math.max(1,rir-1);w=l.w;why+=`Palier ${S.lad+1} : ${l.t}`;rest=l.rest||150;tg=h&&h.lad===S.lad?Math.min(hi,Math.min(...h.sets.map(s=>s.r))+1):lo;if(o.pain>=4){n=2;tg=lo;rir=4}
+  const bw=x.t==="c",hs=hist(id,6),w0=hs[0]?Math.max(...hs[0].sets.map(q=>q.w||0)):S.w[id]!=null?S.w[id]:x.w,big=!bw&&!x.sec&&!x.lad&&incOf(x)/w0>.25;if(big)hi+=5;const h=hs.find(q=>q.lo===lo&&q.hi===hi&&hs[0].at-q.at<21*DAY)||hs[0];
+  if(x.lad){const l=APP.LAD[S.lad];n=W.de||ent()?2:Math.min(n+1,l.n);lo=l.lo;hi=l.hi;rir=W.de?3:Math.max(1,rir-1);w=l.w;why+=`Palier ${S.lad+1} : ${l.t}`;rest=l.rest||150;tg=h&&h.lad===S.lad?Math.min(hi,Math.min(...h.sets.map(s=>s.r))+1):lo;if(o.pain>=4){n=2;tg=lo;rir=4}
     return {k,id,role,n,lo,hi,rir:W.de?3:rir,rest,w,tg:Math.max(lo,tg),why,sec:!!l.sec,lad:S.lad,an:l.an,tp:l.tp}}
   if(!bw){
     const inc=incOf(x);w=S.w[id]!=null?S.w[id]:x.w;
@@ -42,10 +43,11 @@ function rx(slot,wk,o={}){
       if(!same&&!x.sec){const c=rnd(best(h)/(1+(lo+(hi-lo)*.4+rir)/30),x),z=hist(id,60).find(q=>q.lo===lo&&q.hi===hi&&Date.now()-q.at<150*DAY);w=Math.max(Math.min(c,rnd(w*1.2+inc,x)),z&&z.sets.every(q=>q.r>=lo)&&c>=z.sets[0].w*.8?z.sets[0].w:0);tg=lo;why+=`Nouvelle fourchette : charge recalculée depuis ton 1RM estimé (${nb(best(h))} kg). `}
       else if(rs.every(r=>r>=hi)&&av>=h.rir-.5){const j=av>=4||av>=h.rir+2?2:1;w=rnd(w+inc*j,x);tg=lo;why+=j>1?`Tu gardais ${nb(av)} répétitions en réserve : on monte de ${nb(inc*2)} kg. `:`Haut de fourchette atteint partout : +${nb(inc)} kg. `}
       else if(rs[0]<lo){w=rnd(Math.min(lw,w)*.95,x);tg=lo;why+="Sous la fourchette la dernière fois : on allège pour retrouver de belles répétitions. "}
-      else if(av>=4||av>=h.rir+2){w=rnd(w+inc,x);tg=lo;why+=`Trop de réserve (${nb(av)} en moyenne) : tu peux charger plus, +${nb(inc)} kg. `}
+      else if(!big&&(av>=4||av>=h.rir+2)){w=rnd(w+inc,x);tg=lo;why+=`Trop de réserve (${nb(av)} en moyenne) : tu peux charger plus, +${nb(inc)} kg. `}
       else{tg=Math.min(hi,Math.min(...rs)+(x.sec?5:1));why+=`Même charge, vise ${tg} ${x.sec?"s":"répétitions"} partout. `}
       if(gap>28){w=rnd(w*.8,x);tg=lo;why+="Reprise après plus de 4 semaines : −20 %. "}else if(gap>14){w=rnd(w*.9,x);tg=lo;why+="Reprise après plus de 2 semaines : −10 %. "}
     }else why+="Première fois : le RIR que tu notes calera la suite. ";
+    if(big)why+="Petite charge : on ajoute des répétitions avant des kilos. ";
   }else if(h){const m=Math.min(...h.sets.map(s=>s.r));tg=Math.max(lo,Math.min(hi,m+(x.sec?5:1)))}
   if(W.de){n=Math.max(1,Math.ceil(n/2));rir=4;tg=lo;if(w!=null)w=rnd(w*.9,x);why="Décharge : moitié moins de séries, charge à 90 %. "}
   if(o.pain>=4){if(w!=null)w=rnd(w*.8,x);n=Math.min(n,2);rir=Math.max(rir,3);tg=lo;why+="Charge à −20 % à cause de la douleur. "}
@@ -53,9 +55,9 @@ function rx(slot,wk,o={}){
 }
 const nextSes=()=>sesList().find(s=>!S.done.includes(s.id))||sesList()[0];
 const plan=(s,o)=>s.ex.map(e=>rx(e,S.wk,o));
-const mins=its=>Math.round((5*60+sum(its,i=>i.n*(i.rest+45)))/60);
+const mins=its=>Math.round(((APP.wu||300)+sum(its,i=>i.n*(i.rest+45)))/60);
 function warm(it){const x=X[it.id];if(it.role!=="main"||it.w==null||it.lad!=null)return [];const W=[[.5,8],[.7,5]];if(it.hi<=8)W.push([.85,2]);return W.map(([k,r])=>({w:rnd(it.w*k,x),r}))}
-function volume(wk,cyc){const v={};Object.keys(APP.REG).forEach(r=>v[r]=0);S.log.filter(l=>l.wk===wk&&l.cyc===cyc).forEach(l=>l.ex.forEach(e=>{const m=X[e.id].m;for(const r in m)v[r]+=m[r]*e.sets.length}));return v}
+function volume(wk,cyc){const v={};Object.keys(APP.REG).forEach(r=>v[r]=0);S.log.filter(l=>ent()?Date.now()-l.t<7*DAY:!l.m&&l.wk===wk&&l.cyc===cyc).forEach(l=>l.ex.forEach(e=>{const m=X[e.id].m;for(const r in m)v[r]+=m[r]*e.sets.length}));return v}
 function target(wk){const v={};Object.keys(APP.REG).forEach(r=>v[r]=0);sesList().forEach(s=>s.ex.forEach(e=>{const i=rx(e,wk),m=X[i.id].m;for(const r in m)v[r]+=m[r]*i.n}));return v}
 
 /* ---------- sons ---------- */
@@ -69,7 +71,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 const TP=x=>x.tp||[3,1,1,1];
 function cyc(tp,t){const [e,b,c,h]=tp,T=e+b+c+h;t%=T;const z=k=>k<=0?0:k>=1?1:k*k*(3-2*k);
   if(t<c)return {p:z(t/c),i:2,l:t,d:c};t-=c;if(t<h)return {p:1,i:3,l:t,d:h};t-=h;if(t<e)return {p:1-z(t/e),i:0,l:t,d:e};t-=e;return {p:0,i:1,l:t,d:b}}
-const figP=(k,tp,sec,t)=>sec&&/^(hang|towel|farm|pinch|griph)$/.test(k)?t:cyc(tp,t).p;
+const figP=(k,tp,sec,t)=>sec&&/^(hang|towel|farm|pinch|griph|plank|splank|suit|tuck|wall|nlat|nback)$/.test(k)?t:cyc(tp,t).p;
 const fig=(k,tp,sec,c="fig")=>`<svg class="${c}" viewBox="0 0 240 180" aria-hidden="true" data-f="${k}" data-t="${tp}" data-s="${sec?1:""}">${FIG.draw(k,.6)}</svg>`;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let lastF=0;
 function loop(ts){if(ts-lastF>32){lastF=ts;document.querySelectorAll("svg[data-f]").forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;s.innerHTML=FIG.draw(s.dataset.f,figP(s.dataset.f,s.dataset.t.split(",").map(Number),s.dataset.s,ts/1000))})}requestAnimationFrame(loop)}
@@ -78,7 +80,7 @@ function loop(ts){if(ts-lastF>32){lastF=ts;document.querySelectorAll("svg[data-f
 const go=h=>{$("#v").innerHTML=h};
 const st=(lab,a,v,step)=>`<div class="st"><button data-a="${a}" data-v="${-step}" aria-label="Moins, ${lab}">−</button><label>${lab}<input class="n" inputmode="decimal" data-i="${a}" value="${nb(v)}"></label><button data-a="${a}" data-v="${step}" aria-label="Plus, ${lab}">+</button></div>`;
 const chips=(a,v,l)=>`<div class="ch">${l.map(([k,t])=>`<button data-a="${a}" data-v="${k}" aria-pressed="${String(v)===String(k)}">${t}</button>`).join("")}</div>`;
-const rg=i=>`${i.lo}–${i.hi}${i.sec?" s":""}`,wt=(i,x=X[i.id])=>i.w==null?({fp:"élastique",rext:"élastique",pome:"élastique",tracb:"élastique",fext:"élastique",griph:"pince"}[x.f]||"corps"):`${nb(i.w)} ${x.lad?"lb":unit(x)}`;
+const rg=i=>`${i.lo}–${i.hi}${i.sec?" s":""}`,wt=(i,x=X[i.id])=>i.w==null?({fp:"élastique",rext:"élastique",pome:"élastique",tracb:"élastique",fext:"élastique",griph:"pince",pallof:"élastique",apart:"élastique",lift:"sans charge",tuckn:"sans charge",nlat:"main",nback:"mains",wsl:"mur"}[x.f]||"corps"):`${nb(i.w)} ${x.lad?"lb":unit(x)}`;
 const ago=t=>{const d=Math.floor((Date.now()-t)/36e5);return d<48?`il y a ${d} h`:`il y a ${Math.floor(d/24)} jours`};
 function line(i){const x=X[i.id];return `<button class="li" data-a="ex" data-v="${i.id}"><svg viewBox="0 0 240 180" aria-hidden="true">${FIG.draw(i.an||x.f,.75)}</svg><div><b>${x.n}</b><br><span class="s">${i.n} × ${rg(i)} · ${i.sec?"réserve "+i.rir*5+" s":"RIR "+i.rir}</span></div><span class="n">${wt(i,x)}</span></button>`}
 function home(){
@@ -88,8 +90,8 @@ function home(){
   go(`<div class="top"><h1>${APP.name}</h1><button class="lk" data-a="set">Réglages</button></div>
   ${APP.fan(r=>t[r]?Math.min(1,v[r]/t[r]):0)}
   <div class="reg">${Object.keys(APP.REG).map(r=>`<div><span>${APP.REG[r]}</span><span class="n">${nb(v[r])} / ${nb(t[r])} séries</span><i><b style="width:${t[r]?Math.min(100,v[r]/t[r]*100):0}%"></b></i></div>`).join("")}</div>
-  <p class="s">Semaine ${S.wk} sur 12 · ${W.de?"Décharge":BLOCS[W.b][0]}</p><h2 style="margin-top:4px">${s.n}</h2>
-  ${l&&h<APP.rest?`<p class="box">Dernière séance ${ago(l.t)}. Attends encore ${Math.ceil(APP.rest-h)} h : c'est pendant ce temps que le muscle se construit.</p>`:""}
+  <p class="s">${ent()?"Entretien · une séance par semaine":`Semaine ${S.wk} sur 12 · ${W.de?"Décharge":BLOCS[W.b][0]}`}</p><h2 style="margin-top:4px">${s.n}</h2>
+  ${ent()&&l&&h<120?`<p class="box">Ta séance d'entretien est faite (${ago(l.t)}). La prochaine dans ${Math.ceil((156-h)/24)} jours environ.</p>`:l&&h<APP.rest?`<p class="box">Dernière séance ${ago(l.t)}. Attends encore ${Math.ceil(APP.rest-h)} h : c'est pendant ce temps que le muscle se construit.</p>`:""}
   <div>${its.map(line).join("")}</div><p class="s" style="margin:12px 0">Environ ${mins(its)} minutes, échauffement compris.</p>
   <button class="btn" data-a="check" data-v="${s.id}">Commencer la séance</button>
   ${sesList().filter(q=>q!==s&&!S.done.includes(q.id)).map(q=>`<button class="btn sec" style="margin-top:10px" data-a="check" data-v="${q.id}">Plutôt faire : ${q.n}</button>`).join("")}`);
@@ -97,7 +99,7 @@ function home(){
 function check(){const p=PEND.pain;go(`<h1>Avant de commencer</h1><h2>Ta forme aujourd'hui</h2>${chips("fit",PEND.fit,[[0,"Fatigué"],[1,"Normal"],[2,"En forme"]])}
   <h2>Douleur ${APP.joint}</h2><div class="top"><span class="n" id="pv" style="font-size:44px">${p}/10</span><span class="s" id="pt">${painTxt(p)}</span></div><input type="range" min="0" max="10" value="${p}" data-i="pain" aria-label="Douleur de 0 à 10">
   ${APP.warn?`<p class="box">${APP.warn}</p>`:""}
-  <h2>Mise en route, 3 à 5 minutes</h2><ul>${APP.prep.map(t=>`<li>${t}</li>`).join("")}</ul>
+  <h2>Mise en route${APP.wu?"":", 3 à 5 minutes"}</h2><ul>${APP.prep.map(t=>`<li>${t}</li>`).join("")}</ul>
   <div class="gap" style="margin-top:20px"><button class="btn" id="gob" data-a="start" ${p>=6?"hidden":""}>C'est parti</button><p class="box" id="no" ${p>=6?"":"hidden"}>À 6 sur 10 ou plus, on ne charge pas aujourd'hui. Repose l'articulation, et si la douleur revient d'une séance à l'autre ou réveille la nuit, montre-la à ton kiné ou à ton médecin.</p><button class="btn sec" data-a="home">Retour</button></div>`)}
 const painTxt=p=>p<=3?"Séance normale":p<=5?"Séance allégée : −20 %, exercices remplacés":"Pas de charge aujourd'hui";
 function start(){const s=sesList().find(q=>q.id===PEND.s),its=plan(s,PEND).map(i=>Object.assign(i,{done:[],wd:[],inp:{w:i.w,r:i.tg,rir:Math.min(4,i.rir)}}));
@@ -119,29 +121,30 @@ function run(){const C=S.cur,I=C.its[C.i],x=X[I.id],full=I.done.length>=I.n,tp=I
 function altV(){const I=S.cur.its[S.cur.i];go(`<h1>Remplacer par</h1><p class="s" style="margin:8px 0">Même région visée. Le changement reste en place pour les prochaines séances.</p>${X[I.id].alt.concat(baseId(I.k)!==I.id&&!X[I.id].alt.includes(baseId(I.k))?[baseId(I.k)]:[]).map(id=>`<button class="li" data-a="swap" data-v="${id}">${fig(X[id].f,TP(X[id]),X[id].sec,"")}<div><b>${X[id].n}</b><br><span class="s">${X[id].why}</span></div></button>`).join("")}<button class="btn sec" style="margin-top:18px" data-a="resume">Garder l'exercice</button>`)}
 const baseId=k=>{for(const d in APP.SES)for(const s of APP.SES[d])for(const e of s.ex)if(e[0]===k)return e[1]};
 function valid(){const C=S.cur,I=C.its[C.i],x=X[I.id],q=I.inp,inc=incOf(x);I.done.push({w:I.w==null?null:q.w,r:q.r,rir:q.rir});I.msg="";
-  if(!x.lad&&I.w!=null&&!I.sec&&!wkInfo(S.wk).de&&C.pain<4){if(q.r<I.lo){q.w=rnd(q.w*.95,x);I.msg=`Sous la fourchette. Série suivante à ${nb(q.w)} ${unit(x)}.`}else if((q.rir>=4||q.rir>=I.rir+2)&&q.r>=I.tg){q.w=rnd(q.w+inc,x);I.msg=`Trop facile : tu en avais ${q.rir}${q.rir>=4?" ou plus":""} en réserve pour un objectif de ${I.rir}. Série suivante à ${nb(q.w)} ${unit(x)}.`}else if(q.rir===0&&I.rir>0)I.msg="Échec atteint. Garde une répétition en réserve : même stimulus, moins de fatigue pour les tendons."}
+  if(!x.lad&&I.w!=null&&!I.sec&&!wkInfo(S.wk).de&&C.pain<4){if(q.r<I.lo){q.w=rnd(q.w*.95,x);I.msg=`Sous la fourchette. Série suivante à ${nb(q.w)} ${unit(x)}.`}else if((q.rir>=4||q.rir>=I.rir+2)&&q.r>=I.tg&&inc/q.w>.25){q.r+=2;I.msg="Trop facile, mais le saut de charge serait trop gros. Garde la charge et vise 2 répétitions de plus."}else if((q.rir>=4||q.rir>=I.rir+2)&&q.r>=I.tg){q.w=rnd(q.w+inc,x);I.msg=`Trop facile : tu en avais ${q.rir}${q.rir>=4?" ou plus":""} en réserve pour un objectif de ${I.rir}. Série suivante à ${nb(q.w)} ${unit(x)}.`}else if(q.rir===0&&I.rir>0)I.msg="Échec atteint. Garde une répétition en réserve : même stimulus, moins de fatigue pour les tendons."}
   if(I.done.length>=I.n&&I.w!=null)I.msg="";
   const last=I.done.length>=I.n&&C.i===C.its.length-1;C.rest=last?null:{e:Date.now()+I.rest*1e3,b:9};save();ac();draw()}
 function finish(){const C=S.cur,W=wkInfo(S.wk),ex=C.its.filter(i=>i.done.length).map(i=>({id:i.id,k:i.k,lo:i.lo,hi:i.hi,rir:i.rir,lad:i.lad,sets:i.done}));
   if(!ex.length){S.cur=null;save();SUB=null;TAB="home";wake(false);return draw()}
   const recs=[],ups=[];ex.forEach(e=>{const x=X[e.id];if(x.lad||x.sec||e.sets[0].w==null)return;const o=S.log.flatMap(l=>l.ex.filter(q=>q.id===e.id)).map(best),b=best(e);if(o.length&&b>Math.max(...o)+.05)recs.push(`${x.n} : 1RM estimé ${nb(b)} kg`)});
-  S.log.push({t:Date.now(),d:Date.now()-C.t,wk:S.wk,cyc:S.cyc,s:C.s,name:C.name,pain:C.pain,soft:C.pain>=4?1:0,de:W.de?1:0,ex});
+  S.log.push({t:Date.now(),d:Date.now()-C.t,wk:S.wk,cyc:S.cyc,s:C.s,name:C.name,pain:C.pain,soft:C.pain>=4?1:0,de:W.de?1:0,m:ent()?1:0,ex});
   if(C.pain<4&&!W.de)ex.forEach(e=>{const x=X[e.id],top=e.sets.every(s=>s.r>=e.hi)&&sum(e.sets,s=>s.rir)/e.sets.length>=Math.min(1,e.rir);
     if(x.lad){if(top&&e.sets.length>1&&S.lad<APP.LAD.length-1){S.lad++;ups.push(`Pince : palier ${S.lad+1} débloqué, ${APP.LAD[S.lad].t}`)}else{const h=hist(e.id,2);if(S.lad&&h.length>1&&h.every(q=>q.lad===S.lad&&q.sets[0].r<q.lo)){S.lad--;ups.push(`Pince : retour au palier ${S.lad+1} pour consolider`)}}}
     else if(top&&x.next&&e.sets.length>1&&e.sets[0].w==null){S.swap[e.k]=x.next;ups.push(`${x.n} maîtrisé : tu passes à « ${X[x.next].n} »`)}});
-  if(!S.done.includes(C.s))S.done.push(C.s);let nw=0;if(sesList().every(s=>S.done.includes(s.id))){S.done=[];S.wk++;nw=1;if(S.wk>12){S.wk=1;S.cyc++;}}
+  let nw=0;if(ent())S.mr++;else if(!S.done.includes(C.s))S.done.push(C.s);if(!ent()&&sesList().every(s=>S.done.includes(s.id))){S.done=[];S.wk++;nw=1;if(S.wk>12){S.wk=1;S.cyc++;}}
   SHOWN={ex,recs,ups,nw,d:Date.now()-C.t};S.cur=null;save();wake(false);SUB="end";draw();gong()}
 function end(){const E=SHOWN,W=wkInfo(S.wk);go(`<h1>Séance enregistrée</h1><p class="s" style="margin:8px 0 14px"><span class="n">${sum(E.ex,e=>e.sets.length)}</span> séries en <span class="n">${Math.max(1,Math.round(E.d/6e4))}</span> min.</p>
   ${E.recs.length?`<div class="box"><b>Record${E.recs.length>1?"s":""}</b><ul>${E.recs.map(r=>`<li>${r}</li>`).join("")}</ul></div>`:""}${E.ups.length?`<div class="box"><b>Progression</b><ul>${E.ups.map(r=>`<li>${r}</li>`).join("")}</ul></div>`:""}
   ${E.nw?`<div class="box"><b>Semaine validée.</b> Prochaine : semaine ${S.wk}, ${W.de?"décharge":BLOCS[W.b][0].toLowerCase()}.${S.wk===1?" Tu commences un nouveau cycle de 12 semaines avec tes nouvelles charges.":""}</div>`:""}
   <h2>La prochaine fois</h2>${sesList().flatMap(s=>s.ex).filter((e,i,a)=>E.ex.some(q=>q.k===e[0])&&a.findIndex(z=>z[0]===e[0])===i).map(e=>rx(e,S.wk)).map(line).join("")}<button class="btn" style="margin-top:20px" data-a="home">Terminé</button>`)}
 
-function prog(){const W=wkInfo(S.wk),v=SUB&&SUB.wk||S.wk,V=wkInfo(v),tot=w=>sum(sesList(),s=>sum(s.ex,e=>rx(e,w).n)),mx=Math.max(...Array.from({length:12},(_,i)=>tot(i+1)));
+const COMBI=`<h2>Combiner tes applis</h2><p>Deux groupes en priorité (dose Normale), tous les autres en Entretien. Change de priorités à la fin d'un cycle de 12 semaines. Exemple avec le dos et les épaules :</p><ul><li><b>Jour 1 :</b> Envergure A, puis Aplomb</li><li><b>Jour 2 :</b> Carrure A, puis Rempart</li><li><b>Jour 3 :</b> repos ou course, Aplomb si tu veux</li><li><b>Jour 4 :</b> Plastron, puis Levier</li><li><b>Jour 5 :</b> Envergure B, puis Étau</li><li><b>Jour 6 :</b> Carrure B, puis Ressort</li><li><b>Jour 7 :</b> repos</li></ul><p class="s">Si une journée est trop longue, saute l'appli en Entretien et fais-la un autre jour. Toujours le grip après le dos, et les jambes loin d'une sortie rapide ou longue. Ces séances remplacent celles du même muscle dans tes autres programmes.</p>`;
+function prog(){if(ent())return go(`<h1>Programme</h1><h2>Entretien</h2><p>Une séance par semaine, deux séries par exercice, avec des charges qui restent lourdes. Les séances de l'appli tournent d'une semaine à l'autre. Ton cycle de 12 semaines est en pause à la semaine ${S.wk} : il reprend si tu repasses en dose Normale dans Réglages.</p>${APP.SES[S.days].map(s=>`<h3 style="margin:22px 0 4px">${s.n}</h3><p class="s">${s.g}</p>`).join("")}<h2>Cette semaine</h2>${sesList()[0].ex.map(e=>line(rx(e,S.wk))).join("")}${COMBI}`);const W=wkInfo(S.wk),v=SUB&&SUB.wk||S.wk,V=wkInfo(v),tot=w=>sum(sesList(),s=>sum(s.ex,e=>rx(e,w).n)),mx=Math.max(...Array.from({length:12},(_,i)=>tot(i+1)));
   go(`<h1>Programme</h1><p class="s" style="margin-top:6px">Cycle ${S.cyc}. Tu avances quand tes ${S.days} séances sont faites, pas quand le calendrier tourne.</p>
   <div class="cy">${Array.from({length:12},(_,i)=>`<button data-a="wk" data-v="${i+1}" aria-label="Semaine ${i+1}" class="${i+1===v?"cu":i+1<S.wk?"ok":""}" style="height:${tot(i+1)/mx*100}%"></button>`).join("")}</div><div class="lab">${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join("")}</div>
   <h2>Semaine ${v}${v===S.wk?", en cours":""}</h2><p><b>${V.de?"Décharge":BLOCS[V.b][0]}.</b> ${V.de?"Moitié moins de séries, charges à 90 %. La fatigue retombe et les tendons rattrapent les muscles.":BLOCS[V.b][1]}</p>
   ${sesList().map(s=>`<h3 style="margin:22px 0 4px">${s.n}${v===S.wk&&S.done.includes(s.id)?" · faite":""}</h3><p class="s">${s.g}</p>${s.ex.map(e=>line(rx(e,v))).join("")}`).join("")}
-  <h2>Combiner tes trois applis</h2><p>Étau, Envergure et Plastron sont calculées pour tourner ensemble, chacune à son rythme :</p><ul><li><b>Jour 1 :</b> Plastron A</li><li><b>Jour 2 :</b> Envergure A, puis Étau A</li><li><b>Jour 3 :</b> repos ou course</li><li><b>Jour 4 :</b> Plastron B, puis Étau B</li><li><b>Jour 5 :</b> repos ou course</li><li><b>Jour 6 :</b> Envergure B, puis Étau C</li><li><b>Jour 7 :</b> repos</li></ul><p class="s">Toujours le grip après le dos, jamais avant : une prise fatiguée limite les dorsaux. Ces séances remplacent celles du même muscle dans tes autres programmes, elles ne s'y ajoutent pas.</p>`)}
+  ${COMBI}`)}
 function exos(){go(`<h1>Exercices</h1>${Object.keys(APP.REG).concat("").map(r=>`<h2>${APP.REG[r]||"Prévention"}</h2>${Object.keys(X).filter(k=>(Object.keys(X[k].m)[0]||"")===r).map(k=>`<button class="li" data-a="ex" data-v="${k}">${`<svg viewBox="0 0 240 180" aria-hidden="true">${FIG.draw(X[k].f,.75)}</svg>`}<div><b>${X[k].n}</b><br><span class="s">${X[k].why}</span></div></button>`).join("")}`).join("")}`)}
 function exV(){const id=SUB.ex,x=X[id],h=S.log.flatMap(l=>l.ex.filter(e=>e.id===id).map(e=>Object.assign({t:l.t},e))).slice(-6).reverse();go(`<button class="lk" data-a="back">Retour</button><h1 style="margin:6px 0 12px">${x.n}</h1>${fig(x.f,TP(x),x.sec)}<p style="margin:14px 0">${x.why}</p>
   <h2>Exécution</h2><ul>${x.c.map(c=>`<li>${c}</li>`).join("")}</ul><p><b>Erreur fréquente :</b> ${x.e}</p><p class="s" style="margin-top:12px">${x.sec?"Exercice de maintien, compté en secondes.":`Tempo ${TP(x).join("-")} : ${TP(x)[0]} s d'excentrique, ${TP(x)[1]} s en étirement, ${TP(x)[2]} s de concentrique, ${TP(x)[3]} s en contraction.`} Contrainte ${APP.joint} : ${["faible","modérée","élevée"][x.risk]}.</p>
@@ -154,18 +157,18 @@ function stats(){const ids=[...new Set(S.log.flatMap(l=>l.ex.map(e=>e.id)))].fil
   const pts=sel?S.log.filter(l=>!l.soft&&!l.de).flatMap(l=>l.ex.filter(e=>e.id===sel)).map(e=>({y:x.sec||e.sets[0].w==null?Math.max(...e.sets.map(s=>s.r)):best(e)})):[];
   go(`<h1>Progrès</h1>${APP.LAD?`<h2>Paliers de la pince</h2><p>Palier ${S.lad+1} sur ${APP.LAD.length} : <b>${APP.LAD[S.lad].t}</b></p><p class="s" style="margin-top:4px">${APP.LAD[S.lad+1]?`Ensuite : ${APP.LAD[S.lad+1].t}`:""}</p>`:""}
   <h2>${x&&!x.sec&&x.t!=="c"?"1RM estimé":"Meilleure série"}</h2>${ids.length?`<select data-i="chart" aria-label="Exercice affiché">${ids.map(i=>`<option value="${i}" ${i===sel?"selected":""}>${X[i].n}</option>`).join("")}</select>${chart(pts,x.sec?"s":x.t==="c"?"reps":"kg")}`:`<p class="s">Termine ta première séance pour voir ta courbe.</p>`}
-  <h2>${APP.meas}</h2>${st("Centimètres","ms",PEND.ms||(S.meas.length?S.meas[S.meas.length-1].y:APP.m0),.5)}<button class="btn sec" style="margin:12px 0" data-a="maddr">Enregistrer la mesure</button>${chart(S.meas,"cm")}<p class="s">${APP.mhow}</p>
+  <h2>${APP.meas}</h2>${st("Centimètres","ms",PEND.ms!=null?PEND.ms:(S.meas.length?S.meas[S.meas.length-1].y:APP.m0),.5)}<button class="btn sec" style="margin:12px 0" data-a="maddr">Enregistrer la mesure</button>${chart(S.meas,"cm")}<p class="s">${APP.mhow}</p>
   <h2>Historique</h2>${S.log.length?S.log.map((l,i)=>[l,i]).slice(-20).reverse().map(([l,i])=>`<details><summary><span>${l.name}<br><span class="s" style="font-weight:400">${new Date(l.t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})} · semaine ${l.wk}</span></span></summary><div>${l.ex.map(e=>`<div class="row"><span>${X[e.id].n}</span><span class="n">${e.sets.map(s=>(s.w==null?"":nb(s.w)+"×")+s.r).join("  ")}</span></div>`).join("")}<button class="lk" data-a="dell" data-v="${i}">Supprimer cette séance</button></div></details>`).join(""):`<p class="s">Aucune séance pour l'instant.</p>`}`)}
 const GLO=[["Hypertrophie","Augmentation du volume des fibres musculaires. Elle dépend surtout de la tension mécanique, du nombre de séries difficiles et de la proximité de l'échec."],["RIR","« Reps in reserve » : le nombre de répétitions propres qu'il te restait. RIR 2 veut dire que tu aurais pu en faire deux de plus."],["1RM et 1RM estimé","La charge maximale sur une répétition. L'appli l'estime sans la tester, avec la formule d'Epley appliquée à tes répétitions plus ton RIR."],["Double progression","Tu gardes la charge jusqu'à atteindre le haut de la fourchette sur toutes les séries, puis tu augmentes la charge et tu repars du bas."],["Tempo 3-1-1-1","Dans l'ordre : excentrique, pause en étirement, concentrique, pause en contraction, en secondes."],["Excentrique","La phase où le muscle freine la charge en s'allongeant. C'est là qu'il supporte le plus de tension."],["Force nerveuse","La capacité à recruter plus de fibres, plus vite. Elle progresse avec des charges lourdes et des séries de 3 à 5."],["Accumulation, intensification","Deux blocs qui se suivent : d'abord plus de séries, ensuite plus lourd avec moins de répétitions."],["Décharge","Une semaine allégée toutes les 4 semaines pour laisser retomber la fatigue."],["Série directe, demi-série","Une série compte pour 1 sur le muscle principal et ½ sur un muscle qui aide."]];
 function learn(){go(`<h1>Comprendre</h1><h2>${APP.lt}</h2>${APP.learn.map(([a,b])=>`<details><summary>${a}</summary><div>${b}</div></details>`).join("")}<h2>Le vocabulaire</h2>${GLO.map(([a,b])=>`<details><summary>${a}</summary><div>${b}</div></details>`).join("")}
   <h2>Sur quoi c'est fondé</h2><ul>${APP.src.concat([["Volume et fréquence hebdomadaires, méta-régression (Pelland et coll.)","https://sportrxiv.org/index.php/server/preprint/download/460/967/908"],["Travail en position étirée, méta-analyse","https://pure.ulster.ac.uk/en/publications/muscle-hypertrophy-from-partial-repetition-at-long-vs-short-muscl/"]]).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul><p class="s">Les études fixent les grandes lignes (volume, effort, étirement). Le détail des séries et des paliers est un choix d'entraînement, ajusté par tes résultats. Cette appli ne remplace pas l'avis d'un kiné ou d'un médecin.</p>`)}
 function setup(first){const ids=[...new Set(Object.values(APP.SES).flat().flatMap(s=>s.ex.map(e=>exId(e[0],e[1]))))].filter(i=>X[i].t!=="c"&&!X[i].lad);
   go(`${first?`<h1>${APP.name}</h1>${APP.fan(()=>1)}<p>${APP.intro}</p>`:`<div class="top"><h1>Réglages</h1><button class="lk" data-a="home">Fermer</button></div>`}
-  <h2>Séances par semaine</h2>${chips("days",S.days,Object.keys(APP.SES).map(d=>[d,d+" séances"]))}
-  <h2>Dose</h2>${chips("dose",S.dose,[[0,"Prudente"],[1,"Normale"]])}<p class="s" style="margin-top:8px">La dose prudente retire une série par exercice. Utile en déficit calorique, après une coupure ou en période de rush.</p>
-  <h2>${first?"Tes charges de départ":"Charges de référence"}</h2><p class="s">${first?"Mets ce que tu soulèves proprement en gardant 3 répétitions en réserve. En cas de doute, reste en dessous : l'appli corrige dès la première série.":"Elles servent pour les exercices que tu n'as pas encore faits ici."}</p>
+  ${Object.keys(APP.SES).length>1&&!ent()?`<h2>Séances par semaine</h2>${chips("days",S.days,Object.keys(APP.SES).map(d=>[d,d+" séances"]))}`:""}
+  <h2>Dose</h2>${chips("dose",S.dose,[[2,"Entretien"],[0,"Prudente"],[1,"Normale"]])}<p class="s" style="margin-top:8px">Normale pour un groupe en priorité. Prudente : une série de moins par exercice, après une coupure ou en période de rush. Entretien : une séance courte par semaine pour garder tes acquis pendant que tu pousses un autre groupe.</p>
+  ${ids.length?`<h2>${first?"Tes charges de départ":"Charges de référence"}</h2>`:""}<p class="s" ${ids.length?"":"hidden"}>${first?"Mets ce que tu soulèves proprement en gardant 3 répétitions en réserve. En cas de doute, reste en dessous : l'appli corrige dès la première série.":"Elles servent pour les exercices que tu n'as pas encore faits ici."}</p>
   ${ids.map(i=>`<div class="row"><span>${X[i].n}<br><span class="s">${unit(X[i])}</span></span>${st("","w:"+i,S.w[i]!=null?S.w[i]:X[i].w,incOf(X[i]))}</div>`).join("")}
-  <h2>Plus petit ajout possible</h2>${[["b","Barre"],["h","Haltères, par main"],["p","Poulie"],["m","Petites charges"]].filter(([k])=>Object.values(X).some(x=>x.t===k)).map(([k,t])=>`<div class="row"><span>${t}</span>${st("kg","n:"+k,S.inc[k],.5)}</div>`).join("")}
+  ${ids.length?"<h2>Plus petit ajout possible</h2>":""}${[["b","Barre"],["h","Haltères, par main"],["p","Poulie"],["m","Petites charges"]].filter(([k])=>Object.values(X).some(x=>x.t===k)).map(([k,t])=>`<div class="row"><span>${t}</span>${st("kg","n:"+k,S.inc[k],.5)}</div>`).join("")}
   ${APP.LAD&&!first?`<h2>Palier de la pince</h2><select data-i="lad" aria-label="Palier">${APP.LAD.map((l,i)=>`<option value="${i}" ${i===S.lad?"selected":""}>${i+1}. ${l.t}</option>`).join("")}</select>`:""}
   ${first?`<button class="btn" style="margin-top:28px" data-a="ready">Créer mon programme</button>`:`<h2>Son</h2>${chips("snd",S.snd,[[1,"Activé"],[0,"Coupé"]])}<button class="lk" data-a="test">Écouter le son de fin de repos</button>
   <h2>Sauvegarde</h2><p class="s">Tes séances restent sur ce téléphone. Copie ta sauvegarde de temps en temps dans tes notes.</p><div class="gap" style="margin-top:12px"><button class="btn sec" data-a="copy">Copier ma sauvegarde</button><textarea rows="3" id="imp" placeholder="Colle ici une sauvegarde" aria-label="Sauvegarde à restaurer"></textarea><button class="btn sec" data-a="imp">Restaurer</button><button class="btn sec" data-a="reset">Tout effacer</button></div><p id="msg" class="s" role="status" style="margin-top:10px"></p>`}`)}
@@ -176,7 +179,7 @@ function tempo(){const I=S.cur.its[S.cur.i],x=X[I.id];ac();T={I,x,tp:I.tp||TP(x)
 function tick(){if(!T)return;const el=$("#tempo"),t=(performance.now()-T.t0)/1000,I=T.I,fk=I.an||T.x.f;let big,ph,p=0;
   if(t<0){big=Math.ceil(-t);ph="Mets-toi en place";if(T.k!=="c"+big){T.k="c"+big;tone(big>1?660:660,.1)}p=I.sec?0:0}
   else if(I.sec){const s=Math.floor(t);T.r=s;big=s;ph=s>=I.inp.r?"Objectif atteint, tiens encore si c'est propre":`Objectif ${I.inp.r} s`;p=t;if(T.k!==s){T.k=s;if(s===0)tone(880,.25);else if(s===I.inp.r)gong();else if(s%10===0)tone(520,.1)}p=figP(fk,T.tp,1,t)}
-  else{const L=sum(T.tp),n=Math.floor(t/L),c=cyc(T.tp,/^(dc|di|ec|eh|pom|poh|gripn)/.test(fk)?t+T.tp[2]+T.tp[3]:t);p=c.p;big=n+1;T.r=n;ph=(T.x.ph||APP.ph||PHN)[c.i]+" "+Math.max(1,Math.ceil(c.d-c.l));const k=n+"-"+c.i+"-"+Math.floor(c.l);if(k!==T.k){const nw=T.k.split("-").slice(0,2).join()!==[n,c.i].join();T.k=k;nw?tone([330,262,660,784][c.i],.18,.3):tone(440,.05,.08)}if(n>=I.hi+5){big=n;return stopT()}}
+  else{const L=sum(T.tp),n=Math.floor(t/L),c=cyc(T.tp,/^(dc|di|ec|eh|pom|poh|gripn|split|gob|bsq)/.test(fk)?t+T.tp[2]+T.tp[3]:t);p=c.p;big=n+1;T.r=n;ph=(T.x.ph||APP.ph||PHN)[c.i]+" "+Math.max(1,Math.ceil(c.d-c.l));const k=n+"-"+c.i+"-"+Math.floor(c.l);if(k!==T.k){const nw=T.k.split("-").slice(0,2).join()!==[n,c.i].join();T.k=k;nw?tone([330,262,660,784][c.i],.18,.3):tone(440,.05,.08)}if(n>=I.hi+5){big=n;return stopT()}}
   if(!T.dom){el.innerHTML=`<svg viewBox="0 0 240 180" aria-hidden="true"></svg><div class="ph"></div><div class="big n"></div><button class="btn" data-a="tstop">Série terminée</button><button class="btn sec" data-a="tkill">Annuler</button>`;T.dom=1}
   el.children[0].innerHTML=FIG.draw(fk,p);el.children[1].textContent=ph;el.children[2].textContent=big;requestAnimationFrame(tick)}
 function stopT(){if(!T)return;if(T.r>0)T.I.inp.r=T.r+(T.I.sec?0:(performance.now()-T.t0)/1000/sum(T.tp)%1>.45?1:0);T=null;$("#tempo").hidden=true;save();draw()}
@@ -194,8 +197,8 @@ function draw(top=true){$("nav").hidden=!S.ok||["run","alt","end","check"].inclu
   else({home,prog,exos,stats,learn})[TAB]();
   document.querySelectorAll("nav button").forEach(b=>b.dataset.v===TAB?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(top)scrollTo(0,0)}
 const inp=()=>S.cur.its[S.cur.i].inp,lim=(v,m=0)=>Math.max(m,Math.round(v*100)/100);
-function num(k,v){if(k==="iw")inp().w=lim(v,.5);else if(k==="ir")inp().r=Math.round(lim(v));else if(k==="ms")PEND.ms=lim(v,10);else if(k[0]==="w")S.w[k.slice(2)]=lim(v,.5);else if(k[0]==="n")S.inc[k.slice(2)]=lim(v,.5);save()}
-function cur(k){return k==="iw"?inp().w:k==="ir"?inp().r:k==="ms"?PEND.ms||(S.meas.length?S.meas[S.meas.length-1].y:APP.m0):k[0]==="w"?(S.w[k.slice(2)]!=null?S.w[k.slice(2)]:X[k.slice(2)].w):S.inc[k.slice(2)]}
+function num(k,v){if(k==="iw")inp().w=lim(v,.5);else if(k==="ir")inp().r=Math.round(lim(v));else if(k==="ms")PEND.ms=lim(v);else if(k[0]==="w")S.w[k.slice(2)]=lim(v,.5);else if(k[0]==="n")S.inc[k.slice(2)]=lim(v,.5);save()}
+function cur(k){return k==="iw"?inp().w:k==="ir"?inp().r:k==="ms"?PEND.ms!=null?PEND.ms:(S.meas.length?S.meas[S.meas.length-1].y:APP.m0):k[0]==="w"?(S.w[k.slice(2)]!=null?S.w[k.slice(2)]:X[k.slice(2)].w):S.inc[k.slice(2)]}
 const ACT={
  tab:v=>{TAB=v;SUB=null;draw()},home:()=>{TAB="home";SUB=null;draw()},set:()=>{SUB="set";draw()},ready:()=>{S.ok=1;save();draw()},
  days:v=>{S.days=+v;S.done=S.done.filter(d=>APP.SES[v].some(s=>s.id===d));if(APP.SES[v].every(s=>S.done.includes(s.id))){S.done=[];S.wk=S.wk%12+1}save();draw(false)},dose:v=>{S.dose=+v;save();draw(false)},snd:v=>{S.snd=+v;save();draw(false)},test:()=>gong(),
