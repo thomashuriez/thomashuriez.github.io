@@ -77,7 +77,9 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let lastF=0;
 function loop(ts){if(ts-lastF>32){lastF=ts;document.querySelectorAll("svg[data-f]").forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;s.innerHTML=FIG.draw(s.dataset.f,figP(s.dataset.f,s.dataset.t.split(",").map(Number),s.dataset.s,ts/1000))})}requestAnimationFrame(loop)}
 
 /* ---------- écrans ---------- */
-const go=h=>{$("#v").innerHTML=h};
+/* ouverte depuis Atlas : lien de retour vers la silhouette */
+const ATLAS=(()=>{try{if(/[?&]atlas/.test(location.search))sessionStorage.setItem("atlas","1");return sessionStorage.getItem("atlas")==="1"}catch(e){return /[?&]atlas/.test(location.search)}})();
+const go=h=>{$("#v").innerHTML=(ATLAS&&!["run","alt","end","check","set"].includes(SUB)&&!(SUB&&SUB.ex)?`<a class="atl" href="../atlas/">‹ Tous les muscles</a>`:"")+h};
 const st=(lab,a,v,step)=>`<div class="st"><button data-a="${a}" data-v="${-step}" aria-label="Moins, ${lab}">−</button><label>${lab}<input class="n" inputmode="decimal" data-i="${a}" value="${nb(v)}"></label><button data-a="${a}" data-v="${step}" aria-label="Plus, ${lab}">+</button></div>`;
 const chips=(a,v,l)=>`<div class="ch">${l.map(([k,t])=>`<button data-a="${a}" data-v="${k}" aria-pressed="${String(v)===String(k)}">${t}</button>`).join("")}</div>`;
 const rg=i=>`${i.lo}–${i.hi}${i.sec?" s":""}`,wt=(i,x=X[i.id])=>i.w==null?({fp:"élastique",rext:"élastique",pome:"élastique",tracb:"élastique",fext:"élastique",griph:"pince",pallof:"élastique",apart:"élastique",lift:"sans charge",tuckn:"sans charge",nlat:"main",nback:"mains",wsl:"mur"}[x.f]||"corps"):`${nb(i.w)} ${x.lad?"lb":unit(x)}`;

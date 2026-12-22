@@ -48,3 +48,4 @@ select,textarea,.t{width:100%;background:var(--panel);border:1.5px solid var(--l
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .row .st{width:190px;flex:none}.row .st button{width:44px;height:44px}.row .st input{font-size:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.atl{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 2px;font-weight:600;text-decoration:none}
