@@ -67,13 +67,15 @@ button{min-height:44px;border:0;border-radius:22px;padding:0 18px;font-weight:60
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0}
 #week div{background:var(--panel);border-radius:14px;padding:10px 2px;text-align:center;font-size:14px}
 #week .now{background:var(--btn);color:var(--btnk);font-weight:700}
-#week span{display:block;height:9px;width:9px;border-radius:50%;border:1.5px solid currentColor;margin:6px auto 0}
-#week .on{background:var(--hot);border-color:var(--hot)}
+#week button{display:grid;place-items:center;width:100%;min-height:44px;padding:0;margin:0;background:none;border:0;color:inherit}#week button:disabled{opacity:.35}
+#week span{display:grid;place-items:center;height:32px;width:32px;border-radius:50%;border:2px solid currentColor;font-size:17px;font-weight:700;line-height:1}
+#ck:not(:empty){background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 14px}#ck p{margin:0}#ck .bt{margin-top:12px}#ck [aria-pressed=true]{background:var(--btn);color:var(--btnk)}
+#week .on{background:var(--hot);border-color:var(--hot);color:#3a0816}
 #nums{display:flex;gap:28px;flex-wrap:wrap}#nums b{font:700 40px/1 Gabarito,sans-serif;display:block}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .row>:first-child{flex:1}
 </style>
-<section><div class="w"><h2>Ta semaine</h2><div id="nums"></div><div id="week"></div><div id="today"></div></div></section>
+<section><div class="w"><h2>Ta semaine</h2><div id="nums"></div><p class="s">Touche un rond pour cocher ou décocher une séance.</p><div id="week"></div><div id="ck" role="status"></div><div id="wn"></div><div id="today"></div></div></section>
 
 <style>
 .alt{background:var(--panel)}
@@ -211,7 +213,10 @@ const m=x.k==='in'||x.k==='out'?x.s:Math.min(1,x.s*.6),q=Math.min(1,run.t/m),e=q
 const sec=Math.ceil(x.s-run.t);if(sec!==run.sec){run.sec=sec;$('num').textContent=run.test&&x.k==='up'?Math.floor(run.t):x.j||(x.s<=2&&x.R?x.r:sec);if(!run.pause)tick(x,sec)}
 $('bar').firstElementChild.style.width=100*(dur(run.st.slice(0,run.i))+run.t)/run.tot+'%';requestAnimationFrame(loop)}
 function endTest(n){quit();gong();document.body.className='run';$('bar').hidden=true;draw(0);if(n<1){return idle()}
-const h=Math.max(2,Math.min(10,n));S.hold=h;S.easy=0;save();$('num').textContent=n;$('say').textContent=n+' s tenues';$('sub').textContent=`Ton temps de maintien est réglé sur ${h} s. Refais le test dans deux semaines.`;$('act').innerHTML=btn('ok','Continuer',1);$('ok').onclick=()=>{all_()}}
+const h=Math.max(2,Math.min(10,n));S.hold=h;S.easy=0;save();$('num').textContent=n;$('say').textContent=n+' s tenues';$('sub').textContent=`Ton temps de maintien est réglé sur ${h} s. Refais le test dans deux semaines.`;$('act').innerHTML=btn('ok','Continuer',1);
+{const l=lev().l,on=N[l].on;let k=l;if(n<on){while(k>0&&N[k].on>Math.max(7,n))k--}else if(n>=10&&on<=9&&!N[l].dl&&l<TOP)k=l+1;
+if(k!==l){$('sub').textContent=`Ton programme demande ${on} s, tu en tiens ${n}. Je te propose le niveau ${k} : ${desc(N[k])}.`;$('act').insertAdjacentHTML('afterbegin',btn('ad','Passer au niveau '+k,1));$('ad').onclick=()=>{setL(k-l);all_()}}}
+$('ok').onclick=()=>{all_()}}
 function done(){const p=run.p,e={id:uid(),t:Date.now(),n:p.n,s:run.tot-4},pr=p.id==='prog';if(pr){e.p=1;e.lv=lev().l}quit();S.log.push(e);local();pushLog(e);gong();gong(.7);buzz([200,100,200]);draw(0);$('bar').hidden=true;
 const n=S.log.filter(x=>!x.del&&x.set==null&&day(x.t)===day(Date.now())).length;$('num').textContent=n;$('say').textContent='Séance finie';
 $('sub').textContent=(n>=S.goal?'Objectif du jour atteint.':`${n} sur ${S.goal} aujourd’hui.`)+(p.h||pr?' C’était comment ?':'');
@@ -235,12 +240,22 @@ $('lm').disabled=l<1;$('lp').disabled=l>=TOP}
 const setL=d=>{const e={id:uid(),t:Date.now(),set:Math.max(0,Math.min(TOP,lev().l+d))};S.log.push(e);local();pushLog(e);ladder();idle()};$('lm').onclick=()=>setL(-1);$('lp').onclick=()=>setL(1);
 $('bc').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=c;$('bk').select();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$('bm').textContent='Copié. Colle-le dans tes Notes.'},()=>{$('bm').textContent='Le code est dans le cadre : copie-le à la main.'})};
 $('br').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(o.log)||!Array.isArray(o.mine))throw 0;const m=new Map([...S.log,...o.log].map(x=>[x.id,x]));Object.assign(S,o);S.log=[...m.values()].sort((a,b)=>a.t-b.t);save();all_();idle();$('bm').textContent='Sauvegarde restaurée.'}catch(e){$('bm').textContent='Ce code n’est pas valide. Vérifie qu’il est complet.'}};
-function week(){const L=S.log.filter(x=>!x.del&&x.set==null),by={};L.forEach(x=>by[day(x.t)]=(by[day(x.t)]||0)+1);const n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7);
-$('week').innerHTML=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i)=>{const t=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+i),c=by[day(t)]||0;return`<div class="${day(t)===day(n)?'now':''}" aria-label="${d} : ${c} sur ${S.goal}">${d}${Array.from({length:S.goal},(_,j)=>`<span class="${j<c?'on':''}"></span>`).join('')}</div>`}).join('');
+// Ronds de la semaine : on touche pour cocher ou décocher, même sans avoir lancé l’appli.
+let wo=0;const isM=x=>x.sl!=null?x.sl===0:new Date(x.t).getHours()<15;
+function slot(L,t,j){const D=L.filter(x=>day(x.t)===day(t)).sort((a,b)=>a.t-b.t);if(S.goal!==2)return D[j];const m=D.find(isM),s=D.find(x=>!isM(x)),r=D.filter(x=>x!==m&&x!==s);const a=[m,s];if(!a[0])a[0]=r.shift();if(!a[1])a[1]=r.shift();return[...a,...r][j]}
+$('week').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||run)return;const t0=+b.dataset.t,j=+b.dataset.j,L=S.log.filter(x=>!x.del&&x.set==null),o=slot(L,new Date(t0),j),w=S.goal===2&&j<2?['du matin','du soir'][j]:'n° '+(j+1);
+if(o){$('ck').innerHTML=`<p>Séance ${w} : ${esc(o.n)}.</p><div class="bt"><button class="go" id="ckx">Décocher</button><button class="li" id="ckn">Laisser</button></div>`;$('ckx').onclick=()=>{o.del=true;local();pushLog(o);$('ck').innerHTML='';week();ladder();idle()};$('ckn').onclick=()=>{$('ck').innerHTML=''};return}
+const d=new Date(t0);d.setHours(S.goal===2?[8,20][j]??21:Math.min(22,8+j*4));const x={id:uid(),t:Math.min(Date.now(),d.getTime()),n:'Mon programme',s:dur(prog(N[lev().l])),p:1,lv:lev().l,fb:'b',man:1};if(S.goal===2&&j<2)x.sl=j;S.log.push(x);S.log.sort((a,b)=>a.t-b.t);
+const up=()=>{local();pushLog(x);week();ladder();idle()};up();
+$('ck').innerHTML=`<p>Séance ${w} cochée. C’était comment ?</p><div class="bt">${[['f','Facile'],['b','Juste bien'],['d','Trop dur']].map(([k,l])=>`<button class="li" data-k="${k}" aria-pressed="${k==='b'}">${l}</button>`).join('')}</div>`;
+$('ck').querySelectorAll('[data-k]').forEach(q=>q.onclick=()=>{const o=lev().l;x.fb=q.dataset.k;up();const v=lev().l;$('ck').innerHTML=`<p>${v>o?`Niveau ${v} débloqué. ${N[v].why}.`:v<o?`On revient au niveau ${v}, le temps de consolider.`:'C’est noté, le programme en tient compte.'}</p>`})};
+function week(){const L=S.log.filter(x=>!x.del&&x.set==null),by={};L.forEach(x=>by[day(x.t)]=(by[day(x.t)]||0)+1);const n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7-7*wo),n0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+$('week').innerHTML=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i)=>{const t=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+i),c=by[day(t)]||0;return`<div class="${day(t)===day(n)?'now':''}" role="group" aria-label="${d} : ${c} sur ${S.goal}">${d}${Array.from({length:Math.max(S.goal,Math.min(5,c))},(_,j)=>{const o=slot(L,t,j);return`<button data-t="${t.getTime()}" data-j="${j}" ${t>n0?'disabled':''} aria-pressed="${!!o}" aria-label="${d}, ${S.goal===2&&j<2?['matin','soir'][j]:'séance '+(j+1)} : ${o?'faite':'pas faite'}"><span class="${o?'on':''}">${o?'✓':''}</span></button>`}).join('')}</div>`}).join('');
+$('wn').innerHTML=`<button class="li" id="wp">${wo?'Revenir à cette semaine':'Voir la semaine d’avant'}</button>`;$('wp').onclick=()=>{wo=wo?0:1;$('ck').innerHTML='';week()};
 let k=0,d=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(!by[day(d)])d.setDate(d.getDate()-1);while(by[day(d)]){k++;d.setDate(d.getDate()-1)}
 const t=L.filter(x=>day(x.t)===day(n));$('nums').innerHTML=[[t.length+' / '+S.goal,'aujourd’hui'],[k,k>1?'jours d’affilée':'jour d’affilée'],[L.length,L.length>1?'séances en tout':'séance en tout']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
-const am=t.some(x=>new Date(x.t).getHours()<15),pm=t.some(x=>new Date(x.t).getHours()>=15);
-$('today').innerHTML=(S.goal===2?`<p><b>Matin</b> ${am?'fait':'à faire'} · <b>Soir</b> ${pm?'fait':'à faire'}</p>`:'')+(t.length?t.map(x=>`<div class="row"><span>${esc(x.n)} <span class="s">à ${new Date(x.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></span><button class="li" data-del="${esc(x.id)}">Retirer</button></div>`).join(''):'<p class="s">Pas encore de séance aujourd’hui. </p>')}
+const am=!!slot(L,n,0),pm=!!slot(L,n,1);
+$('today').innerHTML=(S.goal===2?`<p><b>Matin</b> ${am?'fait':'à faire'} · <b>Soir</b> ${pm?'fait':'à faire'}</p>`:'')+(t.length?t.map(x=>`<div class="row"><span>${esc(x.n)} <span class="s">${x.man?'cochée à la main':'à '+new Date(x.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></span><button class="li" data-del="${esc(x.id)}">Retirer</button></div>`).join(''):'<p class="s">Pas encore de séance aujourd’hui. </p>')}
 $('today').onclick=e=>{const i=e.target.dataset.del,x=i&&S.log.find(l=>l.id===i);if(x){x.del=true;local();pushLog(x);week();ladder();idle()}};
 function mine(){$('mine').innerHTML=S.mine.length?S.mine.map(m=>`<div class="row"><div><h3>${esc(m.n)}</h3><p class="s">${esc(mineP(m).d())}</p></div><button class="li" data-e="${esc(m.id)}">Modifier</button><button class="li" data-d="${esc(m.id)}">Supprimer</button></div>`).join(''):'<p class="s">Choisis tes durées à la seconde près et garde autant de séances que tu veux.</p>'}
 let sure=null;$('mine').onclick=e=>{const{e:a,d}=e.target.dataset;if(a)edit({...S.mine.find(m=>m.id===a)});if(d){if(sure!==d){sure=d;e.target.textContent='Confirmer ?';return}sure=null;S.mine=S.mine.filter(m=>m.id!==d);save();all_()}};

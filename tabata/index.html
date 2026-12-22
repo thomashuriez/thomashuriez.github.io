@@ -116,6 +116,13 @@ h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
 #addb{width:100%;min-height:64px;background:transparent;color:var(--work);border:3px dashed var(--work);font:800 24px "Barlow Condensed",sans-serif;border-radius:20px}
 #ex{font:800 clamp(20px,5vw,28px)/1.1 "Barlow Condensed",sans-serif;text-align:center;min-height:1.1em}
 </style>
+<style>
+#coach{max-width:1000px;margin:0 auto;padding:28px 16px 0}#coach h2{font-size:32px;line-height:1.05;margin:0 0 6px}#coach p{margin:0 0 14px;color:var(--mute)}
+#wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 10px}#wk button{background:none;color:var(--ink);padding:0;font-weight:600;font-size:14px;min-height:72px}#wk button:disabled{opacity:.4}
+#wk i{display:grid;place-items:center;width:38px;height:38px;margin:6px auto 0;border-radius:50%;border:2.5px solid var(--line);font-style:normal;font-size:20px}#wk .on i{background:var(--work);border-color:var(--work);color:#fff}#wk .now{color:var(--work)}
+#fbk{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:8px}#fbk p{color:var(--ink);margin:0 0 12px;font-size:17px}#fbk div{display:flex;gap:10px;flex-wrap:wrap}#fbk button{flex:1 1 120px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600}#fbk .main{background:var(--work);border-color:var(--work);color:#fff}
+</style>
+<section id="coach"><h2>Ma semaine</h2><p id="wt"></p><div id="wk"></div><div id="fbk" hidden role="status"></div></section>
 <section id="set">
  <h2>Réglages</h2>
  <p>Règle ton tempo. Ajoute d'autres Tabata avec le bouton « + » : ils s'enchaînent dans l'ordre. Enregistre la séance sous un nom pour la retrouver. Tes séances sont gardées sur cet appareil.</p>
@@ -157,6 +164,7 @@ const copy=v=>JSON.parse(JSON.stringify(v));
 let cfg=copy(P[0].v);
 try{const s=JSON.parse(localStorage.getItem('tabata-cfg'));if(s)cfg=norm(s)}catch(e){}
 let mine=[];try{mine=(JSON.parse(localStorage.getItem('tabata-mine'))||[]).map(m=>({n:m.n,v:norm(m.v)}))}catch(e){}
+let log=[];try{log=JSON.parse(localStorage.getItem('tabata-log'))||[]}catch(e){}
 let sound=true;try{sound=localStorage.getItem('tabata-snd')!=='0'}catch(e){}
 
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -177,6 +185,36 @@ function setV(id,v){const[f,i]=spec(id);v=Math.min(f.max,Math.max(f.min,Math.rou
 function save(){try{localStorage.setItem('tabata-cfg',JSON.stringify(cfg))}catch(e){}}
 function fill(){renderF();renderP();build()}
 function soft(){cfg.blocks.forEach((x,i)=>{const d=$('dur-'+i);if(d)d.textContent=fmt(bdur(x,i===cfg.blocks.length-1))});renderP();build()}
+
+// ---------- coach : on note la séance, il propose la suivante (un seul changement à la fois) ----------
+const dstr=t=>new Date(t).toDateString(),saveLog=()=>{try{localStorage.setItem('tabata-log',JSON.stringify(log))}catch(e){}};
+const vname=v=>(mine.find(m=>key(m.v)===key(v))||P.find(p=>key(p.v)===key(v))||{n:'Séance réglée à la main'}).n;
+function harder(v,turn){v=copy(v);const x=v.blocks[turn%v.blocks.length],mx=x.sets>=3?8:10,tot=x.sets*x.rounds*(x.work+x.rest),floor=Math.max(10,Math.ceil(x.work/10)*5);
+ if(x.rounds<mx){x.rounds++;return[v,x,'un round de plus, soit '+x.rounds]}
+ if(x.rest-5>=floor){x.rest-=5;return[v,x,'5 s de repos en moins, soit '+x.rest+' s']}
+ if(x.sets<4&&tot+tot/x.sets<1500){x.sets++;x.rounds=Math.max(4,Math.min(x.rounds,x.sets>=3?6:8));return[v,x,'une série de plus, soit '+x.sets+' × '+x.rounds+' rounds']}
+ x.work+=5;x.rounds=Math.max(4,x.rounds-2);return[v,x,'5 s d’effort en plus, soit '+x.work+' s, sur '+x.rounds+' rounds']}
+function easier(v,turn){v=copy(v);const x=v.blocks[turn%v.blocks.length];
+ if(x.rounds>4){x.rounds--;return[v,x,'un round de moins, soit '+x.rounds]}
+ if(x.sets>1){x.sets--;return[v,x,'une série de moins, soit '+x.sets]}
+ x.rest+=5;return[v,x,'5 s de repos en plus, soit '+x.rest+' s']}
+function ask(e){const b=$('fbk');b.hidden=false;b.innerHTML=`<p><b>${esc(e.n)}</b> notée. C’était comment ?</p><div><button data-k="f">Facile</button><button data-k="b" class="main">Juste bien</button><button data-k="d">Trop dur</button></div>`;
+ b.querySelectorAll('[data-k]').forEach(q=>q.onclick=()=>{e.fb=q.dataset.k;saveLog();propose(e)})}
+function propose(e){const b=$('fbk'),same_=log.filter(l=>key(l.v)===key(e.v)&&l.t<=e.t).slice(-2),two=same_.length>1&&same_.every(l=>l.fb==='b');
+ const r=e.fb==='f'||two?harder(e.v,log.length):e.fb==='d'?easier(e.v,log.length):null;
+ if(!r){b.innerHTML='<p>Parfait. Refais la même une fois : si c’est encore juste bien, je te proposerai un cran de plus.</p>';return}
+ const[v,x,t]=r,nm=e.v.blocks.length>1?` sur ${esc(x.name||'Tabata '+(v.blocks.indexOf(x)+1))}`:'';
+ b.innerHTML=`<p>${e.fb==='d'?'On allège':'Prochaine étape'}${nm} : <b>${t}</b>.</p><div><button class="main" id="ok1">Appliquer</button><button id="no1">Garder comme avant</button></div>`;
+ $('ok1').onclick=()=>{const i=mine.findIndex(m=>key(m.v)===key(e.v));if(i>=0){mine[i].v=copy(v);saveMine()}cfg=norm(copy(v));save();fill();b.innerHTML='<p>C’est réglé pour la prochaine fois'+(i>=0?', et ta séance « '+esc(mine[i].n)+' » est mise à jour':'')+'.</p>'};
+ $('no1').onclick=()=>{b.innerHTML='<p>On garde le même réglage.</p>'}}
+function note(t,man){const e={t,n:vname(cfg),v:copy(cfg)};if(man)e.man=1;log.push(e);log.sort((a,b)=>a.t-b.t);saveLog();week();ask(e);return e}
+function week(){const n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7);let c=0;
+ $('wk').innerHTML=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i)=>{const t=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+i),k=log.filter(l=>dstr(l.t)===dstr(t)).length,fut=t>n;c+=k;return`<button data-t="${t.getTime()}" ${fut?'disabled':''} class="${k?'on ':''}${dstr(t)===dstr(n)?'now':''}" aria-pressed="${!!k}" aria-label="${d} : ${k?'séance faite':'pas de séance'}">${d}<i>${k>1?k:k?'✓':''}</i></button>`}).join('');
+ $('wt').textContent=(c?c+(c>1?' séances':' séance')+' cette semaine. ':'')+'Touche un rond pour cocher une séance faite sans l’appli.'}
+$('wk').onclick=e=>{const b=e.target.closest('button');if(!b||running)return;const t=+b.dataset.t,L=log.filter(l=>dstr(l.t)===dstr(t)),f=$('fbk');
+ if(!L.length){note(Math.min(Date.now(),t+12*36e5),1);return}
+ const l=L[L.length-1];f.hidden=false;f.innerHTML=`<p>${esc(l.n)}, ${fmt(norm(l.v).blocks.reduce((a,x,i,q)=>a+bdur(x,i===q.length-1),0))}.</p><div><button id="dc">Décocher</button><button id="ad">Ajouter une séance</button><button id="lv">Laisser</button></div>`;
+ $('dc').onclick=()=>{log.splice(log.indexOf(l),1);saveLog();f.hidden=true;week()};$('ad').onclick=()=>note(Math.min(Date.now(),l.t+36e5),1);$('lv').onclick=()=>{f.hidden=true}};
 
 let plan=[],idx=0,left=0,running=false,last=0,raf=0,total=0,lock=null;
 function build(){
@@ -241,7 +279,7 @@ function tick(now){
  lastSec=sec;
  if(left<=0){
   idx++;
-  if(idx>=plan.length){running=false;finale();rel();draw();return}
+  if(idx>=plan.length){running=false;finale();rel();draw();note(Date.now());$('coach').scrollIntoView({behavior:'smooth',block:'start'});return}
   left+=plan[idx].d;phaseSound(plan[idx].t);try{navigator.vibrate&&navigator.vibrate(plan[idx].t==='long'?[200,100,200,100,400]:200)}catch(e){}
  }
  draw();raf=requestAnimationFrame(tick);
@@ -276,13 +314,13 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(b.dataset.del!=null){const i=+b.dataset.del,n=mine[i].n;if(b.dataset.sure){mine.splice(i,1);saveMine();renderP();$('msg').textContent='« '+n+' » supprimée.'}else{b.dataset.sure=1;b.textContent='Sûr ?';setTimeout(()=>renderP(),3000)}return}
  const v=b.dataset.m!=null?mine[b.dataset.m]:P[b.dataset.p];cfg=norm(copy(v.v));save();fill();$('msg').textContent='Séance « '+v.n+' » chargée.'});
 $('ssave').onclick=()=>{const n=$('sname').value.trim()||'Séance '+(mine.length+1);const v=copy(cfg);const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());if(i>=0)mine[i]={n,v};else mine.unshift({n,v});saveMine();$('sname').value='';renderP();$('msg').textContent='« '+n+' » enregistrée.'};
-$('bc').onclick=async()=>{const t=JSON.stringify({tabata:1,cfg,mine});try{await navigator.clipboard.writeText(t);$('bm').textContent='Sauvegarde copiée.'}catch(e){$('bt').value=t;$('bt').select();$('bm').textContent='Copie le texte affiché ci-dessus.'}};
+$('bc').onclick=async()=>{const t=JSON.stringify({tabata:1,cfg,mine,log});try{await navigator.clipboard.writeText(t);$('bm').textContent='Sauvegarde copiée.'}catch(e){$('bt').value=t;$('bt').select();$('bm').textContent='Copie le texte affiché ci-dessus.'}};
 // ajoute les séances de la sauvegarde ; à nom égal, celle de la sauvegarde remplace l'autre
-$('br').onclick=()=>{try{const o=JSON.parse($('bt').value);if(o.tabata!==1||!Array.isArray(o.mine))throw 0;const k=new Map([...mine,...o.mine.map(m=>({n:String(m.n),v:norm(m.v)}))].map(m=>[m.n.toLowerCase(),m]));mine=[...k.values()];cfg=norm(o.cfg);saveMine();save();fill();$('bm').textContent=o.mine.length+(o.mine.length>1?' séances restaurées.':' séance restaurée.')}catch(e){$('bm').textContent="Ce texte n'est pas une sauvegarde de Tabata."}};
+$('br').onclick=()=>{try{const o=JSON.parse($('bt').value);if(o.tabata!==1||!Array.isArray(o.mine))throw 0;const k=new Map([...mine,...o.mine.map(m=>({n:String(m.n),v:norm(m.v)}))].map(m=>[m.n.toLowerCase(),m]));mine=[...k.values()];if(Array.isArray(o.log)){log=[...new Map([...log,...o.log].map(l=>[l.t,l])).values()].sort((a,b)=>a.t-b.t);saveLog();week()}cfg=norm(o.cfg);saveMine();save();fill();$('bm').textContent=o.mine.length+(o.mine.length>1?' séances restaurées.':' séance restaurée.')}catch(e){$('bm').textContent="Ce texte n'est pas une sauvegarde de Tabata."}};
 $('sname').addEventListener('keydown',e=>{if(e.key==='Enter')$('ssave').click()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('go').click()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)wl()});
-fill();
+fill();week();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 }
 </script>

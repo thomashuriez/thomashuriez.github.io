@@ -132,3 +132,4 @@ Le bouton « Ton avis » (Progrès > Programme) ouvre un mail vers huriez.thomas
 - 2026-12-22 (9) : élastique dessiné sur toutes les tractions assistées d'Ascension.
 - 2026-12-22 (10) : tractions et suspensions dessinées avec les jambes et les pieds entiers ; élastique placé sous les pieds.
 - 2026-12-22 (11) : Socle, 3 bips avant la fin de chaque maintien (aigus) et de chaque relâchement ou repos (plus graves).
+- 2026-12-22 (12) : ronds à cocher à la main dans Socle, Tabata et les neuf applis de musculation, avec annulation. Coach : le nombre de séries suit la récupération (bilan de fin de semaine), les exercices au poids du corps et à l'élastique progressent sans plafond bas, Tabata propose l'étape suivante, le test de maintien peut recaler le niveau de Socle. Correction : la décharge n'est plus prise pour une coupure, les charges ne reculent plus au changement de bloc.

@@ -30,13 +30,13 @@ button,textarea{font:inherit;color:inherit;width:100%;border:1.5px solid var(--s
 "use strict";
 const IDS=["ascension","carrure", "plastron", "envergure", "levier", "etau", "rempart", "ressort", "aplomb","socle","tabata"],DAY=864e5,$=s=>document.querySelector(s);
 const KEY=i=>i==="socle"?"socle1":"muscu-"+i;
-const get=i=>{try{if(i==="tabata"){const c=localStorage.getItem("tabata-cfg"),m=localStorage.getItem("tabata-mine");return c||m?{cfg:JSON.parse(c),mine:JSON.parse(m)||[]}:null}return JSON.parse(localStorage.getItem(KEY(i)))}catch(e){return null}};
+const get=i=>{try{if(i==="tabata"){const c=localStorage.getItem("tabata-cfg"),m=localStorage.getItem("tabata-mine"),g=localStorage.getItem("tabata-log");return c||m||g?{cfg:JSON.parse(c),mine:JSON.parse(m)||[],log:JSON.parse(g)||[]}:null}return JSON.parse(localStorage.getItem(KEY(i)))}catch(e){return null}};
 const ago=t=>{const d=Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/DAY);return d<=0?"aujourd'hui":d===1?"hier":"il y a "+d+" jours"};
-const put=(i,o)=>{if(i==="tabata"){if(o.cfg)localStorage.setItem("tabata-cfg",JSON.stringify(o.cfg));localStorage.setItem("tabata-mine",JSON.stringify(o.mine))}else localStorage.setItem(KEY(i),JSON.stringify(o))};
+const put=(i,o)=>{if(i==="tabata"){if(o.cfg)localStorage.setItem("tabata-cfg",JSON.stringify(o.cfg));localStorage.setItem("tabata-mine",JSON.stringify(o.mine));if(o.log)localStorage.setItem("tabata-log",JSON.stringify(o.log))}else localStorage.setItem(KEY(i),JSON.stringify(o))};
 function draw(){let any=false;const red=new Set();IDS.forEach(i=>{const s=get(i),log=s&&Array.isArray(s.log)?s.log.filter(e=>i!=="socle"||(!e.del&&e.set==null)):[],l=log.length?log[log.length-1]:null,hot=!!l&&Date.now()-l.t<2*DAY;any=any||hot;
   if(hot)red.add(i==='ascension'?'envergure':i);
   let t="À démarrer";
-  if(i==="tabata"){const n=s?s.mine.length:0;t=n?n+(n>1?" séances enregistrées":" séance enregistrée"):"Effort, repos et rounds au choix"}
+  if(i==="tabata"){const n=s?s.mine.length:0;t=l?"Dernière séance "+ago(l.t):n?n+(n>1?" séances enregistrées":" séance enregistrée"):"Effort, repos et rounds au choix"}
   else if(i==="socle"){if(l){const d=new Date().toDateString(),n=log.filter(e=>new Date(e.t).toDateString()===d).length;t=(n?"":"Dernière séance "+ago(l.t)+". ")+n+" sur "+(s.goal||2)+" aujourd'hui"}}
   else if(s&&s.ok){const n=s.log.filter(q=>Date.now()-q.t<7*DAY).length,g=s.dose===2?1:s.days;t=s.cur?"Séance en cours, à reprendre":(l?"Dernière séance "+ago(l.t):"Prêt, aucune séance")+". "+n+" sur "+g+" en 7 jours"}
   $('[data-t="'+i+'"] small').textContent=t});document.querySelectorAll("[data-m]").forEach(e=>e.classList.toggle("on",red.has(e.dataset.m)));$("#leg").hidden=!any}
