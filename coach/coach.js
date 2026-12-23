@@ -32,7 +32,9 @@ const ROLE={main:{n:4,rest:150,rg:[[8,10],[6,8],[4,6]]},sec:{n:3,rest:120,rg:[[9
 const BLOC=[["Construire","séries de 8 à 10 sur les gros mouvements"],["Alourdir","séries de 6 à 8, charges plus lourdes"],["Force","séries de 4 à 6, le plus lourd du cycle"]];
 /* zones fragiles : exercices retirés (x) et exercices gardés sans aller au maximum (s) */
 const ZONE={coude:{n:"Coude",x:"P:dip L:pser A:sup L:cinc L:taub",s:/^(A:|L:|G:|E:(tv|row|tab|gls)|P:pserr)/},epaule:{n:"Épaule",x:"C:pike P:pserr",s:/^(C:|A:|P:(dcb|dih|ech|ehi|pome|pomd)|E:poh)/},dos:{n:"Bas du dos",x:"R:bsq E:rowu",s:/^(R:(gob|thr|bulgh|split)|G:farm|E:row$)/},genou:{n:"Genou",x:"R:bsq R:split R:bulgh R:bulg R:spl0",s:/^R:(gob|sq|slide)/},hanche:{n:"Hanche",x:"R:split R:bulgh R:bulg R:spl0",s:/^R:/},poignet:{n:"Poignet",x:"C:pike G:wce",s:/^(P:pom|G:|L:|P:pserr)/}};
-const zones=()=>[...new Set(C.zone.concat(Object.keys(C.zt).filter(z=>C.zt[z]>Date.now())))];
+/* genou en rééducation dans Charnière : le coach le protège tout seul */
+const knee=()=>{const k=rd("muscu-charniere");return k&&k.ck&&k.ck.length&&k.st<4?["genou"]:[]};
+const zones=()=>[...new Set(C.zone.concat(knee(),Object.keys(C.zt).filter(z=>C.zt[z]>Date.now())))];
 const banned=id=>zones().some(z=>ZONE[z].x.split(" ").includes(id)),fragile=id=>zones().some(z=>ZONE[z].s.test(id));
 
 /* ---------- capacités mesurées ---------- */
@@ -127,13 +129,14 @@ const line=i=>`<button class="li" data-a="ex" data-v="${i.id}">${ico(EXO[i.id])}
 const cite=()=>{const n=Math.max(1,rank()),P=PANTH.slice(0,n).flatMap(L=>L.q.map(t=>[t,L.n])),d=Math.floor(d0(Date.now())/DAY);return P[d*7%P.length]};
 /* tractions du jour : petit entretien quotidien, à part du programme */
 function daily(){if(!MAT.has("trac"))return "";const r=rd("muscu-rappel"),t=d0(Date.now()),ok=r&&r.log&&r.log.some(l=>d0(l.t)===t)||C.log.some(l=>d0(l.t)===t&&l.ex.some(e=>/^A:/.test(e.id)));return `<a class="day" href="rappel/?eveil"><b>Tractions du jour</b><span>${ok?"✓ Fait":"Lancer ›"}</span></a>`}
+function kneeRow(){const k=rd("muscu-charniere");if(!k||!k.ck)return "";const t=d0(Date.now()),ok=k.log.some(l=>d0(l.t)===t);return `<a class="day" href="charniere/?eveil"><b>Genou</b><span>${ok?"✓ Fait":k.ck.some(c=>d0(c.t)===t)?"Voir ›":"Bilan du matin ›"}</span></a>`}
 function home(){if(!C.ok)return setup();
   if(C.cur)return go(`<p class="s">Éveil</p><h1 class="ord">Tu n'as pas fini.</h1><p class="lead">${C.cur.n}, exercice ${C.cur.i+1} sur ${C.cur.its.length}.</p><button class="btn" data-a="resume">Reprendre la séance</button><button class="btn sec" style="margin-top:12px" data-a="stopq">Arrêter là</button>`);
   const o=order(),w=week(),s=sess(),k=streak(),exp=Object.keys(C.zt).filter(z=>C.zt[z]<=Date.now()),c=cite();
   go(`<div class="top"><p class="s">Éveil, semaine ${wkN()} · ${BLOC[bloc()][0].toLowerCase()}</p><button class="lk" data-a="set">Réglages</button></div>
   <h1 class="ord">${o.t}</h1><p class="lead">${o.s}</p>
   <div class="wk" role="img" aria-label="${w.done} séances faites sur ${w.goal} cette semaine">${Array.from({length:Math.max(w.goal,w.done)},(_,i)=>`<i class="${i<w.done?"ok":""}">${i<w.done?"✓":i+1}</i>`).join("")}</div>${k>1?`<p class="s">${k} semaines de suite tenues.</p>`:""}
-  ${daily()}
+  ${daily()}${kneeRow()}
   ${exp.map(z=>`<div class="box"><b>${ZONE[z].n} : la douleur est partie ?</b>${chips("zt:"+z,"",[["ok","Oui, partie"],["no","Non, encore là"]])}</div>`).join("")}
   <h2>${o.go?"Ta séance":"La prochaine"} : ${low(s.n)}</h2>${o.go?`<button class="btn" data-a="start">Commencer · ${dur(s.its)} min</button>`:""}
   <div style="margin:10px 0">${s.its.map(line).join("")}</div>
