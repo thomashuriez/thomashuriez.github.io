@@ -99,12 +99,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--prep);outline-o
 #msg{color:var(--mute);margin:-10px 0 16px;min-height:1.5em}
 h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
-.fg .f{padding:10px 10px}.fg .f button{width:40px}.fg .f input{font-size:26px}
+.fg .f{padding:10px 8px}.fg .f .row{gap:4px}.fg .f button{width:40px}.fg .f input{font-size:26px}
 .f{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:6px solid var(--k)}
 .f label{display:block;font-weight:600;margin-bottom:8px}
 .f .row{display:flex;align-items:center;gap:8px}
 .f button{background:var(--bg);color:var(--ink);width:48px;padding:0;font-size:24px;font-weight:600;border:1px solid var(--line)}
-.f input{flex:1;width:100%;min-height:48px;text-align:center;font:800 30px "Barlow Condensed",sans-serif;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--line)}
+.f input{flex:1;width:100%;min-width:0;padding:0;border-radius:0;min-height:48px;text-align:center;font:800 30px "Barlow Condensed",sans-serif;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--line)}
 .f small{color:var(--mute)}
 #prepbox{max-width:340px;margin-bottom:22px}
 .blk{border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
@@ -128,7 +128,7 @@ h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
  <p>Règle ton tempo. Ajoute d'autres Tabata avec le bouton « + » : ils s'enchaînent dans l'ordre. Enregistre la séance sous un nom pour la retrouver. Tes séances sont gardées sur cet appareil.</p>
  <h3>Mes séances</h3>
  <div id="presets"></div>
- <div id="savebox"><input id="sname" type="text" placeholder="Nom de la séance (ex. Jambes du samedi)" maxlength="40" autocomplete="off"><button id="ssave">Enregistrer</button></div>
+ <div id="savebox"><input id="sname" type="text" placeholder="Nom de la séance" maxlength="40" autocomplete="off"><button id="ssave">Enregistrer</button></div>
  <div id="msg" aria-live="polite"></div>
  <div id="fields"></div>
  <button id="addb">+ Ajouter un Tabata à la suite</button>
@@ -177,7 +177,7 @@ function saveMine(){try{localStorage.setItem('tabata-mine',JSON.stringify(mine))
 const field=(f,id,v)=>`<div class="f" style="--k:${f.k}"><label for="${id}">${f.l}</label><div class="row"><button data-d="-1" data-f="${id}" aria-label="Moins">−</button><input id="${id}" data-n="1" value="${v}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off"><button data-d="1" data-f="${id}" aria-label="Plus">+</button></div><small>${f.u}</small></div>`;
 function bdur(x,isLast){return x.sets*x.rounds*x.work+x.sets*(x.rounds-1)*x.rest+(x.sets-1+(isLast?0:1))*(x.long||x.rest)}
 function renderF(){const n=cfg.blocks.length;
- $('fields').innerHTML=`<div id="prepbox">${field(PREP,'prep',cfg.prep)}</div>`+cfg.blocks.map((x,i)=>`<div class="blk"><div class="bh"><b>Tabata ${i+1}</b><input id="name-${i}" data-name="${i}" value="${esc(x.name)}" placeholder="Exercice (ex. Burpees)" maxlength="40" autocomplete="off" enterkeyhint="done"><span class="dur" id="dur-${i}">${fmt(bdur(x,i===n-1))}</span>${i>0?`<button data-up="${i}" aria-label="Monter">↑</button>`:''}<button data-dup="${i}">Dupliquer</button>${n>1?`<button data-rm="${i}">Retirer</button>`:''}</div><div class="fg">${F.map(f=>field(f,f.id+'-'+i,x[f.id])).join('')}</div></div>`).join('');}
+ $('fields').innerHTML=`<div id="prepbox">${field(PREP,'prep',cfg.prep)}</div>`+cfg.blocks.map((x,i)=>`<div class="blk"><div class="bh"><b>Tabata ${i+1}</b><input id="name-${i}" data-name="${i}" value="${esc(x.name)}" placeholder="Ex. Burpees" maxlength="40" autocomplete="off" enterkeyhint="done"><span class="dur" id="dur-${i}">${fmt(bdur(x,i===n-1))}</span>${i>0?`<button data-up="${i}" aria-label="Monter">↑</button>`:''}<button data-dup="${i}">Dupliquer</button>${n>1?`<button data-rm="${i}">Retirer</button>`:''}</div><div class="fg">${F.map(f=>field(f,f.id+'-'+i,x[f.id])).join('')}</div></div>`).join('');}
 // lit / écrit une valeur à partir de l'id d'un champ ("prep" ou "work-2")
 function spec(id){if(id==='prep')return[PREP,null];const[k,i]=id.split('-');return[F.find(f=>f.id===k),+i]}
 function getV(id){const[f,i]=spec(id);return i==null?cfg.prep:cfg.blocks[i][f.id]}
