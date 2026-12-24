@@ -132,11 +132,13 @@ h3{font:600 18px Barlow,sans-serif;margin:0 0 10px}
  <div id="msg" aria-live="polite"></div>
  <div id="fields"></div>
  <button id="addb">+ Ajouter un Tabata à la suite</button>
+ <div id="sonui" style="margin:0 0 18px"></div>
  <details id="bk"><summary>Sauvegarder ou transférer mes séances</summary>
   <textarea id="bt" placeholder="Colle ici une sauvegarde" aria-label="Sauvegarde à restaurer"></textarea>
   <button id="bc">Copier ma sauvegarde</button><button id="br">Restaurer</button><p id="bm" role="status"></p></details>
 </section>
 
+<script>window.SONMIX=1</script><script src="../muscu/son.js"></script>
 <script>
 /* ouverte depuis Atlas : lien de retour vers la silhouette */
 try{if(/[?&]atlas/.test(location.search))sessionStorage.setItem('atlas','1');if(sessionStorage.getItem('atlas')==='1')document.getElementById('atl').hidden=false}catch(e){}
@@ -255,9 +257,9 @@ function draw(){
  $('go').textContent=done?'Recommencer':running?'Pause':(idx||left!==plan[0].d)?'Reprendre':'Démarrer';
 }
 let ac=null;
-function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function ctx(){return ac=SON.ctx()}
 // son synthétisé : partiels inharmoniques + longue décroissance = gong / bol
-function strike(base,dur,vol,parts){if(!sound)return;try{const a=ctx(),t=a.currentTime,m=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;m.gain.value=vol;lp.connect(m);m.connect(a.destination);
+function strike(base,dur,vol,parts){if(!sound)return;try{const a=ctx(),t=a.currentTime,m=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;m.gain.value=vol;lp.connect(m);m.connect(SON.out());
  parts.forEach(([r,g,dk])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.setValueAtTime(base*r,t);o.frequency.exponentialRampToValueAtTime(base*r*.995,t+dur);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+dur*dk);o.connect(e);e.connect(lp);o.start(t);o.stop(t+dur)})}catch(e){}}
 const GONG=[[1,1,1],[1.48,.55,.8],[2.02,.4,.6],[2.74,.25,.45],[3.76,.15,.3],[5.4,.08,.2]];
 const BELL=[[1,1,1],[2.76,.35,.5],[5.4,.12,.25]];
@@ -293,7 +295,7 @@ $('go').onclick=()=>{running?(stop(),draw()):start()};
 $('reset').onclick=()=>{stop();idx=0;left=plan[0].d;draw()};
 $('skip').onclick=()=>{if(idx>=plan.length)return;idx++;if(idx<plan.length){left=plan[idx].d;phaseSound(plan[idx].t)}else{stop()}draw()};
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent='Son : '+(sound?'oui':'non');try{localStorage.setItem('tabata-snd',sound?'1':'0')}catch(e){}};
-$('snd').textContent='Son : '+(sound?'oui':'non');
+$('snd').textContent='Son : '+(sound?'oui':'non');$('sonui').innerHTML=SON.html();
 function bump(b){const id=b.dataset.f;$(id).value=setV(id,getV(id)+ +b.dataset.d)}
 let hold=null,rep=null,held=false;
 function endHold(){clearTimeout(hold);clearInterval(rep);if(held){save();soft()}held=false}

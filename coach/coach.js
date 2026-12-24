@@ -109,8 +109,8 @@ function order(){const w=week(),l=C.log.length?days(lastT()):99,full=C.freq<=3,p
 const trend=()=>{const a=[];C.log.slice(-4).forEach(l=>{if(!l.light)l.ex.forEach(e=>{if(e.p)a.push(e.v/e.p-1)})});return a.length>3?sum(a)/a.length*100:null};
 
 /* ---------- sons, écran, figures ---------- */
-let AC=null;function ac(){try{if(navigator.audioSession)navigator.audioSession.type="playback";AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume()}catch(e){}return AC}
-function tone(f,d=.12,v=.25,type="sine"){if(!C.snd||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+let AC=null;function ac(){try{AC=SON.ctx()}catch(e){}return AC}
+function tone(f,d=.12,v=.25,type="sine"){if(!C.snd||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=()=>{tone(98,2,.5);tone(147,1.6,.28);tone(196,1.1,.18,"triangle");tone(294,.5,.08)};
 let WL=null;async function wake(on){try{if(on&&!WL&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null)}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(C.cur)wake(true);else if(!SUB)draw(false)}});
@@ -294,7 +294,7 @@ function setup(){const f=!C.ok;go(`${f?`<p class="s">Éveil</p><h1 class="ord">J
   <h2>Tu cours aussi ?</h2>${chips("run",C.run,[[1,"Oui"],[0,"Non"]])}<p class="s" style="margin-top:8px">Si oui, une série de moins sur les exercices secondaires des jambes. Évite la séance jambes la veille d'une sortie longue ou rapide.</p>
   <h2>Ton matériel</h2><div id="mat"></div>
   ${f?`<button class="btn" style="margin-top:28px" data-a="ready">On commence</button>`:`<h2>Plus petit ajout possible</h2>${[["b","Barre"],["h","Haltères, par main"],["p","Tirage"]].map(([k,t])=>`<div class="row"><span>${t}</span>${st("kg","n:"+k,C.inc[k],.5)}</div>`).join("")}
-  <h2>Son</h2>${chips("snd",C.snd,[[1,"Activé"],[0,"Coupé"]])}<button class="lk" data-a="test">Écouter la fin de repos</button>
+  <h2>Son</h2>${chips("snd",C.snd,[[1,"Activé"],[0,"Coupé"]])}<button class="lk" data-a="test">Écouter la fin de repos</button>${SON.html()}
   <h2>Comment je décide</h2>${WHY}
   <h2>Sauvegarde</h2><p class="s">Tout reste sur ce téléphone. Cette copie contient Éveil et toutes les applis d'Atlas ouvertes d'ici.</p><div class="gap" style="margin-top:12px"><button class="btn sec" data-a="copy">Copier ma sauvegarde</button><textarea rows="3" id="imp" placeholder="Colle ici une sauvegarde d'Éveil ou d'Atlas" aria-label="Sauvegarde à restaurer"></textarea><button class="btn sec" data-a="imp">Restaurer</button><button class="btn sec" data-a="reset">Effacer le coach et recommencer</button></div><p id="msg" class="s" role="status" style="margin-top:10px"></p>
   <h2>L'ancien Éveil</h2><p class="s">Ton historique, ta musique et tes victoires y sont toujours.</p><a class="atl" href="ancien.html">Ouvrir l'ancienne version</a>`}`);MAT.ui($("#mat"),()=>0);MAT.save()}

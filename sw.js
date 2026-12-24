@@ -1,8 +1,8 @@
 /* Éveil : fonctionnement hors connexion.
    Pages : réseau d'abord (pour recevoir les mises à jour), copie locale si pas de réseau.
    Images et vidéos : copie locale d'abord (elles ne changent pas). */
-const PAGES="eveil-pages-v6",ASSETS="eveil-assets-v1";
-const CORE=["./","index.html","ancien.html","manifest.json","apple-touch-icon.png?v=leg1","muscu/moteur.css","muscu/figures.js","muscu/materiel.js","muscu/degres.js","coach/exos.js","coach/pantheon.js","coach/coach.js","rappel/"];
+const PAGES="eveil-pages-v7",ASSETS="eveil-assets-v1";
+const CORE=["./","index.html","ancien.html","manifest.json","apple-touch-icon.png?v=leg1","muscu/moteur.css","muscu/son.js","muscu/figures.js","muscu/materiel.js","muscu/degres.js","coach/exos.js","coach/pantheon.js","coach/coach.js","rappel/"];
 const MEDIA=["snd/cristal.mp3","snd/bol.mp3","snd/impact.mp3"].map(f=>"assets/"+f);
 self.addEventListener("install",e=>{self.skipWaiting();
   e.waitUntil(Promise.all([caches.open(PAGES).then(c=>c.addAll(CORE)),caches.open(ASSETS).then(c=>c.addAll(MEDIA))]).catch(()=>{}));});

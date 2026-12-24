@@ -13,7 +13,7 @@ main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 #run{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;text-align:center;gap:8px;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
 #run svg{flex:1;min-height:0;width:100%}#run .ph{font-size:36px;font-weight:800;line-height:1.05}#run .big{font-size:112px;line-height:.9;font-weight:800;font-stretch:80%}</style></head><body>
 <main id="v"></main><div id="run" hidden></div>
-<script src="../muscu/figures.js"></script>
+<script src="../muscu/son.js"></script><script src="../muscu/figures.js"></script>
 <script>
 "use strict";
 /* Entretien quotidien des tractions : toujours loin de l'échec, jamais plus de la moitié du maximum par série. */
@@ -50,13 +50,13 @@ function draw(){const now=Date.now(),c=cur(),done=ok(now),n=streak(),m=new Date(
   :`<div class="gap"><button class="btn" data-a="go">Commencer</button><button class="btn sec" data-a="tick">Déjà faites, je coche</button><button class="btn sec" data-a="pain">Mon coude ou mon épaule tire</button></div>`}
   <div class="wk">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map((d,i)=>{const t=new Date(m.getFullYear(),m.getMonth(),m.getDate()+i,12).getTime(),o=ok(t),f=d0(t)>d0(now);return `<button data-a="day" data-t="${t}" class="${same(t,now)?"now":""}" aria-pressed="${o}" aria-label="${d}, ${o?"fait":"pas fait"}" ${f?"disabled":""}><i>${o?"✓":""}</i>${d}</button>`}).join("")}</div>
   <p class="s">${n>1?`${n} jours de suite.`:"Touche un jour pour le cocher ou le décocher."}</p>
-  <details ${OPEN?"open":""}><summary>Réglages</summary><div>${st("Séries et répétitions","i",txt(c),1)}${st("Descente, en secondes","down",S.down,1)}${st("En haut, en secondes","top",S.top,1)}${st("Repos, en secondes","rest",S.rest,5)}${maxi()&&!S.max?"":st("Ton maximum d'affilée","max",S.max||"?",1)}<div class="row"><span>Son</span><button class="lk" data-a="snd">${S.snd?"Activé":"Coupé"}</button></div>
+  <details ${OPEN?"open":""}><summary>Réglages</summary><div>${st("Séries et répétitions","i",txt(c),1)}${st("Descente, en secondes","down",S.down,1)}${st("En haut, en secondes","top",S.top,1)}${st("Repos, en secondes","rest",S.rest,5)}${maxi()&&!S.max?"":st("Ton maximum d'affilée","max",S.max||"?",1)}<div class="row"><span>Son</span><button class="lk" data-a="snd">${S.snd?"Activé":"Coupé"}</button></div>${SON.html()}
   <p class="s" style="margin-top:12px">Le but est de répéter un geste propre, sans fatigue. Une série ne dépasse jamais la moitié de ton maximum${maxi()?` (${maxi()})`:""}. Après une dizaine de jours tenus, la dose monte d'un cran.</p></div></details>`;
   const D=$("details");D.ontoggle=()=>{OPEN=D.open}}
 
 /* ---------- séance guidée : tout s'enchaîne, sans toucher le téléphone ---------- */
-let AC=null,WL=null;function ac(){try{if(navigator.audioSession)navigator.audioSession.type="playback";AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume()}catch(e){}return AC}
-function tone(f,d=.12,v=.3,type="sine"){if(!S.snd||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+let AC=null,WL=null;function ac(){try{AC=SON.ctx()}catch(e){}return AC}
+function tone(f,d=.12,v=.3,type="sine"){if(!S.snd||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=()=>{tone(98,2,.5);tone(147,1.6,.28);tone(196,1.1,.18,"triangle")};
 async function wake(on){try{if(on&&!WL)WL=await navigator.wakeLock.request("screen");else if(!on&&WL){await WL.release();WL=null}}catch(e){WL=null}}
 function go(){const [s,r]=cur(),P=[{k:"prep",d:10}];for(let a=1;a<=s;a++){for(let b=1;b<=r;b++)P.push({k:"up",d:1.5,a,b},...(S.top?[{k:"top",d:S.top,a,b}]:[]),{k:"down",d:S.down,a,b},{k:"bot",d:.6,a,b});if(a<s)P.push({k:"rest",d:S.rest,a})}

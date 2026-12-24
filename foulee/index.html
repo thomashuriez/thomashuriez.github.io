@@ -1063,6 +1063,7 @@ nav.tabbar button[aria-selected=true]{color:var(--bib);background:rgba(244,196,4
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" hidden></canvas>
 
+<script>window.SONMIX=1</script><script src="../muscu/son.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -2434,8 +2435,8 @@ function renderCoach(){const c=state.coach;$("#coachKm").checked=!!c.km;$$("#coa
 const spokenDur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+(h>1?" heures ":" heure "):"")+(m?m+" minute"+(m>1?"s":""):"")+(x&&!h?(m?" ":"")+x+" seconde"+(x>1?"s":""):"")||"0 seconde"};
 const spokenPace=s=>{s=Math.round(s);return Math.floor(s/60)+" minutes "+(s%60?String(s%60):"pile")};
 function say(t,urgent){try{if(urgent)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=1.02;const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function beep(f=880,d=.13,n=1){try{if(!CO.ac)CO.ac=new(window.AudioContext||window.webkitAudioContext)();const a=CO.ac;if(a.state==="suspended")a.resume();
-  for(let k=0;k<n;k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*(d+.08);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}}catch(e){}}
+function beep(f=880,d=.13,n=1){try{const a=SON.ctx();
+  for(let k=0;k<n;k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*(d+.08);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(SON.out());o.start(t);o.stop(t+d+.02)}}catch(e){}}
 function coachStart(){CO.phases=buildPhases();CO.idx=-2;CO.kmNext=1;CO.lastKmT=0;CO.lastBeep=-1;beep(660,.08);
   say(state.coach.mode==="iv"?"C'est parti pour ton fractionné. "+(CO.phases[0]?.k==="warm"?"On commence par "+state.coach.warm+" minutes d'échauffement, tranquille.":""):"C'est parti, bonne sortie !",true)}
 function coachTick(){

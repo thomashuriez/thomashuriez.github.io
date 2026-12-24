@@ -100,8 +100,8 @@ function volume(wk,cyc){const v={};Object.keys(APP.REG).forEach(r=>v[r]=0);S.log
 function target(wk){const v={};Object.keys(APP.REG).forEach(r=>v[r]=0);sesList().forEach(s=>s.ex.forEach(e=>{const i=rx(e,wk),m=X[i.id].m;for(const r in m)v[r]+=m[r]*i.n}));return v}
 
 /* ---------- sons ---------- */
-let AC=null;function ac(){try{if(navigator.audioSession)navigator.audioSession.type="playback";AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume()}catch(e){}return AC}
-function tone(f,d=.12,v=.25,type="sine",t0=0){if(!S.snd||!ac())return;const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+let AC=null;function ac(){try{AC=SON.ctx()}catch(e){}return AC}
+function tone(f,d=.12,v=.25,type="sine",t0=0){if(!S.snd||!ac())return;const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=()=>{tone(98,2,.5);tone(147,1.6,.28);tone(196,1.1,.18,"triangle");tone(294,.5,.08)};
 let WL=null;async function wake(on){try{if(on&&!WL&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null)}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.cur)wake(true)});
@@ -245,7 +245,7 @@ function setup(first){const ids=[...new Set(Object.values(APP.SES).flat().flatMa
   ${ids.map(i=>`<div class="row"><span>${X[i].n}<br><span class="s">${unit(X[i])}</span></span>${st("","w:"+i,S.w[i]!=null?S.w[i]:X[i].w,incOf(X[i]))}</div>`).join("")}
   ${ids.length?"<h2>Plus petit ajout possible</h2>":""}${[["b","Barre"],["h","Haltères, par main"],["p","Tirage ou poulie"],["m","Petites charges"]].filter(([k])=>Object.values(X).some(x=>!x.old&&x.t===k)).map(([k,t])=>`<div class="row"><span>${t}</span>${st("kg","n:"+k,S.inc[k],.5)}</div>`).join("")}
   ${APP.LAD?`<h2>${LN[2]}</h2><select data-i="lad" aria-label="Palier">${APP.LAD.slice(0,Math.max(S.lad+7,APP.ladn0||0)).map((l,i)=>`<option value="${i}" ${i===S.lad?"selected":""}>${i+1}. ${l.t}</option>`).join("")}</select>`:""}
-  ${first?`<button class="btn" style="margin-top:28px" data-a="ready">Créer mon programme</button>`:`<h2>Son</h2>${chips("snd",S.snd,[[1,"Activé"],[0,"Coupé"]])}<button class="lk" data-a="test">Écouter le son de fin de repos</button>
+  ${first?`<button class="btn" style="margin-top:28px" data-a="ready">Créer mon programme</button>`:`<h2>Son</h2>${chips("snd",S.snd,[[1,"Activé"],[0,"Coupé"]])}<button class="lk" data-a="test">Écouter le son de fin de repos</button>${SON.html()}
   <h2>Sauvegarde</h2><p class="s">Tes séances restent sur ce téléphone. Copie ta sauvegarde de temps en temps dans tes notes.</p><div class="gap" style="margin-top:12px"><button class="btn sec" data-a="copy">Copier ma sauvegarde</button><textarea rows="3" id="imp" placeholder="Colle ici une sauvegarde" aria-label="Sauvegarde à restaurer"></textarea><button class="btn sec" data-a="imp">Restaurer</button><button class="btn sec" data-a="reset">Tout effacer</button></div><p id="msg" class="s" role="status" style="margin-top:10px"></p>`}`);MAT.ui($("#mat"),()=>{RC={};0});MAT.save()}
 
 /* ---------- guidage au tempo / chrono ---------- */
