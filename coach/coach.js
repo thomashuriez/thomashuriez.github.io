@@ -113,7 +113,7 @@ let AC=null;function ac(){try{AC=SON.ctx()}catch(e){}return AC}
 function tone(f,d=.12,v=.25,type="sine"){if(!C.snd||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=()=>{tone(98,2,.5);tone(147,1.6,.28);tone(196,1.1,.18,"triangle");tone(294,.5,.08)};
 let WL=null;async function wake(on){try{if(on&&!WL&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null)}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(C.cur)wake(true);else if(!SUB)draw(false)}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(C.cur)wake(true);else if(!SUB){draw(false);citePop()}}});
 const TP=x=>x.tp||[3,1,1,1];
 function cyc(tp,t){const [e,b,c,h]=tp;t%=e+b+c+h;const z=k=>k<=0?0:k>=1?1:k*k*(3-2*k);if(t<c)return z(t/c);t-=c;if(t<h)return 1;t-=h;return t<e?1-z(t/e):0}
 const HOLD=/^(hang|farm|splank|wall|wring|latc)$/,fig=(x,c="fig")=>`<svg class="${c}" viewBox="0 0 240 180" aria-hidden="true" data-f="${x.f}" data-t="${TP(x)}" data-s="${x.sec&&HOLD.test(x.f)?1:""}">${FIG.draw(x.f,.6)}</svg>`,ico=x=>`<svg viewBox="0 0 240 180" aria-hidden="true">${FIG.draw(x.f,.75)}</svg>`;
@@ -126,7 +126,15 @@ const st=(lab,a,v,step)=>`<div class="st"><button data-n="${a}" data-v="${-step}
 const ld=(i,x=EXO[i.id])=>i.w==null?(x.lb||(/^(fp|rext|pome|fext|pallof|apart|tve|tracb)$/.test(x.f)||x.q==="ela"?"élastique":"poids du corps")):`${nb(i.w)} kg${x.t==="h"&&!x.one&&!/un bras|un haltère|gobelet|une jambe|Pull-over|valise/i.test(x.n)?" par main":""}`;
 const u=(i,r)=>r+(i.sec?" s":"");
 const line=i=>`<button class="li" data-a="ex" data-v="${i.id}">${ico(EXO[i.id])}<div><b>${EXO[i.id].n}</b><br><span class="s">${i.cal?"mesure de ton niveau":i.soft?`${i.n} × ${u(i,i.R)}`:`${i.n-1} × ${u(i,i.R)}, puis ${u(i,i.G)} en test`}</span></div><span class="n">${i.cal&&i.w!=null?"":i.w==null?"":nb(i.w)+" kg"}</span></button>`;
-const cite=()=>{const n=Math.max(1,rank()),P=PANTH.slice(0,n).flatMap(L=>L.q.map(t=>[t,L.n])),d=Math.floor(d0(Date.now())/DAY);return P[d*7%P.length]};
+/* phrase du jour : une par jour, gardée dans C.cites. D'abord les légendes débloquées, puis les leçons du coach, puis les autres légendes ; ensuite la plus ancienne revient. */
+const dk=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function cite(){const d=dk(Date.now());C.cites=C.cites||[];let c=C.cites.find(x=>x.d===d);if(c)return c;
+  const r=Math.max(1,rank()),leg=L=>L.flatMap(l=>l.q.map(t=>({k:l.k,t}))),seen=new Set(C.cites.map(x=>x.t)),n=Math.floor(d0(Date.now())/DAY),A=leg(PANTH.slice(0,r)).filter(x=>!seen.has(x.t)),B=LECONS.map(t=>({k:"",t})).filter(x=>!seen.has(x.t)),Z=leg(PANTH.slice(r)).filter(x=>!seen.has(x.t));
+  const P=A.length&&(n%2||!B.length)?A:B.length?B:Z;c=P.length?P[n*7%P.length]:C.cites[C.cites.length-1];
+  if(!c)return {t:LECONS[0],k:""};C.cites=C.cites.filter(x=>x.t!==c.t);c={d,k:c.k,t:c.t};C.cites.unshift(c);save();return c}
+const qui=c=>{const l=PANTH.find(p=>p.k===c.k);return l?"L'esprit de "+l.n:"Leçon du coach"};
+/* au premier passage de la journée, la phrase s'affiche en grand */
+function citePop(){if(!C.ok||C.cur||SUB||C.citeSeen===dk(Date.now()))return;const c=cite();C.citeSeen=c.d;save();const e=$("#cp");e.hidden=false;e.innerHTML=`<p class="s">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p><p class="ord">${c.t}</p><p class="s">${qui(c)}</p><div class="gap"><button class="btn" data-a="cpx">C'est parti</button><button class="btn sec" data-a="cpl">Toutes mes citations (${C.cites.length})</button></div>`;e.querySelector(".btn").focus({preventScroll:true})}
 /* tractions du jour : petit entretien quotidien, à part du programme */
 function daily(){if(!MAT.has("trac"))return "";const r=rd("muscu-rappel"),t=d0(Date.now()),ok=r&&r.log&&r.log.some(l=>d0(l.t)===t)||C.log.some(l=>d0(l.t)===t&&l.ex.some(e=>/^A:/.test(e.id)));return `<a class="day" href="rappel/?eveil"><b>Tractions du jour</b><span>${ok?"✓ Fait":"Lancer ›"}</span></a>`}
 function kneeRow(){const k=rd("muscu-charniere");if(!k||!k.ck)return "";const t=d0(Date.now()),ok=k.log.some(l=>d0(l.t)===t);return `<a class="day" href="charniere/?eveil"><b>Genou</b><span>${ok?"✓ Fait":k.ck.some(c=>d0(c.t)===t)?"Voir ›":"Bilan du matin ›"}</span></a>`}
@@ -142,7 +150,7 @@ function home(){if(!C.ok)return setup();
   <div style="margin:10px 0">${s.its.map(line).join("")}</div>
   ${o.go?`<div class="gap"><button class="btn sec" data-a="court">Je n'ai que 25 minutes</button><button class="btn sec" data-a="nope">Je n'ai pas envie, ou ça ne va pas</button><button class="btn sec" data-a="man">Déjà faite, sans l'appli</button></div>`:o.x?`<button class="btn sec" data-a="start">M'entraîner quand même</button>`:""}
   ${C.jr.length?`<h2>Ce que j'ai décidé</h2><ul class="jr">${C.jr.slice(0,3).map(j=>`<li>${j.x}</li>`).join("")}</ul>`:""}
-  <p class="cit">${c[0]}<br><span class="s">L'esprit de ${c[1]}</span></p>
+  <p class="cit">${c.t}<br><span class="s">${qui(c)}</span><br><button class="lk" data-a="cpl">Toutes mes citations (${C.cites.length})</button></p>
   <a class="btn sec" style="display:grid;place-items:center;text-decoration:none" href="atlas/?eveil">Travailler un muscle précis (Atlas)</a>`)}
 
 /* le refus : la fatigue ne change rien, la douleur et la maladie si */
@@ -255,7 +263,7 @@ function review(J){const L=C.log.filter(l=>!l.light).slice(-2*C.freq);if(C.q<2*C
 /* les applis d'Atlas reçoivent les séries : une seule progression */
 function sync(at,ex,lt){if(lt)return;const by={};ex.forEach(e=>{const x=EXO[e.id];(by[x.a]=by[x.a]||[]).push({id:x.i,k:"",lo:e.lo,hi:e.hi,rir:e.soft?3:1,sets:e.sets.filter(s=>s.r>0).map(s=>({w:s.w==null?null:s.w,r:s.r,rir:s.t?0:e.soft?3:2}))})});
   for(const a in by){const S=rd("muscu-"+a)||{v:1,ok:0,log:[]};S.log=S.log||[];const E=by[a].filter(e=>e.sets.length);if(!E.length)continue;S.log.push({t:at,d:0,man:0,wk:S.wk||1,cyc:S.cyc||1,s:"coach",name:"Avec Éveil",pain:0,soft:0,de:0,m:1,ex:E});S.log=S.log.filter(l=>l.s!=="coach"||at-l.t<120*DAY);S.log.sort((p,q)=>p.t-q.t);wr("muscu-"+a,S)}}
-function undo(){const U=C.und;if(!U)return;const log=C.log.filter(l=>l.t!==U.t);for(const k in APPS){const n="muscu-"+APPS[k],S=rd(n);if(S&&S.log){S.log=S.log.filter(l=>!(l.s==="coach"&&l.t===U.t));wr(n,S)}}C=Object.assign(U.st,{log,und:null});rank0=rank();save();draw()}
+function undo(){const U=C.und;if(!U)return;const log=C.log.filter(l=>l.t!==U.t);for(const k in APPS){const n="muscu-"+APPS[k],S=rd(n);if(S&&S.log){S.log=S.log.filter(l=>!(l.s==="coach"&&l.t===U.t));wr(n,S)}}C=Object.assign(U.st,{log,und:null,cites:C.cites,citeSeen:C.citeSeen});rank0=rank();save();draw()}
 function end(){const E=SUB.end;go(`<h1 class="ord">${E.part?"Séance écourtée.":E.rec.length>1?"Ça, c'est une séance.":"Séance faite."}</h1><p class="lead">${E.part?E.cut?"Moins de la moitié est faite : elle ne compte pas, et elle reste la prochaine à faire.":"C'est noté. Les exercices non faits ne comptent pas.":E.rec.length?`${E.rec.length} record${E.rec.length>1?"s":""} aujourd'hui.`:"Rien de spectaculaire, et c'est normal. C'est la répétition qui construit."}</p>
   ${E.leg?`<div class="box"><b>Panthéon : ${E.leg.n} débloqué.</b><br><button class="lk" data-a="leg" data-v="${E.leg.k}">Lire son histoire</button></div>`:""}
   ${E.rec.length?`<h2>Records</h2><ul>${E.rec.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}${E.jr.length?`<h2>Ce que je change</h2><ul class="jr">${E.jr.map(j=>`<li>${j.x}</li>`).join("")}</ul>`:""}
@@ -280,7 +288,9 @@ function exV(){const x=EXO[SUB.ex],p=past(SUB.ex).map(q=>q.v);go(`<button class=
 const PAL=[1,3,6,10,15,20,26,32,40,48,58,68,80,92,106,120];
 const rank=()=>Math.max(C.leg0,PAL.filter((n,i)=>i<PANTH.length&&C.log.filter(l=>!l.part).length>=n).length);let rank0=rank();
 const tour=f=>Math.floor(Math.max(0,f-120)/160)+1,stars=(f,i)=>Math.max(0,Math.floor((Math.floor(Math.max(0,f-120)/10)-1-i)/PANTH.length)+1);
-function mental(){const r=rank(),n=PANTH[r],c=cite(),f=C.log.filter(l=>!l.part).length;go(`<h1>Panthéon</h1><p class="lead">${n?`${n.n} : encore ${Math.max(1,PAL[r]-f)} séance${PAL[r]-f>1?"s":""} complète${PAL[r]-f>1?"s":""}.`:`Tout le Panthéon est à toi. Tour ${tour(f)+1} : une étoile de plus à chaque légende, toutes les 10 séances. Encore ${10-(f-120)%10} pour ${PANTH[Math.floor((f-120)/10)%PANTH.length].n}.`}</p><p class="cit">${c[0]}<br><span class="s">L'esprit de ${c[1]}</span></p>
+const ptabs=()=>`<h1>Panthéon</h1><div style="margin:14px 0 20px">${chips("pt",PT,[["leg","Légendes"],["cit","Citations"]])}</div>`;let PT="leg";
+function cites(){cite();go(`${ptabs()}<p class="s">Une nouvelle chaque jour. Celles des légendes sont écrites dans leur esprit, ce ne sont pas leurs mots exacts.</p>${C.cites.map(c=>`<p class="cit" style="margin:0;padding:18px 0;border-bottom:1px solid var(--line)"><span class="s">${c.d===dk(Date.now())?"Aujourd'hui":new Date(c.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</span><br>${c.t}<br><span class="s">${qui(c)}</span></p>`).join("")}`)}
+function mental(){if(PT==="cit")return cites();const r=rank(),n=PANTH[r],f=C.log.filter(l=>!l.part).length;go(`${ptabs()}<p class="lead">${n?`${n.n} : encore ${Math.max(1,PAL[r]-f)} séance${PAL[r]-f>1?"s":""} complète${PAL[r]-f>1?"s":""}.`:`Tout le Panthéon est à toi. Tour ${tour(f)+1} : une étoile de plus à chaque légende, toutes les 10 séances. Encore ${10-(f-120)%10} pour ${PANTH[Math.floor((f-120)/10)%PANTH.length].n}.`}</p>
   ${PANTH.map((L,i)=>`<button class="li leg" data-a="leg" data-v="${L.k}"><i class="${i<r?"ok":""}">${i<r?L.m:PAL[i]}</i><div><b>${L.n}${stars(f,i)?" "+(stars(f,i)>3?"★×"+stars(f,i):"★".repeat(stars(f,i))):""}</b><br><span class="s">${i<r?L.s:L.t}</span></div></button>`).join("")}`)}
 function legV(){const i=PANTH.findIndex(l=>l.k===SUB.leg),L=PANTH[i],got=i<rank();go(`<button class="lk" data-a="back">Retour</button><p class="s" style="margin-top:8px">${L.s}</p><h1>${L.n}</h1><p class="lead">${L.t}</p>${got?`<p class="kg n">${L.st}</p><p class="s">${L.sl}</p><h2>Son histoire</h2><p>${L.b}</p><h2>Ce que tu peux lui prendre</h2><p>${L.l}</p><h2>Son état d'esprit</h2><ul>${L.q.map(q=>`<li>${q}</li>`).join("")}</ul><p class="box"><b>Défi :</b> ${L.d}</p>`:`<p class="box">Débloqué après ${PAL[i]} séances complètes.</p>`}`)}
 
@@ -322,6 +332,7 @@ function draw(top=true){const s=SUB,plain=C.ok&&(!s||s.ex||s.leg);$("nav").hidde
   document.querySelectorAll("nav button").forEach(b=>b.dataset.v===TAB?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(top)scrollTo(0,0)}
 const set=(k,v)=>{C[k]=v;save();draw(false)},view=n=>()=>{SUB=n;draw()};
 const ACT={tab:v=>{TAB=v;SUB=null;draw()},home:()=>{TAB="home";SUB=null;draw()},set:view("set"),nope:view("nope"),tired:view("tired"),pain:view("pain"),sick:view("sick"),resume:()=>{SUB="run";wake(true);ac();draw()},
+ cpx:()=>{$("#cp").hidden=true},cpl:()=>{$("#cp").hidden=true;SUB=null;PT="cit";TAB="mental";draw()},pt:v=>{PT=v;draw()},
  ready:()=>{C.ok=1;SUB=null;TAB="home";save();draw()},
  freq:v=>{C.q=Math.floor(C.q/C.freq)*+v+(C.freq===+v?C.q%C.freq:0);C.freq=+v;C.weeks[mon()]=C.ok?Math.max(inW(mon()),Math.min(+v,inW(mon())+7-(new Date().getDay()+6)%7)):undefined;if(!C.ok)delete C.weeks[mon()];save();draw(false)},
  min:v=>set("min",+v),lvl:v=>set("lvl",+v),sex:v=>set("sex",v),run:v=>set("run",+v),snd:v=>set("snd",+v),test:()=>gong(),
@@ -335,7 +346,7 @@ const ACT={tab:v=>{TAB=v;SUB=null;draw()},home:()=>{TAB="home";SUB=null;draw()},
  ex:v=>{SUB={ex:v,y:scrollY,p:SUB};draw()},leg:v=>{SUB={leg:v,y:scrollY,p:SUB&&SUB.end?null:SUB};if(TAB!=="mental"&&!SUB.p)TAB="mental";draw()},back:()=>{const q=SUB;SUB=q.p||null;draw(false);scrollTo(0,q.y||0)},
  copy:async()=>{const k={};for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(/^(eveil-coach|muscu-|socle1|tabata-)/.test(n))k[n]=localStorage.getItem(n)}const t=JSON.stringify({eveil:1,k});try{await navigator.clipboard.writeText(t);say("Sauvegarde copiée. Colle-la dans tes notes.")}catch(e){$("#imp").value=t;$("#imp").select();say("Copie le texte affiché ci-dessus.")}},
  imp:()=>{try{const o=JSON.parse($("#imp").value);if(o.eveil&&o.k){for(const n in o.k)if(/^(eveil-coach|muscu-|socle1|tabata-)/.test(n)){JSON.parse(o.k[n]);localStorage.setItem(n,o.k[n])}C=Object.assign(DEF(),rd(KEY)||{});}else if(o.apps){for(const a in o.apps)if(/^[a-z]+$/.test(a)&&a!=="tabata"&&o.apps[a])wr(a==="socle"?"socle1":"muscu-"+a,o.apps[a]);if(o.mat)MAT.put(o.mat);if(o.rap&&Array.isArray(o.rap.log))wr("muscu-rappel",o.rap)}else throw 0;save();rank0=rank();say("Restaurée. Tes charges connues servent déjà.")}catch(e){say("Ce texte n'est pas une sauvegarde d'Éveil ou d'Atlas.")}},
- reset:(v,b)=>sure(b,()=>{const l=C.leg0;C=DEF();C.leg0=l;save();rank0=rank();SUB=null;TAB="home";draw()})};
+ reset:(v,b)=>sure(b,()=>{const l=C.leg0,q=C.cites;C=DEF();C.leg0=l;C.cites=q;save();rank0=rank();SUB=null;TAB="home";draw()})};
 const say=t=>{$("#msg").textContent=t};
 function sure(b,f){if(b.dataset.ok)return f();b.dataset.ok=1;const o=b.textContent;b.textContent="Touche encore pour confirmer";setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=o}},4000)}
 const num=(k,v)=>{if(k==="rep")it().inp=Math.max(0,Math.round(v));else C.inc[k.slice(2)]=Math.max(.5,Math.round(v*100)/100);save()},cur=k=>k==="rep"?it().inp:C.inc[k.slice(2)];
@@ -347,7 +358,9 @@ document.addEventListener("change",e=>{const k=e.target.dataset.i;if(!k)return;c
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".st input"))e.target.blur()});
 /* légendes déjà gagnées dans l'ancien Éveil */
 if(!C.leg0){const o=rd("tractions");if(o&&Array.isArray(o.history)){const n=sum(o.history,h=>+h.reps||0);C.leg0=PANTH.filter(l=>n>=l.at).length;if(C.leg0)save();rank0=rank()}}
-document.body.innerHTML=`<main id="v"></main><nav aria-label="Navigation">${[["home","Séance"],["prog","Progrès"],["mental","Panthéon"]].map(([k,t])=>`<button data-a="tab" data-v="${k}">${t}</button>`).join("")}</nav><div id="rest" hidden></div><div id="tempo" hidden></div>`;
-if(C.cur&&C.ok)SUB="run";draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(loop);
+/* citations déjà reçues dans l'ancien Éveil */
+if(!C.cites){const o=rd("tractions"),ok=new Set(PANTH.flatMap(l=>l.q));C.cites=o&&Array.isArray(o.cites)?o.cites.filter(x=>x&&ok.has(x.t)).map(x=>({d:x.d,k:x.k,t:x.t})):[]}
+document.body.innerHTML=`<main id="v"></main><nav aria-label="Navigation">${[["home","Séance"],["prog","Progrès"],["mental","Panthéon"]].map(([k,t])=>`<button data-a="tab" data-v="${k}">${t}</button>`).join("")}</nav><div id="rest" hidden></div><div id="tempo" hidden></div><div id="cp" role="dialog" aria-label="Phrase du jour" hidden></div>`;
+if(C.cur&&C.ok)SUB="run";draw();citePop();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(loop);
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
