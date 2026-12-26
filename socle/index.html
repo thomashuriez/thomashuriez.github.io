@@ -187,7 +187,18 @@ const wake=()=>{try{ac=SON.ctx()}catch(e){}};
 function tone(f,g,d,v=.25,w=0){if(!S.snd||!ac)return;wake();const t=ac.currentTime+w,o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=(w=0)=>[[130,.3],[196,.14],[311,.09],[415,.05]].forEach(([f,v])=>tone(f,f*.99,2.4,v,w));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const cue=k=>{if(k==='pulse')return tone(620,720,.16);if(k==='up'){tone(330,520,.3);buzz(70)}else if(k==='down'||k==='step'){tone(400,220,.4);buzz([30,50,30])}else if(k==='rest'){gong();buzz(200)}else if(k==='in')tone(262,330,.7,.13);else if(k==='out')tone(330,220,.9,.13)};
+const cue=k=>{if(k==='pulse')return tone(620,720,.16);if(k==='up'){tone(330,520,.3);buzz(70)}else if(k==='down'||k==='step'){tone(400,220,.4);buzz([30,50,30])}else if(k==='rest'){gong();buzz(200)}else if(k==='in')tone(262,330,.7,.06);else if(k==='out')tone(330,220,.9,.06)};
+
+// Souffle : de l'air filtré qui dure exactement le temps de la phase. Inspire = monte et s'éclaircit, expire = part vite puis s'éteint en descendant.
+let air=null,nz=null;
+const AIR={in:{f:p=>600+900*p,g:p=>p<.7?Math.sin(Math.PI/2*p/.7)**1.6:Math.cos(Math.PI/2*Math.min(1,(p-.7)/.25))**2},out:{f:p=>1150-700*p**.7,g:p=>p<.15?Math.sin(Math.PI/2*p/.15)**2:Math.max(0,1-(p-.15)/.8)**1.4}};
+function airNodes(a,dst,k,s,from=0,t=a.currentTime+.02){const n=64,d=s-from,A=AIR[k],cv=(h,m)=>Float32Array.from({length:n},(_,i)=>h((from+d*i/(n-1))/s)*m);
+if(!nz||nz.sampleRate!==a.sampleRate){nz=a.createBuffer(1,a.sampleRate*3,a.sampleRate);const c=nz.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+const src=a.createBufferSource(),g=a.createGain(),off=a.createGain(),env=cv(A.g,.05);env[n-1]=0;if(from)env[0]=0;src.buffer=nz;src.loop=true;g.gain.setValueAtTime(0,0);g.gain.setValueCurveAtTime(env,t,d);
+[[1,1],[2.2,.12]].forEach(([m,v])=>{const b=a.createBiquadFilter(),w=a.createGain();b.type='bandpass';b.Q.value=1.8;b.frequency.setValueCurveAtTime(cv(A.f,m),t,d);w.gain.value=v;src.connect(b).connect(w).connect(g)});
+g.connect(off).connect(dst);src.start(t);src.stop(t+d+.05);return{src,off,a}}
+function hush(){if(!air)return;const{src,off,a}=air;air=null;try{off.gain.setTargetAtTime(0,a.currentTime,.04);src.stop(a.currentTime+.3)}catch(e){}}
+function breathe(from=0){hush();const x=run&&run.st[run.i];if(!x||!AIR[x.k]||!S.snd||!ac||x.s-from<.4)return;wake();try{air=airNodes(ac,SON.out(),x.k,x.s,from)}catch(e){}}
 
 // Décompte des 3 dernières secondes : aigu = bientôt relâcher, plus grave = bientôt serrer.
 // Rien sur les rapides (trop courtes), ni avant les impulsions, qui ont leur propre son.
@@ -206,12 +217,12 @@ function idle(){document.body.className='';$('bar').hidden=true;const p=cur();$(
 function start(p,test){wake();run={p,test,st:[{k:'prep',s:4,lv:0},...(test?[{k:'up',s:10,lv:1}]:p.b())],i:0,t:0,from:0,last:performance.now(),pause:false,sec:-1};run.tot=dur(run.st);
 document.body.className='run';scrollTo(0,0);$('bar').hidden=false;navigator.wakeLock?.request('screen').then(w=>{wl=w}).catch(()=>{});btns();enter();loop()}
 function btns(){$('act').innerHTML=(run.test?btn('let','Ça a lâché',1):btn('pa',run.pause?'Reprendre':'Pause',1))+btn('st','Arrêter');if(run.test)$('let').onclick=()=>{const x=run.st[run.i];endTest(x.k==='up'?Math.floor(run.t):0)};else $('pa').onclick=pause;$('st').onclick=stop}
-function pause(){if(!run||run.test)return;run.pause=!run.pause;run.last=performance.now();if(!run.pause)wake();btns();$('say').textContent=run.pause?'En pause':label()}
+function pause(){if(!run||run.test)return;run.pause=!run.pause;run.last=performance.now();if(run.pause)hush();else{wake();breathe(run.t)}btns();$('say').textContent=run.pause?'En pause':label()}
 const label=()=>{const x=run.st[run.i];return run.test&&x.k==='up'?'Serre et tiens':W[x.k]};
 function enter(){const x=run.st[run.i];run.sec=-1;$('say').textContent=label();const nx=run.st[run.i+1];
-$('sub').textContent=x.k==='prep'?'Bassin détendu, respire tranquillement.':run.test?'Appuie dès que la contraction faiblit.':x.k==='rest'?(x.end?'Bien joué. On finit par relâcher.':'Relâche tout. La suite arrive.'):x.fin?`Retour au calme, sans contracter · ${x.r} sur 5`:x.tip?`${x.tip} · ${x.r} sur ${x.R}`:(x.Z?`Série ${x.z} sur ${x.Z} · `:'')+(x.t?x.t+' · ':'')+(x.k==='in'||x.k==='out'?'Cycle ':'Répétition ')+x.r+' sur '+x.R;if(x.k!=='prep')cue(x.k);if(x.fin&&x.k==='in'&&x.r===1){$('pa').insertAdjacentHTML('afterend',btn('sk','Passer'));$('sk').onclick=done}}
+$('sub').textContent=x.k==='prep'?'Bassin détendu, respire tranquillement.':run.test?'Appuie dès que la contraction faiblit.':x.k==='rest'?(x.end?'Bien joué. On finit par relâcher.':'Relâche tout. La suite arrive.'):x.fin?`Retour au calme, sans contracter · ${x.r} sur 5`:x.tip?`${x.tip} · ${x.r} sur ${x.R}`:(x.Z?`Série ${x.z} sur ${x.Z} · `:'')+(x.t?x.t+' · ':'')+(x.k==='in'||x.k==='out'?'Cycle ':'Répétition ')+x.r+' sur '+x.R;if(x.k!=='prep')cue(x.k);breathe();if(x.fin&&x.k==='in'&&x.r===1){$('pa').insertAdjacentHTML('afterend',btn('sk','Passer'));$('sk').onclick=done}}
 function stop(){quit();idle()}
-function quit(){run=null;try{wl&&wl.release()}catch(e){}wl=null}
+function quit(){hush();run=null;try{wl&&wl.release()}catch(e){}wl=null}
 function loop(){if(!run)return;const now=performance.now();if(!run.pause){run.t+=(now-run.last)/1000}run.last=now;let x=run.st[run.i];
 if(run.t>=x.s){run.t-=x.s;run.from=x.lv;run.i++;if(run.i>=run.st.length)return run.test?endTest(10):done();x=run.st[run.i];enter()}
 const m=x.k==='in'||x.k==='out'?x.s:Math.min(1,x.s*.6),q=Math.min(1,run.t/m),e=q*q*(3-2*q);draw(run.from+(x.lv-run.from)*e+(x.k==='pulse'?.16*Math.sin(Math.PI*Math.min(1,run.t)):0));
