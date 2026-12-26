@@ -69,7 +69,7 @@ button{min-height:44px;border:0;border-radius:22px;padding:0 18px;font-weight:60
 #week .now{background:var(--btn);color:var(--btnk);font-weight:700}
 #week button{display:grid;place-items:center;width:100%;min-height:44px;padding:0;margin:0;background:none;border:0;color:inherit}#week button:disabled{opacity:.35}
 #week span{display:grid;place-items:center;height:32px;width:32px;border-radius:50%;border:2px solid currentColor;font-size:17px;font-weight:700;line-height:1}
-#ck:not(:empty){background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 14px}#ck p{margin:0}#ck .bt{margin-top:12px}#ck [aria-pressed=true]{background:var(--btn);color:var(--btnk)}
+#ck:not(:empty){background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 14px}#ck p{margin:0}#ck .bt{margin-top:12px}#ck [aria-pressed=true],#airs [aria-pressed=true]{background:var(--btn);color:var(--btnk)}
 #week .on{background:var(--hot);border-color:var(--hot);color:#3a0816}
 #nums{display:flex;gap:28px;flex-wrap:wrap}#nums b{font:700 40px/1 Gabarito,sans-serif;display:block}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -111,7 +111,7 @@ textarea{width:100%;height:80px;border:1.5px solid var(--line);border-radius:12p
 <div class="bt"><button class="go" id="save">Enregistrer</button><button class="li" id="cancel">Annuler</button></div></div>
 </div></section>
 
-<section><div class="w"><h2>Son</h2><div id="sonui" style="margin-bottom:28px"></div>
+<section><div class="w"><h2>Son</h2><h3>Son de la respiration</h3><p class="s">Touche un son pour l’écouter et le choisir. Il monte quand tu inspires, il descend quand tu expires.</p><div id="airs" class="bt" style="margin:12px 0 26px"></div><div id="sonui" style="margin-bottom:28px"></div>
 <h2>Sauvegarde</h2><p class="s">Tes données restent sur cet appareil. Garde une copie de temps en temps, ou transfère-les sur un autre téléphone.</p>
 <textarea id="bk" aria-label="Code de sauvegarde" placeholder="Colle ici un code pour le restaurer"></textarea>
 <div class="bt"><button class="go" id="bc">Copier ma sauvegarde</button><button class="li" id="br">Restaurer ce code</button></div><p class="s" id="bm" role="status"></p></div></section>
@@ -187,18 +187,29 @@ const wake=()=>{try{ac=SON.ctx()}catch(e){}};
 function tone(f,g,d,v=.25,w=0){if(!S.snd||!ac)return;wake();const t=ac.currentTime+w,o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(SON.out());o.start(t);o.stop(t+d+.05)}
 const gong=(w=0)=>[[130,.3],[196,.14],[311,.09],[415,.05]].forEach(([f,v])=>tone(f,f*.99,2.4,v,w));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const cue=k=>{if(k==='pulse')return tone(620,720,.16);if(k==='up'){tone(330,520,.3);buzz(70)}else if(k==='down'||k==='step'){tone(400,220,.4);buzz([30,50,30])}else if(k==='rest'){gong();buzz(200)}else if(k==='in')tone(262,330,.7,.06);else if(k==='out')tone(330,220,.9,.06)};
+const cue=k=>{if(k==='pulse')return tone(620,720,.16);if(k==='up'){tone(330,520,.3);buzz(70)}else if(k==='down'||k==='step'){tone(400,220,.4);buzz([30,50,30])}else if(k==='rest'){gong();buzz(200)}};
 
-// Souffle : de l'air filtré qui dure exactement le temps de la phase. Inspire = monte et s'éclaircit, expire = part vite puis s'éteint en descendant.
-let air=null,nz=null;
-const AIR={in:{f:p=>600+900*p,g:p=>p<.7?Math.sin(Math.PI/2*p/.7)**1.6:Math.cos(Math.PI/2*Math.min(1,(p-.7)/.25))**2},out:{f:p=>1150-700*p**.7,g:p=>p<.15?Math.sin(Math.PI/2*p/.15)**2:Math.max(0,1-(p-.15)/.8)**1.4}};
-function airNodes(a,dst,k,s,from=0,t=a.currentTime+.02){const n=64,d=s-from,A=AIR[k],cv=(h,m)=>Float32Array.from({length:n},(_,i)=>h((from+d*i/(n-1))/s)*m);
-if(!nz||nz.sampleRate!==a.sampleRate){nz=a.createBuffer(1,a.sampleRate*3,a.sampleRate);const c=nz.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
-const src=a.createBufferSource(),g=a.createGain(),off=a.createGain(),env=cv(A.g,.05);env[n-1]=0;if(from)env[0]=0;src.buffer=nz;src.loop=true;g.gain.setValueAtTime(0,0);g.gain.setValueCurveAtTime(env,t,d);
-[[1,1],[2.2,.12]].forEach(([m,v])=>{const b=a.createBiquadFilter(),w=a.createGain();b.type='bandpass';b.Q.value=1.8;b.frequency.setValueCurveAtTime(cv(A.f,m),t,d);w.gain.value=v;src.connect(b).connect(w).connect(g)});
-g.connect(off).connect(dst);src.start(t);src.stop(t+d+.05);return{src,off,a}}
-function hush(){if(!air)return;const{src,off,a}=air;air=null;try{off.gain.setTargetAtTime(0,a.currentTime,.04);src.stop(a.currentTime+.3)}catch(e){}}
-function breathe(from=0){hush();const x=run&&run.st[run.i];if(!x||!AIR[x.k]||!S.snd||!ac||x.s-from<.4)return;wake();try{air=airNodes(ac,SON.out(),x.k,x.s,from)}catch(e){}}
+// Respiration : des notes qui montent du grave vers l'aigu à l'inspiration et redescendent à l'expiration, sur la durée exacte de la phase.
+// Sortie directe, sans le renfort des bips : lui déforme les accords.
+const AIRS=[['nappe','Nappe'],['harpe','Harpe'],['glisse','Glissé']],SM=p=>p*p*(3-2*p);
+let air=[],hall=null,wv=null,wa=null;
+function room(a){if(wa===a)return;wa=a;const n=Math.floor(a.sampleRate*2.2),b=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=.25*(Math.random()*2-1-y);d[i]=y*Math.min(1,i/400)*(1-i/n)**3}}
+hall=b;wv=a.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.32,.12,.05,.02]))}
+function airPlay(a,kind,k,s,from=0,t=a.currentTime+.03){room(a);const off=a.createGain(),bus=a.createGain(),cv=a.createConvolver(),wet=a.createGain(),src=[],n=96,d=s-from,up=k==='in';
+cv.buffer=hall;off.gain.value=1.6;wet.gain.value=.5;bus.connect(off);bus.connect(cv).connect(wet).connect(off);off.connect(a.destination);
+const osc=(f,t0,t1,g,det=0)=>{const o=a.createOscillator();o.setPeriodicWave(wv);if(typeof f==='number')o.frequency.value=f;else o.frequency.setValueCurveAtTime(f,t0,t1-t0);o.detune.value=det;o.connect(g);o.start(t0);o.stop(t1+.05);src.push(o)};
+const cur=h=>{const c=Float32Array.from({length:n},(_,i)=>h((from+d*i/(n-1))/s));c[n-1]=0;if(from)c[0]=0;return c};
+// l'inspiration enfle, l'expiration s'éteint
+const amp=p=>up?Math.min(1,p/.12)*(.45+.55*p)*Math.min(1,(1-p)/.1):Math.min(1,p/.08)*(1-p)**1.1,pos=p=>up?SM(p):1-SM(p);
+const vo=(fq,h)=>{const g=a.createGain();g.gain.setValueAtTime(0,0);g.gain.setValueCurveAtTime(cur(h),t,d);g.connect(bus);osc(fq,t,t+d,g,-4);osc(fq,t,t+d,g,4)};
+if(kind==='harpe'){const F=[220,293.66,329.63,369.99,440,493.88,587.33,739.99];(up?F:[...F].reverse()).forEach((f,i)=>{const w=s*(up?.88:.84)*i/7;if(w<from)return;const t0=t+w-from,g=a.createGain();g.gain.setValueAtTime(0,0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime((up?.17+.012*i:.25-.017*i)*(f>500?.8:1),t0+.012);g.gain.setTargetAtTime(0,t0+.012,.42);g.connect(bus);osc(f,t0,t0+2.2,g)})}
+else if(kind==='glisse')[[1,.13],[1.5,.07],[2,.05]].forEach(([m,v])=>vo(Float32Array.from({length:n},(_,i)=>196*m*2**pos((from+d*i/(n-1))/s)),p=>v*amp(p)));
+else[146.83,220,293.66,369.99,440,587.33].forEach((f,i)=>vo(f,p=>(.16-.012*i)*amp(p)*Math.exp(-(((pos(p)*5-i)/1.35)**2))));
+return{src,off,a,end:t+d+3}}
+function hush(){for(const{src,off,a}of air)try{off.gain.setTargetAtTime(0,a.currentTime,.07);src.forEach(o=>o.stop(a.currentTime+.5));setTimeout(()=>off.disconnect(),700)}catch(e){}air=[]}
+function sing(k,s,from,w){wake();if(!ac)return;air=air.filter(x=>x.a===ac&&(x.end>ac.currentTime||(x.off.disconnect(),false)));try{air.push(airPlay(ac,S.air||'nappe',k,s,from,ac.currentTime+.03+(w||0)))}catch(e){}}
+function breathe(from=0){const x=run&&run.st[run.i];if(x&&(x.k==='in'||x.k==='out')&&S.snd&&x.s-from>.4)sing(x.k,x.s,from)}
+const airT=()=>{$('airs').innerHTML=AIRS.map(([v,n])=>`<button class="li" data-v="${v}" aria-pressed="${(S.air||'nappe')===v}">${n}</button>`).join('')};
 
 // Décompte des 3 dernières secondes : aigu = bientôt relâcher, plus grave = bientôt serrer.
 // Rien sur les rapides (trop courtes), ni avant les impulsions, qui ont leur propre son.
@@ -214,7 +225,7 @@ $('orb').setAttribute('transform',`translate(200 ${(122+c)/2-3*gap*1.13-44})`)}
 // Moteur
 const btn=(id,t,m)=>`<button id="${id}" class="${m?'main':''}">${t}</button>`;
 function idle(){document.body.className='';$('bar').hidden=true;const p=cur();$('say').textContent=p.n;$('sub').textContent=p.d()+' Environ '+mn(dur(p.b()))+'.';$('num').textContent='';$('act').innerHTML=btn('go','Commencer',1);$('go').onclick=()=>start(p);lvl=0;draw(0)}
-function start(p,test){wake();run={p,test,st:[{k:'prep',s:4,lv:0},...(test?[{k:'up',s:10,lv:1}]:p.b())],i:0,t:0,from:0,last:performance.now(),pause:false,sec:-1};run.tot=dur(run.st);
+function start(p,test){hush();wake();run={p,test,st:[{k:'prep',s:4,lv:0},...(test?[{k:'up',s:10,lv:1}]:p.b())],i:0,t:0,from:0,last:performance.now(),pause:false,sec:-1};run.tot=dur(run.st);
 document.body.className='run';scrollTo(0,0);$('bar').hidden=false;navigator.wakeLock?.request('screen').then(w=>{wl=w}).catch(()=>{});btns();enter();loop()}
 function btns(){$('act').innerHTML=(run.test?btn('let','Ça a lâché',1):btn('pa',run.pause?'Reprendre':'Pause',1))+btn('st','Arrêter');if(run.test)$('let').onclick=()=>{const x=run.st[run.i];endTest(x.k==='up'?Math.floor(run.t):0)};else $('pa').onclick=pause;$('st').onclick=stop}
 function pause(){if(!run||run.test)return;run.pause=!run.pause;run.last=performance.now();if(run.pause)hush();else{wake();breathe(run.t)}btns();$('say').textContent=run.pause?'En pause':label()}
@@ -292,7 +303,8 @@ const CUE={h:'Imagine que tu retiens un gaz tout en remontant légèrement les t
 const sx=()=>{$('cue').textContent=CUE[S.sx]+' Ne t’entraîne pas en coupant le jet d’urine.';document.querySelectorAll('#sx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===S.sx))};
 $('sx').onclick=e=>{if(e.target.dataset.x){S.sx=e.target.dataset.x;save();sx()}};
 $('sonui').innerHTML=SON.html();
-function all_(){picks();idle();week();ladder();mine();vals();sx();sndT()}
+$('airs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.air=v;save();airT();hush();sing('in',4,0);sing('out',6,0,4)};
+function all_(){picks();idle();week();ladder();mine();vals();sx();sndT();airT()}
 const boot=d=>{if(d&&d.sel)sel=d.sel;all_();if(d&&d.draft)edit(d.draft)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({sel,draft}));if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 
